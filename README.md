@@ -77,7 +77,7 @@ Messages support safe inline BBCode (`[b]`, `[i]`, `[u]`, `[s]`, `[quote]`, `[co
 Releases:
 ---------
 
-Each push to the `main` branch creates a GitHub release named `v2 - Continuous Build <commit SHA>` and tagged with the commit SHA. The release includes `lechatphp.tar.gz`, containing the application directories and files needed for deployment.
+Each push to the `master` branch creates a GitHub release named `v2 - Continuous Build <commit SHA>` and tagged `commit-<commit SHA>`. GitHub provides source code zip and tar.gz archives for the release.
 
 Installation Instructions:
 --------------------------
