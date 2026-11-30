@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-23 15:29+1100\n"
-"PO-Revision-Date: 2023-05-26 22:46+0000\n"
-"Last-Translator: Calvin Honecker <Calvineries@gmail.com>\n"
+"PO-Revision-Date: 2026-11-30 14:53+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: French <https://weblate.danwin1210.de/projects/DanWin/le-chat-"
 "php/fr/>\n"
 "Language: fr_FR\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 4.17\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: index.php:272 chat.php:272
 msgid "Enable applicants"
@@ -53,11 +53,13 @@ msgstr "Mode incognito"
 
 #: index.php:280 chat.php:280
 msgid "Send mail on new public message"
-msgstr ""
+msgstr "Envoyer un e-mail lors d'un nouveau message public"
 
 #: index.php:281 chat.php:281
 msgid "Fallback to waiting room, if no moderator is present to approve guests"
 msgstr ""
+"Basculer vers la salle d'attente si aucun modérateur n'est présent pour "
+"approuver les invités"
 
 #: index.php:282 chat.php:282
 msgid "Disable private messages"
@@ -65,15 +67,15 @@ msgstr "Désactiver les messages privés"
 
 #: index.php:283 index.php:2282 chat.php:283 chat.php:2282
 msgid "Enable offline inbox"
-msgstr ""
+msgstr "Activer la boîte de réception hors ligne"
 
 #: index.php:284 chat.php:284
 msgid "Show a greeting message before showing the messages"
-msgstr ""
+msgstr "Afficher un message de bienvenue avant d'afficher les messages"
 
 #: index.php:285 index.php:2263 chat.php:285 chat.php:2263
 msgid "Sort messages from top to bottom"
-msgstr ""
+msgstr "Trier les messages de haut en bas"
 
 #: index.php:286 index.php:2264 chat.php:286 chat.php:2264
 msgid "Hide list of chatters"
@@ -97,39 +99,39 @@ msgstr "Montrez qui expulse les gens ou nettoie tous les messages."
 
 #: index.php:291 chat.php:291
 msgid "Hide reload post box button"
-msgstr ""
+msgstr "Masquer le bouton d'actualisation de la zone de publication"
 
 #: index.php:292 chat.php:292
 msgid "Hide reload messages button"
-msgstr ""
+msgstr "Masquer le bouton d'actualisation des messages"
 
 #: index.php:293 chat.php:293
 msgid "Hide profile button"
-msgstr ""
+msgstr "Masquer le bouton du profil"
 
 #: index.php:294 chat.php:294
 msgid "Hide admin button"
-msgstr ""
+msgstr "Masquer le bouton d'administration"
 
 #: index.php:295 chat.php:295
 msgid "Hide notes button"
-msgstr ""
+msgstr "Masquer le bouton Notes"
 
 #: index.php:296 chat.php:296
 msgid "Hide clone button"
-msgstr ""
+msgstr "Masquer le bouton Cloner"
 
 #: index.php:297 chat.php:297
 msgid "Hide rearrange button"
-msgstr ""
+msgstr "Masquer le bouton Réorganiser"
 
 #: index.php:298 chat.php:298
 msgid "Hide help button"
-msgstr ""
+msgstr "Masquer le bouton Aide"
 
 #: index.php:299 chat.php:299
 msgid "Apply postbox delete button globally"
-msgstr ""
+msgstr "Appliquer globalement le bouton de suppression des encadrés"
 
 #: index.php:300 chat.php:300
 msgid "Allow enhancing functionality with JavaScript"
@@ -197,7 +199,7 @@ msgstr "Message privé"
 
 #: index.php:320 chat.php:320
 msgid "Attachement"
-msgstr ""
+msgstr "Pièce jointe"
 
 #: index.php:323 chat.php:323
 msgid "Member timeout (minutes)"
@@ -217,7 +219,7 @@ msgstr "Délai pour entrer au chat (seconds)"
 
 #: index.php:327 chat.php:327
 msgid "Logout delay (seconds)"
-msgstr ""
+msgstr "Délai de déconnexion (secondes)"
 
 #: index.php:328 chat.php:328
 msgid "Captcha timeout (seconds)"
@@ -253,19 +255,19 @@ msgstr "Nombre de notes révisées à conserver"
 
 #: index.php:336 chat.php:336
 msgid "Maximum upload size in KB"
-msgstr ""
+msgstr "Taille maximale de téléversement (en Ko)"
 
 #: index.php:337 chat.php:337
 msgid "Enable file uploads"
-msgstr ""
+msgstr "Activer le téléversement de fichiers"
 
 #: index.php:338 chat.php:338
 msgid "Lowest refresh rate"
-msgstr ""
+msgstr "Taux d’actualisation le plus faible"
 
 #: index.php:339 chat.php:339
 msgid "Highest refresh rate"
-msgstr ""
+msgstr "Taux d’actualisation le plus élevé"
 
 #: index.php:342 chat.php:342
 msgid "Rules (html)"
@@ -277,7 +279,7 @@ msgstr "Style css"
 
 #: index.php:344 chat.php:344
 msgid "Chat disabled message (html)"
-msgstr ""
+msgstr "Message affiché lorsque le chat est désactivé (HTML)"
 
 #: index.php:347 chat.php:347
 msgid ""
@@ -303,31 +305,32 @@ msgstr "Nom du chat"
 
 #: index.php:351 chat.php:351
 msgid "Send mail using this address"
-msgstr ""
+msgstr "Envoyer les e-mails depuis cette adresse"
 
 #: index.php:352 chat.php:352
 msgid "Send mail to this address"
-msgstr ""
+msgstr "Envoyer les e-mails à cette adresse"
 
 #: index.php:353 chat.php:353
 msgid "Nickname regex"
-msgstr ""
+msgstr "Expression régulière du pseudonyme"
 
 #: index.php:354 chat.php:354
 msgid "Password regex"
-msgstr ""
+msgstr "Expression régulière du mot de passe"
 
 #: index.php:355 chat.php:355
 msgid "Link to external CSS file (on your own server)"
-msgstr ""
+msgstr "Lien vers un fichier CSS externe (hébergé sur votre propre serveur)"
 
 #: index.php:356 chat.php:356
 msgid "Meta description (best 50 - 160 characters for SEO)"
 msgstr ""
+"Méta-description (idéalement de 50 à 160 caractères pour le référencement)"
 
 #: index.php:357 chat.php:357
 msgid "Show this text when a user's logout is delayed"
-msgstr ""
+msgstr "Afficher ce texte lorsque la déconnexion d’un utilisateur est retardée"
 
 #: index.php:358 chat.php:358
 msgid "Prepend this text to system messages"
@@ -339,7 +342,7 @@ msgstr "Changer l'accès de l'invité"
 
 #: index.php:362 chat.php:362
 msgid "Enable global Password"
-msgstr ""
+msgstr "Activer le mot de passe global"
 
 #: chat.php:810 chat.php:2474 chat.php:2492
 msgid "Global Password:"
@@ -359,11 +362,11 @@ msgstr "Sujet"
 
 #: index.php:367 index.php:833 chat.php:367 chat.php:833
 msgid "Let guests register themselves"
-msgstr ""
+msgstr "Autoriser les invités à s’inscrire eux-mêmes"
 
 #: index.php:368 index.php:919 chat.php:368 chat.php:919
 msgid "Default time zone"
-msgstr ""
+msgstr "Fuseau horaire par défaut"
 
 #: chat.php:1157 chat.php:4158 chat.php:4341
 msgid "Initial Setup"
@@ -380,6 +383,8 @@ msgid ""
 "Dangerous non-http link requested, copy paste this link if you are really "
 "sure: %s"
 msgstr ""
+"Un lien non-HTTP dangereux a été demandé. Copiez-collez ce lien si vous êtes "
+"vraiment sûr : %s"
 
 #: index.php:610 chat.php:610
 #, php-format
@@ -431,7 +436,7 @@ msgstr "Seulement les membres"
 
 #: index.php:806 index.php:1308 chat.php:806 chat.php:1308
 msgid "Disable chat"
-msgstr ""
+msgstr "Désactiver le chat"
 
 #: chat.php:817 chat.php:839 chat.php:894 chat.php:953 chat.php:2288
 msgid "Disabled"
@@ -443,11 +448,11 @@ msgstr "Installé"
 
 #: index.php:844 chat.php:844
 msgid "As applicant"
-msgstr ""
+msgstr "En tant que candidat"
 
 #: index.php:849 chat.php:849
 msgid "As member"
-msgstr ""
+msgstr "En tant que membre"
 
 #: index.php:852 chat.php:852
 msgid "System messages"
@@ -459,6 +464,8 @@ msgid ""
 "The %s extension of PHP is required for this feature. Please install it "
 "first."
 msgstr ""
+"L’extension PHP %s est requise pour cette fonctionnalité. Veuillez d’abord "
+"l’installer."
 
 #: index.php:899 chat.php:899
 msgid "Simple"
@@ -470,7 +477,7 @@ msgstr "Moderé"
 
 #: index.php:909 chat.php:909
 msgid "Hard"
-msgstr ""
+msgstr "Difficile"
 
 #: index.php:914 chat.php:914
 msgid "Extreme"
@@ -570,7 +577,7 @@ msgstr "Connexion"
 
 #: index.php:1186 chat.php:1186
 msgid "Forgot login?"
-msgstr ""
+msgstr "Identifiants oubliés ?"
 
 #: index.php:1199 index.php:1363 chat.php:1199 chat.php:1363
 msgid "Reset password"
@@ -582,6 +589,9 @@ msgid ""
 "Successfully reset password for username %s. Please remove the password "
 "reset define from the script again."
 msgstr ""
+"Mot de passe réinitialisé avec succès pour le nom d’utilisateur %s. Veuillez "
+"supprimer à nouveau la définition de réinitialisation du mot de passe du "
+"script."
 
 #: index.php:1210 chat.php:1210
 msgid ""
@@ -589,6 +599,9 @@ msgid ""
 "the password). Then refresh this page: define('RESET_SUPERADMIN_PASSWORD', "
 "'changeme');"
 msgstr ""
+"Veuillez modifier le script et ajouter ce qui suit à la fin (changez le mot "
+"de passe). Puis actualisez cette page : define('RESET_SUPERADMIN_PASSWORD', "
+"'changeme');"
 
 #: chat.php:1373 chat.php:2204 chat.php:2212
 msgid "(choose)"
@@ -733,7 +746,7 @@ msgstr "Actions"
 
 #: index.php:1450 chat.php:1450
 msgid "Unban"
-msgstr ""
+msgstr "Débannir"
 
 #: index.php:1473 chat.php:1473
 msgid "Incorrect regular expression!"
@@ -742,13 +755,15 @@ msgstr "Expression régulière incorrecte!"
 #: index.php:1473 index.php:1481 chat.php:1473 chat.php:1481
 #, php-format
 msgid "Your match was as follows: %s"
-msgstr ""
+msgstr "Votre correspondance était la suivante : %s"
 
 #: index.php:1481 chat.php:1481
 msgid ""
 "Your match was too long. You can use max. 255 characters. Try splitting it "
 "up."
 msgstr ""
+"Votre correspondance était trop longue. Vous pouvez utiliser au maximum 255 "
+"caractères. Essayez de la diviser."
 
 #: index.php:1598 index.php:1663 chat.php:1598 chat.php:1663
 msgid "Filter ID:"
@@ -772,7 +787,7 @@ msgstr "Regex"
 
 #: chat.php:1649
 msgid "Case sensitive"
-msgstr ""
+msgstr "Sensible à la casse"
 
 #: index.php:1643 index.php:1687 chat.php:1643 chat.php:1687
 msgid "New filter:"
@@ -800,7 +815,7 @@ msgstr "Bas"
 
 #: index.php:1767 chat.php:1767
 msgid "Manual refresh required"
-msgstr ""
+msgstr "Actualisation manuelle requise"
 
 #: index.php:1783 chat.php:1783
 msgid "Top"
@@ -936,11 +951,11 @@ msgstr "Administrateur seulement"
 
 #: index.php:2076 chat.php:2076
 msgid "(offline)"
-msgstr ""
+msgstr "(hors ligne)"
 
 #: index.php:2078 chat.php:2078
 msgid "(logging out)"
-msgstr ""
+msgstr "(déconnexion en cours)"
 
 #: index.php:2102 chat.php:2102
 msgid "Also purge messages"
@@ -965,7 +980,7 @@ msgstr "Basculer à plusieurs lignes"
 #: index.php:2129 chat.php:2129
 #, php-format
 msgid "Welcome %s!"
-msgstr ""
+msgstr "Bienvenue %s !"
 
 #: index.php:2130 chat.php:2130
 #, php-format
@@ -977,6 +992,13 @@ msgid ""
 "in case of server/proxy reload errors) you can always use the buttons at the "
 "bottom to refresh manually."
 msgstr ""
+"Si ce cadre ne se recharge pas dans %d secondes, vous devrez activer la "
+"redirection automatique (actualisation meta) dans votre navigateur. Assurez-"
+"vous également qu’aucun filtre Web, outil proxy local ou module "
+"complémentaire du navigateur n’empêche l’actualisation automatique ! Cela "
+"peut être, par exemple, \"Polipo\", \"NoScript\", etc.<br>Comme solution de "
+"contournement (ou en cas d’erreurs de rechargement du serveur/proxy), vous "
+"pouvez toujours utiliser les boutons en bas pour actualiser manuellement."
 
 #: index.php:2146 chat.php:2146
 msgid "Help"
@@ -1073,7 +1095,7 @@ msgstr "Italique"
 
 #: index.php:2255 chat.php:2255
 msgid "Small"
-msgstr ""
+msgstr "Petit"
 
 #: index.php:2258 chat.php:2258
 msgid "Example for your chosen font"
@@ -1082,22 +1104,24 @@ msgstr "Exemple de choix de polices"
 #: index.php:2262 chat.php:2262
 msgid "Autoscroll (for old browsers or top-to-bottom sort)."
 msgstr ""
+"Défilement automatique (pour les anciens navigateurs ou le tri de haut en "
+"bas)."
 
 #: index.php:2293 chat.php:2293
 msgid "For everyone"
-msgstr ""
+msgstr "Pour tout le monde"
 
 #: index.php:2298 chat.php:2298
 msgid "For members only"
-msgstr ""
+msgstr "Pour les membres uniquement"
 
 #: index.php:2303 chat.php:2303
 msgid "For staff only"
-msgstr ""
+msgstr "Pour le personnel uniquement"
 
 #: index.php:2307 chat.php:2307
 msgid "Time zone"
-msgstr ""
+msgstr "Fuseau horaire"
 
 #: index.php:2320 chat.php:2320
 msgid "Change Password"
@@ -1117,7 +1141,7 @@ msgstr "Confirmer votre nouveau mot de passe:"
 
 #: index.php:2327 chat.php:2327
 msgid "Change Nickname"
-msgstr ""
+msgstr "Modifier le pseudonyme"
 
 #: index.php:2328 chat.php:2328
 msgid "New nickname:"
@@ -1129,7 +1153,7 @@ msgstr "Sauvegarder les modifications"
 
 #: index.php:2334 chat.php:2334
 msgid "Delete account"
-msgstr ""
+msgstr "Supprimer le compte"
 
 #: index.php:2360 chat.php:2360
 msgid "Reload Post Box"
@@ -1157,7 +1181,7 @@ msgstr "Clone"
 
 #: index.php:2393 chat.php:2393
 msgid "Rearrange"
-msgstr ""
+msgstr "Réorganiser"
 
 #: index.php:2396 chat.php:2396
 msgid "Rules & Help"
@@ -1165,7 +1189,7 @@ msgstr "Règles & Aide"
 
 #: index.php:2417 index.php:2421 chat.php:2417 chat.php:2421
 msgid "File not found!"
-msgstr ""
+msgstr "Fichier introuvable !"
 
 #: index.php:2429 chat.php:2429
 #, php-format
@@ -1182,11 +1206,11 @@ msgstr "Retourner à votre profile"
 
 #: index.php:2471 chat.php:2471
 msgid "Repeat password<br>to register"
-msgstr ""
+msgstr "Répétez le mot de passe<br>pour vous inscrire"
 
 #: index.php:2471 chat.php:2471
 msgid "(optional)"
-msgstr ""
+msgstr "(facultatif)"
 
 #: index.php:2476 chat.php:2476
 msgid "Guests, choose a colour:"
@@ -1211,12 +1235,12 @@ msgstr "Erreur: %s"
 
 #: index.php:2526 chat.php:2526
 msgid "Fatal error"
-msgstr ""
+msgstr "Erreur fatale"
 
 #: index.php:2529 chat.php:2529
 #, php-format
 msgid "Fatal error: %s"
-msgstr ""
+msgstr "Erreur fatale : %s"
 
 #: index.php:2541 index.php:2756 chat.php:2541 chat.php:2756
 msgid "Failed login attempt(s)"
@@ -1225,7 +1249,7 @@ msgstr "Tentative de connexion ratée(s)"
 #: index.php:2548 chat.php:2548
 #, php-format
 msgid "Read %d messages in your inbox"
-msgstr ""
+msgstr "Lire %d messages dans votre boîte de réception"
 
 #: index.php:2557 chat.php:2557
 #, php-format
@@ -1234,7 +1258,7 @@ msgstr "%d nouveaux invités à approuver"
 
 #: index.php:2577 chat.php:2577
 msgid "logging out"
-msgstr ""
+msgstr "déconnexion"
 
 #: index.php:2592 chat.php:2592
 msgid "Admin:"
@@ -1262,6 +1286,8 @@ msgid ""
 "Invalid nickname (%1$d characters maximum and has to match the regular "
 "expression \"%2$s\")"
 msgstr ""
+"Pseudo invalide (%1$d caractères maximum et doit correspondre à l'expression "
+"régulière \"%2$s\")"
 
 #: chat.php:3066 chat.php:3232 chat.php:4174
 #, php-format
@@ -1269,6 +1295,8 @@ msgid ""
 "Invalid password (At least %1$d characters and has to match the regular "
 "expression \"%2$s\")"
 msgstr ""
+"Mot de passe invalide (Au moins %1$d caractères et doit correspondre à "
+"l'expression régulière \"%2$s\")"
 
 #: index.php:2636 index.php:2806 chat.php:2636 chat.php:2806
 msgid "Wrong global Password!"
@@ -1284,7 +1312,7 @@ msgstr "Captcha déjà utilisé ou expiré."
 
 #: index.php:2715 chat.php:2715
 msgid "A user with this nickname is already logged in."
-msgstr ""
+msgstr "Un utilisateur portant ce pseudonyme est déjà connecté."
 
 #: chat.php:3246
 msgid "Wrong Password!"
@@ -1317,7 +1345,7 @@ msgstr "Actuellement il y a %d chatteur(s) dans le salon:"
 
 #: index.php:3003 chat.php:3003
 msgid "This nickname is a registered member."
-msgstr ""
+msgstr "Ce pseudonyme appartient à un membre inscrit."
 
 #: index.php:3030 index.php:3071 chat.php:3030 chat.php:3071
 #, php-format
@@ -1352,12 +1380,12 @@ msgstr "Le statut de %s a changé avec succès."
 #: index.php:3143 chat.php:3143
 #, php-format
 msgid "Successfully reset password for %s"
-msgstr ""
+msgstr "Mot de passe réinitialisé avec succès pour %s"
 
 #: index.php:3145 chat.php:3145
 #, php-format
 msgid "Can't reset password for %s"
-msgstr ""
+msgstr "Impossible de réinitialiser le mot de passe de %s"
 
 #: index.php:3260 chat.php:3260
 msgid "Your profile has successfully been saved."
@@ -1594,11 +1622,11 @@ msgstr "%s a été nettoyé."
 
 #: index.php:4283 index.php:4478 chat.php:4283 chat.php:4478
 msgid "Temporarily disabled"
-msgstr ""
+msgstr "Désactivé temporairement"
 
 #: index.php:4299 index.php:4676 chat.php:4299 chat.php:4676
 msgid "A chat community"
-msgstr ""
+msgstr "Une communauté de discussion"
 
 #: index.php:4338 chat.php:4338
 msgid "Successfully registered!"
@@ -1612,6 +1640,8 @@ msgstr "Pas de connexion à la base de données!"
 msgid ""
 "Note: Default CSS is now hardcoded and can be removed from the CSS setting"
 msgstr ""
+"Remarque : le CSS par défaut est désormais codé en dur et peut être supprimé "
+"du paramètre CSS"
 
 #: index.php:4697 chat.php:4697
 #, php-format
@@ -1619,6 +1649,8 @@ msgid ""
 "The %s extension of PHP is required for the encryption feature. Please "
 "install it first or set the encrypted setting back to false."
 msgstr ""
+"L’extension %s de PHP est nécessaire pour la fonctionnalité de chiffrement. "
+"Veuillez d’abord l’installer ou rétablir le paramètre encrypted à false."
 
 #: chat.php:4780
 #, php-format
@@ -1626,6 +1658,8 @@ msgid ""
 "The %s extension of PHP is required for the selected database driver. Please "
 "install it first."
 msgstr ""
+"L'extension PHP %s est requise pour le pilote de base de données "
+"sélectionné. Veuillez d'abord l'installer."
 
 #: chat.php:4801 chat.php:4805 chat.php:4812
 msgid ""
@@ -1641,869 +1675,953 @@ msgid ""
 "The memcached extension of PHP is required for the caching feature. Please "
 "install it first or set the memcached setting back to false."
 msgstr ""
+"L’extension memcached de PHP est nécessaire pour la fonctionnalité de mise "
+"en cache. Veuillez d’abord l’installer ou rétablir le paramètre memcached à "
+"false."
 
 #: chat.php:3582
 msgid "- OR -"
-msgstr ""
+msgstr "- OU -"
 
 #: chat.php:445
 msgid "A role with that name already exists."
-msgstr ""
+msgstr "Un rôle portant ce nom existe déjà."
 
 #: chat.php:367
 msgid "A room with that name already exists."
-msgstr ""
+msgstr "Une salle portant ce nom existe déjà."
 
 #: chat.php:4144
 msgid ""
 "A two-factor authentication code has been sent to your verified email "
 "address."
 msgstr ""
+"Un code d’authentification à deux facteurs a été envoyé à votre adresse e-"
+"mail vérifiée."
 
 #: chat.php:3394
 msgid ""
 "A verified email can also be used for passwordless login and password reset."
 msgstr ""
+"Une adresse e-mail vérifiée peut également être utilisée pour se connecter "
+"sans mot de passe et réinitialiser le mot de passe."
 
 #: chat.php:1369
 msgid "Accessible"
-msgstr ""
+msgstr "Accessible"
 
 #: chat.php:6323
 msgid "Action"
-msgstr ""
+msgstr "Action"
 
 #: chat.php:2668
 msgid "Argon2id support is required for account passwords."
 msgstr ""
+"La prise en charge d’Argon2id est requise pour les mots de passe des comptes."
 
 #: chat.php:549
 msgid "Assign"
-msgstr ""
+msgstr "Attribuer"
 
 #: chat.php:538
 msgid "Assign a role"
-msgstr ""
+msgstr "Attribuer un rôle"
 
 #: chat.php:4343
 msgid "Back to login"
-msgstr ""
+msgstr "Retour à la connexion"
 
 #: chat.php:6212
 msgid ""
 "Bot tokens cannot be kicked. Revoke the bot token from the bot management "
 "page."
 msgstr ""
+"Les jetons de bot ne peuvent pas être révoqués en expulsant le bot. Révoquez "
+"le jeton de bot depuis la page de gestion des bots."
 
 #: chat.php:2416
 msgid "Chatroom"
-msgstr ""
+msgstr "Salon de discussion"
 
 #: chat.php:3137
 msgid "Choose a recipient"
-msgstr ""
+msgstr "Choisissez un destinataire"
 
 #: chat.php:479
 msgid "Choose an existing member and role."
-msgstr ""
+msgstr "Choisissez un membre et un rôle existants."
 
 #: chat.php:4334
 msgid "Confirm new password"
-msgstr ""
+msgstr "Confirmer le nouveau mot de passe"
 
 #: chat.php:2614
 msgid "Confirm password"
-msgstr ""
+msgstr "Confirmer le mot de passe"
 
 #: chat.php:2720
 msgid "Could not authenticate encrypted database content."
-msgstr ""
+msgstr "Impossible d’authentifier le contenu chiffré de la base de données."
 
 #: chat.php:3818
 msgid ""
 "Could not create a temporary directory for PGP two-factor authentication."
 msgstr ""
+"Impossible de créer un répertoire temporaire pour l’authentification à deux "
+"facteurs PGP."
 
 #: chat.php:2770
 msgid "Could not encrypt staff logs: %s"
-msgstr ""
+msgstr "Impossible de chiffrer les journaux du personnel : %s"
 
 #: chat.php:3843
 msgid "Could not encrypt the PGP two-factor authentication challenge."
-msgstr ""
+msgstr "Impossible de chiffrer le défi d’authentification à deux facteurs PGP."
 
 #: chat.php:5034
 msgid "Could not load your account email settings."
-msgstr ""
+msgstr "Impossible de charger les paramètres de messagerie de votre compte."
 
 #: chat.php:2809
 msgid "Could not migrate database encryption: %s"
-msgstr ""
+msgstr "Impossible de migrer le chiffrement de la base de données : %s"
 
 #: chat.php:2838
 msgid "Could not migrate message encryption: %s"
-msgstr ""
+msgstr "Impossible de migrer le chiffrement des messages : %s"
 
 #: chat.php:521
 msgid "Create a role"
-msgstr ""
+msgstr "Créer un rôle"
 
 #: chat.php:400
 msgid "Create a room"
-msgstr ""
+msgstr "Créer un salon"
 
 #: chat.php:513
 msgid "Create restricted chatrooms"
-msgstr ""
+msgstr "Créer des salons de discussion restreints"
 
 #: chat.php:526
 msgid "Create role"
-msgstr ""
+msgstr "Créer un rôle"
 
 #: chat.php:408
 msgid "Create room"
-msgstr ""
+msgstr "Créer un salon"
 
 #: chat.php:561
 msgid "Current role assignments"
-msgstr ""
+msgstr "Attributions de rôles actuelles"
 
 #: chat.php:417
 msgid "Custom roles"
-msgstr ""
+msgstr "Rôles personnalisés"
 
 #: chat.php:2439
 msgid "Dead man's switch"
-msgstr ""
+msgstr "Dispositif de l’homme mort"
 
 #: chat.php:4248
 msgid ""
 "Decrypt the challenge with your PGP key, then enter the code and your new "
 "password below."
 msgstr ""
+"Déchiffrez le défi avec votre clé PGP, puis saisissez le code et votre "
+"nouveau mot de passe ci-dessous."
 
 #: chat.php:3538
 msgid ""
 "Decrypt this message with your PGP private key, then enter the verification "
 "code."
 msgstr ""
+"Déchiffrez ce message avec votre clé privée PGP, puis saisissez le code de "
+"vérification."
 
 #: chat.php:6323
 msgid "Details"
-msgstr ""
+msgstr "Détails"
 
 #: chat.php:588
 msgid "Disable Guests private messages"
-msgstr ""
+msgstr "Désactiver les messages privés pour les invités"
 
 #: chat.php:6273
 msgid "Dismiss report"
-msgstr ""
+msgstr "Rejeter le signalement"
 
 #: chat.php:3383
 msgid "Email account options"
-msgstr ""
+msgstr "Options du compte de messagerie"
 
 #: chat.php:3386
 msgid "Email address not verified."
-msgstr ""
+msgstr "Adresse e-mail non vérifiée."
 
 #: chat.php:3386
 msgid "Email address verified."
-msgstr ""
+msgstr "Adresse e-mail vérifiée."
 
 #: chat.php:5097
 msgid ""
 "Email address verified. You can now enable email two-factor authentication "
 "in your profile."
 msgstr ""
+"Adresse e-mail vérifiée. Vous pouvez maintenant activer l’authentification à "
+"deux facteurs par e-mail dans votre profil."
 
 #: chat.php:4096
 msgid "Email authentication"
-msgstr ""
+msgstr "Authentification par e-mail"
 
 #: chat.php:4135
 msgid "Email two-factor authentication requires a verified email address."
 msgstr ""
+"L’authentification à deux facteurs par e-mail nécessite une adresse e-mail "
+"vérifiée."
 
 #: chat.php:4339
 msgid "Email verification code"
-msgstr ""
+msgstr "Code de vérification par e-mail"
 
 #: chat.php:3409
 msgid "Email verification code:"
-msgstr ""
+msgstr "Code de vérification par e-mail :"
 
 #: chat.php:3390
 msgid "Enable email two-factor authentication when no PGP key is configured"
 msgstr ""
+"Activer l’authentification à deux facteurs par e-mail lorsqu’aucune clé PGP "
+"n’est configurée"
 
 #: chat.php:4330
 msgid "Encrypted PGP challenge"
-msgstr ""
+msgstr "Défi PGP chiffré"
 
 #: chat.php:3923
 msgid "Enter a nickname to log in with PGP."
-msgstr ""
+msgstr "Saisissez un pseudonyme pour vous connecter avec PGP."
 
 #: chat.php:2605
 msgid "Enter your note password to view or edit encrypted personal notes."
 msgstr ""
+"Saisissez le mot de passe de vos notes pour afficher ou modifier vos notes "
+"personnelles chiffrées."
 
 #: chat.php:527
 msgid "Existing roles"
-msgstr ""
+msgstr "Rôles existants"
 
 #: chat.php:409
 msgid "Existing rooms"
-msgstr ""
+msgstr "Salons existants"
 
 #: chat.php:655
 msgid "File name or path and file name for optional GD font for captcha"
 msgstr ""
+"Nom de fichier ou chemin et nom de fichier d’une police GD facultative pour "
+"le CAPTCHA"
 
 #: chat.php:656
 msgid "Font name or path and filename for TrueType font used in some captchas"
 msgstr ""
+"Nom ou chemin et nom de fichier d’une police TrueType utilisée dans certains "
+"CAPTCHA"
 
 #: chat.php:3584
 msgid "Forgot password? Reset with PGP or email"
-msgstr ""
+msgstr "Mot de passe oublié ? Réinitialiser avec PGP ou par e-mail"
 
 #: chat.php:402
 msgid "Guest"
-msgstr ""
+msgstr "Invité"
 
 #: chat.php:4128
 msgid ""
 "If an account with a verified email address exists, a login code has been "
 "sent."
 msgstr ""
+"Si un compte avec une adresse e-mail vérifiée existe, un code de connexion a "
+"été envoyé."
 
 #: chat.php:4263
 msgid ""
 "If an account with a verified email address exists, a password reset code "
 "has been sent."
 msgstr ""
+"Si un compte avec une adresse e-mail vérifiée existe, un code de "
+"réinitialisation du mot de passe a été envoyé."
 
 #: chat.php:4237
 msgid ""
 "If this account has PGP authentication configured, a reset challenge can be "
 "requested."
 msgstr ""
+"Si l’authentification PGP est configurée pour ce compte, un défi de "
+"réinitialisation peut être demandé."
 
 #: chat.php:4963
 msgid "Invalid email address."
-msgstr ""
+msgstr "Adresse e-mail invalide."
 
 #: chat.php:2694
 msgid "Invalid encrypted database content."
-msgstr ""
+msgstr "Contenu de la base de données chiffrée invalide."
 
 #: chat.php:4169
 msgid "Invalid or expired email authentication code."
-msgstr ""
+msgstr "Code d’authentification par e-mail invalide ou expiré."
 
 #: chat.php:4305
 msgid "Invalid or expired email password reset code."
-msgstr ""
+msgstr "Code de réinitialisation du mot de passe par e-mail invalide ou expiré."
 
 #: chat.php:5093
 msgid "Invalid or expired email verification code."
-msgstr ""
+msgstr "Code de vérification par e-mail invalide ou expiré."
 
 #: chat.php:4279
 msgid "Invalid or expired PGP password reset challenge."
-msgstr ""
+msgstr "Défi de réinitialisation du mot de passe PGP invalide ou expiré."
 
 #: chat.php:4206
 msgid "Invalid or expired PGP two-factor authentication code."
-msgstr ""
+msgstr "Code d’authentification à deux facteurs PGP invalide ou expiré."
 
 #: chat.php:3828
 msgid "Invalid PGP public key."
-msgstr ""
+msgstr "Clé publique PGP invalide."
 
 #: chat.php:4197
 msgid "Invalid PGP two-factor authentication challenge."
-msgstr ""
+msgstr "Défi d’authentification à deux facteurs PGP invalide."
 
 #: chat.php:438
 msgid "Invalid role name or permissions."
-msgstr ""
+msgstr "Nom de rôle ou autorisations invalides."
 
 #: chat.php:362
 msgid "Invalid room name or access level."
-msgstr ""
+msgstr "Nom de salon ou niveau d’accès invalide."
 
 #: chat.php:6276
 msgid "Kick/ban %s for %d minutes"
-msgstr ""
+msgstr "Expulser/bannir %s pendant %d minutes"
 
 #: chat.php:6214
 msgid "Kicked %s for %d minutes."
-msgstr ""
+msgstr "%s a été expulsé pendant %d minutes."
 
 #: chat.php:6213
 msgid "Kicked from staff inbox after report #%d by %s"
 msgstr ""
+"Exclu de la boîte de réception du personnel à la suite du signalement #%d "
+"par %s"
 
 #: chat.php:3583
 msgid "Log in with email"
-msgstr ""
+msgstr "Se connecter avec une adresse e-mail"
 
 #: chat.php:3582
 msgid "Log in with PGP"
-msgstr ""
+msgstr "Se connecter avec PGP"
 
 #: chat.php:6279
 msgid "Manage bot tokens"
-msgstr ""
+msgstr "Gérer les jetons de bot"
 
 #: chat.php:514
 msgid "Manage bots"
-msgstr ""
+msgstr "Gérer les bots"
 
 #: chat.php:396
 msgid "Manage chatrooms"
-msgstr ""
+msgstr "Gérer les salons de discussion"
 
 #: chat.php:517
 msgid "Manage custom roles"
-msgstr ""
+msgstr "Gérer les rôles personnalisés"
 
 #: chat.php:2436
 msgid "Manage roles"
-msgstr ""
+msgstr "Gérer les rôles"
 
 #: chat.php:2430
 msgid "Manage rooms"
-msgstr ""
+msgstr "Gérer les salons"
 
 #: chat.php:402
 msgid "Member"
-msgstr ""
+msgstr "Membre"
 
 #: chat.php:3152
 msgid "Message"
-msgstr ""
+msgstr "Message"
 
 #: chat.php:402
 msgid "Minimum built-in role"
-msgstr ""
+msgstr "Rôle intégré minimal"
 
 #: chat.php:402
 msgid "Moderator"
-msgstr ""
+msgstr "Modérateur"
 
 #: chat.php:4333
 msgid "New password"
-msgstr ""
+msgstr "Nouveau mot de passe"
 
 #: chat.php:403
 msgid "No additional restriction"
-msgstr ""
+msgstr "Aucune restriction supplémentaire"
 
 #: chat.php:2387
 msgid "No private messages yet."
-msgstr ""
+msgstr "Vous n’avez encore aucun message privé."
 
 #: chat.php:2613
 msgid "Note password"
-msgstr ""
+msgstr "Mot de passe de note"
 
 #: chat.php:5085
 msgid "Only registered members can verify an email address."
-msgstr ""
+msgstr "Seuls les membres inscrits peuvent vérifier une adresse e-mail."
 
 #: chat.php:2420
 msgid "Open room"
-msgstr ""
+msgstr "Salon ouvert"
 
 #: chat.php:3384
 msgid "Optional email address:"
-msgstr ""
+msgstr "Adresse e-mail facultative :"
 
 #: chat.php:4289
 msgid ""
 "Password reset successfully. You can now sign in with your new password."
 msgstr ""
+"Réinitialisation du mot de passe réussie. Vous pouvez maintenant vous "
+"connecter avec votre nouveau mot de passe."
 
 #: chat.php:3379
 msgid "Paste your PGP public key here to require PGP 2FA at login."
 msgstr ""
+"Collez votre clé publique PGP ici pour exiger l’authentification à deux "
+"facteurs PGP lors de la connexion."
 
 #: chat.php:522
 msgid "Permissions"
-msgstr ""
+msgstr "Autorisations"
 
 #: chat.php:3537
 msgid "PGP authentication"
-msgstr ""
+msgstr "Authentification PGP"
 
 #: chat.php:3392
 msgid ""
 "PGP is always used for two-factor authentication when a PGP key is "
 "configured."
 msgstr ""
+"PGP est toujours utilisé pour l’authentification à deux facteurs lorsqu’une "
+"clé PGP est configurée."
 
 #: chat.php:3378
 msgid "PGP two-factor authentication"
-msgstr ""
+msgstr "Authentification à deux facteurs PGP"
 
 #: chat.php:4332
 msgid "PGP verification code"
-msgstr ""
+msgstr "Code de vérification PGP"
 
 #: chat.php:2539
 msgid "Please enter a note password."
-msgstr ""
+msgstr "Veuillez saisir un mot de passe de note."
 
 #: chat.php:2350
 msgid "Private messages"
-msgstr ""
+msgstr "Messages privés"
 
 #: chat.php:3123
 msgid "Private messages are disabled for your account."
-msgstr ""
+msgstr "Les messages privés sont désactivés pour votre compte."
 
 #: chat.php:3467
 msgid "Private messages window"
-msgstr ""
+msgstr "Fenêtre des messages privés"
 
 #: chat.php:6274
 msgid "Remove message"
-msgstr ""
+msgstr "Supprimer le message"
 
 #: chat.php:3380
 msgid "Remove PGP two-factor authentication"
-msgstr ""
+msgstr "Supprimer l’authentification à deux facteurs PGP"
 
 #: chat.php:560
 msgid "Remove role"
-msgstr ""
+msgstr "Supprimer le rôle"
 
 #: chat.php:5942
 msgid "Reply"
-msgstr ""
+msgstr "Répondre"
 
 #: chat.php:3019
 msgid "Replying to message #%d"
-msgstr ""
+msgstr "Réponse au message nº %d"
 
 #: chat.php:6270
 msgid "Report"
-msgstr ""
+msgstr "Signaler"
 
 #: chat.php:5934
 msgid "Report message"
-msgstr ""
+msgstr "Signaler le message"
 
 #: chat.php:6271
 msgid "Reported by %1$s · Posted by %2$s · %3$s"
-msgstr ""
+msgstr "Signalé par %1$s · Publié par %2$s · %3$s"
 
 #: chat.php:6262
 msgid ""
 "Reported messages are visible only to staff with report-review access. "
 "Kicking a user applies the configured kick penalty."
 msgstr ""
+"Les messages signalés ne sont visibles que par le personnel ayant accès à "
+"l’examen des signalements. Expulser un utilisateur applique la sanction "
+"d’expulsion configurée."
 
 #: chat.php:4327
 msgid "Request PGP challenge"
-msgstr ""
+msgstr "Demander un défi PGP"
 
 #: chat.php:4337
 msgid "Reset password with email"
-msgstr ""
+msgstr "Réinitialiser le mot de passe par e-mail"
 
 #: chat.php:403
 msgid "Restrict to custom role"
-msgstr ""
+msgstr "Limiter à un rôle personnalisé"
 
 #: chat.php:421
 msgid "Return to chat"
-msgstr ""
+msgstr "Retourner à la discussion"
 
 #: chat.php:511
 msgid "Review reported messages"
-msgstr ""
+msgstr "Examiner les messages signalés"
 
 #: chat.php:544
 msgid "Role"
-msgstr ""
+msgstr "Rôle"
 
 #: chat.php:499
 msgid "Role assigned."
-msgstr ""
+msgstr "Rôle attribué."
 
 #: chat.php:450
 msgid "Role created."
-msgstr ""
+msgstr "Rôle créé."
 
 #: chat.php:522
 msgid "Role name"
-msgstr ""
+msgstr "Nom du rôle"
 
 #: chat.php:499
 msgid "Role removed."
-msgstr ""
+msgstr "Rôle supprimé."
 
 #: chat.php:470
 msgid "Role updated."
-msgstr ""
+msgstr "Rôle mis à jour."
 
 #: chat.php:386
 msgid "Room created."
-msgstr ""
+msgstr "Salle créée."
 
 #: chat.php:401
 msgid "Room name"
-msgstr ""
+msgstr "Nom de la salle"
 
 #: chat.php:536
 msgid "Save role"
-msgstr ""
+msgstr "Enregistrer le rôle"
 
 #: chat.php:2352
 msgid "Send a private message"
-msgstr ""
+msgstr "Envoyer un message privé"
 
 #: chat.php:4328
 msgid "Send email reset code"
-msgstr ""
+msgstr "Envoyer un code de réinitialisation par e-mail"
 
 #: chat.php:3153
 msgid "Send private message"
-msgstr ""
+msgstr "Envoyer un message privé"
 
 #: chat.php:3388
 msgid "Send verification code"
-msgstr ""
+msgstr "Envoyer un code de vérification"
 
 #: chat.php:2424
 msgid "Staff inbox"
-msgstr ""
+msgstr "Boîte de réception du personnel"
 
 #: chat.php:2427
 msgid "Staff log"
-msgstr ""
+msgstr "Journal du personnel"
 
 #: chat.php:6323
 msgid "Staff member"
-msgstr ""
+msgstr "Membre du personnel"
 
 #: chat.php:6290
 msgid "System"
-msgstr ""
+msgstr "Système"
 
 #: chat.php:6323
 msgid "Target"
-msgstr ""
+msgstr "Cible"
 
 #: chat.php:2846
 msgid ""
 "The %s extension of PHP is required for encrypted personal notes. Please "
 "install it first."
 msgstr ""
+"L’extension %s de PHP est requise pour chiffrer les notes personnelles. "
+"Veuillez d’abord l’installer."
 
 #: chat.php:86
 msgid "The %s extension of PHP is required, please install it first."
-msgstr ""
+msgstr "L’extension %s de PHP est requise. Veuillez d’abord l’installer."
 
 #: chat.php:1497
 msgid "The backup is invalid or could not be decrypted."
-msgstr ""
+msgstr "La sauvegarde est invalide ou n’a pas pu être déchiffrée."
 
 #: chat.php:5069
 msgid "The email address was removed."
-msgstr ""
+msgstr "L’adresse e-mail a été supprimée."
 
 #: chat.php:5064
 msgid ""
 "The email address was saved, but the verification code could not be sent. "
 "Check the SMTP configuration and try again."
 msgstr ""
+"L’adresse e-mail a été enregistrée, mais le code de vérification n’a pas pu "
+"être envoyé. Vérifiez la configuration SMTP et réessayez."
 
 #: chat.php:5066
 msgid "The email address was saved. A verification code has been sent."
 msgstr ""
+"L’adresse e-mail a été enregistrée. Un code de vérification a été envoyé."
 
 #: chat.php:5075
 msgid ""
 "The email address was saved. Verify it before using email account options."
 msgstr ""
+"L’adresse e-mail a été enregistrée. Vérifiez-la avant d’utiliser les options "
+"du compte de messagerie."
 
 #: chat.php:3862
 msgid ""
 "The gpg command or the gnupg extension is required for PGP two-factor "
 "authentication."
 msgstr ""
+"La commande gpg ou l’extension gnupg est requise pour l’authentification à "
+"deux facteurs PGP."
 
 #: chat.php:3813
 msgid ""
 "The PHP exec function or the gnupg extension is required for PGP two-factor "
 "authentication."
 msgstr ""
+"La fonction PHP exec ou l’extension gnupg est requise pour "
+"l’authentification à deux facteurs PGP."
 
 #: chat.php:373
 msgid "The selected role does not exist."
-msgstr ""
+msgstr "Le rôle sélectionné n’existe pas."
 
 #: chat.php:2818
 msgid "The sodium extension is required for message encryption."
-msgstr ""
+msgstr "L’extension sodium est requise pour le chiffrement des messages."
 
 #: chat.php:2688
 msgid "The sodium extension is required to decrypt database content."
 msgstr ""
+"L’extension sodium est requise pour déchiffrer le contenu de la base de "
+"données."
 
 #: chat.php:2657
 msgid "The sodium extension is required to encrypt database content."
 msgstr ""
+"L’extension sodium est requise pour chiffrer le contenu de la base de "
+"données."
 
 #: chat.php:2749
 msgid "The sodium extension is required to encrypt staff logs."
-msgstr ""
+msgstr "L’extension sodium est requise pour chiffrer les journaux du personnel."
 
 #: chat.php:2779
 msgid "The sodium extension is required to encrypt stored notes."
-msgstr ""
+msgstr "L’extension sodium est requise pour chiffrer les notes enregistrées."
 
 #: chat.php:3929
 msgid "This account does not have PGP authentication configured."
-msgstr ""
+msgstr "L’authentification PGP n’est pas configurée pour ce compte."
 
 #: chat.php:5072
 msgid "This email address is already verified."
-msgstr ""
+msgstr "Cette adresse e-mail est déjà vérifiée."
 
 #: chat.php:2716
 msgid "This PHP installation cannot decrypt legacy AES-GCM data."
 msgstr ""
+"Cette installation de PHP ne peut pas déchiffrer les données AES-GCM "
+"héritées."
 
 #: chat.php:6216
 msgid ""
 "This user could not be kicked. They may be offline or have equal or higher "
 "status."
 msgstr ""
+"Impossible d’expulser cet utilisateur. Il est peut-être hors ligne ou "
+"possède un statut égal ou supérieur."
 
 #: chat.php:6323
 msgid "Time"
-msgstr ""
+msgstr "Heure"
 
 #: chat.php:3137
 msgid "To"
-msgstr ""
+msgstr "À"
 
 #: chat.php:1414
 msgid "TrueType on plaid background"
-msgstr ""
+msgstr "TrueType sur fond à carreaux"
 
 #: chat.php:1419
 msgid "TrueType on plaid background with spurious characters"
-msgstr ""
+msgstr "TrueType sur fond à carreaux avec des caractères parasites"
 
 #: chat.php:1399
 msgid "TrueType with hollow shapes"
-msgstr ""
+msgstr "TrueType avec des formes creuses"
 
 #: chat.php:1394
 msgid "TrueType with solid shapes"
-msgstr ""
+msgstr "TrueType avec des formes pleines"
 
 #: chat.php:1404
 msgid "TrueType with spurious characters"
-msgstr ""
+msgstr "TrueType avec des caractères parasites"
 
 #: chat.php:1409
 msgid "TrueType with spurious characters, monochrome"
-msgstr ""
+msgstr "TrueType avec des caractères parasites, monochrome"
 
 #: chat.php:957
 msgid "Type "
-msgstr ""
+msgstr "Saisissez "
 
 #: chat.php:953
 msgid "Type the characters connected by dotted lines:"
-msgstr ""
+msgstr "Saisissez les caractères reliés par des lignes pointillées :"
 
 #: chat.php:958
 msgid "Type the characters in the image:"
-msgstr ""
+msgstr "Saisissez les caractères de l’image :"
 
 #: chat.php:955
 msgid "Type the five largest characters:"
-msgstr ""
+msgstr "Saisissez les cinq caractères les plus grands :"
 
 #: chat.php:4142
 msgid "Unable to send the email authentication code. Please try again later."
 msgstr ""
+"Impossible d’envoyer le code d’authentification par e-mail. Veuillez "
+"réessayer plus tard."
 
 #: chat.php:5986
 msgid "Unknown bot"
-msgstr ""
+msgstr "Bot inconnu"
 
 #: chat.php:3543
 msgid "Verification code:"
-msgstr ""
+msgstr "Code de vérification :"
 
 #: chat.php:3397
 msgid ""
 "Verify an email address before using email login, password reset, or email "
 "two-factor authentication."
 msgstr ""
+"Vérifiez une adresse e-mail avant d’utiliser la connexion par e-mail, la "
+"réinitialisation du mot de passe ou l’authentification à deux facteurs par e-"
+"mail."
 
 #: chat.php:3409
 msgid "Verify email address"
-msgstr ""
+msgstr "Vérifier l’adresse e-mail"
 
 #: chat.php:2615
 msgid "View notes"
-msgstr ""
+msgstr "Voir les notes"
 
 #: chat.php:512
 msgid "View the staff log"
-msgstr ""
+msgstr "Voir le journal du personnel"
 
 #: chat.php:7462
 msgid "Visit the Setup page to upgrade the database before continuing."
 msgstr ""
+"Visitez la page de configuration pour mettre à niveau la base de données "
+"avant de continuer."
 
 #: chat.php:2599
 msgid "Wrong note password."
-msgstr ""
+msgstr "Mot de passe des notes incorrect."
 
 #: chat.php:4245
 msgid "Your password reset code for %s is: %s"
-msgstr ""
+msgstr "Votre code de réinitialisation du mot de passe pour %s est : %s"
 
 #: chat.php:3936
 msgid "Your PGP login code for %s is: %s"
-msgstr ""
+msgstr "Votre code de connexion PGP pour %s est : %s"
 
 #: chat.php:3901
 msgid "Your verification code for %s is: %s"
-msgstr ""
+msgstr "Votre code de vérification pour %s est : %s"
 
 #: bots.php:67
 msgid "A bot with that name already exists."
-msgstr ""
+msgstr "Un bot portant ce nom existe déjà."
 
 #: bots.php:61
 msgid "A user or bot already has that name."
-msgstr ""
+msgstr "Un utilisateur ou un bot porte déjà ce nom."
 
 #: bots.php:188
 msgid "Active"
-msgstr ""
+msgstr "Actif"
 
 #: bots.php:164
 msgid "Bot API guide"
-msgstr ""
+msgstr "Guide de l’API des bots"
 
 #: bots.php:80
 msgid "Bot created. Copy the token now; it will not be shown again."
-msgstr ""
+msgstr "Bot créé. Copiez le jeton maintenant ; il ne sera plus affiché."
 
 #: bots.php:175
 msgid "Bot name"
-msgstr ""
+msgstr "Nom du bot"
 
 #: bots.php:124
 msgid "Bot token revoked."
-msgstr ""
+msgstr "Jeton du bot révoqué."
 
 #: bots.php:7
 msgid "Chat database is not initialized. Visit the Setup page first."
 msgstr ""
+"La base de données des conversations n’est pas initialisée. Consultez "
+"d’abord la page de configuration."
 
 #: bots.php:169
 msgid "Copy this token now. It cannot be recovered; rotate it if you lose it."
 msgstr ""
+"Copiez ce jeton maintenant. Il est impossible de le récupérer ; renouvelez-"
+"le si vous le perdez."
 
 #: bots.php:173
 msgid "Create a bot"
-msgstr ""
+msgstr "Créer un bot"
 
 #: bots.php:176
 msgid "Create bot"
-msgstr ""
+msgstr "Créer un bot"
 
 #: bots.php:163
 msgid ""
 "Create bots for the API, or revoke and rotate their tokens. A token is only "
 "displayed once after creation or rotation."
 msgstr ""
+"Créez des bots pour l’API, ou révoquez et renouvelez leurs jetons. Un jeton "
+"ne s’affiche qu’une seule fois, après sa création ou son renouvellement."
 
 #: bots.php:182
 msgid "Created"
-msgstr ""
+msgstr "Créé"
 
 #: bots.php:182
 msgid "Created by"
-msgstr ""
+msgstr "Créé par"
 
 #: bots.php:87
 msgid "Invalid bot identifier."
-msgstr ""
+msgstr "Identifiant de bot invalide."
 
 #: bots.php:47
 msgid "Invalid bot operation."
-msgstr ""
+msgstr "Opération de bot invalide."
 
 #: bots.php:43
 msgid "Invalid form security token. Please reload the page and try again."
 msgstr ""
+"Jeton de sécurité du formulaire invalide. Veuillez recharger la page et "
+"réessayer."
 
 #: bots.php:182
 msgid "Name"
-msgstr ""
+msgstr "Nom"
 
 #: bots.php:169
 msgid "New bot token"
-msgstr ""
+msgstr "Nouveau jeton du bot"
 
 #: bots.php:180
 msgid "No bots have been created."
-msgstr ""
+msgstr "Aucun bot n’a été créé."
 
 #: bots.php:178
 msgid "Registered bots"
-msgstr ""
+msgstr "Bots enregistrés"
 
 #: bots.php:191
 msgid "Revoke"
-msgstr ""
+msgstr "Révoquer"
 
 #: bots.php:188
 msgid "Revoked"
-msgstr ""
+msgstr "Révoqué"
 
 #: bots.php:190
 msgid "Rotate token"
-msgstr ""
+msgstr "Renouveler le jeton"
 
 #: bots.php:182
 msgid "Status"
-msgstr ""
+msgstr "Statut"
 
 #: bots.php:101
 msgid "The bot token changed concurrently. Reload the page and try again."
 msgstr ""
+"Le jeton du bot a été modifié entre-temps. Rechargez la page et réessayez."
 
 #: bots.php:117
 msgid "The selected bot does not exist or has already been revoked."
-msgstr ""
+msgstr "Le bot sélectionné n'existe pas ou a déjà été révoqué."
 
 #: bots.php:93
 msgid "The selected bot does not exist or has been revoked."
-msgstr ""
+msgstr "Le bot sélectionné n'existe pas ou a été révoqué."
 
 #: bots.php:104
 msgid "Token rotated. Copy the new token now; the old token no longer works."
 msgstr ""
+"Jeton renouvelé. Copiez le nouveau jeton maintenant ; l'ancien ne fonctionne "
+"plus."
 
 #: bots.php:10
 msgid "Visit the Setup page to apply database updates before managing bots."
 msgstr ""
+"Consultez la page de configuration pour appliquer les mises à jour de la "
+"base de données avant de gérer les bots."

@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-23 15:29+1100\n"
-"PO-Revision-Date: 2024-11-05 01:24+0000\n"
-"Last-Translator: Akira <kawaiisenpai@waifu.club>\n"
+"PO-Revision-Date: 2026-11-30 14:53+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Japanese <https://weblate.danwin1210.de/projects/DanWin/le-"
 "chat-php/ja/>\n"
 "Language: ja\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.8.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: index.php:272 chat.php:272
 msgid "Enable applicants"
@@ -1668,261 +1668,277 @@ msgstr ""
 
 #: chat.php:3582
 msgid "- OR -"
-msgstr ""
+msgstr "- または -"
 
 #: chat.php:445
 msgid "A role with that name already exists."
-msgstr ""
+msgstr "その名前のロールはすでに存在します。"
 
 #: chat.php:367
 msgid "A room with that name already exists."
-msgstr ""
+msgstr "その名前のルームはすでに存在します。"
 
 #: chat.php:4144
 msgid ""
 "A two-factor authentication code has been sent to your verified email "
 "address."
-msgstr ""
+msgstr "2要素認証コードを確認済みのメールアドレスに送信しました。"
 
 #: chat.php:3394
 msgid ""
 "A verified email can also be used for passwordless login and password reset."
 msgstr ""
+"確認済みのメールアドレスは、パスワードなしでのログインやパスワードのリセット"
+"にも使用できます。"
 
 #: chat.php:1369
 msgid "Accessible"
-msgstr ""
+msgstr "アクセス可能"
 
 #: chat.php:6323
 msgid "Action"
-msgstr ""
+msgstr "操作"
 
 #: chat.php:2668
 msgid "Argon2id support is required for account passwords."
-msgstr ""
+msgstr "アカウントのパスワードにはArgon2idのサポートが必要です。"
 
 #: chat.php:549
 msgid "Assign"
-msgstr ""
+msgstr "割り当てる"
 
 #: chat.php:538
 msgid "Assign a role"
-msgstr ""
+msgstr "ロールを割り当てる"
 
 #: chat.php:4343
 msgid "Back to login"
-msgstr ""
+msgstr "ログインに戻る"
 
 #: chat.php:6212
 msgid ""
 "Bot tokens cannot be kicked. Revoke the bot token from the bot management "
 "page."
 msgstr ""
+"ボットトークンは強制退出できません。ボット管理ページからボットトークンを失効"
+"させてください。"
 
 #: chat.php:2416
 msgid "Chatroom"
-msgstr ""
+msgstr "チャットルーム"
 
 #: chat.php:3137
 msgid "Choose a recipient"
-msgstr ""
+msgstr "受信者を選択"
 
 #: chat.php:479
 msgid "Choose an existing member and role."
-msgstr ""
+msgstr "既存のメンバーとロールを選択してください。"
 
 #: chat.php:4334
 msgid "Confirm new password"
-msgstr ""
+msgstr "新しいパスワードを確認"
 
 #: chat.php:2614
 msgid "Confirm password"
-msgstr ""
+msgstr "パスワードを確認"
 
 #: chat.php:2720
 msgid "Could not authenticate encrypted database content."
-msgstr ""
+msgstr "暗号化されたデータベースの内容を認証できませんでした。"
 
 #: chat.php:3818
 msgid ""
 "Could not create a temporary directory for PGP two-factor authentication."
-msgstr ""
+msgstr "PGPによる2要素認証用の一時ディレクトリを作成できませんでした。"
 
 #: chat.php:2770
 msgid "Could not encrypt staff logs: %s"
-msgstr ""
+msgstr "スタッフログを暗号化できませんでした: %s"
 
 #: chat.php:3843
 msgid "Could not encrypt the PGP two-factor authentication challenge."
-msgstr ""
+msgstr "PGP二要素認証チャレンジを暗号化できませんでした。"
 
 #: chat.php:5034
 msgid "Could not load your account email settings."
-msgstr ""
+msgstr "アカウントのメール設定を読み込めませんでした。"
 
 #: chat.php:2809
 msgid "Could not migrate database encryption: %s"
-msgstr ""
+msgstr "データベースの暗号化を移行できませんでした: %s"
 
 #: chat.php:2838
 msgid "Could not migrate message encryption: %s"
-msgstr ""
+msgstr "メッセージの暗号化を移行できませんでした: %s"
 
 #: chat.php:521
 msgid "Create a role"
-msgstr ""
+msgstr "ロールを作成"
 
 #: chat.php:400
 msgid "Create a room"
-msgstr ""
+msgstr "ルームを作成"
 
 #: chat.php:513
 msgid "Create restricted chatrooms"
-msgstr ""
+msgstr "制限付きチャットルームを作成"
 
 #: chat.php:526
 msgid "Create role"
-msgstr ""
+msgstr "ロールを作成"
 
 #: chat.php:408
 msgid "Create room"
-msgstr ""
+msgstr "ルームを作成"
 
 #: chat.php:561
 msgid "Current role assignments"
-msgstr ""
+msgstr "現在のロール割り当て"
 
 #: chat.php:417
 msgid "Custom roles"
-msgstr ""
+msgstr "カスタムロール"
 
 #: chat.php:2439
 msgid "Dead man's switch"
-msgstr ""
+msgstr "デッドマンスイッチ"
 
 #: chat.php:4248
 msgid ""
 "Decrypt the challenge with your PGP key, then enter the code and your new "
 "password below."
 msgstr ""
+"PGPキーでチャレンジを復号し、コードと新しいパスワードを以下に入力してください"
+"。"
 
 #: chat.php:3538
 msgid ""
 "Decrypt this message with your PGP private key, then enter the verification "
 "code."
-msgstr ""
+msgstr "PGP秘密鍵でこのメッセージを復号し、確認コードを入力してください。"
 
 #: chat.php:6323
 msgid "Details"
-msgstr ""
+msgstr "詳細"
 
 #: chat.php:588
 msgid "Disable Guests private messages"
-msgstr ""
+msgstr "ゲストのプライベートメッセージを無効にする"
 
 #: chat.php:6273
 msgid "Dismiss report"
-msgstr ""
+msgstr "報告を却下"
 
 #: chat.php:3383
 msgid "Email account options"
-msgstr ""
+msgstr "メールアカウントのオプション"
 
 #: chat.php:3386
 msgid "Email address not verified."
-msgstr ""
+msgstr "メールアドレスが確認されていません。"
 
 #: chat.php:3386
 msgid "Email address verified."
-msgstr ""
+msgstr "メールアドレスが確認されました。"
 
 #: chat.php:5097
 msgid ""
 "Email address verified. You can now enable email two-factor authentication "
 "in your profile."
 msgstr ""
+"メールアドレスが確認されました。プロフィールでメールによる二要素認証を有効に"
+"できるようになりました。"
 
 #: chat.php:4096
 msgid "Email authentication"
-msgstr ""
+msgstr "メール認証"
 
 #: chat.php:4135
 msgid "Email two-factor authentication requires a verified email address."
-msgstr ""
+msgstr "メールによる二要素認証を利用するには、メールアドレスの確認が必要です。"
 
 #: chat.php:4339
 msgid "Email verification code"
-msgstr ""
+msgstr "メール確認コード"
 
 #: chat.php:3409
 msgid "Email verification code:"
-msgstr ""
+msgstr "メール確認コード："
 
 #: chat.php:3390
 msgid "Enable email two-factor authentication when no PGP key is configured"
-msgstr ""
+msgstr "PGPキーが設定されていない場合にメールによる二要素認証を有効にする"
 
 #: chat.php:4330
 msgid "Encrypted PGP challenge"
-msgstr ""
+msgstr "暗号化されたPGPチャレンジ"
 
 #: chat.php:3923
 msgid "Enter a nickname to log in with PGP."
-msgstr ""
+msgstr "PGPでログインするためのニックネームを入力してください。"
 
 #: chat.php:2605
 msgid "Enter your note password to view or edit encrypted personal notes."
 msgstr ""
+"暗号化された個人メモを表示または編集するには、メモのパスワードを入力してくだ"
+"さい。"
 
 #: chat.php:527
 msgid "Existing roles"
-msgstr ""
+msgstr "既存のロール"
 
 #: chat.php:409
 msgid "Existing rooms"
-msgstr ""
+msgstr "既存のルーム"
 
 #: chat.php:655
 msgid "File name or path and file name for optional GD font for captcha"
-msgstr ""
+msgstr "CAPTCHA用のオプションのGDフォントのファイル名、またはパスとファイル名"
 
 #: chat.php:656
 msgid "Font name or path and filename for TrueType font used in some captchas"
-msgstr ""
+msgstr "一部のCAPTCHAで使用するTrueTypeフォントの名前、またはパスとファイル名"
 
 #: chat.php:3584
 msgid "Forgot password? Reset with PGP or email"
-msgstr ""
+msgstr "パスワードをお忘れですか？PGPまたはメールでリセット"
 
 #: chat.php:402
 msgid "Guest"
-msgstr ""
+msgstr "ゲスト"
 
 #: chat.php:4128
 msgid ""
 "If an account with a verified email address exists, a login code has been "
 "sent."
 msgstr ""
+"確認済みのメールアドレスを持つアカウントが存在する場合、ログインコードを送信"
+"しました。"
 
 #: chat.php:4263
 msgid ""
 "If an account with a verified email address exists, a password reset code "
 "has been sent."
 msgstr ""
+"確認済みのメールアドレスを持つアカウントが存在する場合、"
+"パスワードリセットコードを送信しました。"
 
 #: chat.php:4237
 msgid ""
 "If this account has PGP authentication configured, a reset challenge can be "
 "requested."
 msgstr ""
+"このアカウントでPGP認証が設定されている場合、リセット用チャレンジをリクエスト"
+"できます。"
 
 #: chat.php:4963
 msgid "Invalid email address."
-msgstr ""
+msgstr "メールアドレスが無効です。"
 
 #: chat.php:2694
 msgid "Invalid encrypted database content."
-msgstr ""
+msgstr "暗号化されたデータベースの内容が無効です。"
 
 #: chat.php:4169
 msgid "Invalid or expired email authentication code."
@@ -2006,503 +2022,527 @@ msgstr ""
 
 #: chat.php:402
 msgid "Member"
-msgstr ""
+msgstr "メンバー"
 
 #: chat.php:3152
 msgid "Message"
-msgstr ""
+msgstr "メッセージ"
 
 #: chat.php:402
 msgid "Minimum built-in role"
-msgstr ""
+msgstr "最低限の組み込みロール"
 
 #: chat.php:402
 msgid "Moderator"
-msgstr ""
+msgstr "モデレーター"
 
 #: chat.php:4333
 msgid "New password"
-msgstr ""
+msgstr "新しいパスワード"
 
 #: chat.php:403
 msgid "No additional restriction"
-msgstr ""
+msgstr "追加の制限なし"
 
 #: chat.php:2387
 msgid "No private messages yet."
-msgstr ""
+msgstr "プライベートメッセージはまだありません。"
 
 #: chat.php:2613
 msgid "Note password"
-msgstr ""
+msgstr "メモ用パスワード"
 
 #: chat.php:5085
 msgid "Only registered members can verify an email address."
-msgstr ""
+msgstr "メールアドレスを確認できるのは登録済みメンバーのみです。"
 
 #: chat.php:2420
 msgid "Open room"
-msgstr ""
+msgstr "オープンルーム"
 
 #: chat.php:3384
 msgid "Optional email address:"
-msgstr ""
+msgstr "任意のメールアドレス:"
 
 #: chat.php:4289
 msgid ""
 "Password reset successfully. You can now sign in with your new password."
-msgstr ""
+msgstr "パスワードがリセットされました。新しいパスワードでサインインできます。"
 
 #: chat.php:3379
 msgid "Paste your PGP public key here to require PGP 2FA at login."
 msgstr ""
+"ログイン時にPGP 2要素認証を必須にするには、ここにPGP公開鍵を貼り付けてくださ"
+"い。"
 
 #: chat.php:522
 msgid "Permissions"
-msgstr ""
+msgstr "権限"
 
 #: chat.php:3537
 msgid "PGP authentication"
-msgstr ""
+msgstr "PGP認証"
 
 #: chat.php:3392
 msgid ""
 "PGP is always used for two-factor authentication when a PGP key is "
 "configured."
-msgstr ""
+msgstr "PGPキーが設定されている場合、2要素認証には常にPGPが使用されます。"
 
 #: chat.php:3378
 msgid "PGP two-factor authentication"
-msgstr ""
+msgstr "PGP 2要素認証"
 
 #: chat.php:4332
 msgid "PGP verification code"
-msgstr ""
+msgstr "PGP確認コード"
 
 #: chat.php:2539
 msgid "Please enter a note password."
-msgstr ""
+msgstr "メモ用パスワードを入力してください。"
 
 #: chat.php:2350
 msgid "Private messages"
-msgstr ""
+msgstr "プライベートメッセージ"
 
 #: chat.php:3123
 msgid "Private messages are disabled for your account."
-msgstr ""
+msgstr "このアカウントではプライベートメッセージが無効になっています。"
 
 #: chat.php:3467
 msgid "Private messages window"
-msgstr ""
+msgstr "プライベートメッセージウィンドウ"
 
 #: chat.php:6274
 msgid "Remove message"
-msgstr ""
+msgstr "メッセージを削除"
 
 #: chat.php:3380
 msgid "Remove PGP two-factor authentication"
-msgstr ""
+msgstr "PGP二要素認証を解除"
 
 #: chat.php:560
 msgid "Remove role"
-msgstr ""
+msgstr "ロールを削除"
 
 #: chat.php:5942
 msgid "Reply"
-msgstr ""
+msgstr "返信"
 
 #: chat.php:3019
 msgid "Replying to message #%d"
-msgstr ""
+msgstr "メッセージ #%d に返信"
 
 #: chat.php:6270
 msgid "Report"
-msgstr ""
+msgstr "報告"
 
 #: chat.php:5934
 msgid "Report message"
-msgstr ""
+msgstr "メッセージを報告"
 
 #: chat.php:6271
 msgid "Reported by %1$s · Posted by %2$s · %3$s"
-msgstr ""
+msgstr "報告者: %1$s · 投稿者: %2$s · %3$s"
 
 #: chat.php:6262
 msgid ""
 "Reported messages are visible only to staff with report-review access. "
 "Kicking a user applies the configured kick penalty."
 msgstr ""
+"報告されたメッセージを閲覧できるのは、報告内容の確認権限を持つスタッフのみで"
+"す。ユーザーをキックすると、設定されたキックペナルティが適用されます。"
 
 #: chat.php:4327
 msgid "Request PGP challenge"
-msgstr ""
+msgstr "PGPチャレンジをリクエスト"
 
 #: chat.php:4337
 msgid "Reset password with email"
-msgstr ""
+msgstr "メールでパスワードをリセット"
 
 #: chat.php:403
 msgid "Restrict to custom role"
-msgstr ""
+msgstr "カスタムロールに制限"
 
 #: chat.php:421
 msgid "Return to chat"
-msgstr ""
+msgstr "チャットに戻る"
 
 #: chat.php:511
 msgid "Review reported messages"
-msgstr ""
+msgstr "報告されたメッセージを確認"
 
 #: chat.php:544
 msgid "Role"
-msgstr ""
+msgstr "ロール"
 
 #: chat.php:499
 msgid "Role assigned."
-msgstr ""
+msgstr "ロールを割り当てました。"
 
 #: chat.php:450
 msgid "Role created."
-msgstr ""
+msgstr "ロールを作成しました。"
 
 #: chat.php:522
 msgid "Role name"
-msgstr ""
+msgstr "ロール名"
 
 #: chat.php:499
 msgid "Role removed."
-msgstr ""
+msgstr "ロールを削除しました。"
 
 #: chat.php:470
 msgid "Role updated."
-msgstr ""
+msgstr "ロールを更新しました。"
 
 #: chat.php:386
 msgid "Room created."
-msgstr ""
+msgstr "ルームを作成しました。"
 
 #: chat.php:401
 msgid "Room name"
-msgstr ""
+msgstr "ルーム名"
 
 #: chat.php:536
 msgid "Save role"
-msgstr ""
+msgstr "ロールを保存"
 
 #: chat.php:2352
 msgid "Send a private message"
-msgstr ""
+msgstr "プライベートメッセージを送信"
 
 #: chat.php:4328
 msgid "Send email reset code"
-msgstr ""
+msgstr "パスワードリセットコードをメールで送信"
 
 #: chat.php:3153
 msgid "Send private message"
-msgstr ""
+msgstr "プライベートメッセージを送信"
 
 #: chat.php:3388
 msgid "Send verification code"
-msgstr ""
+msgstr "認証コードを送信"
 
 #: chat.php:2424
 msgid "Staff inbox"
-msgstr ""
+msgstr "スタッフの受信箱"
 
 #: chat.php:2427
 msgid "Staff log"
-msgstr ""
+msgstr "スタッフログ"
 
 #: chat.php:6323
 msgid "Staff member"
-msgstr ""
+msgstr "スタッフメンバー"
 
 #: chat.php:6290
 msgid "System"
-msgstr ""
+msgstr "システム"
 
 #: chat.php:6323
 msgid "Target"
-msgstr ""
+msgstr "対象"
 
 #: chat.php:2846
 msgid ""
 "The %s extension of PHP is required for encrypted personal notes. Please "
 "install it first."
 msgstr ""
+"暗号化された個人メモには、PHPの%s拡張機能が必要です。先にインストールしてくだ"
+"さい。"
 
 #: chat.php:86
 msgid "The %s extension of PHP is required, please install it first."
-msgstr ""
+msgstr "PHPの%s拡張機能が必要です。先にインストールしてください。"
 
 #: chat.php:1497
 msgid "The backup is invalid or could not be decrypted."
-msgstr ""
+msgstr "バックアップが無効であるか、復号できませんでした。"
 
 #: chat.php:5069
 msgid "The email address was removed."
-msgstr ""
+msgstr "メールアドレスを削除しました。"
 
 #: chat.php:5064
 msgid ""
 "The email address was saved, but the verification code could not be sent. "
 "Check the SMTP configuration and try again."
 msgstr ""
+"メールアドレスを保存しましたが、認証コードを送信できませんでした。SMTPの設定"
+"を確認して、もう一度お試しください。"
 
 #: chat.php:5066
 msgid "The email address was saved. A verification code has been sent."
-msgstr ""
+msgstr "メールアドレスを保存しました。認証コードを送信しました。"
 
 #: chat.php:5075
 msgid ""
 "The email address was saved. Verify it before using email account options."
 msgstr ""
+"メールアドレスを保存しました。メールアカウントのオプションを使用する前に、"
+"メールアドレスを認証してください。"
 
 #: chat.php:3862
 msgid ""
 "The gpg command or the gnupg extension is required for PGP two-factor "
 "authentication."
-msgstr ""
+msgstr "PGP二要素認証には、gpgコマンドまたはgnupg拡張機能が必要です。"
 
 #: chat.php:3813
 msgid ""
 "The PHP exec function or the gnupg extension is required for PGP two-factor "
 "authentication."
-msgstr ""
+msgstr "PGP二要素認証には、PHPのexec関数またはgnupg拡張機能が必要です。"
 
 #: chat.php:373
 msgid "The selected role does not exist."
-msgstr ""
+msgstr "選択したロールは存在しません。"
 
 #: chat.php:2818
 msgid "The sodium extension is required for message encryption."
-msgstr ""
+msgstr "メッセージの暗号化には、sodium拡張機能が必要です。"
 
 #: chat.php:2688
 msgid "The sodium extension is required to decrypt database content."
-msgstr ""
+msgstr "データベースの内容を復号するには、sodium拡張機能が必要です。"
 
 #: chat.php:2657
 msgid "The sodium extension is required to encrypt database content."
-msgstr ""
+msgstr "データベースの内容を暗号化するには、sodium拡張機能が必要です。"
 
 #: chat.php:2749
 msgid "The sodium extension is required to encrypt staff logs."
-msgstr ""
+msgstr "スタッフログを暗号化するには、sodium拡張機能が必要です。"
 
 #: chat.php:2779
 msgid "The sodium extension is required to encrypt stored notes."
-msgstr ""
+msgstr "保存されたメモを暗号化するには、sodium拡張機能が必要です。"
 
 #: chat.php:3929
 msgid "This account does not have PGP authentication configured."
-msgstr ""
+msgstr "このアカウントにはPGP認証が設定されていません。"
 
 #: chat.php:5072
 msgid "This email address is already verified."
-msgstr ""
+msgstr "このメールアドレスはすでに認証済みです。"
 
 #: chat.php:2716
 msgid "This PHP installation cannot decrypt legacy AES-GCM data."
-msgstr ""
+msgstr "このPHP環境では、従来のAES-GCMデータを復号できません。"
 
 #: chat.php:6216
 msgid ""
 "This user could not be kicked. They may be offline or have equal or higher "
 "status."
 msgstr ""
+"このユーザーをキックできませんでした。オフラインか、同等以上のステータスであ"
+"る可能性があります。"
 
 #: chat.php:6323
 msgid "Time"
-msgstr ""
+msgstr "時刻"
 
 #: chat.php:3137
 msgid "To"
-msgstr ""
+msgstr "宛先"
 
 #: chat.php:1414
 msgid "TrueType on plaid background"
-msgstr ""
+msgstr "格子柄の背景にTrueType"
 
 #: chat.php:1419
 msgid "TrueType on plaid background with spurious characters"
-msgstr ""
+msgstr "格子柄の背景にTrueTypeとノイズ文字"
 
 #: chat.php:1399
 msgid "TrueType with hollow shapes"
-msgstr ""
+msgstr "中抜き図形のTrueType"
 
 #: chat.php:1394
 msgid "TrueType with solid shapes"
-msgstr ""
+msgstr "塗りつぶし図形のTrueType"
 
 #: chat.php:1404
 msgid "TrueType with spurious characters"
-msgstr ""
+msgstr "ノイズ文字入りのTrueType"
 
 #: chat.php:1409
 msgid "TrueType with spurious characters, monochrome"
-msgstr ""
+msgstr "余分な文字を含むTrueType、モノクロ"
 
 #: chat.php:957
 msgid "Type "
-msgstr ""
+msgstr "入力 "
 
 #: chat.php:953
 msgid "Type the characters connected by dotted lines:"
-msgstr ""
+msgstr "点線でつながった文字を入力してください："
 
 #: chat.php:958
 msgid "Type the characters in the image:"
-msgstr ""
+msgstr "画像内の文字を入力してください："
 
 #: chat.php:955
 msgid "Type the five largest characters:"
-msgstr ""
+msgstr "最も大きい5文字を入力してください："
 
 #: chat.php:4142
 msgid "Unable to send the email authentication code. Please try again later."
-msgstr ""
+msgstr "メール認証コードを送信できませんでした。後でもう一度お試しください。"
 
 #: chat.php:5986
 msgid "Unknown bot"
-msgstr ""
+msgstr "不明なボット"
 
 #: chat.php:3543
 msgid "Verification code:"
-msgstr ""
+msgstr "認証コード："
 
 #: chat.php:3397
 msgid ""
 "Verify an email address before using email login, password reset, or email "
 "two-factor authentication."
 msgstr ""
+"メールでのログイン、パスワードのリセット、またはメールによる二要素認証を利用"
+"する前に、メールアドレスを確認してください。"
 
 #: chat.php:3409
 msgid "Verify email address"
-msgstr ""
+msgstr "メールアドレスを確認"
 
 #: chat.php:2615
 msgid "View notes"
-msgstr ""
+msgstr "メモを表示"
 
 #: chat.php:512
 msgid "View the staff log"
-msgstr ""
+msgstr "スタッフログを表示"
 
 #: chat.php:7462
 msgid "Visit the Setup page to upgrade the database before continuing."
-msgstr ""
+msgstr "続行する前に、セットアップページでデータベースをアップグレードしてください。"
 
 #: chat.php:2599
 msgid "Wrong note password."
-msgstr ""
+msgstr "メモのパスワードが正しくありません。"
 
 #: chat.php:4245
 msgid "Your password reset code for %s is: %s"
-msgstr ""
+msgstr "%s のパスワードリセットコード：%s"
 
 #: chat.php:3936
 msgid "Your PGP login code for %s is: %s"
-msgstr ""
+msgstr "%s のPGPログインコード：%s"
 
 #: chat.php:3901
 msgid "Your verification code for %s is: %s"
-msgstr ""
+msgstr "%s の認証コード：%s"
 
 #: bots.php:67
 msgid "A bot with that name already exists."
-msgstr ""
+msgstr "その名前のボットはすでに存在します。"
 
 #: bots.php:61
 msgid "A user or bot already has that name."
-msgstr ""
+msgstr "その名前はすでにユーザーまたはボットに使用されています。"
 
 #: bots.php:188
 msgid "Active"
-msgstr ""
+msgstr "有効"
 
 #: bots.php:164
 msgid "Bot API guide"
-msgstr ""
+msgstr "ボットAPIガイド"
 
 #: bots.php:80
 msgid "Bot created. Copy the token now; it will not be shown again."
 msgstr ""
+"ボットを作成しました。今すぐトークンをコピーしてください。このトークンは再表"
+"示されません。"
 
 #: bots.php:175
 msgid "Bot name"
-msgstr ""
+msgstr "ボット名"
 
 #: bots.php:124
 msgid "Bot token revoked."
-msgstr ""
+msgstr "ボットのトークンを無効化しました。"
 
 #: bots.php:7
 msgid "Chat database is not initialized. Visit the Setup page first."
 msgstr ""
+"チャットデータベースが初期化されていません。先に設定ページにアクセスしてくだ"
+"さい。"
 
 #: bots.php:169
 msgid "Copy this token now. It cannot be recovered; rotate it if you lose it."
 msgstr ""
+"今すぐこのトークンをコピーしてください。復元できません。紛失した場合は"
+"ローテーションしてください。"
 
 #: bots.php:173
 msgid "Create a bot"
-msgstr ""
+msgstr "ボットを作成"
 
 #: bots.php:176
 msgid "Create bot"
-msgstr ""
+msgstr "ボットを作成"
 
 #: bots.php:163
 msgid ""
 "Create bots for the API, or revoke and rotate their tokens. A token is only "
 "displayed once after creation or rotation."
 msgstr ""
+"API用のボットを作成したり、トークンを無効化してローテーションしたりできます。"
+"トークンは作成またはローテーション後に一度だけ表示されます。"
 
 #: bots.php:182
 msgid "Created"
-msgstr ""
+msgstr "作成日時"
 
 #: bots.php:182
 msgid "Created by"
-msgstr ""
+msgstr "作成者"
 
 #: bots.php:87
 msgid "Invalid bot identifier."
-msgstr ""
+msgstr "無効なボット識別子です。"
 
 #: bots.php:47
 msgid "Invalid bot operation."
-msgstr ""
+msgstr "無効なボット操作です。"
 
 #: bots.php:43
 msgid "Invalid form security token. Please reload the page and try again."
 msgstr ""
+"フォームのセキュリティトークンが無効です。ページを再読み込みして、もう一度お"
+"試しください。"
 
 #: bots.php:182
 msgid "Name"
-msgstr ""
+msgstr "名前"
 
 #: bots.php:169
 msgid "New bot token"
-msgstr ""
+msgstr "新しいボットトークン"
 
 #: bots.php:180
 msgid "No bots have been created."
-msgstr ""
+msgstr "ボットはまだ作成されていません。"
 
 #: bots.php:178
 msgid "Registered bots"
-msgstr ""
+msgstr "登録済みのボット"
 
 #: bots.php:191
 msgid "Revoke"
-msgstr ""
+msgstr "無効化"
 
 #: bots.php:188
 msgid "Revoked"
-msgstr ""
+msgstr "無効化済み"
 
 #: bots.php:190
 msgid "Rotate token"
