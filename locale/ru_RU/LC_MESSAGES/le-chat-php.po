@@ -82,12 +82,10 @@ msgstr "Сортировать сообщения сверху вниз"
 msgid "Hide list of chatters"
 msgstr "Спрятать список людей в чате"
 
-#: index.php:287 index.php:1837 index.php:1851 chat.php:287 chat.php:1837
 #: chat.php:1851
 msgid "Personal notes"
 msgstr "Личные заметки"
 
-#: index.php:288 index.php:1840 index.php:1854 index.php:2169 chat.php:288
 #: chat.php:1840 chat.php:1854 chat.php:2169
 msgid "Public notes"
 msgstr "Профиля пользователяь"
@@ -286,13 +284,13 @@ msgstr "Чат отключил сообщение (html)"
 
 #: index.php:347 chat.php:347
 msgid ""
-"<a target=\"_blank\" href=\"https://php.net/manual/en/function.date."
-"php#refsect1-function.date-parameters\" rel=\"noopener noreferrer\">Date "
-"formating</a>"
+"<a target=\"_blank\" href=\"https://php.net/manual/en/"
+"function.date.php#refsect1-function.date-parameters\" rel=\"noopener "
+"noreferrer\">Date formating</a>"
 msgstr ""
-"<a target=\"_blank\" href=\"https://php.net/manual/ru/function.date."
-"php#refsect1-function.date-parameters\" rel=\"noopener noreferrer\">Формат "
-"даты</a>"
+"<a target=\"_blank\" href=\"https://php.net/manual/ru/"
+"function.date.php#refsect1-function.date-parameters\" rel=\"noopener "
+"noreferrer\">Формат даты</a>"
 
 #: index.php:348 chat.php:348
 msgid "Characters used in Captcha"
@@ -338,7 +336,6 @@ msgstr ""
 msgid "Prepend this text to system messages"
 msgstr "Этот текст предшествует сообщениям из системы"
 
-#: index.php:361 index.php:780 index.php:1282 chat.php:361 chat.php:780
 #: chat.php:1282
 msgid "Change Guestaccess"
 msgstr "Изменить гостевой доступ"
@@ -347,7 +344,6 @@ msgstr "Изменить гостевой доступ"
 msgid "Enable global Password"
 msgstr ""
 
-#: index.php:363 index.php:810 index.php:2474 index.php:2492 chat.php:363
 #: chat.php:810 chat.php:2474 chat.php:2492
 msgid "Global Password:"
 msgstr "Глобальный пароль:"
@@ -356,7 +352,6 @@ msgstr "Глобальный пароль:"
 msgid "Captcha"
 msgstr "Captcha"
 
-#: index.php:365 index.php:827 index.php:887 chat.php:365 chat.php:827
 #: chat.php:887
 msgid "Only for guests"
 msgstr "Только для гостей"
@@ -373,7 +368,6 @@ msgstr "Разрешить гостям регистрироваться сам�
 msgid "Default time zone"
 msgstr "Часовой пояс по умолчанию"
 
-#: index.php:581 index.php:1157 index.php:4158 index.php:4341 chat.php:581
 #: chat.php:1157 chat.php:4158 chat.php:4341
 msgid "Initial Setup"
 msgstr "Начальная установка"
@@ -409,7 +403,6 @@ msgstr "В доступе отказано"
 msgid "You are logged in as %s and don't have access to this section."
 msgstr "Вы вошли как %s и не имеете доступа к этой секции."
 
-#: index.php:624 index.php:972 index.php:1268 index.php:1450 chat.php:624
 #: chat.php:972 chat.php:1268 chat.php:1450
 msgid "Logout"
 msgstr "Выйти"
@@ -442,12 +435,10 @@ msgstr "Только участники"
 msgid "Disable chat"
 msgstr "Отключить чат"
 
-#: index.php:817 index.php:839 index.php:894 index.php:953 index.php:2288
 #: chat.php:817 chat.php:839 chat.php:894 chat.php:953 chat.php:2288
 msgid "Disabled"
 msgstr "Выключен"
 
-#: index.php:822 index.php:882 index.php:958 index.php:2278 chat.php:822
 #: chat.php:882 chat.php:958 chat.php:2278
 msgid "Enabled"
 msgstr "Включен"
@@ -489,7 +480,6 @@ msgstr ""
 msgid "Extreme"
 msgstr "Сильная"
 
-#: index.php:963 index.php:1605 index.php:1667 chat.php:963 chat.php:1605
 #: chat.php:1667
 msgid "Apply"
 msgstr "Применить"
@@ -506,18 +496,14 @@ msgstr "Уничтожить чат"
 msgid "Settings"
 msgstr "Настройки"
 
-#: index.php:1115 index.php:1124 index.php:1269 index.php:1595 index.php:1632
-#: index.php:1679 chat.php:1115 chat.php:1124 chat.php:1269 chat.php:1595
 #: chat.php:1632 chat.php:1679
 msgid "Filter"
 msgstr "Фильтр"
 
-#: index.php:1116 index.php:1125 index.php:1325 index.php:2600 chat.php:1116
 #: chat.php:1125 chat.php:1325 chat.php:2600
 msgid "Members"
 msgstr "Участники"
 
-#: index.php:1117 index.php:1126 index.php:2373 index.php:2381 chat.php:1117
 #: chat.php:1126 chat.php:2373 chat.php:2381
 msgid "Notes"
 msgstr "Примечания"
@@ -530,22 +516,18 @@ msgstr "Бэкап"
 msgid "Restore"
 msgstr "Восстановление"
 
-#: index.php:1131 index.php:1174 index.php:1212 index.php:1242 index.php:4342
 #: chat.php:1131 chat.php:1174 chat.php:1212 chat.php:1242 chat.php:4342
 msgid "Go to the Setup-Page"
 msgstr "Перейти к странице установки"
 
-#: index.php:1139 index.php:1148 index.php:2006 chat.php:1139 chat.php:1148
 #: chat.php:2006
 msgid "Are you sure?"
 msgstr "Вы уверены?"
 
-#: index.php:1140 index.php:1149 index.php:2013 chat.php:1140 chat.php:1149
 #: chat.php:2013
 msgid "Yes"
 msgstr "Да"
 
-#: index.php:1141 index.php:1150 index.php:2020 chat.php:1141 chat.php:1150
 #: chat.php:2020
 msgid "No"
 msgstr "Нет"
@@ -570,7 +552,6 @@ msgstr "Успешно зарегистрирован:"
 msgid "Initialise Chat"
 msgstr "Инициализация чата"
 
-#: index.php:1163 index.php:1187 index.php:1213 index.php:2336 index.php:2498
 #: chat.php:1163 chat.php:1187 chat.php:1213 chat.php:2336 chat.php:2498
 msgid "Change language:"
 msgstr "Изменить язык:"
@@ -579,12 +560,10 @@ msgstr "Изменить язык:"
 msgid "Database successfully updated!"
 msgstr "База данных успешно обновлена!"
 
-#: index.php:1182 index.php:1383 index.php:2466 chat.php:1182 chat.php:1383
 #: chat.php:2466
 msgid "Nickname:"
 msgstr "Ник:"
 
-#: index.php:1183 index.php:1384 index.php:2467 chat.php:1183 chat.php:1384
 #: chat.php:2467
 msgid "Password:"
 msgstr "Пароль:"
@@ -615,9 +594,6 @@ msgid ""
 "'changeme');"
 msgstr ""
 
-#: index.php:1226 index.php:1250 index.php:1315 index.php:1327 index.php:1351
-#: index.php:1365 index.php:1373 index.php:2204 index.php:2212 chat.php:1226
-#: chat.php:1250 chat.php:1315 chat.php:1327 chat.php:1351 chat.php:1365
 #: chat.php:1373 chat.php:2204 chat.php:2212
 msgid "(choose)"
 msgstr "(выбрать)"
@@ -663,8 +639,6 @@ msgstr "Сообщение забаненому:"
 msgid "Purge messages"
 msgstr "Очистка сообщений"
 
-#: index.php:1263 index.php:1445 index.php:1603 index.php:1637 index.php:1648
-#: index.php:2101 chat.php:1263 chat.php:1445 chat.php:1603 chat.php:1637
 #: chat.php:1648 chat.php:2101
 msgid "Kick"
 msgstr "Бан"
@@ -685,8 +659,6 @@ msgstr "Фильтрация ссылок"
 msgid "View"
 msgstr "Просмотр"
 
-#: index.php:1280 index.php:1310 index.php:1361 index.php:1369 index.php:1639
-#: index.php:1683 chat.php:1280 chat.php:1310 chat.php:1361 chat.php:1369
 #: chat.php:1639 chat.php:1683
 msgid "Change"
 msgstr "Изменить"
@@ -695,7 +667,6 @@ msgstr "Изменить"
 msgid "Register applicant"
 msgstr "Добавить заявителя"
 
-#: index.php:1321 index.php:1379 index.php:1385 chat.php:1321 chat.php:1379
 #: chat.php:1385
 msgid "Register"
 msgstr "Регистрация"
@@ -736,8 +707,6 @@ msgstr "Регистрация гостей"
 msgid "Register new Member"
 msgstr "Регистрация новых участников"
 
-#: index.php:1389 index.php:1465 index.php:1652 index.php:1693 index.php:1767
-#: index.php:1981 chat.php:1389 chat.php:1465 chat.php:1652 chat.php:1693
 #: chat.php:1767 chat.php:1981
 msgid "Reload"
 msgstr "Перезагрузить"
@@ -799,18 +768,14 @@ msgstr "Совпадение"
 msgid "Replace"
 msgstr "Заменять"
 
-#: index.php:1601 index.php:1635 index.php:1646 chat.php:1601 chat.php:1635
 #: chat.php:1646
 msgid "Allow in PM"
 msgstr "Разрешить в личку"
 
-#: index.php:1602 index.php:1636 index.php:1647 index.php:1666 index.php:1682
-#: index.php:1690 chat.php:1602 chat.php:1636 chat.php:1647 chat.php:1666
 #: chat.php:1682 chat.php:1690
 msgid "Regex"
 msgstr "Регулярное выражение"
 
-#: index.php:1604 index.php:1638 index.php:1649 chat.php:1604 chat.php:1638
 #: chat.php:1649
 msgid "Case sensitive"
 msgstr "Регистр-чувствительный"
@@ -831,7 +796,6 @@ msgstr ""
 "Этот чат использует <b>frames</b>. Пожалуйста, включите поддержку в Вашем "
 "браузере или используйте подходящий!"
 
-#: index.php:1748 index.php:2429 index.php:2516 chat.php:1748 chat.php:2429
 #: chat.php:2516
 msgid "Back to the login page."
 msgstr "Вернуться на страницу входа."
@@ -848,12 +812,10 @@ msgstr "Требуется обновить страницу вручную"
 msgid "Top"
 msgstr ""
 
-#: index.php:1791 index.php:1997 index.php:1999 chat.php:1791 chat.php:1997
 #: chat.php:1999
 msgid "Delete selected messages"
 msgstr "Удалить выбранные сообщения"
 
-#: index.php:1818 index.php:1945 index.php:2160 index.php:2340 chat.php:1818
 #: chat.php:1945 chat.php:2160 chat.php:2340
 msgid "Back to the chat."
 msgstr "Вернуться в чат."
@@ -954,7 +916,6 @@ msgstr ""
 msgid "Exit Chat"
 msgstr "Выход"
 
-#: index.php:1986 index.php:2133 index.php:2144 index.php:2489 chat.php:1986
 #: chat.php:2133 chat.php:2144 chat.php:2489
 msgid "Rules"
 msgstr "Правила"
@@ -1246,7 +1207,6 @@ msgstr "Выберите ваш цвет:"
 msgid "Random Colour"
 msgstr "Случайный цвет"
 
-#: index.php:2480 index.php:2494 index.php:2631 chat.php:2480 chat.php:2494
 #: chat.php:2631
 msgid "Sorry, currently members only!"
 msgstr "Извините, входят только зарегистрированные!"
@@ -1307,8 +1267,7 @@ msgstr "Участники:"
 msgid "Guests"
 msgstr "Гости"
 
-#: index.php:2625 index.php:3063 index.php:3267 index.php:4172 chat.php:2625
-#: chat.php:3063 chat.php:3267 chat.php:4172
+#: chat.php:3063 chat.php:3267 chat.php:3738 chat.php:4172 bots.php:54
 #, php-format
 msgid ""
 "Invalid nickname (%1$d characters maximum and has to match the regular "
@@ -1317,7 +1276,6 @@ msgstr ""
 "Некорректное имя (%1$d символов максимум и оно должно совпадать с выражением "
 "\"%2$s\")"
 
-#: index.php:2628 index.php:3066 index.php:3232 index.php:4174 chat.php:2628
 #: chat.php:3066 chat.php:3232 chat.php:4174
 #, php-format
 msgid ""
@@ -1343,7 +1301,6 @@ msgstr "Защитный код уже используется или врем�
 msgid "A user with this nickname is already logged in."
 msgstr "Пользователь с текущим именем уже в сети."
 
-#: index.php:2715 index.php:3003 index.php:3246 chat.php:2715 chat.php:3003
 #: chat.php:3246
 msgid "Wrong Password!"
 msgstr "Неверный пароль!"
@@ -1352,14 +1309,11 @@ msgstr "Неверный пароль!"
 msgid "Dismiss"
 msgstr "Признал"
 
-#: index.php:2814 index.php:3241 index.php:4176 chat.php:2814 chat.php:3241
 #: chat.php:4176
 msgid "Password confirmation does not match!"
 msgstr "Введенные пароли не совпадают!"
 
 #: index.php:2854 chat.php:2854
-
-#| msgid "Kickmessage:"
 msgid "no kick message"
 msgstr "Сообщение забаненому:"
 
@@ -1635,19 +1589,16 @@ msgstr "%s теперь зарегистрированный заявитель.
 
 #: index.php:4272 chat.php:4272
 #, php-format
-#| msgid "%s has been kicked."
 msgid "%1$s has been kicked: %2$s"
 msgstr "%s исключен из чата."
 
 #: index.php:4273 chat.php:4273
 #, php-format
-#| msgid "%s have been kicked."
 msgid "%1$s have been kicked: %2$s"
 msgstr "%s исключены из чата."
 
 #: index.php:4274 chat.php:4274
 #, php-format
-#| msgid "All guests have been kicked."
 msgid "All guests have been kicked: %1$s"
 msgstr "Все гости исключены из чата."
 
@@ -1668,7 +1619,6 @@ msgstr ""
 msgid "Successfully registered!"
 msgstr ""
 
-#: index.php:4604 index.php:4807 index.php:4814 chat.php:4604 chat.php:4807
 #: chat.php:4814
 msgid "No connection to database!"
 msgstr "Нет соединения с базой данных!"
@@ -1686,7 +1636,6 @@ msgid ""
 "install it first or set the encrypted setting back to false."
 msgstr ""
 
-#: index.php:4770 index.php:4775 index.php:4780 chat.php:4770 chat.php:4775
 #: chat.php:4780
 #, php-format
 msgid ""
@@ -1696,7 +1645,6 @@ msgstr ""
 "%s расширение для PHP требуетса для драйверов базы данных. Пожалуйста "
 "установите его сначала."
 
-#: index.php:4793 index.php:4801 index.php:4805 index.php:4812 chat.php:4793
 #: chat.php:4801 chat.php:4805 chat.php:4812
 msgid ""
 "No connection to database, please create a database and edit the script to "
@@ -1725,11 +1673,14 @@ msgid "A room with that name already exists."
 msgstr ""
 
 #: chat.php:4144
-msgid "A two-factor authentication code has been sent to your verified email address."
+msgid ""
+"A two-factor authentication code has been sent to your verified email "
+"address."
 msgstr ""
 
 #: chat.php:3394
-msgid "A verified email can also be used for passwordless login and password reset."
+msgid ""
+"A verified email can also be used for passwordless login and password reset."
 msgstr ""
 
 #: chat.php:1369
@@ -1757,7 +1708,9 @@ msgid "Back to login"
 msgstr ""
 
 #: chat.php:6212
-msgid "Bot tokens cannot be kicked. Revoke the bot token from the bot management page."
+msgid ""
+"Bot tokens cannot be kicked. Revoke the bot token from the bot management "
+"page."
 msgstr ""
 
 #: chat.php:2416
@@ -1785,7 +1738,8 @@ msgid "Could not authenticate encrypted database content."
 msgstr ""
 
 #: chat.php:3818
-msgid "Could not create a temporary directory for PGP two-factor authentication."
+msgid ""
+"Could not create a temporary directory for PGP two-factor authentication."
 msgstr ""
 
 #: chat.php:2770
@@ -1841,11 +1795,15 @@ msgid "Dead man's switch"
 msgstr ""
 
 #: chat.php:4248
-msgid "Decrypt the challenge with your PGP key, then enter the code and your new password below."
+msgid ""
+"Decrypt the challenge with your PGP key, then enter the code and your new "
+"password below."
 msgstr ""
 
 #: chat.php:3538
-msgid "Decrypt this message with your PGP private key, then enter the verification code."
+msgid ""
+"Decrypt this message with your PGP private key, then enter the verification "
+"code."
 msgstr ""
 
 #: chat.php:6323
@@ -1873,7 +1831,9 @@ msgid "Email address verified."
 msgstr ""
 
 #: chat.php:5097
-msgid "Email address verified. You can now enable email two-factor authentication in your profile."
+msgid ""
+"Email address verified. You can now enable email two-factor authentication "
+"in your profile."
 msgstr ""
 
 #: chat.php:4096
@@ -1933,15 +1893,21 @@ msgid "Guest"
 msgstr ""
 
 #: chat.php:4128
-msgid "If an account with a verified email address exists, a login code has been sent."
+msgid ""
+"If an account with a verified email address exists, a login code has been "
+"sent."
 msgstr ""
 
 #: chat.php:4263
-msgid "If an account with a verified email address exists, a password reset code has been sent."
+msgid ""
+"If an account with a verified email address exists, a password reset code "
+"has been sent."
 msgstr ""
 
 #: chat.php:4237
-msgid "If this account has PGP authentication configured, a reset challenge can be requested."
+msgid ""
+"If this account has PGP authentication configured, a reset challenge can be "
+"requested."
 msgstr ""
 
 #: chat.php:4963
@@ -2077,7 +2043,8 @@ msgid "Optional email address:"
 msgstr ""
 
 #: chat.php:4289
-msgid "Password reset successfully. You can now sign in with your new password."
+msgid ""
+"Password reset successfully. You can now sign in with your new password."
 msgstr ""
 
 #: chat.php:3379
@@ -2093,7 +2060,9 @@ msgid "PGP authentication"
 msgstr ""
 
 #: chat.php:3392
-msgid "PGP is always used for two-factor authentication when a PGP key is configured."
+msgid ""
+"PGP is always used for two-factor authentication when a PGP key is "
+"configured."
 msgstr ""
 
 #: chat.php:3378
@@ -2153,7 +2122,9 @@ msgid "Reported by %1$s · Posted by %2$s · %3$s"
 msgstr ""
 
 #: chat.php:6262
-msgid "Reported messages are visible only to staff with report-review access. Kicking a user applies the configured kick penalty."
+msgid ""
+"Reported messages are visible only to staff with report-review access. "
+"Kicking a user applies the configured kick penalty."
 msgstr ""
 
 #: chat.php:4327
@@ -2249,7 +2220,9 @@ msgid "Target"
 msgstr ""
 
 #: chat.php:2846
-msgid "The %s extension of PHP is required for encrypted personal notes. Please install it first."
+msgid ""
+"The %s extension of PHP is required for encrypted personal notes. Please "
+"install it first."
 msgstr ""
 
 #: chat.php:86
@@ -2265,7 +2238,9 @@ msgid "The email address was removed."
 msgstr ""
 
 #: chat.php:5064
-msgid "The email address was saved, but the verification code could not be sent. Check the SMTP configuration and try again."
+msgid ""
+"The email address was saved, but the verification code could not be sent. "
+"Check the SMTP configuration and try again."
 msgstr ""
 
 #: chat.php:5066
@@ -2273,15 +2248,20 @@ msgid "The email address was saved. A verification code has been sent."
 msgstr ""
 
 #: chat.php:5075
-msgid "The email address was saved. Verify it before using email account options."
+msgid ""
+"The email address was saved. Verify it before using email account options."
 msgstr ""
 
 #: chat.php:3862
-msgid "The gpg command or the gnupg extension is required for PGP two-factor authentication."
+msgid ""
+"The gpg command or the gnupg extension is required for PGP two-factor "
+"authentication."
 msgstr ""
 
 #: chat.php:3813
-msgid "The PHP exec function or the gnupg extension is required for PGP two-factor authentication."
+msgid ""
+"The PHP exec function or the gnupg extension is required for PGP two-factor "
+"authentication."
 msgstr ""
 
 #: chat.php:373
@@ -2321,7 +2301,9 @@ msgid "This PHP installation cannot decrypt legacy AES-GCM data."
 msgstr ""
 
 #: chat.php:6216
-msgid "This user could not be kicked. They may be offline or have equal or higher status."
+msgid ""
+"This user could not be kicked. They may be offline or have equal or higher "
+"status."
 msgstr ""
 
 #: chat.php:6323
@@ -2385,7 +2367,9 @@ msgid "Verification code:"
 msgstr ""
 
 #: chat.php:3397
-msgid "Verify an email address before using email login, password reset, or email two-factor authentication."
+msgid ""
+"Verify an email address before using email login, password reset, or email "
+"two-factor authentication."
 msgstr ""
 
 #: chat.php:3409
@@ -2465,7 +2449,9 @@ msgid "Create bot"
 msgstr ""
 
 #: bots.php:163
-msgid "Create bots for the API, or revoke and rotate their tokens. A token is only displayed once after creation or rotation."
+msgid ""
+"Create bots for the API, or revoke and rotate their tokens. A token is only "
+"displayed once after creation or rotation."
 msgstr ""
 
 #: bots.php:182
