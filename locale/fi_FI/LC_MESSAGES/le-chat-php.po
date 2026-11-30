@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-18 03:57+0100\n"
-"PO-Revision-Date: 2026-11-30 15:41+0000\n"
+"PO-Revision-Date: 2026-11-30 16:37+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Finnish <https://weblate.danwin1210.de/projects/DanWin/le-"
 "chat-php/fi/>\n"
@@ -1027,9 +1027,8 @@ msgid "Send a private message"
 msgstr "Lähetä yksityisviesti"
 
 #: chat.php:2371
-#, fuzzy
 msgid "Reload messages"
-msgstr "Päivitä viestit"
+msgstr "Lataa viestit uudelleen"
 
 #: chat.php:2387
 msgid "No private messages yet."
@@ -2593,239 +2592,256 @@ msgid ""
 "DMS settings could not be authenticated. Check ENCRYPTKEY_PASS and database "
 "integrity."
 msgstr ""
+"DMS-asetusten todennusta ei voitu varmistaa. Tarkista ENCRYPTKEY_PASS ja "
+"tietokannan eheys."
 
 #: admin/dms/checkin.php:57
-#, fuzzy
 msgid "Invalid DMS operation."
-msgstr "Virheellinen bottitoiminto."
+msgstr "Virheellinen DMS-toiminto."
 
 #: admin/dms/checkin.php:73
 msgid "Please provide valid DMS setup values."
-msgstr ""
+msgstr "Anna kelvolliset DMS-asetukset."
 
 #: admin/dms/checkin.php:76
 msgid ""
 "The check-in password must be at least 12 characters and both password "
 "fields must match."
 msgstr ""
+"Kuittaussalasanan on oltava vähintään 12 merkkiä pitkä, ja molempien "
+"salasanakenttien on täsmättävä."
 
 #: admin/dms/checkin.php:79
 msgid ""
 "The separate DMS encryption password must be at least 16 characters and both "
 "password fields must match."
 msgstr ""
+"Erillisen DMS-salaussalasanan on oltava vähintään 16 merkkiä pitkä, ja "
+"molempien salasanakenttien on täsmättävä."
 
 #: admin/dms/checkin.php:82 admin/dms/checkin.php:179 admin/dms/checkin.php:182
 msgid "The check-in password and DMS encryption password must be different."
-msgstr ""
+msgstr "Kuittaussalasanan ja DMS-salaussalasanan on oltava erilaiset."
 
 #: admin/dms/checkin.php:85
 msgid "PHP must support Argon2id password hashing to set up the DMS."
 msgstr ""
+"PHP:n on tuettava Argon2id-salasanojen hajautusta, jotta DMS voidaan ottaa "
+"käyttöön."
 
 #: admin/dms/checkin.php:91
 msgid "The one-time DMS bootstrap password is incorrect."
-msgstr ""
+msgstr "Kertakäyttöinen DMS:n alustussalasana on virheellinen."
 
 #: admin/dms/checkin.php:94
 msgid "The bootstrap password must be different from both new DMS passwords."
-msgstr ""
+msgstr "Alustussalasanan on oltava eri kuin molemmat uudet DMS-salasanat."
 
 #: admin/dms/checkin.php:113
 msgid ""
 "Dead man's switch configured. The first check-in is due after the selected "
 "interval."
 msgstr ""
+"Kuolleen miehen kytkin on määritetty. Ensimmäinen kuittaus on tehtävä "
+"valitun aikavälin kuluttua."
 
 #: admin/dms/checkin.php:118
 msgid "DMS setup failed: "
-msgstr ""
+msgstr "DMS:n määritys epäonnistui: "
 
 #: admin/dms/checkin.php:122
 msgid "The dead man's switch is not enabled."
-msgstr ""
+msgstr "Kuolleen miehen kytkin ei ole käytössä."
 
 #: admin/dms/checkin.php:126
 #, php-format
 msgid "Too many incorrect attempts. Try again after %s."
 msgstr ""
+"Liian monta virheellistä yritystä. Yritä uudelleen tämän ajan kuluttua: %s."
 
 #: admin/dms/checkin.php:130
-#, fuzzy
 msgid "Invalid check-in password."
-msgstr "Virheellinen sähköpostiosoite."
+msgstr "Virheellinen kuittaussalasana."
 
 #: admin/dms/checkin.php:136
 msgid "Incorrect check-in password."
-msgstr ""
+msgstr "Kuittaussalasana on väärä."
 
 #: admin/dms/checkin.php:148
 msgid "Check-in successful. The next deadline has been reset."
-msgstr ""
+msgstr "Kuittaus onnistui. Seuraava määräaika on nollattu."
 
 #: admin/dms/checkin.php:153
 msgid "Check-in failed: "
-msgstr ""
+msgstr "Kuittaus epäonnistui: "
 
 #: admin/dms/checkin.php:164
 msgid "Please provide valid DMS settings."
-msgstr ""
+msgstr "Anna kelvolliset DMS-asetukset."
 
 #: admin/dms/checkin.php:167
 msgid ""
 "A new check-in password must be at least 12 characters and both password "
 "fields must match."
 msgstr ""
+"Uuden kuittaussalasanan on oltava vähintään 12 merkkiä pitkä, ja molempien "
+"salasanakenttien on täsmättävä."
 
 #: admin/dms/checkin.php:170
 msgid ""
 "A new DMS encryption password must be at least 16 characters and both "
 "password fields must match."
 msgstr ""
+"Uuden DMS-salauksen salasanan on oltava vähintään 16 merkkiä pitkä, ja "
+"molempien salasanakenttien on vastattava toisiaan."
 
 #: admin/dms/checkin.php:173
 msgid "Set a new check-in password when rotating the DMS encryption password."
-msgstr ""
+msgstr "Aseta uusi kuittauksen salasana vaihtaessasi DMS-salauksen salasanaa."
 
 #: admin/dms/checkin.php:176
 msgid ""
 "PHP must support Argon2id password hashing to change the DMS check-in "
 "password."
 msgstr ""
+"PHP:n on tuettava Argon2id-salasanojen tiivistystä, jotta DMS-kuittauksen "
+"salasanan voi vaihtaa."
 
 #: admin/dms/checkin.php:210
 msgid "DMS settings saved."
-msgstr ""
+msgstr "DMS-asetukset tallennettu."
 
 #: admin/dms/checkin.php:215
 msgid "Saving DMS settings failed: "
-msgstr ""
+msgstr "DMS-asetusten tallennus epäonnistui: "
 
 #: admin/dms/checkin.php:240
 msgid ""
 "Initial setup requires the one-time Argon2id bootstrap password from admin/"
 "auth.php. Choose separate passwords for check-in and DMS encryption."
 msgstr ""
+"Alkuasetukset edellyttävät kertakäyttöistä Argon2id-käynnistyssalasanaa "
+"tiedostosta admin/auth.php. Valitse eri salasanat kuittausta ja DMS-salausta "
+"varten."
 
 #: admin/dms/checkin.php:242
-#, fuzzy
 msgid "Bootstrap password"
-msgstr "Muistiinpanon salasana"
+msgstr "Käynnistyssalasana"
 
 #: admin/dms/checkin.php:243
 msgid "New check-in password (12+ characters)"
-msgstr ""
+msgstr "Uusi kuittauksen salasana (vähintään 12 merkkiä)"
 
 #: admin/dms/checkin.php:244
-#, fuzzy
 msgid "Confirm check-in password"
-msgstr "Vahvista uusi salasana"
+msgstr "Vahvista kuittauksen salasana"
 
 #: admin/dms/checkin.php:245
 msgid "Separate DMS encryption password (16+ characters)"
-msgstr ""
+msgstr "Erillinen DMS-salauksen salasana (vähintään 16 merkkiä)"
 
 #: admin/dms/checkin.php:246
-#, fuzzy
 msgid "Confirm DMS encryption password"
-msgstr "Vahvista uusi salasana"
+msgstr "Vahvista DMS-salauksen salasana"
 
 #: admin/dms/checkin.php:247 admin/dms/checkin.php:275
 msgid "Check-in interval in hours"
-msgstr ""
+msgstr "Kuittausväli tunteina"
 
 #: admin/dms/checkin.php:248 admin/dms/checkin.php:276
-#, fuzzy
 msgid "Enable the dead man's switch"
-msgstr "Kuolleen miehen kytkin"
+msgstr "Ota kuolleen miehen kytkin käyttöön"
 
 #: admin/dms/checkin.php:249 admin/dms/checkin.php:277
 msgid "Destroy chat database tables after a missed check-in (irreversible)"
 msgstr ""
+"Tuhoa chat-tietokantataulut väliin jääneen kuittauksen jälkeen "
+"(peruuttamatonta)"
 
 #: admin/dms/checkin.php:250
 msgid "Complete PHP source to replace chat.php after a missed check-in"
 msgstr ""
+"Täydellinen PHP-lähdekoodi, jolla chat.php korvataan väliin jääneen "
+"kuittauksen jälkeen"
 
 #: admin/dms/checkin.php:251
 msgid "Set up DMS"
-msgstr ""
+msgstr "Määritä DMS"
 
 #: admin/dms/checkin.php:253
 msgid ""
 "The dead man's switch has not been configured. Only a Super-Admin can set it "
 "up."
 msgstr ""
+"Kuolleen miehen kytkintä ei ole määritetty. Vain Super-Admin voi määrittää "
+"sen."
 
 #: admin/dms/checkin.php:258
-#, fuzzy
 msgid "DMS is enabled."
-msgstr "Ei käytössä"
+msgstr "DMS on käytössä."
 
 #: admin/dms/checkin.php:260
 #, php-format
 msgid "Next check-in deadline: %s"
-msgstr ""
+msgstr "Seuraavan kuittauksen määräaika: %s"
 
 #: admin/dms/checkin.php:263
 #, php-format
 msgid "Last missed deadline: %s"
-msgstr ""
+msgstr "Viimeisin ohitettu määräaika: %s"
 
 #: admin/dms/checkin.php:266
-#, fuzzy
 msgid "DMS check-in password"
-msgstr "Uusi salasana"
+msgstr "DMS-kuittauksen salasana"
 
 #: admin/dms/checkin.php:267
 msgid "Check in"
-msgstr ""
+msgstr "Kuittaa sisään"
 
 #: admin/dms/checkin.php:269
-#, fuzzy
 msgid "DMS is disabled."
-msgstr "Ei käytössä"
+msgstr "DMS ei ole käytössä."
 
 #: admin/dms/checkin.php:272
-#, fuzzy
 msgid "DMS settings"
-msgstr "Asetukset"
+msgstr "DMS-asetukset"
 
 #: admin/dms/checkin.php:273
 #, php-format
 msgid "Last successful check-in: %s"
-msgstr ""
+msgstr "Viimeisin onnistunut kuittaus: %s"
 
 #: admin/dms/checkin.php:278
 msgid "Replacement PHP source"
-msgstr ""
+msgstr "Korvaava PHP-lähdekoodi"
 
 #: admin/dms/checkin.php:279
 msgid "New check-in password (leave blank to keep current)"
 msgstr ""
+"Uusi kuittauksen salasana (jätä tyhjäksi, jos haluat säilyttää nykyisen)"
 
 #: admin/dms/checkin.php:280
-#, fuzzy
 msgid "Confirm new check-in password"
-msgstr "Vahvista uusi salasana"
+msgstr "Vahvista uusi kuittauksen salasana"
 
 #: admin/dms/checkin.php:281
 msgid "New DMS encryption password (leave blank to keep current)"
 msgstr ""
+"Uusi DMS-salauksen salasana (jätä tyhjäksi, jos haluat säilyttää nykyisen)"
 
 #: admin/dms/checkin.php:282
-#, fuzzy
 msgid "Confirm new DMS encryption password"
-msgstr "Vahvista uusi salasana"
+msgstr "Vahvista uusi DMS-salauksen salasana"
 
 #: admin/dms/checkin.php:283
-#, fuzzy
 msgid "Save DMS settings"
-msgstr "Asetukset"
+msgstr "Tallenna DMS-asetukset"
 
 #: includes/identity.php:522
 msgid "Identity data migration failed. Check the server log before retrying."
 msgstr ""
+"Henkilötietojen siirto epäonnistui. Tarkista palvelimen loki ennen uutta "
+"yritystä."
 
 #~ msgid "Allow enhancing functionality with JavaScript"
 #~ msgstr "Salli JavaScriptin avulla toiminnallisuuden parantaminen"

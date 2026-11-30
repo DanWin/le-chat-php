@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-18 03:57+0100\n"
-"PO-Revision-Date: 2026-11-30 15:41+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"PO-Revision-Date: 2026-11-30 16:38+0000\n"
+"Last-Translator: Weblate Admin <daniel@danwin1210.de>\n"
 "Language-Team: Turkish <https://weblate.danwin1210.de/projects/DanWin/le-"
 "chat-php/tr/>\n"
 "Language: tr_TR\n"
@@ -1031,7 +1031,6 @@ msgid "Send a private message"
 msgstr "Özel mesaj gönder"
 
 #: chat.php:2371
-#, fuzzy
 msgid "Reload messages"
 msgstr "İletileri yenile"
 
@@ -2122,11 +2121,11 @@ msgstr ""
 "sayfasından iptal edin."
 
 #: chat.php:6213
-#, fuzzy, php-format
+#, php-format
 msgid "Kicked from staff inbox after report #%d by %s"
 msgstr ""
-"%s tarafından yapılan #%d numaralı şikâyetin ardından personel gelen "
-"kutusundan çıkarıldı"
+"Personel gelen kutusundan, %s tarafından yapılan #%d numaralı raporun "
+"ardından çıkarıldı."
 
 #: chat.php:6214
 #, php-format
@@ -2613,239 +2612,255 @@ msgid ""
 "DMS settings could not be authenticated. Check ENCRYPTKEY_PASS and database "
 "integrity."
 msgstr ""
+"DMS ayarlarının kimlik doğrulaması yapılamadı. ENCRYPTKEY_PASS'i ve "
+"veritabanı bütünlüğünü kontrol edin."
 
 #: admin/dms/checkin.php:57
-#, fuzzy
 msgid "Invalid DMS operation."
-msgstr "Geçersiz bot işlemi."
+msgstr "Geçersiz DMS işlemi."
 
 #: admin/dms/checkin.php:73
 msgid "Please provide valid DMS setup values."
-msgstr ""
+msgstr "Lütfen geçerli DMS kurulum değerlerini girin."
 
 #: admin/dms/checkin.php:76
 msgid ""
 "The check-in password must be at least 12 characters and both password "
 "fields must match."
 msgstr ""
+"Giriş şifresi en az 12 karakter olmalı ve her iki şifre alanı da "
+"eşleşmelidir."
 
 #: admin/dms/checkin.php:79
 msgid ""
 "The separate DMS encryption password must be at least 16 characters and both "
 "password fields must match."
 msgstr ""
+"Ayrı DMS şifreleme parolası en az 16 karakter olmalı ve her iki parola alanı "
+"da eşleşmelidir."
 
 #: admin/dms/checkin.php:82 admin/dms/checkin.php:179 admin/dms/checkin.php:182
 msgid "The check-in password and DMS encryption password must be different."
-msgstr ""
+msgstr "Giriş şifresi ile DMS şifreleme parolası birbirinden farklı olmalıdır."
 
 #: admin/dms/checkin.php:85
 msgid "PHP must support Argon2id password hashing to set up the DMS."
 msgstr ""
+"DMS kurulumunu yapabilmek için PHP'nin Argon2id parola karmasını "
+"desteklemesi gerekir."
 
 #: admin/dms/checkin.php:91
 msgid "The one-time DMS bootstrap password is incorrect."
-msgstr ""
+msgstr "Tek kullanımlık DMS önyükleme parolası yanlış."
 
 #: admin/dms/checkin.php:94
 msgid "The bootstrap password must be different from both new DMS passwords."
 msgstr ""
+"Önyükleme parolası, yeni DMS parolalarının her ikisinden de farklı olmalıdır."
 
 #: admin/dms/checkin.php:113
 msgid ""
 "Dead man's switch configured. The first check-in is due after the selected "
 "interval."
 msgstr ""
+"Ölü adam anahtarı yapılandırıldı. İlk kontrol, seçilen aralıktan sonra "
+"yapılmalıdır."
 
 #: admin/dms/checkin.php:118
 msgid "DMS setup failed: "
-msgstr ""
+msgstr "DMS kurulumu başarısız oldu: "
 
 #: admin/dms/checkin.php:122
 msgid "The dead man's switch is not enabled."
-msgstr ""
+msgstr "Ölü adam anahtarı etkin değil."
 
 #: admin/dms/checkin.php:126
 #, php-format
 msgid "Too many incorrect attempts. Try again after %s."
-msgstr ""
+msgstr "Çok fazla hatalı deneme yapıldı. %s sonra tekrar deneyin."
 
 #: admin/dms/checkin.php:130
-#, fuzzy
 msgid "Invalid check-in password."
-msgstr "Geçersiz e-posta adresi."
+msgstr "Kontrol için geçersiz parola."
 
 #: admin/dms/checkin.php:136
 msgid "Incorrect check-in password."
-msgstr ""
+msgstr "Check-in parolası yanlış."
 
 #: admin/dms/checkin.php:148
 msgid "Check-in successful. The next deadline has been reset."
-msgstr ""
+msgstr "Kontrol başarıyla tamamlandı. Bir sonraki son tarih sıfırlandı."
 
 #: admin/dms/checkin.php:153
 msgid "Check-in failed: "
-msgstr ""
+msgstr "Check-in başarısız: "
 
 #: admin/dms/checkin.php:164
 msgid "Please provide valid DMS settings."
-msgstr ""
+msgstr "Lütfen geçerli DMS ayarlarını girin."
 
 #: admin/dms/checkin.php:167
 msgid ""
 "A new check-in password must be at least 12 characters and both password "
 "fields must match."
 msgstr ""
+"Yeni check-in parolası en az 12 karakter olmalı ve her iki parola alanındaki "
+"değerler eşleşmelidir."
 
 #: admin/dms/checkin.php:170
 msgid ""
 "A new DMS encryption password must be at least 16 characters and both "
 "password fields must match."
 msgstr ""
+"Yeni DMS şifreleme parolası en az 16 karakter olmalı ve her iki parola "
+"alanındaki değerler eşleşmelidir."
 
 #: admin/dms/checkin.php:173
 msgid "Set a new check-in password when rotating the DMS encryption password."
 msgstr ""
+"DMS şifreleme parolasını yenilerken yeni bir check-in parolası belirleyin."
 
 #: admin/dms/checkin.php:176
 msgid ""
 "PHP must support Argon2id password hashing to change the DMS check-in "
 "password."
 msgstr ""
+"DMS check-in parolasını değiştirmek için PHP'nin Argon2id parola özetlemeyi "
+"desteklemesi gerekir."
 
 #: admin/dms/checkin.php:210
 msgid "DMS settings saved."
-msgstr ""
+msgstr "DMS ayarları kaydedildi."
 
 #: admin/dms/checkin.php:215
 msgid "Saving DMS settings failed: "
-msgstr ""
+msgstr "DMS ayarları kaydedilemedi: "
 
 #: admin/dms/checkin.php:240
 msgid ""
 "Initial setup requires the one-time Argon2id bootstrap password from admin/"
 "auth.php. Choose separate passwords for check-in and DMS encryption."
 msgstr ""
+"İlk kurulum için admin/auth.php dosyasındaki tek kullanımlık Argon2id "
+"başlangıç parolası gerekir. Check-in ve DMS şifrelemesi için birbirinden "
+"farklı parolalar seçin."
 
 #: admin/dms/checkin.php:242
-#, fuzzy
 msgid "Bootstrap password"
-msgstr "Not parolası"
+msgstr "Başlangıç parolası"
 
 #: admin/dms/checkin.php:243
 msgid "New check-in password (12+ characters)"
-msgstr ""
+msgstr "Yeni check-in parolası (12+ karakter)"
 
 #: admin/dms/checkin.php:244
-#, fuzzy
 msgid "Confirm check-in password"
-msgstr "Yeni parolayı onayla"
+msgstr "Check-in parolasını onaylayın"
 
 #: admin/dms/checkin.php:245
 msgid "Separate DMS encryption password (16+ characters)"
-msgstr ""
+msgstr "Ayrı DMS şifreleme parolası (16+ karakter)"
 
 #: admin/dms/checkin.php:246
-#, fuzzy
 msgid "Confirm DMS encryption password"
-msgstr "Yeni parolayı onayla"
+msgstr "DMS şifreleme parolasını onaylayın"
 
 #: admin/dms/checkin.php:247 admin/dms/checkin.php:275
 msgid "Check-in interval in hours"
-msgstr ""
+msgstr "Check-in aralığı (saat)"
 
 #: admin/dms/checkin.php:248 admin/dms/checkin.php:276
-#, fuzzy
 msgid "Enable the dead man's switch"
-msgstr "Ölüm anahtarı"
+msgstr "Ölü adam anahtarını etkinleştir"
 
 #: admin/dms/checkin.php:249 admin/dms/checkin.php:277
 msgid "Destroy chat database tables after a missed check-in (irreversible)"
 msgstr ""
+"Check-in kaçırıldıktan sonra sohbet veritabanı tablolarını yok et (geri "
+"alınamaz)"
 
 #: admin/dms/checkin.php:250
 msgid "Complete PHP source to replace chat.php after a missed check-in"
 msgstr ""
+"Check-in kaçırıldıktan sonra chat.php dosyasının yerine geçecek PHP kaynak "
+"kodunun tamamı"
 
 #: admin/dms/checkin.php:251
 msgid "Set up DMS"
-msgstr ""
+msgstr "DMS'yi kur"
 
 #: admin/dms/checkin.php:253
 msgid ""
 "The dead man's switch has not been configured. Only a Super-Admin can set it "
 "up."
 msgstr ""
+"Ölü adam anahtarı yapılandırılmamış. Yalnızca bir Süper Yönetici kurulumunu "
+"yapabilir."
 
 #: admin/dms/checkin.php:258
-#, fuzzy
 msgid "DMS is enabled."
-msgstr "Devredışı"
+msgstr "DMS etkin."
 
 #: admin/dms/checkin.php:260
 #, php-format
 msgid "Next check-in deadline: %s"
-msgstr ""
+msgstr "Sonraki check-in son tarihi: %s"
 
 #: admin/dms/checkin.php:263
 #, php-format
 msgid "Last missed deadline: %s"
-msgstr ""
+msgstr "En son kaçırılan son tarih: %s"
 
 #: admin/dms/checkin.php:266
-#, fuzzy
 msgid "DMS check-in password"
-msgstr "Yeni parola"
+msgstr "DMS giriş parolası"
 
 #: admin/dms/checkin.php:267
 msgid "Check in"
-msgstr ""
+msgstr "Giriş yap"
 
 #: admin/dms/checkin.php:269
-#, fuzzy
 msgid "DMS is disabled."
-msgstr "Devredışı"
+msgstr "DMS devre dışı."
 
 #: admin/dms/checkin.php:272
-#, fuzzy
 msgid "DMS settings"
-msgstr "Ayarlar"
+msgstr "DMS ayarları"
 
 #: admin/dms/checkin.php:273
 #, php-format
 msgid "Last successful check-in: %s"
-msgstr ""
+msgstr "Son başarılı giriş: %s"
 
 #: admin/dms/checkin.php:278
 msgid "Replacement PHP source"
-msgstr ""
+msgstr "Yeni PHP kaynak kodu"
 
 #: admin/dms/checkin.php:279
 msgid "New check-in password (leave blank to keep current)"
-msgstr ""
+msgstr "Yeni giriş parolası (mevcut parolayı korumak için boş bırakın)"
 
 #: admin/dms/checkin.php:280
-#, fuzzy
 msgid "Confirm new check-in password"
-msgstr "Yeni parolayı onayla"
+msgstr "Yeni giriş parolasını onaylayın"
 
 #: admin/dms/checkin.php:281
 msgid "New DMS encryption password (leave blank to keep current)"
-msgstr ""
+msgstr "Yeni DMS şifreleme parolası (mevcut parolayı korumak için boş bırakın)"
 
 #: admin/dms/checkin.php:282
-#, fuzzy
 msgid "Confirm new DMS encryption password"
-msgstr "Yeni parolayı onayla"
+msgstr "Yeni DMS şifreleme parolasını onaylayın"
 
 #: admin/dms/checkin.php:283
-#, fuzzy
 msgid "Save DMS settings"
-msgstr "Ayarlar"
+msgstr "DMS ayarlarını kaydet"
 
 #: includes/identity.php:522
 msgid "Identity data migration failed. Check the server log before retrying."
 msgstr ""
+"Kimlik verisi aktarımı başarısız oldu. Yeniden denemeden önce sunucu "
+"günlüğünü kontrol edin."
 
 #~ msgid "Allow enhancing functionality with JavaScript"
 #~ msgstr "JavaScript ile işlevselliği geliştirmeye izin ver"

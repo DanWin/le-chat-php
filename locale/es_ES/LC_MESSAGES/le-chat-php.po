@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-18 03:57+0100\n"
-"PO-Revision-Date: 2026-11-30 15:41+0000\n"
+"PO-Revision-Date: 2026-11-30 16:37+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Spanish <https://weblate.danwin1210.de/projects/DanWin/le-"
 "chat-php/es/>\n"
@@ -1031,7 +1031,6 @@ msgid "Send a private message"
 msgstr "Enviar un mensaje privado"
 
 #: chat.php:2371
-#, fuzzy
 msgid "Reload messages"
 msgstr "Recargar mensajes"
 
@@ -2631,239 +2630,259 @@ msgid ""
 "DMS settings could not be authenticated. Check ENCRYPTKEY_PASS and database "
 "integrity."
 msgstr ""
+"No se pudo autenticar la configuración de DMS. Compruebe ENCRYPTKEY_PASS y "
+"la integridad de la base de datos."
 
 #: admin/dms/checkin.php:57
-#, fuzzy
 msgid "Invalid DMS operation."
-msgstr "Operación de bot no válida."
+msgstr "Operación de DMS no válida."
 
 #: admin/dms/checkin.php:73
 msgid "Please provide valid DMS setup values."
-msgstr ""
+msgstr "Proporcione valores válidos para configurar DMS."
 
 #: admin/dms/checkin.php:76
 msgid ""
 "The check-in password must be at least 12 characters and both password "
 "fields must match."
 msgstr ""
+"La contraseña de registro debe tener al menos 12 caracteres y ambos campos "
+"de contraseña deben coincidir."
 
 #: admin/dms/checkin.php:79
 msgid ""
 "The separate DMS encryption password must be at least 16 characters and both "
 "password fields must match."
 msgstr ""
+"La contraseña independiente de cifrado de DMS debe tener al menos 16 "
+"caracteres y ambos campos de contraseña deben coincidir."
 
 #: admin/dms/checkin.php:82 admin/dms/checkin.php:179 admin/dms/checkin.php:182
 msgid "The check-in password and DMS encryption password must be different."
 msgstr ""
+"La contraseña de registro y la contraseña de cifrado de DMS deben ser "
+"diferentes."
 
 #: admin/dms/checkin.php:85
 msgid "PHP must support Argon2id password hashing to set up the DMS."
-msgstr ""
+msgstr "PHP debe admitir el hash de contraseñas Argon2id para configurar DMS."
 
 #: admin/dms/checkin.php:91
 msgid "The one-time DMS bootstrap password is incorrect."
-msgstr ""
+msgstr "La contraseña de inicialización de DMS de un solo uso es incorrecta."
 
 #: admin/dms/checkin.php:94
 msgid "The bootstrap password must be different from both new DMS passwords."
 msgstr ""
+"La contraseña de inicialización debe ser diferente de ambas contraseñas "
+"nuevas de DMS."
 
 #: admin/dms/checkin.php:113
 msgid ""
 "Dead man's switch configured. The first check-in is due after the selected "
 "interval."
 msgstr ""
+"Se configuró el interruptor de hombre muerto. El primer registro vence "
+"después del intervalo seleccionado."
 
 #: admin/dms/checkin.php:118
 msgid "DMS setup failed: "
-msgstr ""
+msgstr "Error al configurar DMS: "
 
 #: admin/dms/checkin.php:122
 msgid "The dead man's switch is not enabled."
-msgstr ""
+msgstr "El interruptor de hombre muerto no está habilitado."
 
 #: admin/dms/checkin.php:126
 #, php-format
 msgid "Too many incorrect attempts. Try again after %s."
-msgstr ""
+msgstr "Demasiados intentos incorrectos. Vuelva a intentarlo después de %s."
 
 #: admin/dms/checkin.php:130
-#, fuzzy
 msgid "Invalid check-in password."
-msgstr "Dirección de correo electrónico no válida."
+msgstr "Contraseña de registro no válida."
 
 #: admin/dms/checkin.php:136
 msgid "Incorrect check-in password."
-msgstr ""
+msgstr "Contraseña de registro incorrecta."
 
 #: admin/dms/checkin.php:148
 msgid "Check-in successful. The next deadline has been reset."
 msgstr ""
+"Registro completado correctamente. Se restableció la próxima fecha límite."
 
 #: admin/dms/checkin.php:153
 msgid "Check-in failed: "
-msgstr ""
+msgstr "Error en el registro: "
 
 #: admin/dms/checkin.php:164
 msgid "Please provide valid DMS settings."
-msgstr ""
+msgstr "Proporcione una configuración válida de DMS."
 
 #: admin/dms/checkin.php:167
 msgid ""
 "A new check-in password must be at least 12 characters and both password "
 "fields must match."
 msgstr ""
+"Una nueva contraseña de registro debe tener al menos 12 caracteres y ambos "
+"campos de contraseña deben coincidir."
 
 #: admin/dms/checkin.php:170
 msgid ""
 "A new DMS encryption password must be at least 16 characters and both "
 "password fields must match."
 msgstr ""
+"La nueva contraseña de cifrado de DMS debe tener al menos 16 caracteres y "
+"ambas contraseñas deben coincidir."
 
 #: admin/dms/checkin.php:173
 msgid "Set a new check-in password when rotating the DMS encryption password."
 msgstr ""
+"Establezca una nueva contraseña de registro al cambiar la contraseña de "
+"cifrado de DMS."
 
 #: admin/dms/checkin.php:176
 msgid ""
 "PHP must support Argon2id password hashing to change the DMS check-in "
 "password."
 msgstr ""
+"PHP debe ser compatible con el hash de contraseñas Argon2id para cambiar la "
+"contraseña de registro de DMS."
 
 #: admin/dms/checkin.php:210
 msgid "DMS settings saved."
-msgstr ""
+msgstr "Se guardó la configuración de DMS."
 
 #: admin/dms/checkin.php:215
 msgid "Saving DMS settings failed: "
-msgstr ""
+msgstr "No se pudo guardar la configuración de DMS: "
 
 #: admin/dms/checkin.php:240
 msgid ""
 "Initial setup requires the one-time Argon2id bootstrap password from admin/"
 "auth.php. Choose separate passwords for check-in and DMS encryption."
 msgstr ""
+"La configuración inicial requiere la contraseña de inicialización de "
+"Argon2id de un solo uso de admin/auth.php. Elija contraseñas distintas para "
+"el registro y el cifrado de DMS."
 
 #: admin/dms/checkin.php:242
-#, fuzzy
 msgid "Bootstrap password"
-msgstr "Contraseña de la nota"
+msgstr "Contraseña de inicialización"
 
 #: admin/dms/checkin.php:243
 msgid "New check-in password (12+ characters)"
-msgstr ""
+msgstr "Nueva contraseña de registro (12 caracteres o más)"
 
 #: admin/dms/checkin.php:244
-#, fuzzy
 msgid "Confirm check-in password"
-msgstr "Confirmar la contraseña nueva"
+msgstr "Confirmar contraseña de registro"
 
 #: admin/dms/checkin.php:245
 msgid "Separate DMS encryption password (16+ characters)"
-msgstr ""
+msgstr "Contraseña independiente para el cifrado de DMS (16 caracteres o más)"
 
 #: admin/dms/checkin.php:246
-#, fuzzy
 msgid "Confirm DMS encryption password"
-msgstr "Confirmar la contraseña nueva"
+msgstr "Confirmar contraseña de cifrado de DMS"
 
 #: admin/dms/checkin.php:247 admin/dms/checkin.php:275
 msgid "Check-in interval in hours"
-msgstr ""
+msgstr "Intervalo de registro en horas"
 
 #: admin/dms/checkin.php:248 admin/dms/checkin.php:276
-#, fuzzy
 msgid "Enable the dead man's switch"
-msgstr "Mecanismo de hombre muerto"
+msgstr "Activar el interruptor de hombre muerto"
 
 #: admin/dms/checkin.php:249 admin/dms/checkin.php:277
 msgid "Destroy chat database tables after a missed check-in (irreversible)"
 msgstr ""
+"Destruir las tablas de la base de datos del chat después de omitir un "
+"registro (irreversible)"
 
 #: admin/dms/checkin.php:250
 msgid "Complete PHP source to replace chat.php after a missed check-in"
 msgstr ""
+"Código fuente PHP completo para reemplazar chat.php después de omitir un "
+"registro"
 
 #: admin/dms/checkin.php:251
 msgid "Set up DMS"
-msgstr ""
+msgstr "Configurar DMS"
 
 #: admin/dms/checkin.php:253
 msgid ""
 "The dead man's switch has not been configured. Only a Super-Admin can set it "
 "up."
 msgstr ""
+"El interruptor de hombre muerto no se ha configurado. Solo un "
+"superadministrador puede configurarlo."
 
 #: admin/dms/checkin.php:258
-#, fuzzy
 msgid "DMS is enabled."
-msgstr "Deshabilitado"
+msgstr "DMS está habilitado."
 
 #: admin/dms/checkin.php:260
 #, php-format
 msgid "Next check-in deadline: %s"
-msgstr ""
+msgstr "Próxima fecha límite de registro: %s"
 
 #: admin/dms/checkin.php:263
 #, php-format
 msgid "Last missed deadline: %s"
-msgstr ""
+msgstr "Última fecha límite incumplida: %s"
 
 #: admin/dms/checkin.php:266
-#, fuzzy
 msgid "DMS check-in password"
-msgstr "Contraseña nueva"
+msgstr "Contraseña de registro de DMS"
 
 #: admin/dms/checkin.php:267
 msgid "Check in"
-msgstr ""
+msgstr "Registrar"
 
 #: admin/dms/checkin.php:269
-#, fuzzy
 msgid "DMS is disabled."
-msgstr "Deshabilitado"
+msgstr "DMS está deshabilitado."
 
 #: admin/dms/checkin.php:272
-#, fuzzy
 msgid "DMS settings"
-msgstr "Configuración"
+msgstr "Configuración de DMS"
 
 #: admin/dms/checkin.php:273
 #, php-format
 msgid "Last successful check-in: %s"
-msgstr ""
+msgstr "Último registro realizado correctamente: %s"
 
 #: admin/dms/checkin.php:278
 msgid "Replacement PHP source"
-msgstr ""
+msgstr "Código fuente PHP de reemplazo"
 
 #: admin/dms/checkin.php:279
 msgid "New check-in password (leave blank to keep current)"
-msgstr ""
+msgstr "Nueva contraseña de registro (déjala en blanco para mantener la actual)"
 
 #: admin/dms/checkin.php:280
-#, fuzzy
 msgid "Confirm new check-in password"
-msgstr "Confirmar la contraseña nueva"
+msgstr "Confirmar la nueva contraseña de registro"
 
 #: admin/dms/checkin.php:281
 msgid "New DMS encryption password (leave blank to keep current)"
 msgstr ""
+"Nueva contraseña de cifrado de DMS (déjala en blanco para mantener la actual)"
 
 #: admin/dms/checkin.php:282
-#, fuzzy
 msgid "Confirm new DMS encryption password"
-msgstr "Confirmar la contraseña nueva"
+msgstr "Confirmar la nueva contraseña de cifrado de DMS"
 
 #: admin/dms/checkin.php:283
-#, fuzzy
 msgid "Save DMS settings"
-msgstr "Configuración"
+msgstr "Guardar la configuración de DMS"
 
 #: includes/identity.php:522
 msgid "Identity data migration failed. Check the server log before retrying."
 msgstr ""
+"La migración de datos de identidad ha fallado. Comprueba el registro del "
+"servidor antes de volver a intentarlo."
 
 #~ msgid "Allow enhancing functionality with JavaScript"
 #~ msgstr "Permitir mejorar la funcionalidad con JavaScript"

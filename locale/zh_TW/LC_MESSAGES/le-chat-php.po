@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-18 03:57+0100\n"
-"PO-Revision-Date: 2026-11-30 15:42+0000\n"
+"PO-Revision-Date: 2026-11-30 16:38+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://"
 "weblate.danwin1210.de/projects/DanWin/le-chat-php/zh_Hant/>\n"
@@ -1020,9 +1020,8 @@ msgid "Send a private message"
 msgstr "傳送私人訊息"
 
 #: chat.php:2371
-#, fuzzy
 msgid "Reload messages"
-msgstr "刷新一下消息"
+msgstr "重新載入訊息"
 
 #: chat.php:2387
 msgid "No private messages yet."
@@ -2052,9 +2051,9 @@ msgid ""
 msgstr "無法踢除機器人權杖。請前往機器人管理頁面撤銷該權杖。"
 
 #: chat.php:6213
-#, fuzzy, php-format
+#, php-format
 msgid "Kicked from staff inbox after report #%d by %s"
-msgstr "因 %s 提交的檢舉 #%d，已將其從工作人員收件匣中移除"
+msgstr "在檢舉編號 %d 後，%s 將其從工作人員收件匣中移除"
 
 #: chat.php:6214
 #, php-format
@@ -2518,240 +2517,229 @@ msgstr "撤銷"
 msgid ""
 "DMS settings could not be authenticated. Check ENCRYPTKEY_PASS and database "
 "integrity."
-msgstr ""
+msgstr "無法驗證 DMS 設定。請檢查 ENCRYPTKEY_PASS 和資料庫完整性。"
 
 #: admin/dms/checkin.php:57
-#, fuzzy
 msgid "Invalid DMS operation."
-msgstr "Bot 操作無效。"
+msgstr "無效的 DMS 操作。"
 
 #: admin/dms/checkin.php:73
 msgid "Please provide valid DMS setup values."
-msgstr ""
+msgstr "請提供有效的 DMS 設定值。"
 
 #: admin/dms/checkin.php:76
 msgid ""
 "The check-in password must be at least 12 characters and both password "
 "fields must match."
-msgstr ""
+msgstr "簽到密碼至少須有 12 個字元，且兩個密碼欄位必須相符。"
 
 #: admin/dms/checkin.php:79
 msgid ""
 "The separate DMS encryption password must be at least 16 characters and both "
 "password fields must match."
-msgstr ""
+msgstr "個別的 DMS 加密密碼至少須有 16 個字元，且兩個密碼欄位必須相符。"
 
 #: admin/dms/checkin.php:82 admin/dms/checkin.php:179 admin/dms/checkin.php:182
 msgid "The check-in password and DMS encryption password must be different."
-msgstr ""
+msgstr "簽到密碼與 DMS 加密密碼必須不同。"
 
 #: admin/dms/checkin.php:85
 msgid "PHP must support Argon2id password hashing to set up the DMS."
-msgstr ""
+msgstr "PHP 必須支援 Argon2id 密碼雜湊，才能設定 DMS。"
 
 #: admin/dms/checkin.php:91
 msgid "The one-time DMS bootstrap password is incorrect."
-msgstr ""
+msgstr "一次性 DMS 啟動密碼不正確。"
 
 #: admin/dms/checkin.php:94
 msgid "The bootstrap password must be different from both new DMS passwords."
-msgstr ""
+msgstr "啟動密碼必須與兩個新的 DMS 密碼都不同。"
 
 #: admin/dms/checkin.php:113
 msgid ""
 "Dead man's switch configured. The first check-in is due after the selected "
 "interval."
-msgstr ""
+msgstr "死亡開關已設定。首次簽到期限為所選間隔之後。"
 
 #: admin/dms/checkin.php:118
 msgid "DMS setup failed: "
-msgstr ""
+msgstr "DMS 設定失敗： "
 
 #: admin/dms/checkin.php:122
 msgid "The dead man's switch is not enabled."
-msgstr ""
+msgstr "死亡開關未啟用。"
 
 #: admin/dms/checkin.php:126
 #, php-format
 msgid "Too many incorrect attempts. Try again after %s."
-msgstr ""
+msgstr "錯誤嘗試次數過多。請於 %s 後再試。"
 
 #: admin/dms/checkin.php:130
-#, fuzzy
 msgid "Invalid check-in password."
-msgstr "電子郵件地址無效。"
+msgstr "無效的簽到密碼。"
 
 #: admin/dms/checkin.php:136
 msgid "Incorrect check-in password."
-msgstr ""
+msgstr "簽到密碼不正確。"
 
 #: admin/dms/checkin.php:148
 msgid "Check-in successful. The next deadline has been reset."
-msgstr ""
+msgstr "簽到成功。下一個期限已重設。"
 
 #: admin/dms/checkin.php:153
 msgid "Check-in failed: "
-msgstr ""
+msgstr "簽到失敗： "
 
 #: admin/dms/checkin.php:164
 msgid "Please provide valid DMS settings."
-msgstr ""
+msgstr "請提供有效的 DMS 設定。"
 
 #: admin/dms/checkin.php:167
 msgid ""
 "A new check-in password must be at least 12 characters and both password "
 "fields must match."
-msgstr ""
+msgstr "新的簽到密碼至少須有 12 個字元，且兩個密碼欄位必須相符。"
 
 #: admin/dms/checkin.php:170
 msgid ""
 "A new DMS encryption password must be at least 16 characters and both "
 "password fields must match."
-msgstr ""
+msgstr "新的 DMS 加密密碼至少須有 16 個字元，且兩個密碼欄位必須相符。"
 
 #: admin/dms/checkin.php:173
 msgid "Set a new check-in password when rotating the DMS encryption password."
-msgstr ""
+msgstr "變更 DMS 加密密碼時，請設定新的簽到密碼。"
 
 #: admin/dms/checkin.php:176
 msgid ""
 "PHP must support Argon2id password hashing to change the DMS check-in "
 "password."
-msgstr ""
+msgstr "PHP 必須支援 Argon2id 密碼雜湊，才能變更 DMS 簽到密碼。"
 
 #: admin/dms/checkin.php:210
 msgid "DMS settings saved."
-msgstr ""
+msgstr "DMS 設定已儲存。"
 
 #: admin/dms/checkin.php:215
 msgid "Saving DMS settings failed: "
-msgstr ""
+msgstr "儲存 DMS 設定失敗： "
 
 #: admin/dms/checkin.php:240
 msgid ""
 "Initial setup requires the one-time Argon2id bootstrap password from admin/"
 "auth.php. Choose separate passwords for check-in and DMS encryption."
 msgstr ""
+"初次設定需要使用 admin/auth.php 中的一次性 Argon2id 引導密碼。請為簽到和 DMS "
+"加密設定不同的密碼。"
 
 #: admin/dms/checkin.php:242
-#, fuzzy
 msgid "Bootstrap password"
-msgstr "筆記密碼"
+msgstr "引導密碼"
 
 #: admin/dms/checkin.php:243
 msgid "New check-in password (12+ characters)"
-msgstr ""
+msgstr "新的簽到密碼（至少 12 個字元）"
 
 #: admin/dms/checkin.php:244
-#, fuzzy
 msgid "Confirm check-in password"
-msgstr "確認新密碼"
+msgstr "確認簽到密碼"
 
 #: admin/dms/checkin.php:245
 msgid "Separate DMS encryption password (16+ characters)"
-msgstr ""
+msgstr "不同的 DMS 加密密碼（至少 16 個字元）"
 
 #: admin/dms/checkin.php:246
-#, fuzzy
 msgid "Confirm DMS encryption password"
-msgstr "確認新密碼"
+msgstr "確認 DMS 加密密碼"
 
 #: admin/dms/checkin.php:247 admin/dms/checkin.php:275
 msgid "Check-in interval in hours"
-msgstr ""
+msgstr "簽到間隔（小時）"
 
 #: admin/dms/checkin.php:248 admin/dms/checkin.php:276
-#, fuzzy
 msgid "Enable the dead man's switch"
-msgstr "死人開關"
+msgstr "啟用死亡開關"
 
 #: admin/dms/checkin.php:249 admin/dms/checkin.php:277
 msgid "Destroy chat database tables after a missed check-in (irreversible)"
-msgstr ""
+msgstr "錯過簽到後銷毀聊天資料庫資料表（無法復原）"
 
 #: admin/dms/checkin.php:250
 msgid "Complete PHP source to replace chat.php after a missed check-in"
-msgstr ""
+msgstr "錯過簽到後用來取代 chat.php 的完整 PHP 原始碼"
 
 #: admin/dms/checkin.php:251
 msgid "Set up DMS"
-msgstr ""
+msgstr "設定 DMS"
 
 #: admin/dms/checkin.php:253
 msgid ""
 "The dead man's switch has not been configured. Only a Super-Admin can set it "
 "up."
-msgstr ""
+msgstr "尚未設定死亡開關。只有超級管理員可以進行設定。"
 
 #: admin/dms/checkin.php:258
-#, fuzzy
 msgid "DMS is enabled."
-msgstr "禁用"
+msgstr "DMS 已啟用。"
 
 #: admin/dms/checkin.php:260
 #, php-format
 msgid "Next check-in deadline: %s"
-msgstr ""
+msgstr "下次簽到期限：%s"
 
 #: admin/dms/checkin.php:263
 #, php-format
 msgid "Last missed deadline: %s"
-msgstr ""
+msgstr "最後一次錯過期限：%s"
 
 #: admin/dms/checkin.php:266
-#, fuzzy
 msgid "DMS check-in password"
-msgstr "新密碼"
+msgstr "DMS 簽到密碼"
 
 #: admin/dms/checkin.php:267
 msgid "Check in"
-msgstr ""
+msgstr "簽到"
 
 #: admin/dms/checkin.php:269
-#, fuzzy
 msgid "DMS is disabled."
-msgstr "禁用"
+msgstr "DMS 已停用。"
 
 #: admin/dms/checkin.php:272
-#, fuzzy
 msgid "DMS settings"
-msgstr "設置"
+msgstr "DMS 設定"
 
 #: admin/dms/checkin.php:273
 #, php-format
 msgid "Last successful check-in: %s"
-msgstr ""
+msgstr "上次成功簽到時間：%s"
 
 #: admin/dms/checkin.php:278
 msgid "Replacement PHP source"
-msgstr ""
+msgstr "替換用 PHP 原始碼"
 
 #: admin/dms/checkin.php:279
 msgid "New check-in password (leave blank to keep current)"
-msgstr ""
+msgstr "新簽到密碼（留空以保留目前密碼）"
 
 #: admin/dms/checkin.php:280
-#, fuzzy
 msgid "Confirm new check-in password"
-msgstr "確認新密碼"
+msgstr "確認新簽到密碼"
 
 #: admin/dms/checkin.php:281
 msgid "New DMS encryption password (leave blank to keep current)"
-msgstr ""
+msgstr "新的 DMS 加密密碼（留空以保留目前密碼）"
 
 #: admin/dms/checkin.php:282
-#, fuzzy
 msgid "Confirm new DMS encryption password"
-msgstr "確認新密碼"
+msgstr "確認新的 DMS 加密密碼"
 
 #: admin/dms/checkin.php:283
-#, fuzzy
 msgid "Save DMS settings"
-msgstr "設置"
+msgstr "儲存 DMS 設定"
 
 #: includes/identity.php:522
 msgid "Identity data migration failed. Check the server log before retrying."
-msgstr ""
+msgstr "身分資料遷移失敗。請檢查伺服器記錄後再試一次。"
 
 #~ msgid "Allow enhancing functionality with JavaScript"
 #~ msgstr "允許使用 JavaScript 增強功能"

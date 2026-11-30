@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-18 03:57+0100\n"
-"PO-Revision-Date: 2026-11-30 15:41+0000\n"
+"PO-Revision-Date: 2026-11-30 16:38+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Japanese <https://weblate.danwin1210.de/projects/DanWin/le-"
 "chat-php/ja/>\n"
@@ -1028,7 +1028,6 @@ msgid "Send a private message"
 msgstr "プライベートメッセージを送信"
 
 #: chat.php:2371
-#, fuzzy
 msgid "Reload messages"
 msgstr "メッセージを再読み込み"
 
@@ -2102,9 +2101,9 @@ msgstr ""
 "させてください。"
 
 #: chat.php:6213
-#, fuzzy, php-format
+#, php-format
 msgid "Kicked from staff inbox after report #%d by %s"
-msgstr "%sによる報告 #%dを受け、スタッフ用受信箱からキックされました"
+msgstr "スタッフ受信箱から、報告番号%dの報告（報告者: %s）を受けて除外されました"
 
 #: chat.php:6214
 #, php-format
@@ -2593,239 +2592,253 @@ msgid ""
 "DMS settings could not be authenticated. Check ENCRYPTKEY_PASS and database "
 "integrity."
 msgstr ""
+"DMS設定を認証できませんでした。ENCRYPTKEY_PASSとデータベースの整合性を確認し"
+"てください。"
 
 #: admin/dms/checkin.php:57
-#, fuzzy
 msgid "Invalid DMS operation."
-msgstr "無効なボット操作です。"
+msgstr "無効なDMS操作です。"
 
 #: admin/dms/checkin.php:73
 msgid "Please provide valid DMS setup values."
-msgstr ""
+msgstr "有効なDMS設定値を入力してください。"
 
 #: admin/dms/checkin.php:76
 msgid ""
 "The check-in password must be at least 12 characters and both password "
 "fields must match."
 msgstr ""
+"チェックインパスワードは12文字以上で、2つのパスワード欄の値が一致している必要"
+"があります。"
 
 #: admin/dms/checkin.php:79
 msgid ""
 "The separate DMS encryption password must be at least 16 characters and both "
 "password fields must match."
 msgstr ""
+"別途設定するDMS暗号化パスワードは16文字以上で、2つのパスワード欄の値が一致し"
+"ている必要があります。"
 
 #: admin/dms/checkin.php:82 admin/dms/checkin.php:179 admin/dms/checkin.php:182
 msgid "The check-in password and DMS encryption password must be different."
-msgstr ""
+msgstr "チェックインパスワードとDMS暗号化パスワードは異なるものにしてください。"
 
 #: admin/dms/checkin.php:85
 msgid "PHP must support Argon2id password hashing to set up the DMS."
 msgstr ""
+"DMSをセットアップするには、PHPがArgon2idによるパスワードハッシュ化をサポート"
+"している必要があります。"
 
 #: admin/dms/checkin.php:91
 msgid "The one-time DMS bootstrap password is incorrect."
-msgstr ""
+msgstr "DMSのワンタイムブートストラップパスワードが正しくありません。"
 
 #: admin/dms/checkin.php:94
 msgid "The bootstrap password must be different from both new DMS passwords."
 msgstr ""
+"ブートストラップパスワードは、2つの新しいDMSパスワードのどちらとも異なる必要"
+"があります。"
 
 #: admin/dms/checkin.php:113
 msgid ""
 "Dead man's switch configured. The first check-in is due after the selected "
 "interval."
 msgstr ""
+"デッドマンスイッチを設定しました。最初のチェックイン期限は、選択した間隔の経"
+"過後です。"
 
 #: admin/dms/checkin.php:118
 msgid "DMS setup failed: "
-msgstr ""
+msgstr "DMSのセットアップに失敗しました: "
 
 #: admin/dms/checkin.php:122
 msgid "The dead man's switch is not enabled."
-msgstr ""
+msgstr "デッドマンスイッチは有効になっていません。"
 
 #: admin/dms/checkin.php:126
 #, php-format
 msgid "Too many incorrect attempts. Try again after %s."
-msgstr ""
+msgstr "誤った試行が多すぎます。%s以降にもう一度お試しください。"
 
 #: admin/dms/checkin.php:130
-#, fuzzy
 msgid "Invalid check-in password."
-msgstr "メールアドレスが無効です。"
+msgstr "無効なチェックインパスワードです。"
 
 #: admin/dms/checkin.php:136
 msgid "Incorrect check-in password."
-msgstr ""
+msgstr "チェックインパスワードが正しくありません。"
 
 #: admin/dms/checkin.php:148
 msgid "Check-in successful. The next deadline has been reset."
-msgstr ""
+msgstr "チェックインに成功しました。次の期限をリセットしました。"
 
 #: admin/dms/checkin.php:153
 msgid "Check-in failed: "
-msgstr ""
+msgstr "チェックインに失敗しました: "
 
 #: admin/dms/checkin.php:164
 msgid "Please provide valid DMS settings."
-msgstr ""
+msgstr "有効なDMS設定を入力してください。"
 
 #: admin/dms/checkin.php:167
 msgid ""
 "A new check-in password must be at least 12 characters and both password "
 "fields must match."
 msgstr ""
+"新しいチェックインパスワードは12文字以上で、両方のパスワード欄に同じ"
+"パスワードを入力してください。"
 
 #: admin/dms/checkin.php:170
 msgid ""
 "A new DMS encryption password must be at least 16 characters and both "
 "password fields must match."
 msgstr ""
+"新しいDMS暗号化パスワードは16文字以上で、両方のパスワード欄に同じパスワードを"
+"入力してください。"
 
 #: admin/dms/checkin.php:173
 msgid "Set a new check-in password when rotating the DMS encryption password."
 msgstr ""
+"DMS暗号化パスワードを変更する際は、新しいチェックインパスワードを設定してくだ"
+"さい。"
 
 #: admin/dms/checkin.php:176
 msgid ""
 "PHP must support Argon2id password hashing to change the DMS check-in "
 "password."
 msgstr ""
+"DMSチェックインパスワードを変更するには、PHPがArgon2idパスワードハッシュに対"
+"応している必要があります。"
 
 #: admin/dms/checkin.php:210
 msgid "DMS settings saved."
-msgstr ""
+msgstr "DMSの設定を保存しました。"
 
 #: admin/dms/checkin.php:215
 msgid "Saving DMS settings failed: "
-msgstr ""
+msgstr "DMSの設定の保存に失敗しました： "
 
 #: admin/dms/checkin.php:240
 msgid ""
 "Initial setup requires the one-time Argon2id bootstrap password from admin/"
 "auth.php. Choose separate passwords for check-in and DMS encryption."
 msgstr ""
+"初期設定には、admin/auth.phpにある一度限りのArgon2id"
+"ブートストラップパスワードが必要です。チェックイン用とDMS暗号化用に、それぞれ"
+"異なるパスワードを選んでください。"
 
 #: admin/dms/checkin.php:242
-#, fuzzy
 msgid "Bootstrap password"
-msgstr "メモ用パスワード"
+msgstr "ブートストラップパスワード"
 
 #: admin/dms/checkin.php:243
 msgid "New check-in password (12+ characters)"
-msgstr ""
+msgstr "新しいチェックインパスワード（12文字以上）"
 
 #: admin/dms/checkin.php:244
-#, fuzzy
 msgid "Confirm check-in password"
-msgstr "新しいパスワードを確認"
+msgstr "チェックインパスワードの確認"
 
 #: admin/dms/checkin.php:245
 msgid "Separate DMS encryption password (16+ characters)"
-msgstr ""
+msgstr "別のDMS暗号化パスワード（16文字以上）"
 
 #: admin/dms/checkin.php:246
-#, fuzzy
 msgid "Confirm DMS encryption password"
-msgstr "新しいパスワードを確認"
+msgstr "DMS暗号化パスワードの確認"
 
 #: admin/dms/checkin.php:247 admin/dms/checkin.php:275
 msgid "Check-in interval in hours"
-msgstr ""
+msgstr "チェックイン間隔（時間）"
 
 #: admin/dms/checkin.php:248 admin/dms/checkin.php:276
-#, fuzzy
 msgid "Enable the dead man's switch"
-msgstr "デッドマンスイッチ"
+msgstr "デッドマンスイッチを有効にする"
 
 #: admin/dms/checkin.php:249 admin/dms/checkin.php:277
 msgid "Destroy chat database tables after a missed check-in (irreversible)"
 msgstr ""
+"チェックインを逃した場合にチャットのデータベーステーブルを削除する（取り消し"
+"不可）"
 
 #: admin/dms/checkin.php:250
 msgid "Complete PHP source to replace chat.php after a missed check-in"
-msgstr ""
+msgstr "チェックインを逃した場合にchat.phpと置き換える完全なPHPソースコード"
 
 #: admin/dms/checkin.php:251
 msgid "Set up DMS"
-msgstr ""
+msgstr "DMSを設定"
 
 #: admin/dms/checkin.php:253
 msgid ""
 "The dead man's switch has not been configured. Only a Super-Admin can set it "
 "up."
 msgstr ""
+"デッドマンスイッチは設定されていません。設定できるのはスーパー管理者のみです"
+"。"
 
 #: admin/dms/checkin.php:258
-#, fuzzy
 msgid "DMS is enabled."
-msgstr "無効"
+msgstr "DMSは有効です。"
 
 #: admin/dms/checkin.php:260
 #, php-format
 msgid "Next check-in deadline: %s"
-msgstr ""
+msgstr "次回チェックインの期限：%s"
 
 #: admin/dms/checkin.php:263
 #, php-format
 msgid "Last missed deadline: %s"
-msgstr ""
+msgstr "最後に期限を過ぎた日時：%s"
 
 #: admin/dms/checkin.php:266
-#, fuzzy
 msgid "DMS check-in password"
-msgstr "新しいパスワード"
+msgstr "DMSチェックインパスワード"
 
 #: admin/dms/checkin.php:267
 msgid "Check in"
-msgstr ""
+msgstr "チェックインする"
 
 #: admin/dms/checkin.php:269
-#, fuzzy
 msgid "DMS is disabled."
-msgstr "無効"
+msgstr "DMSは無効になっています。"
 
 #: admin/dms/checkin.php:272
-#, fuzzy
 msgid "DMS settings"
-msgstr "設定"
+msgstr "DMS設定"
 
 #: admin/dms/checkin.php:273
 #, php-format
 msgid "Last successful check-in: %s"
-msgstr ""
+msgstr "最後にチェックインに成功した日時：%s"
 
 #: admin/dms/checkin.php:278
 msgid "Replacement PHP source"
-msgstr ""
+msgstr "置換用PHPソース"
 
 #: admin/dms/checkin.php:279
 msgid "New check-in password (leave blank to keep current)"
-msgstr ""
+msgstr "新しいチェックインパスワード（現在のパスワードを保持する場合は空欄）"
 
 #: admin/dms/checkin.php:280
-#, fuzzy
 msgid "Confirm new check-in password"
-msgstr "新しいパスワードを確認"
+msgstr "新しいチェックインパスワードの確認"
 
 #: admin/dms/checkin.php:281
 msgid "New DMS encryption password (leave blank to keep current)"
-msgstr ""
+msgstr "新しいDMS暗号化パスワード（現在のパスワードを保持する場合は空欄）"
 
 #: admin/dms/checkin.php:282
-#, fuzzy
 msgid "Confirm new DMS encryption password"
-msgstr "新しいパスワードを確認"
+msgstr "新しいDMS暗号化パスワードの確認"
 
 #: admin/dms/checkin.php:283
-#, fuzzy
 msgid "Save DMS settings"
-msgstr "設定"
+msgstr "DMS設定を保存"
 
 #: includes/identity.php:522
 msgid "Identity data migration failed. Check the server log before retrying."
-msgstr ""
+msgstr "IDデータの移行に失敗しました。再試行する前にサーバーログを確認してください。"
 
 #~ msgid "Allow enhancing functionality with JavaScript"
 #~ msgstr "JavaScriptで機能を拡張することを許可する"

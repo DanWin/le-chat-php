@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-18 03:57+0100\n"
-"PO-Revision-Date: 2026-11-30 14:53+0000\n"
+"PO-Revision-Date: 2026-11-30 16:37+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Hindi <https://weblate.danwin1210.de/projects/DanWin/le-chat-"
 "php/hi/>\n"
@@ -1027,9 +1027,8 @@ msgid "Send a private message"
 msgstr "निजी संदेश भेजें"
 
 #: chat.php:2371
-#, fuzzy
 msgid "Reload messages"
-msgstr "संदेश पुनः लोड करें"
+msgstr "संदेश फिर से लोड करें"
 
 #: chat.php:2387
 msgid "No private messages yet."
@@ -2565,239 +2564,243 @@ msgid ""
 "DMS settings could not be authenticated. Check ENCRYPTKEY_PASS and database "
 "integrity."
 msgstr ""
+"DMS सेटिंग्स का प्रमाणीकरण नहीं हो सका। ENCRYPTKEY_PASS और डेटाबेस की अखंडता जाँचें।"
 
 #: admin/dms/checkin.php:57
-#, fuzzy
 msgid "Invalid DMS operation."
-msgstr "अमान्य बॉट कार्रवाई।"
+msgstr "अमान्य DMS कार्रवाई।"
 
 #: admin/dms/checkin.php:73
 msgid "Please provide valid DMS setup values."
-msgstr ""
+msgstr "कृपया मान्य DMS सेटअप मान प्रदान करें।"
 
 #: admin/dms/checkin.php:76
 msgid ""
 "The check-in password must be at least 12 characters and both password "
 "fields must match."
 msgstr ""
+"चेक-इन पासवर्ड कम से कम 12 वर्णों का होना चाहिए और पासवर्ड के दोनों फ़ील्ड मेल खाने चाहिए"
+"।"
 
 #: admin/dms/checkin.php:79
 msgid ""
 "The separate DMS encryption password must be at least 16 characters and both "
 "password fields must match."
 msgstr ""
+"अलग DMS एन्क्रिप्शन पासवर्ड कम से कम 16 वर्णों का होना चाहिए और पासवर्ड के दोनों फ़ील्ड "
+"मेल खाने चाहिए।"
 
 #: admin/dms/checkin.php:82 admin/dms/checkin.php:179 admin/dms/checkin.php:182
 msgid "The check-in password and DMS encryption password must be different."
-msgstr ""
+msgstr "चेक-इन पासवर्ड और DMS एन्क्रिप्शन पासवर्ड अलग-अलग होने चाहिए।"
 
 #: admin/dms/checkin.php:85
 msgid "PHP must support Argon2id password hashing to set up the DMS."
 msgstr ""
+"DMS सेटअप करने के लिए PHP में Argon2id पासवर्ड हैशिंग का समर्थन होना चाहिए।"
 
 #: admin/dms/checkin.php:91
 msgid "The one-time DMS bootstrap password is incorrect."
-msgstr ""
+msgstr "एक बार इस्तेमाल होने वाला DMS बूटस्ट्रैप पासवर्ड गलत है।"
 
 #: admin/dms/checkin.php:94
 msgid "The bootstrap password must be different from both new DMS passwords."
-msgstr ""
+msgstr "बूटस्ट्रैप पासवर्ड, दोनों नए DMS पासवर्ड से अलग होना चाहिए।"
 
 #: admin/dms/checkin.php:113
 msgid ""
 "Dead man's switch configured. The first check-in is due after the selected "
 "interval."
 msgstr ""
+"डेड मैन स्विच कॉन्फ़िगर किया गया है। पहला चेक-इन चुने गए अंतराल के बाद देय है।"
 
 #: admin/dms/checkin.php:118
 msgid "DMS setup failed: "
-msgstr ""
+msgstr "DMS सेटअप विफल: "
 
 #: admin/dms/checkin.php:122
 msgid "The dead man's switch is not enabled."
-msgstr ""
+msgstr "डेड मैन स्विच सक्षम नहीं है।"
 
 #: admin/dms/checkin.php:126
 #, php-format
 msgid "Too many incorrect attempts. Try again after %s."
-msgstr ""
+msgstr "बहुत अधिक गलत प्रयास। कृपया %s के बाद फिर से प्रयास करें।"
 
 #: admin/dms/checkin.php:130
-#, fuzzy
 msgid "Invalid check-in password."
-msgstr "अमान्य ईमेल पता।"
+msgstr "अमान्य चेक-इन पासवर्ड।"
 
 #: admin/dms/checkin.php:136
 msgid "Incorrect check-in password."
-msgstr ""
+msgstr "गलत चेक-इन पासवर्ड।"
 
 #: admin/dms/checkin.php:148
 msgid "Check-in successful. The next deadline has been reset."
-msgstr ""
+msgstr "चेक-इन सफल रहा। अगली समय-सीमा रीसेट कर दी गई है।"
 
 #: admin/dms/checkin.php:153
 msgid "Check-in failed: "
-msgstr ""
+msgstr "चेक-इन विफल: "
 
 #: admin/dms/checkin.php:164
 msgid "Please provide valid DMS settings."
-msgstr ""
+msgstr "कृपया मान्य DMS सेटिंग्स प्रदान करें।"
 
 #: admin/dms/checkin.php:167
 msgid ""
 "A new check-in password must be at least 12 characters and both password "
 "fields must match."
 msgstr ""
+"नया चेक-इन पासवर्ड कम से कम 12 वर्णों का होना चाहिए और पासवर्ड के दोनों फ़ील्ड मेल खाने "
+"चाहिए।"
 
 #: admin/dms/checkin.php:170
 msgid ""
 "A new DMS encryption password must be at least 16 characters and both "
 "password fields must match."
 msgstr ""
+"नए DMS एन्क्रिप्शन पासवर्ड में कम से कम 16 अक्षर होने चाहिए और पासवर्ड के दोनों फ़ील्ड मेल "
+"खाने चाहिए।"
 
 #: admin/dms/checkin.php:173
 msgid "Set a new check-in password when rotating the DMS encryption password."
-msgstr ""
+msgstr "DMS एन्क्रिप्शन पासवर्ड बदलते समय नया चेक-इन पासवर्ड सेट करें।"
 
 #: admin/dms/checkin.php:176
 msgid ""
 "PHP must support Argon2id password hashing to change the DMS check-in "
 "password."
 msgstr ""
+"DMS चेक-इन पासवर्ड बदलने के लिए PHP में Argon2id पासवर्ड हैशिंग का समर्थन होना चाहिए।"
 
 #: admin/dms/checkin.php:210
 msgid "DMS settings saved."
-msgstr ""
+msgstr "DMS सेटिंग्स सहेज दी गईं।"
 
 #: admin/dms/checkin.php:215
 msgid "Saving DMS settings failed: "
-msgstr ""
+msgstr "DMS सेटिंग्स सहेजने में विफलता: "
 
 #: admin/dms/checkin.php:240
 msgid ""
 "Initial setup requires the one-time Argon2id bootstrap password from admin/"
 "auth.php. Choose separate passwords for check-in and DMS encryption."
 msgstr ""
+"शुरुआती सेटअप के लिए admin/auth.php से प्राप्त एक बार इस्तेमाल होने वाला Argon2id "
+"बूटस्ट्रैप पासवर्ड आवश्यक है। चेक-इन और DMS एन्क्रिप्शन के लिए अलग-अलग पासवर्ड चुनें।"
 
 #: admin/dms/checkin.php:242
-#, fuzzy
 msgid "Bootstrap password"
-msgstr "नोट का पासवर्ड"
+msgstr "बूटस्ट्रैप पासवर्ड"
 
 #: admin/dms/checkin.php:243
 msgid "New check-in password (12+ characters)"
-msgstr ""
+msgstr "नया चेक-इन पासवर्ड (12 या अधिक अक्षर)"
 
 #: admin/dms/checkin.php:244
-#, fuzzy
 msgid "Confirm check-in password"
-msgstr "नए पासवर्ड की पुष्टि करें"
+msgstr "चेक-इन पासवर्ड की पुष्टि करें"
 
 #: admin/dms/checkin.php:245
 msgid "Separate DMS encryption password (16+ characters)"
-msgstr ""
+msgstr "अलग DMS एन्क्रिप्शन पासवर्ड (16 या अधिक अक्षर)"
 
 #: admin/dms/checkin.php:246
-#, fuzzy
 msgid "Confirm DMS encryption password"
-msgstr "नए पासवर्ड की पुष्टि करें"
+msgstr "DMS एन्क्रिप्शन पासवर्ड की पुष्टि करें"
 
 #: admin/dms/checkin.php:247 admin/dms/checkin.php:275
 msgid "Check-in interval in hours"
-msgstr ""
+msgstr "घंटों में चेक-इन अंतराल"
 
 #: admin/dms/checkin.php:248 admin/dms/checkin.php:276
-#, fuzzy
 msgid "Enable the dead man's switch"
-msgstr "डेड मैन स्विच"
+msgstr "डेड मैन स्विच सक्षम करें"
 
 #: admin/dms/checkin.php:249 admin/dms/checkin.php:277
 msgid "Destroy chat database tables after a missed check-in (irreversible)"
 msgstr ""
+"चेक-इन छूट जाने के बाद चैट डेटाबेस तालिकाएँ नष्ट करें (इसे पूर्ववत नहीं किया जा सकता)"
 
 #: admin/dms/checkin.php:250
 msgid "Complete PHP source to replace chat.php after a missed check-in"
-msgstr ""
+msgstr "चेक-इन छूट जाने के बाद chat.php को बदलने के लिए पूरा PHP स्रोत"
 
 #: admin/dms/checkin.php:251
 msgid "Set up DMS"
-msgstr ""
+msgstr "DMS सेट अप करें"
 
 #: admin/dms/checkin.php:253
 msgid ""
 "The dead man's switch has not been configured. Only a Super-Admin can set it "
 "up."
 msgstr ""
+"डेड मैन स्विच कॉन्फ़िगर नहीं किया गया है। इसे केवल सुपर-एडमिन ही सेट अप कर सकता है।"
 
 #: admin/dms/checkin.php:258
-#, fuzzy
 msgid "DMS is enabled."
-msgstr "अक्षम"
+msgstr "DMS सक्षम है।"
 
 #: admin/dms/checkin.php:260
 #, php-format
 msgid "Next check-in deadline: %s"
-msgstr ""
+msgstr "अगली चेक-इन की समय-सीमा: %s"
 
 #: admin/dms/checkin.php:263
 #, php-format
 msgid "Last missed deadline: %s"
-msgstr ""
+msgstr "पिछली छूटी हुई समय-सीमा: %s"
 
 #: admin/dms/checkin.php:266
-#, fuzzy
 msgid "DMS check-in password"
-msgstr "नया पासवर्ड"
+msgstr "DMS चेक-इन पासवर्ड"
 
 #: admin/dms/checkin.php:267
 msgid "Check in"
-msgstr ""
+msgstr "चेक-इन करें"
 
 #: admin/dms/checkin.php:269
-#, fuzzy
 msgid "DMS is disabled."
-msgstr "अक्षम"
+msgstr "DMS अक्षम है।"
 
 #: admin/dms/checkin.php:272
-#, fuzzy
 msgid "DMS settings"
-msgstr "सेटिग्ज"
+msgstr "DMS सेटिंग्स"
 
 #: admin/dms/checkin.php:273
 #, php-format
 msgid "Last successful check-in: %s"
-msgstr ""
+msgstr "अंतिम सफल चेक-इन: %s"
 
 #: admin/dms/checkin.php:278
 msgid "Replacement PHP source"
-msgstr ""
+msgstr "विकल्पी PHP स्रोत"
 
 #: admin/dms/checkin.php:279
 msgid "New check-in password (leave blank to keep current)"
-msgstr ""
+msgstr "नया चेक-इन पासवर्ड (वर्तमान पासवर्ड रखने के लिए खाली छोड़ें)"
 
 #: admin/dms/checkin.php:280
-#, fuzzy
 msgid "Confirm new check-in password"
-msgstr "नए पासवर्ड की पुष्टि करें"
+msgstr "नए चेक-इन पासवर्ड की पुष्टि करें"
 
 #: admin/dms/checkin.php:281
 msgid "New DMS encryption password (leave blank to keep current)"
-msgstr ""
+msgstr "नया DMS एन्क्रिप्शन पासवर्ड (वर्तमान पासवर्ड रखने के लिए खाली छोड़ें)"
 
 #: admin/dms/checkin.php:282
-#, fuzzy
 msgid "Confirm new DMS encryption password"
-msgstr "नए पासवर्ड की पुष्टि करें"
+msgstr "नए DMS एन्क्रिप्शन पासवर्ड की पुष्टि करें"
 
 #: admin/dms/checkin.php:283
-#, fuzzy
 msgid "Save DMS settings"
-msgstr "सेटिग्ज"
+msgstr "DMS सेटिंग्स सहेजें"
 
 #: includes/identity.php:522
 msgid "Identity data migration failed. Check the server log before retrying."
 msgstr ""
+"पहचान डेटा माइग्रेशन विफल हुआ. पुनः प्रयास करने से पहले सर्वर लॉग देखें।"
 
 #~ msgid "Allow enhancing functionality with JavaScript"
 #~ msgstr "जावास्क्रिप्ट के साथ कार्यक्षमता बढ़ाने की अनुमति दें"
