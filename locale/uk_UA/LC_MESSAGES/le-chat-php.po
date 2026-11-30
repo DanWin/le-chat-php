@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-23 15:29+1100\n"
-"PO-Revision-Date: 2023-10-14 17:51+0000\n"
-"Last-Translator: Анонім <g2014test@yandex.com>\n"
+"PO-Revision-Date: 2026-11-30 15:42+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Ukrainian <https://weblate.danwin1210.de/projects/DanWin/le-"
 "chat-php/uk/>\n"
 "Language: uk_UA\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.0.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: index.php:272 chat.php:272
 msgid "Enable applicants"
@@ -112,31 +112,31 @@ msgstr "Кнопка приховання профілю"
 
 #: index.php:294 chat.php:294
 msgid "Hide admin button"
-msgstr ""
+msgstr "Приховати кнопку адміністратора"
 
 #: index.php:295 chat.php:295
 msgid "Hide notes button"
-msgstr ""
+msgstr "Приховати кнопку приміток"
 
 #: index.php:296 chat.php:296
 msgid "Hide clone button"
-msgstr ""
+msgstr "Приховати кнопку клонування"
 
 #: index.php:297 chat.php:297
 msgid "Hide rearrange button"
-msgstr ""
+msgstr "Приховати кнопку зміни порядку"
 
 #: index.php:298 chat.php:298
 msgid "Hide help button"
-msgstr ""
+msgstr "Приховати кнопку довідки"
 
 #: index.php:299 chat.php:299
 msgid "Apply postbox delete button globally"
-msgstr ""
+msgstr "Застосувати кнопку видалення postbox глобально"
 
 #: index.php:300 chat.php:300
 msgid "Allow enhancing functionality with JavaScript"
-msgstr ""
+msgstr "Дозволити розширення функціональності за допомогою JavaScript"
 
 #: index.php:303 index.php:2229 chat.php:303 chat.php:2229
 msgid "Background colour"
@@ -220,7 +220,7 @@ msgstr "Час очікування в гостьовий (секунд)"
 
 #: index.php:327 chat.php:327
 msgid "Logout delay (seconds)"
-msgstr ""
+msgstr "Затримка виходу (у секундах)"
 
 #: index.php:328 chat.php:328
 msgid "Captcha timeout (seconds)"
@@ -264,11 +264,11 @@ msgstr "Дозволити файлові завантаження"
 
 #: index.php:338 chat.php:338
 msgid "Lowest refresh rate"
-msgstr ""
+msgstr "Найнижча частота оновлення"
 
 #: index.php:339 chat.php:339
 msgid "Highest refresh rate"
-msgstr ""
+msgstr "Найвища частота оновлення"
 
 #: index.php:342 chat.php:342
 msgid "Rules (html)"
@@ -326,11 +326,11 @@ msgstr "Посилання на зовнішній CSS файл"
 
 #: index.php:356 chat.php:356
 msgid "Meta description (best 50 - 160 characters for SEO)"
-msgstr ""
+msgstr "Метаопис (оптимально — 50–160 символів для SEO)"
 
 #: index.php:357 chat.php:357
 msgid "Show this text when a user's logout is delayed"
-msgstr ""
+msgstr "Показувати цей текст, коли вихід користувача затримується"
 
 #: index.php:358 chat.php:358
 msgid "Prepend this text to system messages"
@@ -342,7 +342,7 @@ msgstr "Змінити гостьовий доступ"
 
 #: index.php:362 chat.php:362
 msgid "Enable global Password"
-msgstr ""
+msgstr "Увімкнути глобальний пароль"
 
 #: chat.php:810 chat.php:2474 chat.php:2492
 msgid "Global Password:"
@@ -383,6 +383,8 @@ msgid ""
 "Dangerous non-http link requested, copy paste this link if you are really "
 "sure: %s"
 msgstr ""
+"Запитано небезпечне посилання, яке не використовує HTTP. Скопіюйте й вставте "
+"це посилання, якщо ви справді впевнені: %s"
 
 #: index.php:610 chat.php:610
 #, php-format
@@ -474,7 +476,7 @@ msgstr "Помірна"
 
 #: index.php:909 chat.php:909
 msgid "Hard"
-msgstr ""
+msgstr "Складний"
 
 #: index.php:914 chat.php:914
 msgid "Extreme"
@@ -574,7 +576,7 @@ msgstr "Увійти"
 
 #: index.php:1186 chat.php:1186
 msgid "Forgot login?"
-msgstr ""
+msgstr "Забули логін?"
 
 #: index.php:1199 index.php:1363 chat.php:1199 chat.php:1363
 msgid "Reset password"
@@ -586,6 +588,8 @@ msgid ""
 "Successfully reset password for username %s. Please remove the password "
 "reset define from the script again."
 msgstr ""
+"Пароль для імені користувача %s успішно скинуто. Видаліть із скрипту "
+"визначення для скидання пароля."
 
 #: index.php:1210 chat.php:1210
 msgid ""
@@ -593,6 +597,8 @@ msgid ""
 "the password). Then refresh this page: define('RESET_SUPERADMIN_PASSWORD', "
 "'changeme');"
 msgstr ""
+"Змініть скрипт і додайте наведений нижче рядок у його кінець (змініть пароль)"
+". Потім оновіть цю сторінку: define('RESET_SUPERADMIN_PASSWORD', 'changeme');"
 
 #: chat.php:1373 chat.php:2204 chat.php:2212
 msgid "(choose)"
@@ -946,7 +952,7 @@ msgstr "(оффлайн)"
 
 #: index.php:2078 chat.php:2078
 msgid "(logging out)"
-msgstr ""
+msgstr "(вихід із системи)"
 
 #: index.php:2102 chat.php:2102
 msgid "Also purge messages"
@@ -1245,7 +1251,7 @@ msgstr "%d нові гості для схвалення"
 
 #: index.php:2577 chat.php:2577
 msgid "logging out"
-msgstr ""
+msgstr "вихід із системи"
 
 #: index.php:2592 chat.php:2592
 msgid "Admin:"
@@ -1367,12 +1373,12 @@ msgstr "Статус %s успішно змінено."
 #: index.php:3143 chat.php:3143
 #, php-format
 msgid "Successfully reset password for %s"
-msgstr ""
+msgstr "Пароль для %s успішно скинуто"
 
 #: index.php:3145 chat.php:3145
 #, php-format
 msgid "Can't reset password for %s"
-msgstr ""
+msgstr "Не вдалося скинути пароль для %s"
 
 #: index.php:3260 chat.php:3260
 msgid "Your profile has successfully been saved."
@@ -1550,22 +1556,22 @@ msgstr "%s - "
 #: index.php:4264 index.php:4451 chat.php:4264 chat.php:4451
 #, php-format
 msgid "[M] %s - "
-msgstr ""
+msgstr "[M] %s - "
 
 #: index.php:4265 index.php:4451 chat.php:4265 chat.php:4451
 #, php-format
 msgid "[Staff] %s - "
-msgstr ""
+msgstr "[Персонал] %s - "
 
 #: index.php:4266 index.php:4451 chat.php:4266 chat.php:4451
 #, php-format
 msgid "[Admin] %s - "
-msgstr ""
+msgstr "[Адміністратор] %s - "
 
 #: index.php:4267 index.php:4451 chat.php:4267 chat.php:4451
 #, php-format
 msgid "[%1$s to %2$s] - "
-msgstr ""
+msgstr "[%1$s до %2$s] - "
 
 #: index.php:4268 chat.php:4268
 #, php-format
@@ -1613,7 +1619,7 @@ msgstr "Тимчасово вимкнено"
 
 #: index.php:4299 index.php:4676 chat.php:4299 chat.php:4676
 msgid "A chat community"
-msgstr ""
+msgstr "Спільнота для спілкування в чаті"
 
 #: index.php:4338 chat.php:4338
 msgid "Successfully registered!"
@@ -1636,6 +1642,8 @@ msgid ""
 "The %s extension of PHP is required for the encryption feature. Please "
 "install it first or set the encrypted setting back to false."
 msgstr ""
+"Для роботи функції шифрування потрібне розширення PHP %s. Спершу встановіть "
+"його або знову встановіть для параметра encrypted значення false."
 
 #: chat.php:4780
 #, php-format
@@ -1660,869 +1668,940 @@ msgid ""
 "The memcached extension of PHP is required for the caching feature. Please "
 "install it first or set the memcached setting back to false."
 msgstr ""
+"Для роботи функції кешування потрібне розширення memcached для PHP. Спершу "
+"встановіть його або знову встановіть для параметра memcached значення false."
 
 #: chat.php:3582
 msgid "- OR -"
-msgstr ""
+msgstr "- АБО -"
 
 #: chat.php:445
 msgid "A role with that name already exists."
-msgstr ""
+msgstr "Роль із такою назвою вже існує."
 
 #: chat.php:367
 msgid "A room with that name already exists."
-msgstr ""
+msgstr "Кімната з такою назвою вже існує."
 
 #: chat.php:4144
 msgid ""
 "A two-factor authentication code has been sent to your verified email "
 "address."
 msgstr ""
+"Код двофакторної автентифікації надіслано на вашу підтверджену адресу "
+"електронної пошти."
 
 #: chat.php:3394
 msgid ""
 "A verified email can also be used for passwordless login and password reset."
 msgstr ""
+"Підтверджену адресу електронної пошти також можна використовувати для входу "
+"без пароля та його скидання."
 
 #: chat.php:1369
 msgid "Accessible"
-msgstr ""
+msgstr "Доступний"
 
 #: chat.php:6323
 msgid "Action"
-msgstr ""
+msgstr "Дія"
 
 #: chat.php:2668
 msgid "Argon2id support is required for account passwords."
-msgstr ""
+msgstr "Для паролів облікових записів необхідна підтримка Argon2id."
 
 #: chat.php:549
 msgid "Assign"
-msgstr ""
+msgstr "Призначити"
 
 #: chat.php:538
 msgid "Assign a role"
-msgstr ""
+msgstr "Призначити роль"
 
 #: chat.php:4343
 msgid "Back to login"
-msgstr ""
+msgstr "Повернутися до входу"
 
 #: chat.php:6212
 msgid ""
 "Bot tokens cannot be kicked. Revoke the bot token from the bot management "
 "page."
 msgstr ""
+"Ботів не можна вигнати за допомогою токенів. Відкличте токен бота на "
+"сторінці керування ботами."
 
 #: chat.php:2416
 msgid "Chatroom"
-msgstr ""
+msgstr "Чат"
 
 #: chat.php:3137
 msgid "Choose a recipient"
-msgstr ""
+msgstr "Виберіть отримувача"
 
 #: chat.php:479
 msgid "Choose an existing member and role."
-msgstr ""
+msgstr "Виберіть наявного учасника та роль."
 
 #: chat.php:4334
 msgid "Confirm new password"
-msgstr ""
+msgstr "Підтвердьте новий пароль"
 
 #: chat.php:2614
 msgid "Confirm password"
-msgstr ""
+msgstr "Підтвердьте пароль"
 
 #: chat.php:2720
 msgid "Could not authenticate encrypted database content."
-msgstr ""
+msgstr "Не вдалося автентифікувати зашифрований вміст бази даних."
 
 #: chat.php:3818
 msgid ""
 "Could not create a temporary directory for PGP two-factor authentication."
 msgstr ""
+"Не вдалося створити тимчасовий каталог для двофакторної автентифікації PGP."
 
 #: chat.php:2770
 msgid "Could not encrypt staff logs: %s"
-msgstr ""
+msgstr "Не вдалося зашифрувати журнали персоналу: %s"
 
 #: chat.php:3843
 msgid "Could not encrypt the PGP two-factor authentication challenge."
-msgstr ""
+msgstr "Не вдалося зашифрувати виклик двофакторної автентифікації PGP."
 
 #: chat.php:5034
 msgid "Could not load your account email settings."
 msgstr ""
+"Не вдалося завантажити налаштування електронної пошти вашого облікового "
+"запису."
 
 #: chat.php:2809
 msgid "Could not migrate database encryption: %s"
-msgstr ""
+msgstr "Не вдалося перенести шифрування бази даних: %s"
 
 #: chat.php:2838
 msgid "Could not migrate message encryption: %s"
-msgstr ""
+msgstr "Не вдалося перенести шифрування повідомлень: %s"
 
 #: chat.php:521
 msgid "Create a role"
-msgstr ""
+msgstr "Створити роль"
 
 #: chat.php:400
 msgid "Create a room"
-msgstr ""
+msgstr "Створити кімнату"
 
 #: chat.php:513
 msgid "Create restricted chatrooms"
-msgstr ""
+msgstr "Створювати кімнати чату з обмеженим доступом"
 
 #: chat.php:526
 msgid "Create role"
-msgstr ""
+msgstr "Створити роль"
 
 #: chat.php:408
 msgid "Create room"
-msgstr ""
+msgstr "Створити кімнату"
 
 #: chat.php:561
 msgid "Current role assignments"
-msgstr ""
+msgstr "Поточні призначення ролей"
 
 #: chat.php:417
 msgid "Custom roles"
-msgstr ""
+msgstr "Користувацькі ролі"
 
 #: chat.php:2439
 msgid "Dead man's switch"
-msgstr ""
+msgstr "Перемикач на випадок бездіяльності"
 
 #: chat.php:4248
 msgid ""
 "Decrypt the challenge with your PGP key, then enter the code and your new "
 "password below."
 msgstr ""
+"Розшифруйте виклик за допомогою свого ключа PGP, а потім введіть нижче код і "
+"новий пароль."
 
 #: chat.php:3538
 msgid ""
 "Decrypt this message with your PGP private key, then enter the verification "
 "code."
 msgstr ""
+"Розшифруйте це повідомлення за допомогою свого приватного ключа PGP, а потім "
+"введіть код підтвердження."
 
 #: chat.php:6323
 msgid "Details"
-msgstr ""
+msgstr "Деталі"
 
 #: chat.php:588
 msgid "Disable Guests private messages"
-msgstr ""
+msgstr "Вимкнути приватні повідомлення для гостей"
 
 #: chat.php:6273
 msgid "Dismiss report"
-msgstr ""
+msgstr "Відхилити скаргу"
 
 #: chat.php:3383
 msgid "Email account options"
-msgstr ""
+msgstr "Параметри облікового запису електронної пошти"
 
 #: chat.php:3386
 msgid "Email address not verified."
-msgstr ""
+msgstr "Адресу електронної пошти не підтверджено."
 
 #: chat.php:3386
 msgid "Email address verified."
-msgstr ""
+msgstr "Адресу електронної пошти підтверджено."
 
 #: chat.php:5097
 msgid ""
 "Email address verified. You can now enable email two-factor authentication "
 "in your profile."
 msgstr ""
+"Адресу електронної пошти підтверджено. Тепер ви можете ввімкнути двофакторну "
+"автентифікацію електронною поштою у своєму профілі."
 
 #: chat.php:4096
 msgid "Email authentication"
-msgstr ""
+msgstr "Автентифікація електронною поштою"
 
 #: chat.php:4135
 msgid "Email two-factor authentication requires a verified email address."
 msgstr ""
+"Для двофакторної автентифікації електронною поштою потрібна підтверджена "
+"адреса електронної пошти."
 
 #: chat.php:4339
 msgid "Email verification code"
-msgstr ""
+msgstr "Код підтвердження електронної пошти"
 
 #: chat.php:3409
 msgid "Email verification code:"
-msgstr ""
+msgstr "Код підтвердження електронної пошти:"
 
 #: chat.php:3390
 msgid "Enable email two-factor authentication when no PGP key is configured"
 msgstr ""
+"Увімкнути двофакторну автентифікацію електронною поштою, якщо не налаштовано "
+"ключ PGP"
 
 #: chat.php:4330
 msgid "Encrypted PGP challenge"
-msgstr ""
+msgstr "Зашифрований запит PGP"
 
 #: chat.php:3923
 msgid "Enter a nickname to log in with PGP."
-msgstr ""
+msgstr "Введіть псевдонім для входу за допомогою PGP."
 
 #: chat.php:2605
 msgid "Enter your note password to view or edit encrypted personal notes."
 msgstr ""
+"Введіть пароль до нотаток, щоб переглядати або редагувати зашифровані "
+"особисті нотатки."
 
 #: chat.php:527
 msgid "Existing roles"
-msgstr ""
+msgstr "Наявні ролі"
 
 #: chat.php:409
 msgid "Existing rooms"
-msgstr ""
+msgstr "Наявні кімнати"
 
 #: chat.php:655
 msgid "File name or path and file name for optional GD font for captcha"
-msgstr ""
+msgstr "Назва файлу або шлях і назва файлу додаткового шрифту GD для CAPTCHA"
 
 #: chat.php:656
 msgid "Font name or path and filename for TrueType font used in some captchas"
 msgstr ""
+"Назва шрифту або шлях і назва файлу шрифту TrueType, що використовується в "
+"деяких CAPTCHA"
 
 #: chat.php:3584
 msgid "Forgot password? Reset with PGP or email"
-msgstr ""
+msgstr "Забули пароль? Скиньте його за допомогою PGP або електронної пошти"
 
 #: chat.php:402
 msgid "Guest"
-msgstr ""
+msgstr "Гість"
 
 #: chat.php:4128
 msgid ""
 "If an account with a verified email address exists, a login code has been "
 "sent."
 msgstr ""
+"Якщо існує обліковий запис із підтвердженою адресою електронної пошти, код "
+"для входу надіслано."
 
 #: chat.php:4263
 msgid ""
 "If an account with a verified email address exists, a password reset code "
 "has been sent."
 msgstr ""
+"Якщо існує обліковий запис із підтвердженою адресою електронної пошти, код "
+"для скидання пароля надіслано."
 
 #: chat.php:4237
 msgid ""
 "If this account has PGP authentication configured, a reset challenge can be "
 "requested."
 msgstr ""
+"Якщо для цього облікового запису налаштовано автентифікацію PGP, можна "
+"запросити запит для скидання."
 
 #: chat.php:4963
 msgid "Invalid email address."
-msgstr ""
+msgstr "Недійсна адреса електронної пошти."
 
 #: chat.php:2694
 msgid "Invalid encrypted database content."
-msgstr ""
+msgstr "Недійсний вміст зашифрованої бази даних."
 
 #: chat.php:4169
 msgid "Invalid or expired email authentication code."
-msgstr ""
+msgstr "Недійсний або прострочений код автентифікації електронною поштою."
 
 #: chat.php:4305
 msgid "Invalid or expired email password reset code."
-msgstr ""
+msgstr "Недійсний або прострочений код для скидання пароля електронною поштою."
 
 #: chat.php:5093
 msgid "Invalid or expired email verification code."
-msgstr ""
+msgstr "Недійсний або прострочений код підтвердження електронною поштою."
 
 #: chat.php:4279
 msgid "Invalid or expired PGP password reset challenge."
-msgstr ""
+msgstr "Недійсний або прострочений запит PGP на скидання пароля."
 
 #: chat.php:4206
 msgid "Invalid or expired PGP two-factor authentication code."
-msgstr ""
+msgstr "Недійсний або прострочений код двофакторної автентифікації PGP."
 
 #: chat.php:3828
 msgid "Invalid PGP public key."
-msgstr ""
+msgstr "Недійсний відкритий ключ PGP."
 
 #: chat.php:4197
 msgid "Invalid PGP two-factor authentication challenge."
-msgstr ""
+msgstr "Недійсний запит двофакторної автентифікації PGP."
 
 #: chat.php:438
 msgid "Invalid role name or permissions."
-msgstr ""
+msgstr "Недійсна назва ролі або дозволи."
 
 #: chat.php:362
 msgid "Invalid room name or access level."
-msgstr ""
+msgstr "Недійсна назва кімнати або рівень доступу."
 
 #: chat.php:6276
 msgid "Kick/ban %s for %d minutes"
-msgstr ""
+msgstr "Вигнати/заблокувати %s на %d хвилин"
 
 #: chat.php:6214
 msgid "Kicked %s for %d minutes."
-msgstr ""
+msgstr "%s вигнано на %d хвилин."
 
 #: chat.php:6213
 msgid "Kicked from staff inbox after report #%d by %s"
-msgstr ""
+msgstr "Вигнано зі скриньки персоналу після скарги #%d від %s"
 
 #: chat.php:3583
 msgid "Log in with email"
-msgstr ""
+msgstr "Увійти за допомогою електронної пошти"
 
 #: chat.php:3582
 msgid "Log in with PGP"
-msgstr ""
+msgstr "Увійти за допомогою PGP"
 
 #: chat.php:6279
 msgid "Manage bot tokens"
-msgstr ""
+msgstr "Керувати токенами ботів"
 
 #: chat.php:514
 msgid "Manage bots"
-msgstr ""
+msgstr "Керувати ботами"
 
 #: chat.php:396
 msgid "Manage chatrooms"
-msgstr ""
+msgstr "Керувати чат-кімнатами"
 
 #: chat.php:517
 msgid "Manage custom roles"
-msgstr ""
+msgstr "Керувати власними ролями"
 
 #: chat.php:2436
 msgid "Manage roles"
-msgstr ""
+msgstr "Керувати ролями"
 
 #: chat.php:2430
 msgid "Manage rooms"
-msgstr ""
+msgstr "Керувати кімнатами"
 
 #: chat.php:402
 msgid "Member"
-msgstr ""
+msgstr "Учасник"
 
 #: chat.php:3152
 msgid "Message"
-msgstr ""
+msgstr "Повідомлення"
 
 #: chat.php:402
 msgid "Minimum built-in role"
-msgstr ""
+msgstr "Мінімальна вбудована роль"
 
 #: chat.php:402
 msgid "Moderator"
-msgstr ""
+msgstr "Модератор"
 
 #: chat.php:4333
 msgid "New password"
-msgstr ""
+msgstr "Новий пароль"
 
 #: chat.php:403
 msgid "No additional restriction"
-msgstr ""
+msgstr "Без додаткових обмежень"
 
 #: chat.php:2387
 msgid "No private messages yet."
-msgstr ""
+msgstr "Приватних повідомлень поки немає."
 
 #: chat.php:2613
 msgid "Note password"
-msgstr ""
+msgstr "Пароль нотатки"
 
 #: chat.php:5085
 msgid "Only registered members can verify an email address."
-msgstr ""
+msgstr "Перевірити адресу електронної пошти можуть лише зареєстровані учасники."
 
 #: chat.php:2420
 msgid "Open room"
-msgstr ""
+msgstr "Відкрита кімната"
 
 #: chat.php:3384
 msgid "Optional email address:"
-msgstr ""
+msgstr "Необов’язкова адреса електронної пошти:"
 
 #: chat.php:4289
 msgid ""
 "Password reset successfully. You can now sign in with your new password."
 msgstr ""
+"Пароль успішно скинуто. Тепер ви можете увійти за допомогою нового пароля."
 
 #: chat.php:3379
 msgid "Paste your PGP public key here to require PGP 2FA at login."
 msgstr ""
+"Вставте сюди свій відкритий ключ PGP, щоб вимагати двофакторну "
+"автентифікацію PGP під час входу."
 
 #: chat.php:522
 msgid "Permissions"
-msgstr ""
+msgstr "Дозволи"
 
 #: chat.php:3537
 msgid "PGP authentication"
-msgstr ""
+msgstr "Автентифікація PGP"
 
 #: chat.php:3392
 msgid ""
 "PGP is always used for two-factor authentication when a PGP key is "
 "configured."
 msgstr ""
+"Якщо налаштовано ключ PGP, для двофакторної автентифікації завжди "
+"використовується PGP."
 
 #: chat.php:3378
 msgid "PGP two-factor authentication"
-msgstr ""
+msgstr "Двофакторна автентифікація PGP"
 
 #: chat.php:4332
 msgid "PGP verification code"
-msgstr ""
+msgstr "Код підтвердження PGP"
 
 #: chat.php:2539
 msgid "Please enter a note password."
-msgstr ""
+msgstr "Введіть пароль нотатки."
 
 #: chat.php:2350
 msgid "Private messages"
-msgstr ""
+msgstr "Приватні повідомлення"
 
 #: chat.php:3123
 msgid "Private messages are disabled for your account."
-msgstr ""
+msgstr "Приватні повідомлення для вашого облікового запису вимкнено."
 
 #: chat.php:3467
 msgid "Private messages window"
-msgstr ""
+msgstr "Вікно приватних повідомлень"
 
 #: chat.php:6274
 msgid "Remove message"
-msgstr ""
+msgstr "Видалити повідомлення"
 
 #: chat.php:3380
 msgid "Remove PGP two-factor authentication"
-msgstr ""
+msgstr "Видалити двофакторну автентифікацію PGP"
 
 #: chat.php:560
 msgid "Remove role"
-msgstr ""
+msgstr "Видалити роль"
 
 #: chat.php:5942
 msgid "Reply"
-msgstr ""
+msgstr "Відповісти"
 
 #: chat.php:3019
 msgid "Replying to message #%d"
-msgstr ""
+msgstr "Відповідь на повідомлення #%d"
 
 #: chat.php:6270
 msgid "Report"
-msgstr ""
+msgstr "Поскаржитися"
 
 #: chat.php:5934
 msgid "Report message"
-msgstr ""
+msgstr "Поскаржитися на повідомлення"
 
 #: chat.php:6271
 msgid "Reported by %1$s · Posted by %2$s · %3$s"
-msgstr ""
+msgstr "Скаргу подав: %1$s · Опублікував: %2$s · %3$s"
 
 #: chat.php:6262
 msgid ""
 "Reported messages are visible only to staff with report-review access. "
 "Kicking a user applies the configured kick penalty."
 msgstr ""
+"Повідомлення, на які поскаржилися, видимі лише працівникам із доступом до "
+"перегляду скарг. У разі вигнання користувача застосовується налаштоване "
+"покарання."
 
 #: chat.php:4327
 msgid "Request PGP challenge"
-msgstr ""
+msgstr "Запросити перевірку PGP"
 
 #: chat.php:4337
 msgid "Reset password with email"
-msgstr ""
+msgstr "Скинути пароль за допомогою електронної пошти"
 
 #: chat.php:403
 msgid "Restrict to custom role"
-msgstr ""
+msgstr "Обмежити власною роллю"
 
 #: chat.php:421
 msgid "Return to chat"
-msgstr ""
+msgstr "Повернутися до чату"
 
 #: chat.php:511
 msgid "Review reported messages"
-msgstr ""
+msgstr "Переглянути повідомлення, на які поскаржилися"
 
 #: chat.php:544
 msgid "Role"
-msgstr ""
+msgstr "Роль"
 
 #: chat.php:499
 msgid "Role assigned."
-msgstr ""
+msgstr "Роль призначено."
 
 #: chat.php:450
 msgid "Role created."
-msgstr ""
+msgstr "Роль створено."
 
 #: chat.php:522
 msgid "Role name"
-msgstr ""
+msgstr "Назва ролі"
 
 #: chat.php:499
 msgid "Role removed."
-msgstr ""
+msgstr "Роль видалено."
 
 #: chat.php:470
 msgid "Role updated."
-msgstr ""
+msgstr "Роль оновлено."
 
 #: chat.php:386
 msgid "Room created."
-msgstr ""
+msgstr "Кімнату створено."
 
 #: chat.php:401
 msgid "Room name"
-msgstr ""
+msgstr "Назва кімнати"
 
 #: chat.php:536
 msgid "Save role"
-msgstr ""
+msgstr "Зберегти роль"
 
 #: chat.php:2352
 msgid "Send a private message"
-msgstr ""
+msgstr "Надіслати приватне повідомлення"
 
 #: chat.php:4328
 msgid "Send email reset code"
-msgstr ""
+msgstr "Надіслати код для скидання електронною поштою"
 
 #: chat.php:3153
 msgid "Send private message"
-msgstr ""
+msgstr "Надіслати приватне повідомлення"
 
 #: chat.php:3388
 msgid "Send verification code"
-msgstr ""
+msgstr "Надіслати код підтвердження"
 
 #: chat.php:2424
 msgid "Staff inbox"
-msgstr ""
+msgstr "Вхідні персоналу"
 
 #: chat.php:2427
 msgid "Staff log"
-msgstr ""
+msgstr "Журнал персоналу"
 
 #: chat.php:6323
 msgid "Staff member"
-msgstr ""
+msgstr "Співробітник"
 
 #: chat.php:6290
 msgid "System"
-msgstr ""
+msgstr "Система"
 
 #: chat.php:6323
 msgid "Target"
-msgstr ""
+msgstr "Ціль"
 
 #: chat.php:2846
 msgid ""
 "The %s extension of PHP is required for encrypted personal notes. Please "
 "install it first."
 msgstr ""
+"Для зашифрованих особистих нотаток потрібне розширення PHP %s. Спочатку "
+"встановіть його."
 
 #: chat.php:86
 msgid "The %s extension of PHP is required, please install it first."
-msgstr ""
+msgstr "Потрібне розширення PHP %s. Спочатку встановіть його."
 
 #: chat.php:1497
 msgid "The backup is invalid or could not be decrypted."
-msgstr ""
+msgstr "Резервна копія недійсна або її не вдалося розшифрувати."
 
 #: chat.php:5069
 msgid "The email address was removed."
-msgstr ""
+msgstr "Адресу електронної пошти видалено."
 
 #: chat.php:5064
 msgid ""
 "The email address was saved, but the verification code could not be sent. "
 "Check the SMTP configuration and try again."
 msgstr ""
+"Адресу електронної пошти збережено, але код підтвердження не вдалося "
+"надіслати. Перевірте налаштування SMTP і спробуйте ще раз."
 
 #: chat.php:5066
 msgid "The email address was saved. A verification code has been sent."
-msgstr ""
+msgstr "Адресу електронної пошти збережено. Код підтвердження надіслано."
 
 #: chat.php:5075
 msgid ""
 "The email address was saved. Verify it before using email account options."
 msgstr ""
+"Адресу електронної пошти збережено. Підтвердьте її, перш ніж використовувати "
+"параметри облікового запису електронної пошти."
 
 #: chat.php:3862
 msgid ""
 "The gpg command or the gnupg extension is required for PGP two-factor "
 "authentication."
 msgstr ""
+"Для двофакторної автентифікації PGP потрібна команда gpg або розширення "
+"gnupg."
 
 #: chat.php:3813
 msgid ""
 "The PHP exec function or the gnupg extension is required for PGP two-factor "
 "authentication."
 msgstr ""
+"Для двофакторної автентифікації PGP потрібна функція PHP exec або розширення "
+"gnupg."
 
 #: chat.php:373
 msgid "The selected role does not exist."
-msgstr ""
+msgstr "Вибраної ролі не існує."
 
 #: chat.php:2818
 msgid "The sodium extension is required for message encryption."
-msgstr ""
+msgstr "Для шифрування повідомлень потрібне розширення sodium."
 
 #: chat.php:2688
 msgid "The sodium extension is required to decrypt database content."
-msgstr ""
+msgstr "Для розшифрування вмісту бази даних потрібне розширення sodium."
 
 #: chat.php:2657
 msgid "The sodium extension is required to encrypt database content."
-msgstr ""
+msgstr "Для шифрування вмісту бази даних потрібне розширення sodium."
 
 #: chat.php:2749
 msgid "The sodium extension is required to encrypt staff logs."
-msgstr ""
+msgstr "Для шифрування журналів персоналу потрібне розширення sodium."
 
 #: chat.php:2779
 msgid "The sodium extension is required to encrypt stored notes."
-msgstr ""
+msgstr "Для шифрування збережених приміток потрібне розширення sodium."
 
 #: chat.php:3929
 msgid "This account does not have PGP authentication configured."
-msgstr ""
+msgstr "Для цього облікового запису не налаштовано автентифікацію PGP."
 
 #: chat.php:5072
 msgid "This email address is already verified."
-msgstr ""
+msgstr "Цю адресу електронної пошти вже підтверджено."
 
 #: chat.php:2716
 msgid "This PHP installation cannot decrypt legacy AES-GCM data."
 msgstr ""
+"Ця інсталяція PHP не може розшифрувати дані у застарілому форматі AES-GCM."
 
 #: chat.php:6216
 msgid ""
 "This user could not be kicked. They may be offline or have equal or higher "
 "status."
 msgstr ""
+"Не вдалося вигнати цього користувача. Можливо, він не в мережі або має такий "
+"самий чи вищий статус."
 
 #: chat.php:6323
 msgid "Time"
-msgstr ""
+msgstr "Час"
 
 #: chat.php:3137
 msgid "To"
-msgstr ""
+msgstr "Кому"
 
 #: chat.php:1414
 msgid "TrueType on plaid background"
-msgstr ""
+msgstr "TrueType на картатому тлі"
 
 #: chat.php:1419
 msgid "TrueType on plaid background with spurious characters"
-msgstr ""
+msgstr "TrueType на картатому тлі із зайвими символами"
 
 #: chat.php:1399
 msgid "TrueType with hollow shapes"
-msgstr ""
+msgstr "TrueType з порожніми фігурами"
 
 #: chat.php:1394
 msgid "TrueType with solid shapes"
-msgstr ""
+msgstr "TrueType із суцільними фігурами"
 
 #: chat.php:1404
 msgid "TrueType with spurious characters"
-msgstr ""
+msgstr "TrueType із зайвими символами"
 
 #: chat.php:1409
 msgid "TrueType with spurious characters, monochrome"
-msgstr ""
+msgstr "TrueType із зайвими символами, монохромний"
 
 #: chat.php:957
 msgid "Type "
-msgstr ""
+msgstr "Тип "
 
 #: chat.php:953
 msgid "Type the characters connected by dotted lines:"
-msgstr ""
+msgstr "Введіть символи, з’єднані пунктирними лініями:"
 
 #: chat.php:958
 msgid "Type the characters in the image:"
-msgstr ""
+msgstr "Введіть символи із зображення:"
 
 #: chat.php:955
 msgid "Type the five largest characters:"
-msgstr ""
+msgstr "Введіть п’ять найбільших символів:"
 
 #: chat.php:4142
 msgid "Unable to send the email authentication code. Please try again later."
 msgstr ""
+"Не вдалося надіслати код автентифікації електронною поштою. Спробуйте ще раз "
+"пізніше."
 
 #: chat.php:5986
 msgid "Unknown bot"
-msgstr ""
+msgstr "Невідомий бот"
 
 #: chat.php:3543
 msgid "Verification code:"
-msgstr ""
+msgstr "Код підтвердження:"
 
 #: chat.php:3397
 msgid ""
 "Verify an email address before using email login, password reset, or email "
 "two-factor authentication."
 msgstr ""
+"Підтвердьте адресу електронної пошти, перш ніж використовувати вхід через "
+"електронну пошту, скидання пароля або двофакторну автентифікацію через "
+"електронну пошту."
 
 #: chat.php:3409
 msgid "Verify email address"
-msgstr ""
+msgstr "Підтвердити адресу електронної пошти"
 
 #: chat.php:2615
 msgid "View notes"
-msgstr ""
+msgstr "Переглянути примітки"
 
 #: chat.php:512
 msgid "View the staff log"
-msgstr ""
+msgstr "Переглянути журнал персоналу"
 
 #: chat.php:7462
 msgid "Visit the Setup page to upgrade the database before continuing."
 msgstr ""
+"Перейдіть на сторінку налаштування, щоб оновити базу даних, перш ніж "
+"продовжити."
 
 #: chat.php:2599
 msgid "Wrong note password."
-msgstr ""
+msgstr "Неправильний пароль примітки."
 
 #: chat.php:4245
 msgid "Your password reset code for %s is: %s"
-msgstr ""
+msgstr "Ваш код скидання пароля для %s: %s"
 
 #: chat.php:3936
 msgid "Your PGP login code for %s is: %s"
-msgstr ""
+msgstr "Ваш код входу PGP для %s: %s"
 
 #: chat.php:3901
 msgid "Your verification code for %s is: %s"
-msgstr ""
+msgstr "Ваш код підтвердження для %s: %s"
 
 #: bots.php:67
 msgid "A bot with that name already exists."
-msgstr ""
+msgstr "Бот із таким ім’ям уже існує."
 
 #: bots.php:61
 msgid "A user or bot already has that name."
-msgstr ""
+msgstr "Користувач або бот із таким ім’ям уже існує."
 
 #: bots.php:188
 msgid "Active"
-msgstr ""
+msgstr "Активний"
 
 #: bots.php:164
 msgid "Bot API guide"
-msgstr ""
+msgstr "Посібник з Bot API"
 
 #: bots.php:80
 msgid "Bot created. Copy the token now; it will not be shown again."
-msgstr ""
+msgstr "Бота створено. Скопіюйте токен зараз — його більше не буде показано."
 
 #: bots.php:175
 msgid "Bot name"
-msgstr ""
+msgstr "Назва бота"
 
 #: bots.php:124
 msgid "Bot token revoked."
-msgstr ""
+msgstr "Токен бота відкликано."
 
 #: bots.php:7
 msgid "Chat database is not initialized. Visit the Setup page first."
 msgstr ""
+"Базу даних чату не ініціалізовано. Спочатку перейдіть на сторінку "
+"налаштування."
 
 #: bots.php:169
 msgid "Copy this token now. It cannot be recovered; rotate it if you lose it."
 msgstr ""
+"Скопіюйте цей токен зараз. Його неможливо відновити; якщо втратите його, "
+"згенеруйте новий."
 
 #: bots.php:173
 msgid "Create a bot"
-msgstr ""
+msgstr "Створити бота"
 
 #: bots.php:176
 msgid "Create bot"
-msgstr ""
+msgstr "Створити бота"
 
 #: bots.php:163
 msgid ""
 "Create bots for the API, or revoke and rotate their tokens. A token is only "
 "displayed once after creation or rotation."
 msgstr ""
+"Створюйте ботів для API, відкликайте їхні токени та генеруйте нові. Токен "
+"показується лише один раз після створення або заміни."
 
 #: bots.php:182
 msgid "Created"
-msgstr ""
+msgstr "Створено"
 
 #: bots.php:182
 msgid "Created by"
-msgstr ""
+msgstr "Створив"
 
 #: bots.php:87
 msgid "Invalid bot identifier."
-msgstr ""
+msgstr "Недійсний ідентифікатор бота."
 
 #: bots.php:47
 msgid "Invalid bot operation."
-msgstr ""
+msgstr "Недійсна операція з ботом."
 
 #: bots.php:43
 msgid "Invalid form security token. Please reload the page and try again."
 msgstr ""
+"Недійсний токен безпеки форми. Перезавантажте сторінку та спробуйте ще раз."
 
 #: bots.php:182
 msgid "Name"
-msgstr ""
+msgstr "Назва"
 
 #: bots.php:169
 msgid "New bot token"
-msgstr ""
+msgstr "Новий токен бота"
 
 #: bots.php:180
 msgid "No bots have been created."
-msgstr ""
+msgstr "Ботів ще не створено."
 
 #: bots.php:178
 msgid "Registered bots"
-msgstr ""
+msgstr "Зареєстровані боти"
 
 #: bots.php:191
 msgid "Revoke"
-msgstr ""
+msgstr "Відкликати"
 
 #: bots.php:188
 msgid "Revoked"
-msgstr ""
+msgstr "Відкликано"
 
 #: bots.php:190
 msgid "Rotate token"
-msgstr ""
+msgstr "Змінити токен"
 
 #: bots.php:182
 msgid "Status"
-msgstr ""
+msgstr "Статус"
 
 #: bots.php:101
 msgid "The bot token changed concurrently. Reload the page and try again."
 msgstr ""
+"Токен бота було змінено одночасно. Перезавантажте сторінку та спробуйте ще "
+"раз."
 
 #: bots.php:117
 msgid "The selected bot does not exist or has already been revoked."
-msgstr ""
+msgstr "Вибраного бота не існує або його вже відкликано."
 
 #: bots.php:93
 msgid "The selected bot does not exist or has been revoked."
-msgstr ""
+msgstr "Вибраного бота не існує або його відкликано."
 
 #: bots.php:104
 msgid "Token rotated. Copy the new token now; the old token no longer works."
 msgstr ""
+"Токен змінено. Скопіюйте новий токен зараз; старий токен більше не працює."
 
 #: bots.php:10
 msgid "Visit the Setup page to apply database updates before managing bots."
 msgstr ""
+"Відвідайте сторінку налаштування, щоб застосувати оновлення бази даних перед "
+"керуванням ботами."

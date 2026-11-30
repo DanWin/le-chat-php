@@ -8,274 +8,277 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-23 15:29+1100\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-11-30 15:41+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: Azerbaijani <https://weblate.danwin1210.de/projects/DanWin/le-"
+"chat-php/az/>\n"
 "Language: az\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: index.php:272 chat.php:272
 msgid "Enable applicants"
-msgstr ""
+msgstr "Namizədləri aktivləşdir"
 
 #: index.php:273 index.php:2267 chat.php:273 chat.php:2267
 msgid "Embed images"
-msgstr ""
+msgstr "Şəkilləri yerləşdir"
 
 #: index.php:274 index.php:2261 chat.php:274 chat.php:2261
 msgid "Show Timestamps"
-msgstr ""
+msgstr "Vaxt möhürlərini göstər"
 
 #: index.php:275 chat.php:275
 msgid "Show session-IP"
-msgstr ""
+msgstr "Sessiya IP-sini göstər"
 
 #: index.php:276 chat.php:276
 msgid "Members can kick, if no moderator is present"
-msgstr ""
+msgstr "Moderator olmadıqda üzvlər istifadəçiləri qova bilər"
 
 #: index.php:277 chat.php:277
 msgid "Members can always kick"
-msgstr ""
+msgstr "Üzvlər hər zaman istifadəçiləri qova bilər"
 
 #: index.php:278 chat.php:278
 msgid "Force redirection"
-msgstr ""
+msgstr "Məcburi yönləndirmə"
 
 #: index.php:279 index.php:2270 chat.php:279 chat.php:2270
 msgid "Incognito mode"
-msgstr ""
+msgstr "Gizli rejim"
 
 #: index.php:280 chat.php:280
 msgid "Send mail on new public message"
-msgstr ""
+msgstr "Yeni açıq mesaj olduqda e-poçt göndər"
 
 #: index.php:281 chat.php:281
 msgid "Fallback to waiting room, if no moderator is present to approve guests"
 msgstr ""
+"Qonaqları təsdiqləmək üçün moderator olmadıqda gözləmə otağına yönləndir"
 
 #: index.php:282 chat.php:282
 msgid "Disable private messages"
-msgstr ""
+msgstr "Şəxsi mesajları deaktiv et"
 
 #: index.php:283 index.php:2282 chat.php:283 chat.php:2282
 msgid "Enable offline inbox"
-msgstr ""
+msgstr "Oflayn gələnlər qutusunu aktivləşdir"
 
 #: index.php:284 chat.php:284
 msgid "Show a greeting message before showing the messages"
-msgstr ""
+msgstr "Mesajları göstərməzdən əvvəl salamlama mesajı göstər"
 
 #: index.php:285 index.php:2263 chat.php:285 chat.php:2263
 msgid "Sort messages from top to bottom"
-msgstr ""
+msgstr "Mesajları yuxarıdan aşağıya sırala"
 
 #: index.php:286 index.php:2264 chat.php:286 chat.php:2264
 msgid "Hide list of chatters"
-msgstr ""
+msgstr "Söhbət iştirakçılarının siyahısını gizlət"
 
 #: chat.php:1851
 msgid "Personal notes"
-msgstr ""
+msgstr "Şəxsi qeydlər"
 
 #: chat.php:1840 chat.php:1854 chat.php:2169
 msgid "Public notes"
-msgstr ""
+msgstr "İctimai qeydlər"
 
 #: index.php:289 chat.php:289
 msgid "Apply kick filter on moderators"
-msgstr ""
+msgstr "Qovma filtrini moderatorlara tətbiq et"
 
 #: index.php:290 chat.php:290
 msgid "Show who kicks people or purges all messages."
-msgstr ""
+msgstr "İnsanları kimin qovduğunu və ya bütün mesajları kimin sildiyini göstər."
 
 #: index.php:291 chat.php:291
 msgid "Hide reload post box button"
-msgstr ""
+msgstr "Yazı qutusunu yenidən yükləmə düyməsini gizlət"
 
 #: index.php:292 chat.php:292
 msgid "Hide reload messages button"
-msgstr ""
+msgstr "Mesajları yenidən yükləmə düyməsini gizlət"
 
 #: index.php:293 chat.php:293
 msgid "Hide profile button"
-msgstr ""
+msgstr "Profil düyməsini gizlət"
 
 #: index.php:294 chat.php:294
 msgid "Hide admin button"
-msgstr ""
+msgstr "Admin düyməsini gizlət"
 
 #: index.php:295 chat.php:295
 msgid "Hide notes button"
-msgstr ""
+msgstr "Qeydlər düyməsini gizlət"
 
 #: index.php:296 chat.php:296
 msgid "Hide clone button"
-msgstr ""
+msgstr "Klonlama düyməsini gizlət"
 
 #: index.php:297 chat.php:297
 msgid "Hide rearrange button"
-msgstr ""
+msgstr "Yenidən təşkil etmə düyməsini gizlət"
 
 #: index.php:298 chat.php:298
 msgid "Hide help button"
-msgstr ""
+msgstr "Kömək düyməsini gizlət"
 
 #: index.php:299 chat.php:299
 msgid "Apply postbox delete button globally"
-msgstr ""
+msgstr "Postbox silmə düyməsini qlobal olaraq tətbiq et"
 
 #: index.php:300 chat.php:300
 msgid "Allow enhancing functionality with JavaScript"
-msgstr ""
+msgstr "JavaScript ilə funksionallığın təkmilləşdirilməsinə icazə ver"
 
 #: index.php:303 index.php:2229 chat.php:303 chat.php:2229
 msgid "Background colour"
-msgstr ""
+msgstr "Fon rəngi"
 
 #: index.php:304 index.php:2226 chat.php:304 chat.php:2226
 msgid "Font colour"
-msgstr ""
+msgstr "Şrift rəngi"
 
 #: index.php:307 chat.php:307
 msgid "Entrance"
-msgstr ""
+msgstr "Giriş"
 
 #: index.php:308 chat.php:308
 msgid "Leaving"
-msgstr ""
+msgstr "Çıxış"
 
 #: index.php:309 chat.php:309
 msgid "Member registered"
-msgstr ""
+msgstr "Üzv qeydiyyatdan keçdi"
 
 #: index.php:310 chat.php:310
 msgid "Applicant registered"
-msgstr ""
+msgstr "Namizəd qeydiyyatdan keçdi"
 
 #: index.php:311 chat.php:311
 msgid "Kicked"
-msgstr ""
+msgstr "Qovuldu"
 
 #: index.php:312 chat.php:312
 msgid "Multiple kicked"
-msgstr ""
+msgstr "Bir neçə nəfər qovuldu"
 
 #: index.php:313 chat.php:313
 msgid "All kicked"
-msgstr ""
+msgstr "Hamı qovuldu"
 
 #: index.php:314 chat.php:314
 msgid "Room cleaned"
-msgstr ""
+msgstr "Otaq təmizləndi"
 
 #: index.php:315 chat.php:315
 msgid "Message to all"
-msgstr ""
+msgstr "Hamıya mesaj"
 
 #: index.php:316 chat.php:316
 msgid "Message to members only"
-msgstr ""
+msgstr "Yalnız üzvlərə mesaj"
 
 #: index.php:317 chat.php:317
 msgid "Message to staff only"
-msgstr ""
+msgstr "Yalnız heyətə mesaj"
 
 #: index.php:318 chat.php:318
 msgid "Message to admins only"
-msgstr ""
+msgstr "Yalnız adminlərə mesaj"
 
 #: index.php:319 chat.php:319
 msgid "Private message"
-msgstr ""
+msgstr "Şəxsi mesaj"
 
 #: index.php:320 chat.php:320
 msgid "Attachement"
-msgstr ""
+msgstr "Əlavə"
 
 #: index.php:323 chat.php:323
 msgid "Member timeout (minutes)"
-msgstr ""
+msgstr "Üzv üçün vaxt məhdudiyyəti (dəqiqə)"
 
 #: index.php:324 chat.php:324
 msgid "Guest timeout (minutes)"
-msgstr ""
+msgstr "Qonaq üçün vaxt məhdudiyyəti (dəqiqə)"
 
 #: index.php:325 chat.php:325
 msgid "Kick penalty (minutes)"
-msgstr ""
+msgstr "Qovulma cəzası (dəqiqə)"
 
 #: index.php:326 chat.php:326
 msgid "Waiting room time (seconds)"
-msgstr ""
+msgstr "Gözləmə otağında qalma müddəti (saniyə)"
 
 #: index.php:327 chat.php:327
 msgid "Logout delay (seconds)"
-msgstr ""
+msgstr "Çıxış gecikməsi (saniyə)"
 
 #: index.php:328 chat.php:328
 msgid "Captcha timeout (seconds)"
-msgstr ""
+msgstr "CAPTCHA vaxt məhdudiyyəti (saniyə)"
 
 #: index.php:329 chat.php:329
 msgid "Message timeout (minutes)"
-msgstr ""
+msgstr "Mesaj üçün vaxt məhdudiyyəti (dəqiqə)"
 
 #: index.php:330 chat.php:330
 msgid "Message limit (public)"
-msgstr ""
+msgstr "Mesaj limiti (ümumi)"
 
 #: index.php:331 chat.php:331
 msgid "Maximal message length"
-msgstr ""
+msgstr "Maksimum mesaj uzunluğu"
 
 #: index.php:332 chat.php:332
 msgid "Maximal nickname length"
-msgstr ""
+msgstr "Maksimum ləqəb uzunluğu"
 
 #: index.php:333 chat.php:333
 msgid "Minimal password length"
-msgstr ""
+msgstr "Minimum parol uzunluğu"
 
 #: index.php:334 chat.php:334
 msgid "Default message reload time (seconds)"
-msgstr ""
+msgstr "Mesajların yenilənməsi üçün standart müddət (saniyə)"
 
 #: index.php:335 chat.php:335
 msgid "Number of notes revisions to keep"
-msgstr ""
+msgstr "Saxlanılacaq qeydlərin redaksiya sayı"
 
 #: index.php:336 chat.php:336
 msgid "Maximum upload size in KB"
-msgstr ""
+msgstr "Maksimum yükləmə ölçüsü (KB)"
 
 #: index.php:337 chat.php:337
 msgid "Enable file uploads"
-msgstr ""
+msgstr "Fayl yükləmələrini aktiv et"
 
 #: index.php:338 chat.php:338
 msgid "Lowest refresh rate"
-msgstr ""
+msgstr "Ən aşağı yenilənmə tezliyi"
 
 #: index.php:339 chat.php:339
 msgid "Highest refresh rate"
-msgstr ""
+msgstr "Ən yüksək yenilənmə tezliyi"
 
 #: index.php:342 chat.php:342
 msgid "Rules (html)"
-msgstr ""
+msgstr "Qaydalar (HTML)"
 
 #: index.php:343 chat.php:343
 msgid "CSS Style"
-msgstr ""
+msgstr "CSS üslubu"
 
 #: index.php:344 chat.php:344
 msgid "Chat disabled message (html)"
-msgstr ""
+msgstr "Söhbət deaktiv edildikdə göstərilən mesaj (HTML)"
 
 #: index.php:347 chat.php:347
 msgid ""
@@ -283,91 +286,94 @@ msgid ""
 "function.date.php#refsect1-function.date-parameters\" rel=\"noopener "
 "noreferrer\">Date formating</a>"
 msgstr ""
+"<a target=\"_blank\" href=\"https://php.net/manual/en/"
+"function.date.php#refsect1-function.date-parameters\" rel=\"noopener "
+"noreferrer\">Tarix formatı</a>"
 
 #: index.php:348 chat.php:348
 msgid "Characters used in Captcha"
-msgstr ""
+msgstr "CAPTCHA-da istifadə olunan simvollar"
 
 #: index.php:349 chat.php:349
 msgid "Custom redirection script"
-msgstr ""
+msgstr "Fərdi yönləndirmə skripti"
 
 #: index.php:350 chat.php:350
 msgid "Chat name"
-msgstr ""
+msgstr "Söhbət adı"
 
 #: index.php:351 chat.php:351
 msgid "Send mail using this address"
-msgstr ""
+msgstr "Məktubu bu ünvandan göndər"
 
 #: index.php:352 chat.php:352
 msgid "Send mail to this address"
-msgstr ""
+msgstr "Məktubu bu ünvana göndər"
 
 #: index.php:353 chat.php:353
 msgid "Nickname regex"
-msgstr ""
+msgstr "Ləqəb üçün regex"
 
 #: index.php:354 chat.php:354
 msgid "Password regex"
-msgstr ""
+msgstr "Şifrə üçün regex"
 
 #: index.php:355 chat.php:355
 msgid "Link to external CSS file (on your own server)"
-msgstr ""
+msgstr "Xarici CSS faylına keçid (öz serverinizdə)"
 
 #: index.php:356 chat.php:356
 msgid "Meta description (best 50 - 160 characters for SEO)"
-msgstr ""
+msgstr "Meta təsviri (SEO üçün ən yaxşısı 50–160 simvoldur)"
 
 #: index.php:357 chat.php:357
 msgid "Show this text when a user's logout is delayed"
-msgstr ""
+msgstr "İstifadəçinin sistemdən çıxışı gecikdirildikdə bu mətni göstər"
 
 #: index.php:358 chat.php:358
 msgid "Prepend this text to system messages"
-msgstr ""
+msgstr "Bu mətni sistem mesajlarının əvvəlinə əlavə et"
 
 #: chat.php:1282
 msgid "Change Guestaccess"
-msgstr ""
+msgstr "Qonaq girişini dəyişdir"
 
 #: index.php:362 chat.php:362
 msgid "Enable global Password"
-msgstr ""
+msgstr "Ümumi şifrəni aktiv et"
 
 #: chat.php:810 chat.php:2474 chat.php:2492
 msgid "Global Password:"
-msgstr ""
+msgstr "Ümumi parol:"
 
 #: index.php:364 index.php:871 chat.php:364 chat.php:871
 msgid "Captcha"
-msgstr ""
+msgstr "CAPTCHA"
 
 #: chat.php:887
 msgid "Only for guests"
-msgstr ""
+msgstr "Yalnız qonaqlar üçün"
 
 #: index.php:366 index.php:1277 chat.php:366 chat.php:1277
 msgid "Topic"
-msgstr ""
+msgstr "Mövzu"
 
 #: index.php:367 index.php:833 chat.php:367 chat.php:833
 msgid "Let guests register themselves"
-msgstr ""
+msgstr "Qonaqların özlərinin qeydiyyatdan keçməsinə icazə ver"
 
 #: index.php:368 index.php:919 chat.php:368 chat.php:919
 msgid "Default time zone"
-msgstr ""
+msgstr "Standart saat qurşağı"
 
 #: chat.php:1157 chat.php:4158 chat.php:4341
 msgid "Initial Setup"
-msgstr ""
+msgstr "İlkin quraşdırma"
 
 #: index.php:601 chat.php:601
 #, php-format
 msgid "Redirecting to: %s"
-msgstr ""
+msgstr "Yönləndirilir: %s"
 
 #: index.php:608 chat.php:608
 #, php-format
@@ -375,77 +381,79 @@ msgid ""
 "Dangerous non-http link requested, copy paste this link if you are really "
 "sure: %s"
 msgstr ""
+"Təhlükəli HTTP olmayan keçid tələb edildi, həqiqətən əminsinizsə, bu keçidi "
+"kopyalayıb yapışdırın: %s"
 
 #: index.php:610 chat.php:610
 #, php-format
 msgid "Non-http link requested: %s"
-msgstr ""
+msgstr "HTTP olmayan keçid tələb edildi: %s"
 
 #: index.php:612 chat.php:612
 #, php-format
 msgid "If it's not working, try this one: %s"
-msgstr ""
+msgstr "İşləmirsə, bunu sınayın: %s"
 
 #: index.php:622 chat.php:622
 msgid "Access denied"
-msgstr ""
+msgstr "Giriş qadağandır"
 
 #: index.php:622 chat.php:622
 #, php-format
 msgid "You are logged in as %s and don't have access to this section."
-msgstr ""
+msgstr "Sistemə %s adı ilə daxil olmusunuz və bu bölməyə giriş icazəniz yoxdur."
 
 #: chat.php:972 chat.php:1268 chat.php:1450
 msgid "Logout"
-msgstr ""
+msgstr "Çıxış"
 
 #: index.php:649 chat.php:649
 msgid "Copy:"
-msgstr ""
+msgstr "Kopyala:"
 
 #: index.php:776 chat.php:776
 msgid "Chat Setup"
-msgstr ""
+msgstr "Çatın qurulması"
 
 #: index.php:786 index.php:1290 chat.php:786 chat.php:1290
 msgid "Allow"
-msgstr ""
+msgstr "İcazə ver"
 
 #: index.php:791 index.php:1295 chat.php:791 chat.php:1295
 msgid "Allow with waitingroom"
-msgstr ""
+msgstr "Gözləmə otağı ilə icazə ver"
 
 #: index.php:796 index.php:1300 chat.php:796 chat.php:1300
 msgid "Require moderator approval"
-msgstr ""
+msgstr "Moderatorun təsdiqini tələb et"
 
 #: index.php:801 index.php:1305 chat.php:801 chat.php:1305
 msgid "Only members"
-msgstr ""
+msgstr "Yalnız üzvlər"
 
 #: index.php:806 index.php:1308 chat.php:806 chat.php:1308
 msgid "Disable chat"
-msgstr ""
+msgstr "Çatı deaktiv et"
 
 #: chat.php:817 chat.php:839 chat.php:894 chat.php:953 chat.php:2288
 msgid "Disabled"
-msgstr ""
+msgstr "Deaktiv edilib"
 
 #: chat.php:882 chat.php:958 chat.php:2278
 msgid "Enabled"
-msgstr ""
+msgstr "Aktiv edilib"
 
 #: index.php:844 chat.php:844
 msgid "As applicant"
-msgstr ""
+msgstr "Namizəd kimi"
 
 #: index.php:849 chat.php:849
 msgid "As member"
-msgstr ""
+msgstr "Üzv kimi"
 
 #: index.php:852 chat.php:852
 msgid "System messages"
-msgstr ""
+msgstr "Sistem mesajları"
 
 #: index.php:874 index.php:1110 chat.php:874 chat.php:1110
 #, php-format
@@ -453,122 +461,124 @@ msgid ""
 "The %s extension of PHP is required for this feature. Please install it "
 "first."
 msgstr ""
+"Bu funksiya üçün PHP-nin %s genişlənməsi tələb olunur. Əvvəlcə onu "
+"quraşdırın."
 
 #: index.php:899 chat.php:899
 msgid "Simple"
-msgstr ""
+msgstr "Sadə"
 
 #: index.php:904 chat.php:904
 msgid "Moderate"
-msgstr ""
+msgstr "Orta"
 
 #: index.php:909 chat.php:909
 msgid "Hard"
-msgstr ""
+msgstr "Çətin"
 
 #: index.php:914 chat.php:914
 msgid "Extreme"
-msgstr ""
+msgstr "Ekstremal"
 
 #: chat.php:1667
 msgid "Apply"
-msgstr ""
+msgstr "Tətbiq et"
 
 #: index.php:967 index.php:1107 chat.php:967 chat.php:1107
 msgid "Backup and restore"
-msgstr ""
+msgstr "Ehtiyat nüsxəsini çıxar və bərpa et"
 
 #: index.php:969 chat.php:969
 msgid "Destroy chat"
-msgstr ""
+msgstr "Söhbəti məhv et"
 
 #: index.php:1114 index.php:1123 chat.php:1114 chat.php:1123
 msgid "Settings"
-msgstr ""
+msgstr "Parametrlər"
 
 #: chat.php:1632 chat.php:1679
 msgid "Filter"
-msgstr ""
+msgstr "Filtr"
 
 #: chat.php:1125 chat.php:1325 chat.php:2600
 msgid "Members"
-msgstr ""
+msgstr "Üzvlər"
 
 #: chat.php:1126 chat.php:2373 chat.php:2381
 msgid "Notes"
-msgstr ""
+msgstr "Qeydlər"
 
 #: index.php:1118 chat.php:1118
 msgid "Backup"
-msgstr ""
+msgstr "Ehtiyat nüsxəsi"
 
 #: index.php:1127 chat.php:1127
 msgid "Restore"
-msgstr ""
+msgstr "Bərpa et"
 
 #: chat.php:1131 chat.php:1174 chat.php:1212 chat.php:1242 chat.php:4342
 msgid "Go to the Setup-Page"
-msgstr ""
+msgstr "Quraşdırma səhifəsinə keç"
 
 #: chat.php:2006
 msgid "Are you sure?"
-msgstr ""
+msgstr "Əminsiniz?"
 
 #: chat.php:2013
 msgid "Yes"
-msgstr ""
+msgstr "Bəli"
 
 #: chat.php:2020
 msgid "No"
-msgstr ""
+msgstr "Xeyr"
 
 #: index.php:1158 index.php:4341 chat.php:1158 chat.php:4341
 msgid "Superadmin Login"
-msgstr ""
+msgstr "Superadmin girişi"
 
 #: index.php:1159 chat.php:1159
 msgid "Superadmin Nickname:"
-msgstr ""
+msgstr "Superadmin ləqəbi:"
 
 #: index.php:1160 chat.php:1160
 msgid "Superadmin Password:"
-msgstr ""
+msgstr "Superadmin parolu:"
 
 #: index.php:1161 chat.php:1161
 msgid "Confirm Password:"
-msgstr ""
+msgstr "Parolu təsdiqləyin:"
 
 #: index.php:1162 chat.php:1162
 msgid "Initialise Chat"
-msgstr ""
+msgstr "Söhbəti başlat"
 
 #: chat.php:1163 chat.php:1187 chat.php:1213 chat.php:2336 chat.php:2498
 msgid "Change language:"
-msgstr ""
+msgstr "Dili dəyiş:"
 
 #: index.php:1174 chat.php:1174
 msgid "Database successfully updated!"
-msgstr ""
+msgstr "Verilənlər bazası uğurla yeniləndi!"
 
 #: chat.php:2466
 msgid "Nickname:"
-msgstr ""
+msgstr "Ləqəb:"
 
 #: chat.php:2467
 msgid "Password:"
-msgstr ""
+msgstr "Şifrə:"
 
 #: index.php:1185 chat.php:1185
 msgid "Login"
-msgstr ""
+msgstr "Giriş"
 
 #: index.php:1186 chat.php:1186
 msgid "Forgot login?"
-msgstr ""
+msgstr "Giriş məlumatlarınızı unutmusunuz?"
 
 #: index.php:1199 index.php:1363 chat.php:1199 chat.php:1363
 msgid "Reset password"
-msgstr ""
+msgstr "Parolu sıfırla"
 
 #: index.php:1207 chat.php:1207
 #, php-format
@@ -576,6 +586,8 @@ msgid ""
 "Successfully reset password for username %s. Please remove the password "
 "reset define from the script again."
 msgstr ""
+"İstifadəçi adı %s üçün parol uğurla sıfırlandı. Zəhmət olmasa, parol "
+"sıfırlama təlimatını skriptdən yenidən silin."
 
 #: index.php:1210 chat.php:1210
 msgid ""
@@ -583,293 +595,300 @@ msgid ""
 "the password). Then refresh this page: define('RESET_SUPERADMIN_PASSWORD', "
 "'changeme');"
 msgstr ""
+"Skripti dəyişdirin və aşağıdakı sətri onun sonuna əlavə edin (parolu "
+"dəyişdirin). Sonra bu səhifəni yeniləyin: define"
+"('RESET_SUPERADMIN_PASSWORD', 'changeme');"
 
 #: chat.php:1373 chat.php:2204 chat.php:2212
 msgid "(choose)"
-msgstr ""
+msgstr "(seçin)"
 
 #: index.php:1227 chat.php:1227
 msgid "All guests"
-msgstr ""
+msgstr "Bütün qonaqlar"
 
 #: index.php:1239 chat.php:1239
 msgid "Administrative functions"
-msgstr ""
+msgstr "İnzibati funksiyalar"
 
 #: index.php:1245 chat.php:1245
 msgid "Clean messages"
-msgstr ""
+msgstr "Mesajları təmizlə"
 
 #: index.php:1248 chat.php:1248
 msgid "Whole room"
-msgstr ""
+msgstr "Bütün otaq"
 
 #: index.php:1249 chat.php:1249
 msgid "Selection"
-msgstr ""
+msgstr "Seçim"
 
 #: index.php:1250 chat.php:1250
 msgid "Following nickname:"
-msgstr ""
+msgstr "Bu ləqəbdən sonra:"
 
 #: index.php:1257 chat.php:1257
 msgid "Clean"
-msgstr ""
+msgstr "Təmizlə"
 
 #: index.php:1259 chat.php:1259
 #, php-format
 msgid "Kick Chatter (%d minutes)"
-msgstr ""
+msgstr "İstifadəçini %d dəqiqəlik uzaqlaşdır"
 
 #: index.php:1261 chat.php:1261
 msgid "Kickmessage:"
-msgstr ""
+msgstr "Uzaqlaşdırma mesajı:"
 
 #: index.php:1262 chat.php:1262
 msgid "Purge messages"
-msgstr ""
+msgstr "Mesajları sil"
 
 #: chat.php:1648 chat.php:2101
 msgid "Kick"
-msgstr ""
+msgstr "Çıxar"
 
 #: index.php:1265 chat.php:1265
 msgid "Logout inactive Chatter"
-msgstr ""
+msgstr "Qeyri-aktiv istifadəçini sistemdən çıxart"
 
 #: index.php:1269 chat.php:1269
 msgid "View active sessions"
-msgstr ""
+msgstr "Aktiv sessiyalara bax"
 
 #: index.php:1269 index.php:1660 chat.php:1269 chat.php:1660
 msgid "Linkfilter"
-msgstr ""
+msgstr "Link filtri"
 
 #: index.php:1274 chat.php:1274
 msgid "View"
-msgstr ""
+msgstr "Bax"
 
 #: chat.php:1639 chat.php:1683
 msgid "Change"
-msgstr ""
+msgstr "Dəyiş"
 
 #: index.php:1313 chat.php:1313
 msgid "Register applicant"
-msgstr ""
+msgstr "Namizədi qeydiyyata al"
 
 #: chat.php:1385
 msgid "Register"
-msgstr ""
+msgstr "Qeydiyyatdan keç"
 
 #: index.php:1351 chat.php:1351
 msgid "Delete from database"
-msgstr ""
+msgstr "Verilənlər bazasından sil"
 
 #: index.php:1351 chat.php:1351
 msgid "Deny access (!)"
-msgstr ""
+msgstr "Girişi rədd et (!)"
 
 #: index.php:1353 chat.php:1353
 msgid "Set to applicant (SG)"
-msgstr ""
+msgstr "Namizəd kimi təyin et (SG)"
 
 #: index.php:1355 chat.php:1355
 msgid "Set to regular member"
-msgstr ""
+msgstr "Daimi üzv kimi təyin et"
 
 #: index.php:1356 chat.php:1356
 msgid "Set to moderator (M)"
-msgstr ""
+msgstr "Moderator kimi təyin et (M)"
 
 #: index.php:1357 chat.php:1357
 msgid "Set to supermod (SM)"
-msgstr ""
+msgstr "Supermoderator kimi təyin et (SM)"
 
 #: index.php:1359 chat.php:1359
 msgid "Set to admin (A)"
-msgstr ""
+msgstr "Admin təyin et (A)"
 
 #: index.php:1371 chat.php:1371
 msgid "Register Guest"
-msgstr ""
+msgstr "Qonaq kimi qeydiyyatdan keçir"
 
 #: index.php:1381 chat.php:1381
 msgid "Register new Member"
-msgstr ""
+msgstr "Yeni üzvü qeydiyyatdan keçir"
 
 #: chat.php:1767 chat.php:1981
 msgid "Reload"
-msgstr ""
+msgstr "Yenilə"
 
 #: index.php:1402 chat.php:1402
 msgid "Active Sessions"
-msgstr ""
+msgstr "Aktiv sessiyalar"
 
 #: index.php:1403 index.php:1930 chat.php:1403 chat.php:1930
 msgid "Nickname"
-msgstr ""
+msgstr "Ləqəb"
 
 #: index.php:1403 chat.php:1403
 msgid "Timeout in"
-msgstr ""
+msgstr "Bitməsinə qalan vaxt"
 
 #: index.php:1403 index.php:1930 chat.php:1403 chat.php:1930
 msgid "User-Agent"
-msgstr ""
+msgstr "User-Agent"
 
 #: index.php:1407 chat.php:1407
 msgid "IP-Address"
-msgstr ""
+msgstr "IP ünvanı"
 
 #: index.php:1408 chat.php:1408
 msgid "Actions"
-msgstr ""
+msgstr "Əməliyyatlar"
 
 #: index.php:1450 chat.php:1450
 msgid "Unban"
-msgstr ""
+msgstr "Banı ləğv et"
 
 #: index.php:1473 chat.php:1473
 msgid "Incorrect regular expression!"
-msgstr ""
+msgstr "Yanlış müntəzəm ifadə!"
 
 #: index.php:1473 index.php:1481 chat.php:1473 chat.php:1481
 #, php-format
 msgid "Your match was as follows: %s"
-msgstr ""
+msgstr "Uyğunluğunuz belə idi: %s"
 
 #: index.php:1481 chat.php:1481
 msgid ""
 "Your match was too long. You can use max. 255 characters. Try splitting it "
 "up."
 msgstr ""
+"Uyğunluğunuz çox uzun idi. Maksimum 255 simvoldan istifadə edə bilərsiniz. "
+"Onu hissələrə bölməyə çalışın."
 
 #: index.php:1598 index.php:1663 chat.php:1598 chat.php:1663
 msgid "Filter ID:"
-msgstr ""
+msgstr "Filtr ID-si:"
 
 #: index.php:1599 index.php:1664 chat.php:1599 chat.php:1664
 msgid "Match"
-msgstr ""
+msgstr "Uyğunluq"
 
 #: index.php:1600 index.php:1665 chat.php:1600 chat.php:1665
 msgid "Replace"
-msgstr ""
+msgstr "Əvəz et"
 
 #: chat.php:1646
 msgid "Allow in PM"
-msgstr ""
+msgstr "Şəxsi mesajlarda icazə ver"
 
 #: chat.php:1682 chat.php:1690
 msgid "Regex"
-msgstr ""
+msgstr "Regex"
 
 #: chat.php:1649
 msgid "Case sensitive"
-msgstr ""
+msgstr "Böyük-kiçik hərflərə həssas"
 
 #: index.php:1643 index.php:1687 chat.php:1643 chat.php:1687
 msgid "New filter:"
-msgstr ""
+msgstr "Yeni filtr:"
 
 #: index.php:1650 index.php:1691 chat.php:1650 chat.php:1691
 msgid "Add"
-msgstr ""
+msgstr "Əlavə et"
 
 #: index.php:1748 chat.php:1748
 msgid ""
 "This chat uses <b>frames</b>. Please enable frames in your browser or use a "
 "suitable one!"
 msgstr ""
+"Bu söhbət <b>çərçivələr</b> istifadə edir. Zəhmət olmasa, brauzerinizdə "
+"çərçivələri aktivləşdirin və ya uyğun brauzerdən istifadə edin!"
 
 #: chat.php:2516
 msgid "Back to the login page."
-msgstr ""
+msgstr "Giriş səhifəsinə qayıt."
 
 #: index.php:1766 chat.php:1766
 msgid "Bottom"
-msgstr ""
+msgstr "Aşağı"
 
 #: index.php:1767 chat.php:1767
 msgid "Manual refresh required"
-msgstr ""
+msgstr "Əl ilə yeniləmə tələb olunur"
 
 #: index.php:1783 chat.php:1783
 msgid "Top"
-msgstr ""
+msgstr "Yuxarı"
 
 #: chat.php:1999
 msgid "Delete selected messages"
-msgstr ""
+msgstr "Seçilmiş mesajları sil"
 
 #: chat.php:1945 chat.php:2160 chat.php:2340
 msgid "Back to the chat."
-msgstr ""
+msgstr "Çata qayıt."
 
 #: index.php:1831 index.php:1848 chat.php:1831 chat.php:1848
 msgid "Admin notes"
-msgstr ""
+msgstr "Admin qeydləri"
 
 #: index.php:1834 index.php:1845 chat.php:1834 chat.php:1845
 msgid "Staff notes"
-msgstr ""
+msgstr "İşçi qeydləri"
 
 #: index.php:1868 chat.php:1868
 msgid "Notes saved!"
-msgstr ""
+msgstr "Qeydlər yadda saxlanıldı!"
 
 #: index.php:1892 index.php:2181 chat.php:1892 chat.php:2181
 #, php-format
 msgid "Last edited by %1$s at %2$s"
-msgstr ""
+msgstr "Sonuncu dəfə %1$s tərəfindən %2$s tarixində redaktə edilib"
 
 #: index.php:1905 chat.php:1905
 msgid "Save notes"
-msgstr ""
+msgstr "Qeydləri yadda saxla"
 
 #: index.php:1907 chat.php:1907
 msgid "Revisions:"
-msgstr ""
+msgstr "Versiyalar:"
 
 #: index.php:1910 chat.php:1910
 msgid "Older"
-msgstr ""
+msgstr "Daha köhnə"
 
 #: index.php:1914 chat.php:1914
 msgid "Newer"
-msgstr ""
+msgstr "Daha yeni"
 
 #: index.php:1925 index.php:1971 chat.php:1925 chat.php:1971
 msgid "Waiting room"
-msgstr ""
+msgstr "Gözləmə otağı"
 
 #: index.php:1937 chat.php:1937
 msgid "Allow checked"
-msgstr ""
+msgstr "Seçilənlərə icazə ver"
 
 #: index.php:1938 chat.php:1938
 msgid "Allow all"
-msgstr ""
+msgstr "Hamısına icazə ver"
 
 #: index.php:1939 chat.php:1939
 msgid "Deny checked"
-msgstr ""
+msgstr "Seçilənləri rədd et"
 
 #: index.php:1940 chat.php:1940
 msgid "Deny all"
-msgstr ""
+msgstr "Hamısını rədd et"
 
 #: index.php:1940 chat.php:1940
 msgid "Send message to denied:"
-msgstr ""
+msgstr "Rədd edilənlərə mesaj göndər:"
 
 #: index.php:1941 chat.php:1941
 msgid "Submit"
-msgstr ""
+msgstr "Təsdiq et"
 
 #: index.php:1943 chat.php:1943
 msgid "No more entry requests to approve."
-msgstr ""
+msgstr "Təsdiqlənəcək başqa giriş sorğusu yoxdur."
 
 #: index.php:1973 chat.php:1973
 #, php-format
@@ -877,6 +896,8 @@ msgid ""
 "Welcome %1$s, your login has been delayed, you can access the chat in %2$d "
 "seconds."
 msgstr ""
+"Xoş gəlmisiniz, %1$s, girişiniz gecikdirilib. Çata %2$d saniyə sonra daxil "
+"ola bilərsiniz."
 
 #: index.php:1975 chat.php:1975
 #, php-format
@@ -884,6 +905,8 @@ msgid ""
 "Welcome %1$s, your login has been delayed, you can access the chat as soon, "
 "as a moderator lets you in."
 msgstr ""
+"Xoş gəlmisiniz, %1$s, girişiniz gecikdirilib. Moderator sizi içəri buraxan "
+"kimi çata daxil ola biləcəksiniz."
 
 #: index.php:1978 chat.php:1978
 #, php-format
@@ -891,67 +914,69 @@ msgid ""
 "If this page doesn't refresh every %d seconds, use the button below to "
 "reload it manually!"
 msgstr ""
+"Bu səhifə hər %d saniyədən bir yenilənmirsə, onu əl ilə yeniləmək üçün "
+"aşağıdakı düymədən istifadə edin!"
 
 #: index.php:1983 index.php:2398 chat.php:1983 chat.php:2398
 msgid "Exit Chat"
-msgstr ""
+msgstr "Çatdan çıx"
 
 #: chat.php:2133 chat.php:2144 chat.php:2489
 msgid "Rules"
-msgstr ""
+msgstr "Qaydalar"
 
 #: index.php:2042 chat.php:2042
 msgid "Send to"
-msgstr ""
+msgstr "Kimə"
 
 #: index.php:2047 chat.php:2047
 msgid "All chatters"
-msgstr ""
+msgstr "Bütün çat iştirakçıları"
 
 #: index.php:2053 chat.php:2053
 msgid "Members only"
-msgstr ""
+msgstr "Yalnız üzvlər"
 
 #: index.php:2060 chat.php:2060
 msgid "Staff only"
-msgstr ""
+msgstr "Yalnız heyət"
 
 #: index.php:2067 chat.php:2067
 msgid "Admin only"
-msgstr ""
+msgstr "Yalnız administratorlar"
 
 #: index.php:2076 chat.php:2076
 msgid "(offline)"
-msgstr ""
+msgstr "(oflayn)"
 
 #: index.php:2078 chat.php:2078
 msgid "(logging out)"
-msgstr ""
+msgstr "(çıxış edir)"
 
 #: index.php:2102 chat.php:2102
 msgid "Also purge messages"
-msgstr ""
+msgstr "Mesajları da təmizlə"
 
 #: index.php:2109 chat.php:2109
 msgid "Delete last message"
-msgstr ""
+msgstr "Son mesajı sil"
 
 #: index.php:2114 chat.php:2114
 msgid "Delete all messages"
-msgstr ""
+msgstr "Bütün mesajları sil"
 
 #: index.php:2116 chat.php:2116
 msgid "Switch to single-line"
-msgstr ""
+msgstr "Tək sətir rejiminə keç"
 
 #: index.php:2118 chat.php:2118
 msgid "Switch to multi-line"
-msgstr ""
+msgstr "Çoxsətirli rejimə keç"
 
 #: index.php:2129 chat.php:2129
 #, php-format
 msgid "Welcome %s!"
-msgstr ""
+msgstr "Xoş gəlmisiniz, %s!"
 
 #: index.php:2130 chat.php:2130
 #, php-format
@@ -963,10 +988,17 @@ msgid ""
 "in case of server/proxy reload errors) you can always use the buttons at the "
 "bottom to refresh manually."
 msgstr ""
+"Bu çərçivə %d saniyə ərzində yenidən yüklənməsə, brauzerinizdə avtomatik "
+"yönləndirməni (meta yeniləməsini) aktivləşdirməlisiniz. Həmçinin, heç bir "
+"veb-filtrin, yerli proksi alətinin və ya brauzer əlavəsinin avtomatik "
+"yenilənməyə mane olmadığından əmin olun! Məsələn, bu, \"Polipo\", "
+"\"NoScript\" və s. ola bilər.<br>Müvəqqəti həll kimi (və ya server/proksi "
+"yenidən yükləmə xətaları olduqda) aşağıdakı düymələrdən istifadə edərək hər "
+"zaman səhifəni əl ilə yeniləyə bilərsiniz."
 
 #: index.php:2146 chat.php:2146
 msgid "Help"
-msgstr ""
+msgstr "Kömək"
 
 #: index.php:2147 chat.php:2147
 msgid ""
@@ -975,6 +1007,11 @@ msgid ""
 "ignore users.<br><u>Note:</u> This is a chat, so if you don't keep talking, "
 "you will be automatically logged out after a while."
 msgstr ""
+"Bütün funksiyalar, demək olar ki, özünü izah edir, sadəcə düymələrdən "
+"istifadə edin. Profilinizdə yenilənmə tezliyini və şrift rəngini tənzimləyə, "
+"həmçinin istifadəçiləri nəzərə almaya bilərsiniz.<br><u>Qeyd:</u> Bu, "
+"çatdır, ona görə də danışmağa davam etməsəniz, bir müddət sonra sistemdən "
+"avtomatik çıxış ediləcək."
 
 #: index.php:2149 chat.php:2149
 msgid ""
@@ -982,6 +1019,8 @@ msgid ""
 "your image URL. Example: [img]http://example.com/images/file.jpg will embed "
 "the image in your post."
 msgstr ""
+"Yazınıza şəkil əlavə etmək üçün şəklin URL-indən əvvəl sadəcə [img] yazın. "
+"Nümunə: [img]http://example.com/images/file.jpg yazınıza şəkil əlavə edəcək."
 
 #: index.php:2152 chat.php:2152
 msgid ""
@@ -989,6 +1028,9 @@ msgid ""
 "font face, change your password anytime and of course you can delete your "
 "account."
 msgstr ""
+"İstifadəçilər: Profilinizdə bir neçə əlavə seçim olacaq. Şrift növünü "
+"tənzimləyə, istənilən vaxt parolunuzu dəyişə və əlbəttə, hesabınızı silə "
+"bilərsiniz."
 
 #: index.php:2154 chat.php:2154
 msgid ""
@@ -996,234 +1038,241 @@ msgid ""
 "where you can clean the room, kick chatters, view all active sessions and "
 "disable guest access completely if needed."
 msgstr ""
+"Moderatorlar: Aşağıdakı Admin düyməsinə diqqət yetirin. Bu düymə otağı "
+"təmizləyə, çat iştirakçılarını çıxara, bütün aktiv sessiyalara baxa və lazım "
+"olduqda qonaq girişini tamamilə deaktiv edə biləcəyiniz səhifəni açacaq."
 
 #: index.php:2156 chat.php:2156
 msgid ""
 "Admins: You'll be furthermore able to register guests, edit members and "
 "register new nicknames."
 msgstr ""
+"Administratorlar: Bundan əlavə, qonaqları qeydiyyata ala, üzvləri redaktə "
+"edə və yeni ləqəblər qeydiyyatdan keçirə biləcəksiniz."
 
 #: index.php:2194 chat.php:2194
 msgid "Your Profile"
-msgstr ""
+msgstr "Profiliniz"
 
 #: index.php:2203 chat.php:2203
 msgid "Don't ignore anymore"
-msgstr ""
+msgstr "Artıq nəzərə al"
 
 #: index.php:2211 chat.php:2211
 msgid "Ignore"
-msgstr ""
+msgstr "Nəzərə alma"
 
 #: index.php:2222 chat.php:2222
 #, php-format
 msgid "Refresh rate (%1$d-%2$d seconds)"
-msgstr ""
+msgstr "Yenilənmə intervalı (%1$d-%2$d saniyə)"
 
 #: index.php:2226 index.php:2229 chat.php:2226 chat.php:2229
 msgid "View examples"
-msgstr ""
+msgstr "Nümunələrə bax"
 
 #: index.php:2233 chat.php:2233
 msgid "Fontface"
-msgstr ""
+msgstr "Şrift"
 
 #: index.php:2234 chat.php:2234
 msgid "Room Default"
-msgstr ""
+msgstr "Otağın standartı"
 
 #: index.php:2247 chat.php:2247
 msgid "Bold"
-msgstr ""
+msgstr "Qalın"
 
 #: index.php:2251 chat.php:2251
 msgid "Italic"
-msgstr ""
+msgstr "Kursiv"
 
 #: index.php:2255 chat.php:2255
 msgid "Small"
-msgstr ""
+msgstr "Kiçik"
 
 #: index.php:2258 chat.php:2258
 msgid "Example for your chosen font"
-msgstr ""
+msgstr "Seçdiyiniz şrift üçün nümunə"
 
 #: index.php:2262 chat.php:2262
 msgid "Autoscroll (for old browsers or top-to-bottom sort)."
 msgstr ""
+"Avtomatik sürüşdürmə (köhnə brauzerlər və ya yuxarıdan aşağıya sıralama üçün)"
+"."
 
 #: index.php:2293 chat.php:2293
 msgid "For everyone"
-msgstr ""
+msgstr "Hər kəs üçün"
 
 #: index.php:2298 chat.php:2298
 msgid "For members only"
-msgstr ""
+msgstr "Yalnız üzvlər üçün"
 
 #: index.php:2303 chat.php:2303
 msgid "For staff only"
-msgstr ""
+msgstr "Yalnız əməkdaşlar üçün"
 
 #: index.php:2307 chat.php:2307
 msgid "Time zone"
-msgstr ""
+msgstr "Saat qurşağı"
 
 #: index.php:2320 chat.php:2320
 msgid "Change Password"
-msgstr ""
+msgstr "Şifrəni dəyiş"
 
 #: index.php:2322 chat.php:2322
 msgid "Old password:"
-msgstr ""
+msgstr "Köhnə şifrə:"
 
 #: index.php:2323 chat.php:2323
 msgid "New password:"
-msgstr ""
+msgstr "Yeni şifrə:"
 
 #: index.php:2324 chat.php:2324
 msgid "Confirm new password:"
-msgstr ""
+msgstr "Yeni şifrəni təsdiqləyin:"
 
 #: index.php:2327 chat.php:2327
 msgid "Change Nickname"
-msgstr ""
+msgstr "Ləqəbi dəyiş"
 
 #: index.php:2328 chat.php:2328
 msgid "New nickname:"
-msgstr ""
+msgstr "Yeni ləqəb:"
 
 #: index.php:2332 chat.php:2332
 msgid "Save changes"
-msgstr ""
+msgstr "Dəyişiklikləri yadda saxla"
 
 #: index.php:2334 chat.php:2334
 msgid "Delete account"
-msgstr ""
+msgstr "Hesabı sil"
 
 #: index.php:2360 chat.php:2360
 msgid "Reload Post Box"
-msgstr ""
+msgstr "Paylaşım qutusunu yenilə"
 
 #: index.php:2363 chat.php:2363
 msgid "Reload Messages"
-msgstr ""
+msgstr "Mesajları yenilə"
 
 #: index.php:2366 chat.php:2366
 msgid "Profile"
-msgstr ""
+msgstr "Profil"
 
 #: index.php:2370 index.php:2590 chat.php:2370 chat.php:2590
 msgid "Admin"
-msgstr ""
+msgstr "İdarəçi"
 
 #: index.php:2377 chat.php:2377
 msgid "View public notes"
-msgstr ""
+msgstr "İctimai qeydlərə bax"
 
 #: index.php:2384 chat.php:2384
 msgid "Clone"
-msgstr ""
+msgstr "Klonla"
 
 #: index.php:2393 chat.php:2393
 msgid "Rearrange"
-msgstr ""
+msgstr "Yenidən təşkil et"
 
 #: index.php:2396 chat.php:2396
 msgid "Rules & Help"
-msgstr ""
+msgstr "Qaydalar və yardım"
 
 #: index.php:2417 index.php:2421 chat.php:2417 chat.php:2421
 msgid "File not found!"
-msgstr ""
+msgstr "Fayl tapılmadı!"
 
 #: index.php:2429 chat.php:2429
 #, php-format
 msgid "Bye %s, visit again soon!"
-msgstr ""
+msgstr "Hələlik %s, tezliklə yenidən gəl!"
 
 #: index.php:2436 chat.php:2436
 msgid "Colourtable"
-msgstr ""
+msgstr "Rəng cədvəli"
 
 #: index.php:2447 chat.php:2447
 msgid "Back to your Profile"
-msgstr ""
+msgstr "Profilinizə qayıdın"
 
 #: index.php:2471 chat.php:2471
 msgid "Repeat password<br>to register"
-msgstr ""
+msgstr "Qeydiyyatdan keçmək üçün<br>şifrəni təkrarlayın"
 
 #: index.php:2471 chat.php:2471
 msgid "(optional)"
-msgstr ""
+msgstr "(istəyə görə)"
 
 #: index.php:2476 chat.php:2476
 msgid "Guests, choose a colour:"
-msgstr ""
+msgstr "Qonaqlar, rəng seçin:"
 
 #: index.php:2476 chat.php:2476
 msgid "Random Colour"
-msgstr ""
+msgstr "Təsadüfi rəng"
 
 #: chat.php:2631
 msgid "Sorry, currently members only!"
-msgstr ""
+msgstr "Təəssüf ki, hazırda yalnız üzvlər üçün!"
 
 #: index.php:2482 index.php:2496 chat.php:2482 chat.php:2496
 msgid "Enter Chat"
-msgstr ""
+msgstr "Çata daxil ol"
 
 #: index.php:2516 chat.php:2516
 #, php-format
 msgid "Error: %s"
-msgstr ""
+msgstr "Xəta: %s"
 
 #: index.php:2526 chat.php:2526
 msgid "Fatal error"
-msgstr ""
+msgstr "Kritik xəta"
 
 #: index.php:2529 chat.php:2529
 #, php-format
 msgid "Fatal error: %s"
-msgstr ""
+msgstr "Kritik xəta: %s"
 
 #: index.php:2541 index.php:2756 chat.php:2541 chat.php:2756
 msgid "Failed login attempt(s)"
-msgstr ""
+msgstr "Uğursuz giriş cəhdləri"
 
 #: index.php:2548 chat.php:2548
 #, php-format
 msgid "Read %d messages in your inbox"
-msgstr ""
+msgstr "Gələnlər qutunuzda %d mesajı oxuyun"
 
 #: index.php:2557 chat.php:2557
 #, php-format
 msgid "%d new guests to approve"
-msgstr ""
+msgstr "%d təsdiqlənməli yeni qonaq"
 
 #: index.php:2577 chat.php:2577
 msgid "logging out"
-msgstr ""
+msgstr "Çıxış edilir"
 
 #: index.php:2592 chat.php:2592
 msgid "Admin:"
-msgstr ""
+msgstr "İdarəçi:"
 
 #: index.php:2595 chat.php:2595
 msgid "Staff"
-msgstr ""
+msgstr "Heyət"
 
 #: index.php:2597 chat.php:2597
 msgid "Staff:"
-msgstr ""
+msgstr "Heyət:"
 
 #: index.php:2602 chat.php:2602
 msgid "Members:"
-msgstr ""
+msgstr "Üzvlər:"
 
 #: index.php:2604 chat.php:2604
 msgid "Guests"
-msgstr ""
+msgstr "Qonaqlar"
 
 #: chat.php:3063 chat.php:3267 chat.php:3738 chat.php:4172 bots.php:54
 #, php-format
@@ -1231,6 +1280,8 @@ msgid ""
 "Invalid nickname (%1$d characters maximum and has to match the regular "
 "expression \"%2$s\")"
 msgstr ""
+"Yanlış ləqəb (maksimum %1$d simvol olmalı və müntəzəm ifadəyə uyğun "
+"gəlməlidir \"%2$s\")"
 
 #: chat.php:3066 chat.php:3232 chat.php:4174
 #, php-format
@@ -1238,347 +1289,353 @@ msgid ""
 "Invalid password (At least %1$d characters and has to match the regular "
 "expression \"%2$s\")"
 msgstr ""
+"Yanlış parol (ən azı %1$d simvoldan ibarət olmalı və müntəzəm ifadəyə uyğun "
+"gəlməlidir \"%2$s\")"
 
 #: index.php:2636 index.php:2806 chat.php:2636 chat.php:2806
 msgid "Wrong global Password!"
-msgstr ""
+msgstr "Yanlış ümumi Parol!"
 
 #: index.php:2654 index.php:2675 chat.php:2654 chat.php:2675
 msgid "Wrong Captcha"
-msgstr ""
+msgstr "Yanlış CAPTCHA"
 
 #: index.php:2659 index.php:2667 chat.php:2659 chat.php:2667
 msgid "Captcha already used or timed out."
-msgstr ""
+msgstr "CAPTCHA artıq istifadə olunub və ya vaxtı bitib."
 
 #: index.php:2715 chat.php:2715
 msgid "A user with this nickname is already logged in."
-msgstr ""
+msgstr "Bu ləqəbli istifadəçi artıq daxil olub."
 
 #: chat.php:3246
 msgid "Wrong Password!"
-msgstr ""
+msgstr "Yanlış parol!"
 
 #: index.php:2759 chat.php:2759
 msgid "Dismiss"
-msgstr ""
+msgstr "Bağla"
 
 #: chat.php:4176
 msgid "Password confirmation does not match!"
-msgstr ""
+msgstr "Parolun təsdiqi uyğun gəlmir!"
 
 #: index.php:2854 chat.php:2854
 msgid "no kick message"
-msgstr ""
+msgstr "Qovulma mesajı yoxdur"
 
 #: index.php:2929 chat.php:2929
 msgid "Invalid/expired session"
-msgstr ""
+msgstr "Yanlış və ya vaxtı bitmiş sessiya"
 
 #: index.php:2945 index.php:3483 chat.php:2945 chat.php:3483
 msgid "You have been kicked!"
-msgstr ""
+msgstr "Siz otaqdan qovulmusunuz!"
 
 #: index.php:2955 chat.php:2955
 #, php-format
 msgid "Currently %d chatter(s) in room:"
-msgstr ""
+msgstr "Hazırda otaqda %d nəfər söhbət edir:"
 
 #: index.php:3003 chat.php:3003
 msgid "This nickname is a registered member."
-msgstr ""
+msgstr "Bu ləqəb qeydiyyatdan keçmiş üzvə aiddir."
 
 #: index.php:3030 index.php:3071 chat.php:3030 chat.php:3071
 #, php-format
 msgid "%s is already registered."
-msgstr ""
+msgstr "%s artıq qeydiyyatdan keçib."
 
 #: index.php:3039 index.php:3060 chat.php:3039 chat.php:3060
 #, php-format
 msgid "Can't register %s"
-msgstr ""
+msgstr "Qeydiyyatdan keçirmək mümkün deyil: %s"
 
 #: index.php:3048 index.php:3093 chat.php:3048 chat.php:3093
 #, php-format
 msgid "%s successfully registered."
-msgstr ""
+msgstr "%s uğurla qeydiyyatdan keçdi."
 
 #: index.php:3101 index.php:3106 chat.php:3101 chat.php:3106
 #, php-format
 msgid "Can't change status of %s"
-msgstr ""
+msgstr "Statusunu dəyişmək mümkün deyil: %s"
 
 #: index.php:3117 chat.php:3117
 #, php-format
 msgid "%s successfully deleted from database."
-msgstr ""
+msgstr "%s verilənlər bazasından uğurla silindi."
 
 #: index.php:3126 chat.php:3126
 #, php-format
 msgid "Status of %s successfully changed."
-msgstr ""
+msgstr "Statusu uğurla dəyişdirildi: %s"
 
 #: index.php:3143 chat.php:3143
 #, php-format
 msgid "Successfully reset password for %s"
-msgstr ""
+msgstr "%s üçün parol uğurla sıfırlandı."
 
 #: index.php:3145 chat.php:3145
 #, php-format
 msgid "Can't reset password for %s"
-msgstr ""
+msgstr "%s üçün parolu sıfırlamaq mümkün deyil."
 
 #: index.php:3260 chat.php:3260
 msgid "Your profile has successfully been saved."
-msgstr ""
+msgstr "Profiliniz uğurla yadda saxlanıldı."
 
 #: index.php:3272 chat.php:3272
 msgid "Nickname is already taken"
-msgstr ""
+msgstr "Ləqəb artıq istifadə olunur"
 
 #: index.php:3785 chat.php:3785
 msgid "system message"
-msgstr ""
+msgstr "sistem mesajı"
 
 #: index.php:4001 chat.php:4001
 msgid "Beige"
-msgstr ""
+msgstr "Bej"
 
 #: index.php:4002 chat.php:4002
 msgid "Black"
-msgstr ""
+msgstr "Qara"
 
 #: index.php:4003 chat.php:4003
 msgid "Blue"
-msgstr ""
+msgstr "Mavi"
 
 #: index.php:4004 chat.php:4004
 msgid "Blue violet"
-msgstr ""
+msgstr "Mavi-bənövşəyi"
 
 #: index.php:4005 chat.php:4005
 msgid "Brown"
-msgstr ""
+msgstr "Qəhvəyi"
 
 #: index.php:4006 chat.php:4006
 msgid "Cyan"
-msgstr ""
+msgstr "Siyan"
 
 #: index.php:4007 chat.php:4007
 msgid "Dark blue"
-msgstr ""
+msgstr "Tünd mavi"
 
 #: index.php:4008 chat.php:4008
 msgid "Dark green"
-msgstr ""
+msgstr "Tünd yaşıl"
 
 #: index.php:4009 chat.php:4009
 msgid "Dark red"
-msgstr ""
+msgstr "Tünd qırmızı"
 
 #: index.php:4010 chat.php:4010
 msgid "Dark violet"
-msgstr ""
+msgstr "Tünd bənövşəyi"
 
 #: index.php:4011 chat.php:4011
 msgid "Sky blue"
-msgstr ""
+msgstr "Göy"
 
 #: index.php:4012 chat.php:4012
 msgid "Gold"
-msgstr ""
+msgstr "Qızılı"
 
 #: index.php:4013 chat.php:4013
 msgid "Grey"
-msgstr ""
+msgstr "Boz"
 
 #: index.php:4014 chat.php:4014
 msgid "Green"
-msgstr ""
+msgstr "Yaşıl"
 
 #: index.php:4015 chat.php:4015
 msgid "Hot pink"
-msgstr ""
+msgstr "Parlaq çəhrayı"
 
 #: index.php:4016 chat.php:4016
 msgid "Indigo"
-msgstr ""
+msgstr "İndiqo"
 
 #: index.php:4017 chat.php:4017
 msgid "Light blue"
-msgstr ""
+msgstr "Açıq mavi"
 
 #: index.php:4018 chat.php:4018
 msgid "Light green"
-msgstr ""
+msgstr "Açıq yaşıl"
 
 #: index.php:4019 chat.php:4019
 msgid "Lime green"
-msgstr ""
+msgstr "Limon yaşılı"
 
 #: index.php:4020 chat.php:4020
 msgid "Magenta"
-msgstr ""
+msgstr "Qırmızı-bənövşəyi"
 
 #: index.php:4021 chat.php:4021
 msgid "Olive"
-msgstr ""
+msgstr "Zeytuni"
 
 #: index.php:4022 chat.php:4022
 msgid "Orange"
-msgstr ""
+msgstr "Narıncı"
 
 #: index.php:4023 chat.php:4023
 msgid "Orange red"
-msgstr ""
+msgstr "Narıncı-qırmızı"
 
 #: index.php:4024 chat.php:4024
 msgid "Purple"
-msgstr ""
+msgstr "Bənövşəyi"
 
 #: index.php:4025 chat.php:4025
 msgid "Red"
-msgstr ""
+msgstr "Qırmızı"
 
 #: index.php:4026 chat.php:4026
 msgid "Royal blue"
-msgstr ""
+msgstr "Kral mavisi"
 
 #: index.php:4027 chat.php:4027
 msgid "Sea green"
-msgstr ""
+msgstr "Dəniz yaşılı"
 
 #: index.php:4028 chat.php:4028
 msgid "Sienna"
-msgstr ""
+msgstr "Sienna"
 
 #: index.php:4029 chat.php:4029
 msgid "Silver"
-msgstr ""
+msgstr "Gümüşü"
 
 #: index.php:4030 chat.php:4030
 msgid "Tan"
-msgstr ""
+msgstr "Açıq qəhvəyi"
 
 #: index.php:4031 chat.php:4031
 msgid "Teal"
-msgstr ""
+msgstr "Mavi-yaşıl"
 
 #: index.php:4032 chat.php:4032
 msgid "Violet"
-msgstr ""
+msgstr "Bənövşəyi"
 
 #: index.php:4033 chat.php:4033
 msgid "White"
-msgstr ""
+msgstr "Ağ"
 
 #: index.php:4034 chat.php:4034
 msgid "Yellow"
-msgstr ""
+msgstr "Sarı"
 
 #: index.php:4035 chat.php:4035
 msgid "Yellow green"
-msgstr ""
+msgstr "Sarı-yaşıl"
 
 #: index.php:4157 chat.php:4157
 msgid "Successfully destroyed chat"
-msgstr ""
+msgstr "Söhbət uğurla silindi"
 
 #: index.php:4166 chat.php:4166
 msgid ""
 "Database tables already exist! To continue, you have to delete these tables "
 "manually first."
 msgstr ""
+"Verilənlər bazası cədvəlləri artıq mövcuddur! Davam etmək üçün əvvəlcə bu "
+"cədvəlləri əl ilə silməlisiniz."
 
 #: index.php:4169 chat.php:4169
 msgid "A Superadmin already exists!"
-msgstr ""
+msgstr "Artıq superadmin mövcuddur!"
 
 #: index.php:4263 index.php:4451 chat.php:4263 chat.php:4451
 #, php-format
 msgid "%s - "
-msgstr ""
+msgstr "%s - "
 
 #: index.php:4264 index.php:4451 chat.php:4264 chat.php:4451
 #, php-format
 msgid "[M] %s - "
-msgstr ""
+msgstr "[M] %s - "
 
 #: index.php:4265 index.php:4451 chat.php:4265 chat.php:4451
 #, php-format
 msgid "[Staff] %s - "
-msgstr ""
+msgstr "[Heyət] %s - "
 
 #: index.php:4266 index.php:4451 chat.php:4266 chat.php:4451
 #, php-format
 msgid "[Admin] %s - "
-msgstr ""
+msgstr "[Admin] %s - "
 
 #: index.php:4267 index.php:4451 chat.php:4267 chat.php:4451
 #, php-format
 msgid "[%1$s to %2$s] - "
-msgstr ""
+msgstr "[%1$s–%2$s] - "
 
 #: index.php:4268 chat.php:4268
 #, php-format
 msgid "%s entered the chat."
-msgstr ""
+msgstr "%s çata daxil oldu."
 
 #: index.php:4269 chat.php:4269
 #, php-format
 msgid "%s left the chat."
-msgstr ""
+msgstr "%s çatdan ayrıldı."
 
 #: index.php:4270 chat.php:4270
 #, php-format
 msgid "%s is now a registered member."
-msgstr ""
+msgstr "%s artıq qeydiyyatdan keçmiş üzvdür."
 
 #: index.php:4271 chat.php:4271
 #, php-format
 msgid "%s is now a registered applicant."
-msgstr ""
+msgstr "%s artıq qeydiyyatdan keçmiş müraciətçidir."
 
 #: index.php:4272 chat.php:4272
 #, php-format
 msgid "%1$s has been kicked: %2$s"
-msgstr ""
+msgstr "%1$s xaric edilib: %2$s"
 
 #: index.php:4273 chat.php:4273
 #, php-format
 msgid "%1$s have been kicked: %2$s"
-msgstr ""
+msgstr "%1$s xaric ediliblər: %2$s"
 
 #: index.php:4274 chat.php:4274
 #, php-format
 msgid "All guests have been kicked: %1$s"
-msgstr ""
+msgstr "Bütün qonaqlar xaric edilib: %1$s"
 
 #: index.php:4275 chat.php:4275
 #, php-format
 msgid "%s has been cleaned."
-msgstr ""
+msgstr "%s təmizlənib."
 
 #: index.php:4283 index.php:4478 chat.php:4283 chat.php:4478
 msgid "Temporarily disabled"
-msgstr ""
+msgstr "Müvəqqəti olaraq deaktiv edilib"
 
 #: index.php:4299 index.php:4676 chat.php:4299 chat.php:4676
 msgid "A chat community"
-msgstr ""
+msgstr "Çat icması"
 
 #: index.php:4338 chat.php:4338
 msgid "Successfully registered!"
-msgstr ""
+msgstr "Qeydiyyat uğurla tamamlandı!"
 
 #: chat.php:4814
 msgid "No connection to database!"
-msgstr ""
+msgstr "Verilənlər bazasına bağlantı yoxdur!"
 
 #: index.php:4613 chat.php:4613
 msgid ""
 "Note: Default CSS is now hardcoded and can be removed from the CSS setting"
 msgstr ""
+"Qeyd: Standart CSS artıq kodda sabitləşdirilib və CSS parametrindən silinə "
+"bilər"
 
 #: index.php:4697 chat.php:4697
 #, php-format
@@ -1586,6 +1643,8 @@ msgid ""
 "The %s extension of PHP is required for the encryption feature. Please "
 "install it first or set the encrypted setting back to false."
 msgstr ""
+"Şifrələmə funksiyası üçün PHP-nin %s genişləndirməsi tələb olunur. Əvvəlcə "
+"onu quraşdırın və ya şifrələmə parametrini yenidən false olaraq təyin edin."
 
 #: chat.php:4780
 #, php-format
@@ -1593,881 +1652,956 @@ msgid ""
 "The %s extension of PHP is required for the selected database driver. Please "
 "install it first."
 msgstr ""
+"Seçilmiş verilənlər bazası drayveri üçün PHP-nin %s genişlənməsi tələb "
+"olunur. Əvvəlcə onu quraşdırın."
 
 #: chat.php:4801 chat.php:4805 chat.php:4812
 msgid ""
 "No connection to database, please create a database and edit the script to "
 "use the correct database with given username and password!"
 msgstr ""
+"Verilənlər bazasına bağlantı yoxdur. Zəhmət olmasa, verilənlər bazası "
+"yaradın və skripti verilmiş istifadəçi adı və parolla düzgün verilənlər "
+"bazasından istifadə edəcək şəkildə redaktə edin!"
 
 #: index.php:4820 chat.php:4820
 msgid ""
 "The memcached extension of PHP is required for the caching feature. Please "
 "install it first or set the memcached setting back to false."
 msgstr ""
+"Keşləmə funksiyası üçün PHP-nin memcached genişləndirməsi tələb olunur. "
+"Əvvəlcə onu quraşdırın və ya memcached parametrini yenidən false olaraq "
+"təyin edin."
 
 #: chat.php:3582
 msgid "- OR -"
-msgstr ""
+msgstr "- VƏ YA -"
 
 #: chat.php:445
 msgid "A role with that name already exists."
-msgstr ""
+msgstr "Bu adda rol artıq mövcuddur."
 
 #: chat.php:367
 msgid "A room with that name already exists."
-msgstr ""
+msgstr "Bu adda otaq artıq mövcuddur."
 
 #: chat.php:4144
 msgid ""
 "A two-factor authentication code has been sent to your verified email "
 "address."
 msgstr ""
+"İki faktorlu autentifikasiya kodu təsdiqlənmiş e-poçt ünvanınıza göndərildi."
 
 #: chat.php:3394
 msgid ""
 "A verified email can also be used for passwordless login and password reset."
 msgstr ""
+"Təsdiqlənmiş e-poçt ünvanı həmçinin parolsuz daxil olmaq və parolu "
+"sıfırlamaq üçün istifadə edilə bilər."
 
 #: chat.php:1369
 msgid "Accessible"
-msgstr ""
+msgstr "Əlçatan"
 
 #: chat.php:6323
 msgid "Action"
-msgstr ""
+msgstr "Əməliyyat"
 
 #: chat.php:2668
 msgid "Argon2id support is required for account passwords."
-msgstr ""
+msgstr "Hesab parolları üçün Argon2id dəstəyi tələb olunur."
 
 #: chat.php:549
 msgid "Assign"
-msgstr ""
+msgstr "Təyin et"
 
 #: chat.php:538
 msgid "Assign a role"
-msgstr ""
+msgstr "Rol təyin et"
 
 #: chat.php:4343
 msgid "Back to login"
-msgstr ""
+msgstr "Girişə qayıt"
 
 #: chat.php:6212
 msgid ""
 "Bot tokens cannot be kicked. Revoke the bot token from the bot management "
 "page."
 msgstr ""
+"Bot tokenlərini qovmaq mümkün deyil. Botun idarəetmə səhifəsindən bot "
+"tokenini ləğv edin."
 
 #: chat.php:2416
 msgid "Chatroom"
-msgstr ""
+msgstr "Söhbət otağı"
 
 #: chat.php:3137
 msgid "Choose a recipient"
-msgstr ""
+msgstr "Alıcı seçin"
 
 #: chat.php:479
 msgid "Choose an existing member and role."
-msgstr ""
+msgstr "Mövcud üzv və rol seçin."
 
 #: chat.php:4334
 msgid "Confirm new password"
-msgstr ""
+msgstr "Yeni parolu təsdiqləyin"
 
 #: chat.php:2614
 msgid "Confirm password"
-msgstr ""
+msgstr "Parolu təsdiqləyin"
 
 #: chat.php:2720
 msgid "Could not authenticate encrypted database content."
 msgstr ""
+"Şifrələnmiş verilənlər bazasının məzmununun autentifikasiyası mümkün olmadı."
 
 #: chat.php:3818
 msgid ""
 "Could not create a temporary directory for PGP two-factor authentication."
 msgstr ""
+"PGP ilə iki faktorlu autentifikasiya üçün müvəqqəti qovluq yaratmaq mümkün "
+"olmadı."
 
 #: chat.php:2770
 msgid "Could not encrypt staff logs: %s"
-msgstr ""
+msgstr "İşçi heyətinin qeydlərini şifrələmək mümkün olmadı: %s"
 
 #: chat.php:3843
 msgid "Could not encrypt the PGP two-factor authentication challenge."
-msgstr ""
+msgstr "PGP iki faktorlu autentifikasiya sorğusunu şifrələmək mümkün olmadı."
 
 #: chat.php:5034
 msgid "Could not load your account email settings."
-msgstr ""
+msgstr "Hesabınızın e-poçt parametrlərini yükləmək mümkün olmadı."
 
 #: chat.php:2809
 msgid "Could not migrate database encryption: %s"
-msgstr ""
+msgstr "Verilənlər bazasının şifrələnməsini köçürmək mümkün olmadı: %s"
 
 #: chat.php:2838
 msgid "Could not migrate message encryption: %s"
-msgstr ""
+msgstr "Mesaj şifrələməsini köçürmək mümkün olmadı: %s"
 
 #: chat.php:521
 msgid "Create a role"
-msgstr ""
+msgstr "Rol yarat"
 
 #: chat.php:400
 msgid "Create a room"
-msgstr ""
+msgstr "Otaq yarat"
 
 #: chat.php:513
 msgid "Create restricted chatrooms"
-msgstr ""
+msgstr "Məhdud girişli söhbət otaqları yarat"
 
 #: chat.php:526
 msgid "Create role"
-msgstr ""
+msgstr "Rol yarat"
 
 #: chat.php:408
 msgid "Create room"
-msgstr ""
+msgstr "Otaq yarat"
 
 #: chat.php:561
 msgid "Current role assignments"
-msgstr ""
+msgstr "Cari rol təyinatları"
 
 #: chat.php:417
 msgid "Custom roles"
-msgstr ""
+msgstr "Fərdi rollar"
 
 #: chat.php:2439
 msgid "Dead man's switch"
-msgstr ""
+msgstr "Ölüm açarı"
 
 #: chat.php:4248
 msgid ""
 "Decrypt the challenge with your PGP key, then enter the code and your new "
 "password below."
 msgstr ""
+"PGP açarınızla sorğunun şifrəsini açın, sonra kodu və yeni parolunuzu "
+"aşağıya daxil edin."
 
 #: chat.php:3538
 msgid ""
 "Decrypt this message with your PGP private key, then enter the verification "
 "code."
 msgstr ""
+"Bu mesajın şifrəsini PGP məxfi açarınızla açın, sonra təsdiq kodunu daxil "
+"edin."
 
 #: chat.php:6323
 msgid "Details"
-msgstr ""
+msgstr "Təfərrüatlar"
 
 #: chat.php:588
 msgid "Disable Guests private messages"
-msgstr ""
+msgstr "Qonaqların şəxsi mesajlarını deaktiv et"
 
 #: chat.php:6273
 msgid "Dismiss report"
-msgstr ""
+msgstr "Şikayəti bağla"
 
 #: chat.php:3383
 msgid "Email account options"
-msgstr ""
+msgstr "E-poçt hesabı seçimləri"
 
 #: chat.php:3386
 msgid "Email address not verified."
-msgstr ""
+msgstr "E-poçt ünvanı təsdiqlənməyib."
 
 #: chat.php:3386
 msgid "Email address verified."
-msgstr ""
+msgstr "E-poçt ünvanı təsdiqlənib."
 
 #: chat.php:5097
 msgid ""
 "Email address verified. You can now enable email two-factor authentication "
 "in your profile."
 msgstr ""
+"E-poçt ünvanı təsdiqləndi. İndi profilinizdə e-poçt vasitəsilə ikifaktorlu "
+"autentifikasiyanı aktivləşdirə bilərsiniz."
 
 #: chat.php:4096
 msgid "Email authentication"
-msgstr ""
+msgstr "E-poçt autentifikasiyası"
 
 #: chat.php:4135
 msgid "Email two-factor authentication requires a verified email address."
 msgstr ""
+"E-poçt vasitəsilə ikifaktorlu autentifikasiya üçün təsdiqlənmiş e-poçt "
+"ünvanı tələb olunur."
 
 #: chat.php:4339
 msgid "Email verification code"
-msgstr ""
+msgstr "E-poçt təsdiqləmə kodu"
 
 #: chat.php:3409
 msgid "Email verification code:"
-msgstr ""
+msgstr "E-poçt təsdiqləmə kodu:"
 
 #: chat.php:3390
 msgid "Enable email two-factor authentication when no PGP key is configured"
 msgstr ""
+"PGP açarı konfiqurasiya edilmədikdə e-poçt vasitəsilə ikifaktorlu "
+"autentifikasiyanı aktivləşdir"
 
 #: chat.php:4330
 msgid "Encrypted PGP challenge"
-msgstr ""
+msgstr "Şifrələnmiş PGP çağırışı"
 
 #: chat.php:3923
 msgid "Enter a nickname to log in with PGP."
-msgstr ""
+msgstr "PGP ilə daxil olmaq üçün ləqəb daxil edin."
 
 #: chat.php:2605
 msgid "Enter your note password to view or edit encrypted personal notes."
 msgstr ""
+"Şifrələnmiş şəxsi qeydlərə baxmaq və ya onları redaktə etmək üçün "
+"qeydlərinizin parolunu daxil edin."
 
 #: chat.php:527
 msgid "Existing roles"
-msgstr ""
+msgstr "Mövcud rollar"
 
 #: chat.php:409
 msgid "Existing rooms"
-msgstr ""
+msgstr "Mövcud otaqlar"
 
 #: chat.php:655
 msgid "File name or path and file name for optional GD font for captcha"
-msgstr ""
+msgstr "CAPTCHA üçün əlavə GD şriftinin fayl adı və ya yolu və fayl adı"
 
 #: chat.php:656
 msgid "Font name or path and filename for TrueType font used in some captchas"
 msgstr ""
+"Bəzi CAPTCHA-larda istifadə olunan TrueType şriftinin adı və ya yolu və fayl "
+"adı"
 
 #: chat.php:3584
 msgid "Forgot password? Reset with PGP or email"
-msgstr ""
+msgstr "Şifrənizi unutmusunuz? PGP və ya e-poçt vasitəsilə sıfırlayın"
 
 #: chat.php:402
 msgid "Guest"
-msgstr ""
+msgstr "Qonaq"
 
 #: chat.php:4128
 msgid ""
 "If an account with a verified email address exists, a login code has been "
 "sent."
 msgstr ""
+"Təsdiqlənmiş e-poçt ünvanı olan hesab mövcuddursa, giriş kodu göndərilib."
 
 #: chat.php:4263
 msgid ""
 "If an account with a verified email address exists, a password reset code "
 "has been sent."
 msgstr ""
+"Təsdiqlənmiş e-poçt ünvanı olan hesab mövcuddursa, parolun sıfırlanması kodu "
+"göndərilib."
 
 #: chat.php:4237
 msgid ""
 "If this account has PGP authentication configured, a reset challenge can be "
 "requested."
 msgstr ""
+"Bu hesabda PGP autentifikasiyası konfiqurasiya edilibsə, sıfırlama sorğusu "
+"tələb oluna bilər."
 
 #: chat.php:4963
 msgid "Invalid email address."
-msgstr ""
+msgstr "Yanlış e-poçt ünvanı."
 
 #: chat.php:2694
 msgid "Invalid encrypted database content."
-msgstr ""
+msgstr "Şifrələnmiş verilənlər bazasının məzmunu yanlışdır."
 
 #: chat.php:4169
 msgid "Invalid or expired email authentication code."
-msgstr ""
+msgstr "Yanlış və ya vaxtı bitmiş e-poçt autentifikasiya kodu."
 
 #: chat.php:4305
 msgid "Invalid or expired email password reset code."
-msgstr ""
+msgstr "Yanlış və ya vaxtı bitmiş e-poçt parol sıfırlama kodu."
 
 #: chat.php:5093
 msgid "Invalid or expired email verification code."
-msgstr ""
+msgstr "Yanlış və ya vaxtı bitmiş e-poçt təsdiqləmə kodu."
 
 #: chat.php:4279
 msgid "Invalid or expired PGP password reset challenge."
-msgstr ""
+msgstr "Yanlış və ya vaxtı bitmiş PGP parol sıfırlama sorğusu."
 
 #: chat.php:4206
 msgid "Invalid or expired PGP two-factor authentication code."
-msgstr ""
+msgstr "Yanlış və ya vaxtı bitmiş PGP iki faktorlu autentifikasiya kodu."
 
 #: chat.php:3828
 msgid "Invalid PGP public key."
-msgstr ""
+msgstr "Yanlış PGP açıq açarı."
 
 #: chat.php:4197
 msgid "Invalid PGP two-factor authentication challenge."
-msgstr ""
+msgstr "Yanlış PGP iki faktorlu autentifikasiya sorğusu."
 
 #: chat.php:438
 msgid "Invalid role name or permissions."
-msgstr ""
+msgstr "Yanlış rol adı və ya icazələr."
 
 #: chat.php:362
 msgid "Invalid room name or access level."
-msgstr ""
+msgstr "Yanlış otaq adı və ya giriş səviyyəsi."
 
 #: chat.php:6276
 msgid "Kick/ban %s for %d minutes"
-msgstr ""
+msgstr "%s-ni %d dəqiqəlik uzaqlaşdır/blokla"
 
 #: chat.php:6214
 msgid "Kicked %s for %d minutes."
-msgstr ""
+msgstr "%s %d dəqiqəlik uzaqlaşdırıldı."
 
 #: chat.php:6213
 msgid "Kicked from staff inbox after report #%d by %s"
 msgstr ""
+"#%d saylı şikayətdən sonra %s tərəfindən heyət gələnlər qutusundan çıxarıldı"
 
 #: chat.php:3583
 msgid "Log in with email"
-msgstr ""
+msgstr "E-poçt ilə daxil ol"
 
 #: chat.php:3582
 msgid "Log in with PGP"
-msgstr ""
+msgstr "PGP ilə daxil ol"
 
 #: chat.php:6279
 msgid "Manage bot tokens"
-msgstr ""
+msgstr "Bot tokenlərini idarə et"
 
 #: chat.php:514
 msgid "Manage bots"
-msgstr ""
+msgstr "Botları idarə et"
 
 #: chat.php:396
 msgid "Manage chatrooms"
-msgstr ""
+msgstr "Söhbət otaqlarını idarə et"
 
 #: chat.php:517
 msgid "Manage custom roles"
-msgstr ""
+msgstr "Fərdi rolları idarə et"
 
 #: chat.php:2436
 msgid "Manage roles"
-msgstr ""
+msgstr "Rolları idarə et"
 
 #: chat.php:2430
 msgid "Manage rooms"
-msgstr ""
+msgstr "Otaqları idarə et"
 
 #: chat.php:402
 msgid "Member"
-msgstr ""
+msgstr "Üzv"
 
 #: chat.php:3152
 msgid "Message"
-msgstr ""
+msgstr "Mesaj"
 
 #: chat.php:402
 msgid "Minimum built-in role"
-msgstr ""
+msgstr "Minimum daxili rol"
 
 #: chat.php:402
 msgid "Moderator"
-msgstr ""
+msgstr "Moderator"
 
 #: chat.php:4333
 msgid "New password"
-msgstr ""
+msgstr "Yeni parol"
 
 #: chat.php:403
 msgid "No additional restriction"
-msgstr ""
+msgstr "Əlavə məhdudiyyət yoxdur"
 
 #: chat.php:2387
 msgid "No private messages yet."
-msgstr ""
+msgstr "Hələlik şəxsi mesaj yoxdur."
 
 #: chat.php:2613
 msgid "Note password"
-msgstr ""
+msgstr "Qeyd parolu"
 
 #: chat.php:5085
 msgid "Only registered members can verify an email address."
-msgstr ""
+msgstr "E-poçt ünvanını yalnız qeydiyyatdan keçmiş üzvlər təsdiqləyə bilər."
 
 #: chat.php:2420
 msgid "Open room"
-msgstr ""
+msgstr "Açıq otaq"
 
 #: chat.php:3384
 msgid "Optional email address:"
-msgstr ""
+msgstr "İstəyə bağlı e-poçt ünvanı:"
 
 #: chat.php:4289
 msgid ""
 "Password reset successfully. You can now sign in with your new password."
-msgstr ""
+msgstr "Parol uğurla sıfırlandı. İndi yeni parolunuzla daxil ola bilərsiniz."
 
 #: chat.php:3379
 msgid "Paste your PGP public key here to require PGP 2FA at login."
 msgstr ""
+"Giriş zamanı PGP ilə iki faktorlu autentifikasiyanı tələb etmək üçün PGP "
+"açıq açarınızı buraya yapışdırın."
 
 #: chat.php:522
 msgid "Permissions"
-msgstr ""
+msgstr "İcazələr"
 
 #: chat.php:3537
 msgid "PGP authentication"
-msgstr ""
+msgstr "PGP autentifikasiyası"
 
 #: chat.php:3392
 msgid ""
 "PGP is always used for two-factor authentication when a PGP key is "
 "configured."
 msgstr ""
+"PGP açarı konfiqurasiya edildikdə, iki faktorlu autentifikasiya üçün həmişə "
+"PGP istifadə olunur."
 
 #: chat.php:3378
 msgid "PGP two-factor authentication"
-msgstr ""
+msgstr "PGP ilə iki faktorlu autentifikasiya"
 
 #: chat.php:4332
 msgid "PGP verification code"
-msgstr ""
+msgstr "PGP təsdiqləmə kodu"
 
 #: chat.php:2539
 msgid "Please enter a note password."
-msgstr ""
+msgstr "Zəhmət olmasa, qeyd parolunu daxil edin."
 
 #: chat.php:2350
 msgid "Private messages"
-msgstr ""
+msgstr "Şəxsi mesajlar"
 
 #: chat.php:3123
 msgid "Private messages are disabled for your account."
-msgstr ""
+msgstr "Hesabınız üçün şəxsi mesajlar deaktiv edilib."
 
 #: chat.php:3467
 msgid "Private messages window"
-msgstr ""
+msgstr "Şəxsi mesajlar pəncərəsi"
 
 #: chat.php:6274
 msgid "Remove message"
-msgstr ""
+msgstr "Mesajı sil"
 
 #: chat.php:3380
 msgid "Remove PGP two-factor authentication"
-msgstr ""
+msgstr "PGP ilə iki faktorlu autentifikasiyanı sil"
 
 #: chat.php:560
 msgid "Remove role"
-msgstr ""
+msgstr "Rolu sil"
 
 #: chat.php:5942
 msgid "Reply"
-msgstr ""
+msgstr "Cavab ver"
 
 #: chat.php:3019
 msgid "Replying to message #%d"
-msgstr ""
+msgstr "#%d nömrəli mesaja cavab"
 
 #: chat.php:6270
 msgid "Report"
-msgstr ""
+msgstr "Şikayət et"
 
 #: chat.php:5934
 msgid "Report message"
-msgstr ""
+msgstr "Mesajdan şikayət et"
 
 #: chat.php:6271
 msgid "Reported by %1$s · Posted by %2$s · %3$s"
-msgstr ""
+msgstr "%1$s tərəfindən şikayət edilib · %2$s tərəfindən paylaşılıb · %3$s"
 
 #: chat.php:6262
 msgid ""
 "Reported messages are visible only to staff with report-review access. "
 "Kicking a user applies the configured kick penalty."
 msgstr ""
+"Şikayət edilmiş mesajları yalnız şikayətlərə baxış icazəsi olan heyət "
+"üzvləri görə bilər. İstifadəçini qovduqda konfiqurasiya edilmiş qovulma "
+"cəzası tətbiq olunur."
 
 #: chat.php:4327
 msgid "Request PGP challenge"
-msgstr ""
+msgstr "PGP yoxlama sorğusu tələb et"
 
 #: chat.php:4337
 msgid "Reset password with email"
-msgstr ""
+msgstr "Parolu e-poçtla sıfırla"
 
 #: chat.php:403
 msgid "Restrict to custom role"
-msgstr ""
+msgstr "Fərdi rolla məhdudlaşdır"
 
 #: chat.php:421
 msgid "Return to chat"
-msgstr ""
+msgstr "Söhbətə qayıt"
 
 #: chat.php:511
 msgid "Review reported messages"
-msgstr ""
+msgstr "Şikayət edilmiş mesajları nəzərdən keçir"
 
 #: chat.php:544
 msgid "Role"
-msgstr ""
+msgstr "Rol"
 
 #: chat.php:499
 msgid "Role assigned."
-msgstr ""
+msgstr "Rol təyin edildi."
 
 #: chat.php:450
 msgid "Role created."
-msgstr ""
+msgstr "Rol yaradıldı."
 
 #: chat.php:522
 msgid "Role name"
-msgstr ""
+msgstr "Rolun adı"
 
 #: chat.php:499
 msgid "Role removed."
-msgstr ""
+msgstr "Rol silindi."
 
 #: chat.php:470
 msgid "Role updated."
-msgstr ""
+msgstr "Rol yeniləndi."
 
 #: chat.php:386
 msgid "Room created."
-msgstr ""
+msgstr "Otaq yaradıldı."
 
 #: chat.php:401
 msgid "Room name"
-msgstr ""
+msgstr "Otağın adı"
 
 #: chat.php:536
 msgid "Save role"
-msgstr ""
+msgstr "Rolu yadda saxla"
 
 #: chat.php:2352
 msgid "Send a private message"
-msgstr ""
+msgstr "Şəxsi mesaj göndər"
 
 #: chat.php:4328
 msgid "Send email reset code"
-msgstr ""
+msgstr "E-poçtla sıfırlama kodu göndər"
 
 #: chat.php:3153
 msgid "Send private message"
-msgstr ""
+msgstr "Şəxsi mesaj göndər"
 
 #: chat.php:3388
 msgid "Send verification code"
-msgstr ""
+msgstr "Təsdiq kodu göndər"
 
 #: chat.php:2424
 msgid "Staff inbox"
-msgstr ""
+msgstr "Heyət üçün gələnlər qutusu"
 
 #: chat.php:2427
 msgid "Staff log"
-msgstr ""
+msgstr "Heyət jurnalı"
 
 #: chat.php:6323
 msgid "Staff member"
-msgstr ""
+msgstr "Heyət üzvü"
 
 #: chat.php:6290
 msgid "System"
-msgstr ""
+msgstr "Sistem"
 
 #: chat.php:6323
 msgid "Target"
-msgstr ""
+msgstr "Hədəf"
 
 #: chat.php:2846
 msgid ""
 "The %s extension of PHP is required for encrypted personal notes. Please "
 "install it first."
 msgstr ""
+"Şifrələnmiş şəxsi qeydlər üçün PHP-nin %s genişlənməsi tələb olunur. Zəhmət "
+"olmasa, əvvəlcə onu quraşdırın."
 
 #: chat.php:86
 msgid "The %s extension of PHP is required, please install it first."
 msgstr ""
+"PHP-nin %s genişlənməsi tələb olunur. Zəhmət olmasa, əvvəlcə onu quraşdırın."
 
 #: chat.php:1497
 msgid "The backup is invalid or could not be decrypted."
-msgstr ""
+msgstr "Ehtiyat nüsxə etibarsızdır və ya onun şifrəsini açmaq mümkün olmadı."
 
 #: chat.php:5069
 msgid "The email address was removed."
-msgstr ""
+msgstr "E-poçt ünvanı silindi."
 
 #: chat.php:5064
 msgid ""
 "The email address was saved, but the verification code could not be sent. "
 "Check the SMTP configuration and try again."
 msgstr ""
+"E-poçt ünvanı yadda saxlanıldı, lakin təsdiq kodunu göndərmək mümkün olmadı. "
+"SMTP konfiqurasiyasını yoxlayıb yenidən cəhd edin."
 
 #: chat.php:5066
 msgid "The email address was saved. A verification code has been sent."
-msgstr ""
+msgstr "E-poçt ünvanı yadda saxlanıldı. Təsdiq kodu göndərildi."
 
 #: chat.php:5075
 msgid ""
 "The email address was saved. Verify it before using email account options."
 msgstr ""
+"E-poçt ünvanı yadda saxlanıldı. E-poçt hesabı seçimlərindən istifadə "
+"etməzdən əvvəl onu təsdiqləyin."
 
 #: chat.php:3862
 msgid ""
 "The gpg command or the gnupg extension is required for PGP two-factor "
 "authentication."
 msgstr ""
+"PGP iki faktorlu autentifikasiyası üçün gpg əmri və ya gnupg genişlənməsi "
+"tələb olunur."
 
 #: chat.php:3813
 msgid ""
 "The PHP exec function or the gnupg extension is required for PGP two-factor "
 "authentication."
 msgstr ""
+"PGP iki faktorlu autentifikasiyası üçün PHP exec funksiyası və ya gnupg "
+"genişlənməsi tələb olunur."
 
 #: chat.php:373
 msgid "The selected role does not exist."
-msgstr ""
+msgstr "Seçilmiş rol mövcud deyil."
 
 #: chat.php:2818
 msgid "The sodium extension is required for message encryption."
-msgstr ""
+msgstr "Mesajların şifrələnməsi üçün sodium genişlənməsi tələb olunur."
 
 #: chat.php:2688
 msgid "The sodium extension is required to decrypt database content."
 msgstr ""
+"Verilənlər bazasının məzmununu deşifrə etmək üçün sodium genişlənməsi tələb "
+"olunur."
 
 #: chat.php:2657
 msgid "The sodium extension is required to encrypt database content."
 msgstr ""
+"Verilənlər bazasının məzmununu şifrələmək üçün sodium genişlənməsi tələb "
+"olunur."
 
 #: chat.php:2749
 msgid "The sodium extension is required to encrypt staff logs."
-msgstr ""
+msgstr "İşçi qeydlərini şifrələmək üçün sodium genişlənməsi tələb olunur."
 
 #: chat.php:2779
 msgid "The sodium extension is required to encrypt stored notes."
-msgstr ""
+msgstr "Saxlanmış qeydləri şifrələmək üçün sodium genişlənməsi tələb olunur."
 
 #: chat.php:3929
 msgid "This account does not have PGP authentication configured."
-msgstr ""
+msgstr "Bu hesabda PGP autentifikasiyası konfiqurasiya edilməyib."
 
 #: chat.php:5072
 msgid "This email address is already verified."
-msgstr ""
+msgstr "Bu e-poçt ünvanı artıq təsdiqlənib."
 
 #: chat.php:2716
 msgid "This PHP installation cannot decrypt legacy AES-GCM data."
-msgstr ""
+msgstr "Bu PHP quraşdırması köhnə AES-GCM məlumatlarının şifrəsini aça bilmir."
 
 #: chat.php:6216
 msgid ""
 "This user could not be kicked. They may be offline or have equal or higher "
 "status."
 msgstr ""
+"Bu istifadəçini qovmaq mümkün olmadı. O, oflayn ola bilər və ya bərabər, "
+"yaxud daha yüksək statusa malik ola bilər."
 
 #: chat.php:6323
 msgid "Time"
-msgstr ""
+msgstr "Vaxt"
 
 #: chat.php:3137
 msgid "To"
-msgstr ""
+msgstr "Kimə"
 
 #: chat.php:1414
 msgid "TrueType on plaid background"
-msgstr ""
+msgstr "Dama naxışlı fonda TrueType"
 
 #: chat.php:1419
 msgid "TrueType on plaid background with spurious characters"
-msgstr ""
+msgstr "Dama naxışlı fonda, əlavə simvollarla TrueType"
 
 #: chat.php:1399
 msgid "TrueType with hollow shapes"
-msgstr ""
+msgstr "İçi boş formalarla TrueType"
 
 #: chat.php:1394
 msgid "TrueType with solid shapes"
-msgstr ""
+msgstr "Dolu formalarla TrueType"
 
 #: chat.php:1404
 msgid "TrueType with spurious characters"
-msgstr ""
+msgstr "Əlavə simvollarla TrueType"
 
 #: chat.php:1409
 msgid "TrueType with spurious characters, monochrome"
-msgstr ""
+msgstr "Artıq simvolları olan TrueType, monoxrom"
 
 #: chat.php:957
 msgid "Type "
-msgstr ""
+msgstr "Yazın "
 
 #: chat.php:953
 msgid "Type the characters connected by dotted lines:"
-msgstr ""
+msgstr "Nöqtəli xətlərlə birləşdirilmiş simvolları yazın:"
 
 #: chat.php:958
 msgid "Type the characters in the image:"
-msgstr ""
+msgstr "Şəkildəki simvolları yazın:"
 
 #: chat.php:955
 msgid "Type the five largest characters:"
-msgstr ""
+msgstr "Ən böyük beş simvolu yazın:"
 
 #: chat.php:4142
 msgid "Unable to send the email authentication code. Please try again later."
-msgstr ""
+msgstr "E-poçtla təsdiqləmə kodunu göndərmək mümkün olmadı. Yenidən cəhd edin."
 
 #: chat.php:5986
 msgid "Unknown bot"
-msgstr ""
+msgstr "Naməlum bot"
 
 #: chat.php:3543
 msgid "Verification code:"
-msgstr ""
+msgstr "Təsdiqləmə kodu:"
 
 #: chat.php:3397
 msgid ""
 "Verify an email address before using email login, password reset, or email "
 "two-factor authentication."
 msgstr ""
+"E-poçtla giriş, parolun sıfırlanması və ya e-poçtla ikimərhələli "
+"autentifikasiyadan istifadə etməzdən əvvəl e-poçt ünvanınızı təsdiqləyin."
 
 #: chat.php:3409
 msgid "Verify email address"
-msgstr ""
+msgstr "E-poçt ünvanını təsdiqləyin"
 
 #: chat.php:2615
 msgid "View notes"
-msgstr ""
+msgstr "Qeydlərə bax"
 
 #: chat.php:512
 msgid "View the staff log"
-msgstr ""
+msgstr "Əməkdaşlar jurnalına bax"
 
 #: chat.php:7462
 msgid "Visit the Setup page to upgrade the database before continuing."
 msgstr ""
+"Davam etməzdən əvvəl verilənlər bazasını yeniləmək üçün Quraşdırma "
+"səhifəsinə keçin."
 
 #: chat.php:2599
 msgid "Wrong note password."
-msgstr ""
+msgstr "Qeydin parolu yanlışdır."
 
 #: chat.php:4245
 msgid "Your password reset code for %s is: %s"
-msgstr ""
+msgstr "%s üçün parolun sıfırlanması kodunuz: %s"
 
 #: chat.php:3936
 msgid "Your PGP login code for %s is: %s"
-msgstr ""
+msgstr "%s üçün PGP giriş kodunuz: %s"
 
 #: chat.php:3901
 msgid "Your verification code for %s is: %s"
-msgstr ""
+msgstr "%s üçün təsdiqləmə kodunuz: %s"
 
 #: bots.php:67
 msgid "A bot with that name already exists."
-msgstr ""
+msgstr "Bu adda bot artıq mövcuddur."
 
 #: bots.php:61
 msgid "A user or bot already has that name."
-msgstr ""
+msgstr "Bu adda istifadəçi və ya bot artıq mövcuddur."
 
 #: bots.php:188
 msgid "Active"
-msgstr ""
+msgstr "Aktiv"
 
 #: bots.php:164
 msgid "Bot API guide"
-msgstr ""
+msgstr "Bot API bələdçisi"
 
 #: bots.php:80
 msgid "Bot created. Copy the token now; it will not be shown again."
-msgstr ""
+msgstr "Bot yaradıldı. Tokeni indi kopyalayın; o, bir daha göstərilməyəcək."
 
 #: bots.php:175
 msgid "Bot name"
-msgstr ""
+msgstr "Botun adı"
 
 #: bots.php:124
 msgid "Bot token revoked."
-msgstr ""
+msgstr "Bot tokeni ləğv edildi."
 
 #: bots.php:7
 msgid "Chat database is not initialized. Visit the Setup page first."
 msgstr ""
+"Çat verilənlər bazası başladılmayıb. Əvvəlcə Quraşdırma səhifəsinə keçin."
 
 #: bots.php:169
 msgid "Copy this token now. It cannot be recovered; rotate it if you lose it."
 msgstr ""
+"Bu tokeni indi kopyalayın. Onu bərpa etmək mümkün deyil; itirsəniz, yenisi "
+"ilə əvəz edin."
 
 #: bots.php:173
 msgid "Create a bot"
-msgstr ""
+msgstr "Bot yaradın"
 
 #: bots.php:176
 msgid "Create bot"
-msgstr ""
+msgstr "Bot yarat"
 
 #: bots.php:163
 msgid ""
 "Create bots for the API, or revoke and rotate their tokens. A token is only "
 "displayed once after creation or rotation."
 msgstr ""
+"API üçün botlar yaradın və ya onların tokenlərini ləğv edib yeniləyin. Token "
+"yaradıldıqdan və ya yeniləndikdən sonra yalnız bir dəfə göstərilir."
 
 #: bots.php:182
 msgid "Created"
-msgstr ""
+msgstr "Yaradıldı"
 
 #: bots.php:182
 msgid "Created by"
-msgstr ""
+msgstr "Yaradan"
 
 #: bots.php:87
 msgid "Invalid bot identifier."
-msgstr ""
+msgstr "Yanlış bot identifikatoru."
 
 #: bots.php:47
 msgid "Invalid bot operation."
-msgstr ""
+msgstr "Yanlış bot əməliyyatı."
 
 #: bots.php:43
 msgid "Invalid form security token. Please reload the page and try again."
 msgstr ""
+"Formanın təhlükəsizlik tokeni yanlışdır. Səhifəni yeniləyib yenidən cəhd "
+"edin."
 
 #: bots.php:182
 msgid "Name"
-msgstr ""
+msgstr "Ad"
 
 #: bots.php:169
 msgid "New bot token"
-msgstr ""
+msgstr "Yeni bot tokeni"
 
 #: bots.php:180
 msgid "No bots have been created."
-msgstr ""
+msgstr "Heç bir bot yaradılmayıb."
 
 #: bots.php:178
 msgid "Registered bots"
-msgstr ""
+msgstr "Qeydiyyatdan keçmiş botlar"
 
 #: bots.php:191
 msgid "Revoke"
-msgstr ""
+msgstr "Ləğv et"
 
 #: bots.php:188
 msgid "Revoked"
-msgstr ""
+msgstr "Ləğv edildi"
 
 #: bots.php:190
 msgid "Rotate token"
-msgstr ""
+msgstr "Tokeni dəyişdir"
 
 #: bots.php:182
 msgid "Status"
-msgstr ""
+msgstr "Status"
 
 #: bots.php:101
 msgid "The bot token changed concurrently. Reload the page and try again."
 msgstr ""
+"Bot tokeni eyni vaxtda dəyişdirildi. Səhifəni yeniləyib yenidən cəhd edin."
 
 #: bots.php:117
 msgid "The selected bot does not exist or has already been revoked."
-msgstr ""
+msgstr "Seçilmiş bot mövcud deyil və ya artıq ləğv edilib."
 
 #: bots.php:93
 msgid "The selected bot does not exist or has been revoked."
-msgstr ""
+msgstr "Seçilmiş bot mövcud deyil və ya ləğv edilib."
 
 #: bots.php:104
 msgid "Token rotated. Copy the new token now; the old token no longer works."
 msgstr ""
+"Token dəyişdirildi. Yeni tokeni indi kopyalayın; köhnə token artıq işləmir."
 
 #: bots.php:10
 msgid "Visit the Setup page to apply database updates before managing bots."
 msgstr ""
+"Botları idarə etməzdən əvvəl verilənlər bazası yeniləmələrini tətbiq etmək "
+"üçün Quraşdırma səhifəsinə keçin."

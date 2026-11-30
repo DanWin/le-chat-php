@@ -8,15 +8,16 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-23 15:29+1100\n"
-"PO-Revision-Date: 2023-01-18 21:41+0100\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"PO-Revision-Date: 2026-11-30 15:42+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: Chinese (Traditional Han script) <https://"
+"weblate.danwin1210.de/projects/DanWin/le-chat-php/zh_Hant/>\n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.1.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: index.php:272 chat.php:272
 msgid "Enable applicants"
@@ -80,7 +81,7 @@ msgstr "隱藏聊天列表"
 
 #: chat.php:1851
 msgid "Personal notes"
-msgstr ""
+msgstr "個人備註"
 
 #: chat.php:1840 chat.php:1854 chat.php:2169
 msgid "Public notes"
@@ -88,7 +89,7 @@ msgstr "用戶配置文件"
 
 #: index.php:289 chat.php:289
 msgid "Apply kick filter on moderators"
-msgstr ""
+msgstr "對版主套用踢除篩選器"
 
 #: index.php:290 chat.php:290
 msgid "Show who kicks people or purges all messages."
@@ -96,43 +97,43 @@ msgstr "顯示誰驅逐人或清除所有消息。"
 
 #: index.php:291 chat.php:291
 msgid "Hide reload post box button"
-msgstr ""
+msgstr "隱藏重新載入發文框按鈕"
 
 #: index.php:292 chat.php:292
 msgid "Hide reload messages button"
-msgstr ""
+msgstr "隱藏重新載入訊息按鈕"
 
 #: index.php:293 chat.php:293
 msgid "Hide profile button"
-msgstr ""
+msgstr "隱藏個人檔案按鈕"
 
 #: index.php:294 chat.php:294
 msgid "Hide admin button"
-msgstr ""
+msgstr "隱藏管理員按鈕"
 
 #: index.php:295 chat.php:295
 msgid "Hide notes button"
-msgstr ""
+msgstr "隱藏備註按鈕"
 
 #: index.php:296 chat.php:296
 msgid "Hide clone button"
-msgstr ""
+msgstr "隱藏複製按鈕"
 
 #: index.php:297 chat.php:297
 msgid "Hide rearrange button"
-msgstr ""
+msgstr "隱藏重新排列按鈕"
 
 #: index.php:298 chat.php:298
 msgid "Hide help button"
-msgstr ""
+msgstr "隱藏說明按鈕"
 
 #: index.php:299 chat.php:299
 msgid "Apply postbox delete button globally"
-msgstr ""
+msgstr "全域套用發文框刪除按鈕"
 
 #: index.php:300 chat.php:300
 msgid "Allow enhancing functionality with JavaScript"
-msgstr ""
+msgstr "允許使用 JavaScript 增強功能"
 
 #: index.php:303 index.php:2229 chat.php:303 chat.php:2229
 msgid "Background colour"
@@ -216,7 +217,7 @@ msgstr "等候室時間（秒）"
 
 #: index.php:327 chat.php:327
 msgid "Logout delay (seconds)"
-msgstr ""
+msgstr "登出延遲（秒）"
 
 #: index.php:328 chat.php:328
 msgid "Captcha timeout (seconds)"
@@ -260,11 +261,11 @@ msgstr "啓用文件上載"
 
 #: index.php:338 chat.php:338
 msgid "Lowest refresh rate"
-msgstr ""
+msgstr "最低更新頻率"
 
 #: index.php:339 chat.php:339
 msgid "Highest refresh rate"
-msgstr ""
+msgstr "最高更新頻率"
 
 #: index.php:342 chat.php:342
 msgid "Rules (html)"
@@ -322,11 +323,11 @@ msgstr "鏈接到外部CSS文件"
 
 #: index.php:356 chat.php:356
 msgid "Meta description (best 50 - 160 characters for SEO)"
-msgstr ""
+msgstr "Meta 描述（SEO 建議為 50 - 160 個字元）"
 
 #: index.php:357 chat.php:357
 msgid "Show this text when a user's logout is delayed"
-msgstr ""
+msgstr "在使用者登出延遲時顯示此文字"
 
 #: index.php:358 chat.php:358
 msgid "Prepend this text to system messages"
@@ -338,7 +339,7 @@ msgstr "修改遊客訪問"
 
 #: index.php:362 chat.php:362
 msgid "Enable global Password"
-msgstr ""
+msgstr "啟用全域密碼"
 
 #: chat.php:810 chat.php:2474 chat.php:2492
 msgid "Global Password:"
@@ -378,7 +379,7 @@ msgstr "重定向到: %s"
 msgid ""
 "Dangerous non-http link requested, copy paste this link if you are really "
 "sure: %s"
-msgstr ""
+msgstr "要求開啟危險的非 HTTP 連結，如果確定要開啟，請複製並貼上此連結： %s"
 
 #: index.php:610 chat.php:610
 #, php-format
@@ -468,7 +469,7 @@ msgstr "中等"
 
 #: index.php:909 chat.php:909
 msgid "Hard"
-msgstr ""
+msgstr "困難"
 
 #: index.php:914 chat.php:914
 msgid "Extreme"
@@ -568,7 +569,7 @@ msgstr "登錄"
 
 #: index.php:1186 chat.php:1186
 msgid "Forgot login?"
-msgstr ""
+msgstr "忘記登入資訊？"
 
 #: index.php:1199 index.php:1363 chat.php:1199 chat.php:1363
 msgid "Reset password"
@@ -579,7 +580,7 @@ msgstr "重設密碼"
 msgid ""
 "Successfully reset password for username %s. Please remove the password "
 "reset define from the script again."
-msgstr ""
+msgstr "已成功重設使用者名稱為 %s 的密碼。請再次從指令碼中移除密碼重設定義。"
 
 #: index.php:1210 chat.php:1210
 msgid ""
@@ -587,6 +588,8 @@ msgid ""
 "the password). Then refresh this page: define('RESET_SUPERADMIN_PASSWORD', "
 "'changeme');"
 msgstr ""
+"請修改指令碼，並將以下內容放在指令碼的底部（變更密碼）。然後重新整理此頁面： "
+"define('RESET_SUPERADMIN_PASSWORD', 'changeme');"
 
 #: chat.php:1373 chat.php:2204 chat.php:2212
 msgid "(choose)"
@@ -623,7 +626,7 @@ msgstr "清理"
 #: index.php:1259 chat.php:1259
 #, php-format
 msgid "Kick Chatter (%d minutes)"
-msgstr ""
+msgstr "踢出 Chatter（%d 分鐘）"
 
 #: index.php:1261 chat.php:1261
 msgid "Kickmessage:"
@@ -798,7 +801,7 @@ msgstr "底部"
 
 #: index.php:1767 chat.php:1767
 msgid "Manual refresh required"
-msgstr ""
+msgstr "需要手動重新整理"
 
 #: index.php:1783 chat.php:1783
 msgid "Top"
@@ -822,7 +825,7 @@ msgstr "工作人員說明"
 
 #: index.php:1868 chat.php:1868
 msgid "Notes saved!"
-msgstr ""
+msgstr "筆記已儲存！"
 
 #: index.php:1892 index.php:2181 chat.php:1892 chat.php:2181
 #, php-format
@@ -933,7 +936,7 @@ msgstr "(離線)"
 
 #: index.php:2078 chat.php:2078
 msgid "(logging out)"
-msgstr ""
+msgstr "（正在登出）"
 
 #: index.php:2102 chat.php:2102
 msgid "Also purge messages"
@@ -970,6 +973,10 @@ msgid ""
 "in case of server/proxy reload errors) you can always use the buttons at the "
 "bottom to refresh manually."
 msgstr ""
+"如果此畫面在 %d 秒後仍未重新載入，您必須在瀏覽器中啟用自動重新導向（meta "
+"refresh）。也請確認沒有網頁篩選器、本機 Proxy 工具或瀏覽器外掛程式阻止自動重"
+"新整理！例如「Polipo」、「NoScript」等都可能造成此問題。<br>您可以使用底部的"
+"按鈕手動重新整理，以作為替代方式（或在伺服器／Proxy 重新載入錯誤時使用）。"
 
 #: index.php:2146 chat.php:2146
 msgid "Help"
@@ -1058,7 +1065,7 @@ msgstr "斜體"
 
 #: index.php:2255 chat.php:2255
 msgid "Small"
-msgstr ""
+msgstr "小"
 
 #: index.php:2258 chat.php:2258
 msgid "Example for your chosen font"
@@ -1102,7 +1109,7 @@ msgstr "在重複一次新密碼:"
 
 #: index.php:2327 chat.php:2327
 msgid "Change Nickname"
-msgstr ""
+msgstr "變更暱稱"
 
 #: index.php:2328 chat.php:2328
 msgid "New nickname:"
@@ -1219,7 +1226,7 @@ msgstr "%d新客人批准"
 
 #: index.php:2577 chat.php:2577
 msgid "logging out"
-msgstr ""
+msgstr "正在登出"
 
 #: index.php:2592 chat.php:2592
 msgid "Admin:"
@@ -1337,12 +1344,12 @@ msgstr "%s的狀態已更改."
 #: index.php:3143 chat.php:3143
 #, php-format
 msgid "Successfully reset password for %s"
-msgstr ""
+msgstr "已成功重設 %s 的密碼"
 
 #: index.php:3145 chat.php:3145
 #, php-format
 msgid "Can't reset password for %s"
-msgstr ""
+msgstr "無法重設 %s 的密碼"
 
 #: index.php:3260 chat.php:3260
 msgid "Your profile has successfully been saved."
@@ -1513,27 +1520,27 @@ msgstr "超級管理員已經存在！"
 #: index.php:4263 index.php:4451 chat.php:4263 chat.php:4451
 #, php-format
 msgid "%s - "
-msgstr ""
+msgstr "%s - "
 
 #: index.php:4264 index.php:4451 chat.php:4264 chat.php:4451
 #, php-format
 msgid "[M] %s - "
-msgstr ""
+msgstr "[M] %s - "
 
 #: index.php:4265 index.php:4451 chat.php:4265 chat.php:4451
 #, php-format
 msgid "[Staff] %s - "
-msgstr ""
+msgstr "[工作人員] %s - "
 
 #: index.php:4266 index.php:4451 chat.php:4266 chat.php:4451
 #, php-format
 msgid "[Admin] %s - "
-msgstr ""
+msgstr "[管理員] %s - "
 
 #: index.php:4267 index.php:4451 chat.php:4267 chat.php:4451
 #, php-format
 msgid "[%1$s to %2$s] - "
-msgstr ""
+msgstr "[%1$s 至 %2$s] - "
 
 #: index.php:4268 chat.php:4268
 #, php-format
@@ -1581,7 +1588,7 @@ msgstr "暫時禁用"
 
 #: index.php:4299 index.php:4676 chat.php:4299 chat.php:4676
 msgid "A chat community"
-msgstr ""
+msgstr "聊天社群"
 
 #: index.php:4338 chat.php:4338
 msgid "Successfully registered!"
@@ -1626,866 +1633,870 @@ msgstr ""
 
 #: chat.php:3582
 msgid "- OR -"
-msgstr ""
+msgstr "－或－"
 
 #: chat.php:445
 msgid "A role with that name already exists."
-msgstr ""
+msgstr "已存在同名角色。"
 
 #: chat.php:367
 msgid "A room with that name already exists."
-msgstr ""
+msgstr "已存在同名聊天室。"
 
 #: chat.php:4144
 msgid ""
 "A two-factor authentication code has been sent to your verified email "
 "address."
-msgstr ""
+msgstr "雙重驗證碼已傳送至您已驗證的電子郵件地址。"
 
 #: chat.php:3394
 msgid ""
 "A verified email can also be used for passwordless login and password reset."
-msgstr ""
+msgstr "已驗證的電子郵件地址也可用於免密碼登入和重設密碼。"
 
 #: chat.php:1369
 msgid "Accessible"
-msgstr ""
+msgstr "無障礙"
 
 #: chat.php:6323
 msgid "Action"
-msgstr ""
+msgstr "動作"
 
 #: chat.php:2668
 msgid "Argon2id support is required for account passwords."
-msgstr ""
+msgstr "帳戶密碼必須使用 Argon2id。"
 
 #: chat.php:549
 msgid "Assign"
-msgstr ""
+msgstr "指派"
 
 #: chat.php:538
 msgid "Assign a role"
-msgstr ""
+msgstr "指派角色"
 
 #: chat.php:4343
 msgid "Back to login"
-msgstr ""
+msgstr "返回登入頁面"
 
 #: chat.php:6212
 msgid ""
 "Bot tokens cannot be kicked. Revoke the bot token from the bot management "
 "page."
-msgstr ""
+msgstr "無法踢除機器人權杖。請前往機器人管理頁面撤銷該權杖。"
 
 #: chat.php:2416
 msgid "Chatroom"
-msgstr ""
+msgstr "聊天室"
 
 #: chat.php:3137
 msgid "Choose a recipient"
-msgstr ""
+msgstr "選擇收件者"
 
 #: chat.php:479
 msgid "Choose an existing member and role."
-msgstr ""
+msgstr "選擇現有成員和角色。"
 
 #: chat.php:4334
 msgid "Confirm new password"
-msgstr ""
+msgstr "確認新密碼"
 
 #: chat.php:2614
 msgid "Confirm password"
-msgstr ""
+msgstr "確認密碼"
 
 #: chat.php:2720
 msgid "Could not authenticate encrypted database content."
-msgstr ""
+msgstr "無法驗證加密的資料庫內容。"
 
 #: chat.php:3818
 msgid ""
 "Could not create a temporary directory for PGP two-factor authentication."
-msgstr ""
+msgstr "無法為 PGP 雙重驗證建立暫存目錄。"
 
 #: chat.php:2770
 msgid "Could not encrypt staff logs: %s"
-msgstr ""
+msgstr "無法加密工作人員日誌：%s"
 
 #: chat.php:3843
 msgid "Could not encrypt the PGP two-factor authentication challenge."
-msgstr ""
+msgstr "無法加密 PGP 雙重驗證挑戰。"
 
 #: chat.php:5034
 msgid "Could not load your account email settings."
-msgstr ""
+msgstr "無法載入您的帳戶電子郵件設定。"
 
 #: chat.php:2809
 msgid "Could not migrate database encryption: %s"
-msgstr ""
+msgstr "無法遷移資料庫加密：%s"
 
 #: chat.php:2838
 msgid "Could not migrate message encryption: %s"
-msgstr ""
+msgstr "無法遷移訊息加密：%s"
 
 #: chat.php:521
 msgid "Create a role"
-msgstr ""
+msgstr "建立角色"
 
 #: chat.php:400
 msgid "Create a room"
-msgstr ""
+msgstr "建立聊天室"
 
 #: chat.php:513
 msgid "Create restricted chatrooms"
-msgstr ""
+msgstr "建立受限聊天室"
 
 #: chat.php:526
 msgid "Create role"
-msgstr ""
+msgstr "建立角色"
 
 #: chat.php:408
 msgid "Create room"
-msgstr ""
+msgstr "建立聊天室"
 
 #: chat.php:561
 msgid "Current role assignments"
-msgstr ""
+msgstr "目前的角色指派"
 
 #: chat.php:417
 msgid "Custom roles"
-msgstr ""
+msgstr "自訂角色"
 
 #: chat.php:2439
 msgid "Dead man's switch"
-msgstr ""
+msgstr "死人開關"
 
 #: chat.php:4248
 msgid ""
 "Decrypt the challenge with your PGP key, then enter the code and your new "
 "password below."
-msgstr ""
+msgstr "使用您的 PGP 金鑰解密挑戰，然後在下方輸入驗證碼和新密碼。"
 
 #: chat.php:3538
 msgid ""
 "Decrypt this message with your PGP private key, then enter the verification "
 "code."
-msgstr ""
+msgstr "使用您的 PGP 私鑰解密這則訊息，然後輸入驗證碼。"
 
 #: chat.php:6323
 msgid "Details"
-msgstr ""
+msgstr "詳細資料"
 
 #: chat.php:588
 msgid "Disable Guests private messages"
-msgstr ""
+msgstr "停用訪客的私人訊息"
 
 #: chat.php:6273
 msgid "Dismiss report"
-msgstr ""
+msgstr "駁回檢舉"
 
 #: chat.php:3383
 msgid "Email account options"
-msgstr ""
+msgstr "電子郵件帳戶選項"
 
 #: chat.php:3386
 msgid "Email address not verified."
-msgstr ""
+msgstr "電子郵件地址尚未驗證。"
 
 #: chat.php:3386
 msgid "Email address verified."
-msgstr ""
+msgstr "電子郵件地址已驗證。"
 
 #: chat.php:5097
 msgid ""
 "Email address verified. You can now enable email two-factor authentication "
 "in your profile."
-msgstr ""
+msgstr "電子郵件地址已驗證。現在可以在個人資料中啟用電子郵件雙重驗證。"
 
 #: chat.php:4096
 msgid "Email authentication"
-msgstr ""
+msgstr "電子郵件驗證"
 
 #: chat.php:4135
 msgid "Email two-factor authentication requires a verified email address."
-msgstr ""
+msgstr "電子郵件雙重驗證需要已驗證的電子郵件地址。"
 
 #: chat.php:4339
 msgid "Email verification code"
-msgstr ""
+msgstr "電子郵件驗證碼"
 
 #: chat.php:3409
 msgid "Email verification code:"
-msgstr ""
+msgstr "電子郵件驗證碼："
 
 #: chat.php:3390
 msgid "Enable email two-factor authentication when no PGP key is configured"
-msgstr ""
+msgstr "未設定 PGP 金鑰時啟用電子郵件雙重驗證"
 
 #: chat.php:4330
 msgid "Encrypted PGP challenge"
-msgstr ""
+msgstr "加密的 PGP 挑戰"
 
 #: chat.php:3923
 msgid "Enter a nickname to log in with PGP."
-msgstr ""
+msgstr "輸入暱稱以使用 PGP 登入。"
 
 #: chat.php:2605
 msgid "Enter your note password to view or edit encrypted personal notes."
-msgstr ""
+msgstr "輸入筆記密碼以檢視或編輯加密的個人筆記。"
 
 #: chat.php:527
 msgid "Existing roles"
-msgstr ""
+msgstr "現有角色"
 
 #: chat.php:409
 msgid "Existing rooms"
-msgstr ""
+msgstr "現有房間"
 
 #: chat.php:655
 msgid "File name or path and file name for optional GD font for captcha"
-msgstr ""
+msgstr "GD 驗證碼可選用字型的檔案名稱或路徑與檔案名稱"
 
 #: chat.php:656
 msgid "Font name or path and filename for TrueType font used in some captchas"
-msgstr ""
+msgstr "部分驗證碼使用的 TrueType 字型名稱或路徑與檔案名稱"
 
 #: chat.php:3584
 msgid "Forgot password? Reset with PGP or email"
-msgstr ""
+msgstr "忘記密碼？使用 PGP 或電子郵件重設"
 
 #: chat.php:402
 msgid "Guest"
-msgstr ""
+msgstr "訪客"
 
 #: chat.php:4128
 msgid ""
 "If an account with a verified email address exists, a login code has been "
 "sent."
-msgstr ""
+msgstr "如果存在已驗證電子郵件地址的帳戶，登入碼已寄出。"
 
 #: chat.php:4263
 msgid ""
 "If an account with a verified email address exists, a password reset code "
 "has been sent."
-msgstr ""
+msgstr "如果存在已驗證電子郵件地址的帳戶，密碼重設碼已寄出。"
 
 #: chat.php:4237
 msgid ""
 "If this account has PGP authentication configured, a reset challenge can be "
 "requested."
-msgstr ""
+msgstr "如果此帳戶已設定 PGP 驗證，可以要求重設挑戰。"
 
 #: chat.php:4963
 msgid "Invalid email address."
-msgstr ""
+msgstr "電子郵件地址無效。"
 
 #: chat.php:2694
 msgid "Invalid encrypted database content."
-msgstr ""
+msgstr "加密的資料庫內容無效。"
 
 #: chat.php:4169
 msgid "Invalid or expired email authentication code."
-msgstr ""
+msgstr "電子郵件驗證碼無效或已過期。"
 
 #: chat.php:4305
 msgid "Invalid or expired email password reset code."
-msgstr ""
+msgstr "電子郵件密碼重設碼無效或已過期。"
 
 #: chat.php:5093
 msgid "Invalid or expired email verification code."
-msgstr ""
+msgstr "電子郵件驗證碼無效或已過期。"
 
 #: chat.php:4279
 msgid "Invalid or expired PGP password reset challenge."
-msgstr ""
+msgstr "PGP 密碼重設挑戰無效或已過期。"
 
 #: chat.php:4206
 msgid "Invalid or expired PGP two-factor authentication code."
-msgstr ""
+msgstr "PGP 雙重因素驗證碼無效或已過期。"
 
 #: chat.php:3828
 msgid "Invalid PGP public key."
-msgstr ""
+msgstr "PGP 公開金鑰無效。"
 
 #: chat.php:4197
 msgid "Invalid PGP two-factor authentication challenge."
-msgstr ""
+msgstr "PGP 雙重因素驗證挑戰無效。"
 
 #: chat.php:438
 msgid "Invalid role name or permissions."
-msgstr ""
+msgstr "角色名稱或權限無效。"
 
 #: chat.php:362
 msgid "Invalid room name or access level."
-msgstr ""
+msgstr "聊天室名稱或存取層級無效。"
 
 #: chat.php:6276
 msgid "Kick/ban %s for %d minutes"
-msgstr ""
+msgstr "將 %s 踢出／封鎖 %d 分鐘"
 
 #: chat.php:6214
 msgid "Kicked %s for %d minutes."
-msgstr ""
+msgstr "已將 %s 踢出／封鎖 %d 分鐘。"
 
 #: chat.php:6213
 msgid "Kicked from staff inbox after report #%d by %s"
-msgstr ""
+msgstr "因 %s 提交的檢舉 #%d，已將其從工作人員收件匣中移除"
 
 #: chat.php:3583
 msgid "Log in with email"
-msgstr ""
+msgstr "使用電子郵件登入"
 
 #: chat.php:3582
 msgid "Log in with PGP"
-msgstr ""
+msgstr "使用 PGP 登入"
 
 #: chat.php:6279
 msgid "Manage bot tokens"
-msgstr ""
+msgstr "管理機器人權杖"
 
 #: chat.php:514
 msgid "Manage bots"
-msgstr ""
+msgstr "管理機器人"
 
 #: chat.php:396
 msgid "Manage chatrooms"
-msgstr ""
+msgstr "管理聊天室"
 
 #: chat.php:517
 msgid "Manage custom roles"
-msgstr ""
+msgstr "管理自訂角色"
 
 #: chat.php:2436
 msgid "Manage roles"
-msgstr ""
+msgstr "管理角色"
 
 #: chat.php:2430
 msgid "Manage rooms"
-msgstr ""
+msgstr "管理聊天室"
 
 #: chat.php:402
 msgid "Member"
-msgstr ""
+msgstr "成員"
 
 #: chat.php:3152
 msgid "Message"
-msgstr ""
+msgstr "訊息"
 
 #: chat.php:402
 msgid "Minimum built-in role"
-msgstr ""
+msgstr "最低內建角色"
 
 #: chat.php:402
 msgid "Moderator"
-msgstr ""
+msgstr "版主"
 
 #: chat.php:4333
 msgid "New password"
-msgstr ""
+msgstr "新密碼"
 
 #: chat.php:403
 msgid "No additional restriction"
-msgstr ""
+msgstr "沒有其他限制"
 
 #: chat.php:2387
 msgid "No private messages yet."
-msgstr ""
+msgstr "目前還沒有私人訊息。"
 
 #: chat.php:2613
 msgid "Note password"
-msgstr ""
+msgstr "筆記密碼"
 
 #: chat.php:5085
 msgid "Only registered members can verify an email address."
-msgstr ""
+msgstr "只有已註冊的成員才能驗證電子郵件地址。"
 
 #: chat.php:2420
 msgid "Open room"
-msgstr ""
+msgstr "開放聊天室"
 
 #: chat.php:3384
 msgid "Optional email address:"
-msgstr ""
+msgstr "選填電子郵件地址："
 
 #: chat.php:4289
 msgid ""
 "Password reset successfully. You can now sign in with your new password."
-msgstr ""
+msgstr "密碼已成功重設。現在可以使用新密碼登入。"
 
 #: chat.php:3379
 msgid "Paste your PGP public key here to require PGP 2FA at login."
-msgstr ""
+msgstr "在此貼上您的 PGP 公鑰，即可要求登入時使用 PGP 雙重驗證。"
 
 #: chat.php:522
 msgid "Permissions"
-msgstr ""
+msgstr "權限"
 
 #: chat.php:3537
 msgid "PGP authentication"
-msgstr ""
+msgstr "PGP 驗證"
 
 #: chat.php:3392
 msgid ""
 "PGP is always used for two-factor authentication when a PGP key is "
 "configured."
-msgstr ""
+msgstr "設定 PGP 金鑰後，雙重驗證一律會使用 PGP。"
 
 #: chat.php:3378
 msgid "PGP two-factor authentication"
-msgstr ""
+msgstr "PGP 雙重驗證"
 
 #: chat.php:4332
 msgid "PGP verification code"
-msgstr ""
+msgstr "PGP 驗證碼"
 
 #: chat.php:2539
 msgid "Please enter a note password."
-msgstr ""
+msgstr "請輸入筆記密碼。"
 
 #: chat.php:2350
 msgid "Private messages"
-msgstr ""
+msgstr "私人訊息"
 
 #: chat.php:3123
 msgid "Private messages are disabled for your account."
-msgstr ""
+msgstr "你的帳戶已停用私訊功能。"
 
 #: chat.php:3467
 msgid "Private messages window"
-msgstr ""
+msgstr "私訊視窗"
 
 #: chat.php:6274
 msgid "Remove message"
-msgstr ""
+msgstr "刪除訊息"
 
 #: chat.php:3380
 msgid "Remove PGP two-factor authentication"
-msgstr ""
+msgstr "移除 PGP 雙重驗證"
 
 #: chat.php:560
 msgid "Remove role"
-msgstr ""
+msgstr "移除角色"
 
 #: chat.php:5942
 msgid "Reply"
-msgstr ""
+msgstr "回覆"
 
 #: chat.php:3019
 msgid "Replying to message #%d"
-msgstr ""
+msgstr "正在回覆訊息 #%d"
 
 #: chat.php:6270
 msgid "Report"
-msgstr ""
+msgstr "檢舉"
 
 #: chat.php:5934
 msgid "Report message"
-msgstr ""
+msgstr "檢舉訊息"
 
 #: chat.php:6271
 msgid "Reported by %1$s · Posted by %2$s · %3$s"
-msgstr ""
+msgstr "由 %1$s 檢舉 · 由 %2$s 發佈 · %3$s"
 
 #: chat.php:6262
 msgid ""
 "Reported messages are visible only to staff with report-review access. "
 "Kicking a user applies the configured kick penalty."
 msgstr ""
+"檢舉的訊息僅限具有檢舉審查權限的工作人員查看。踢除使用者時會套用已設定的踢除"
+"懲罰。"
 
 #: chat.php:4327
 msgid "Request PGP challenge"
-msgstr ""
+msgstr "要求 PGP 挑戰"
 
 #: chat.php:4337
 msgid "Reset password with email"
-msgstr ""
+msgstr "使用電子郵件重設密碼"
 
 #: chat.php:403
 msgid "Restrict to custom role"
-msgstr ""
+msgstr "限制為自訂角色"
 
 #: chat.php:421
 msgid "Return to chat"
-msgstr ""
+msgstr "返回聊天室"
 
 #: chat.php:511
 msgid "Review reported messages"
-msgstr ""
+msgstr "審查檢舉的訊息"
 
 #: chat.php:544
 msgid "Role"
-msgstr ""
+msgstr "角色"
 
 #: chat.php:499
 msgid "Role assigned."
-msgstr ""
+msgstr "已指派角色。"
 
 #: chat.php:450
 msgid "Role created."
-msgstr ""
+msgstr "已建立角色。"
 
 #: chat.php:522
 msgid "Role name"
-msgstr ""
+msgstr "角色名稱"
 
 #: chat.php:499
 msgid "Role removed."
-msgstr ""
+msgstr "角色已移除。"
 
 #: chat.php:470
 msgid "Role updated."
-msgstr ""
+msgstr "角色已更新。"
 
 #: chat.php:386
 msgid "Room created."
-msgstr ""
+msgstr "聊天室已建立。"
 
 #: chat.php:401
 msgid "Room name"
-msgstr ""
+msgstr "聊天室名稱"
 
 #: chat.php:536
 msgid "Save role"
-msgstr ""
+msgstr "儲存角色"
 
 #: chat.php:2352
 msgid "Send a private message"
-msgstr ""
+msgstr "傳送私人訊息"
 
 #: chat.php:4328
 msgid "Send email reset code"
-msgstr ""
+msgstr "傳送電子郵件重設碼"
 
 #: chat.php:3153
 msgid "Send private message"
-msgstr ""
+msgstr "傳送私人訊息"
 
 #: chat.php:3388
 msgid "Send verification code"
-msgstr ""
+msgstr "傳送驗證碼"
 
 #: chat.php:2424
 msgid "Staff inbox"
-msgstr ""
+msgstr "工作人員收件匣"
 
 #: chat.php:2427
 msgid "Staff log"
-msgstr ""
+msgstr "工作人員記錄"
 
 #: chat.php:6323
 msgid "Staff member"
-msgstr ""
+msgstr "工作人員"
 
 #: chat.php:6290
 msgid "System"
-msgstr ""
+msgstr "系統"
 
 #: chat.php:6323
 msgid "Target"
-msgstr ""
+msgstr "目標"
 
 #: chat.php:2846
 msgid ""
 "The %s extension of PHP is required for encrypted personal notes. Please "
 "install it first."
-msgstr ""
+msgstr "加密個人備註需要 PHP 的 %s 擴充功能。請先安裝。"
 
 #: chat.php:86
 msgid "The %s extension of PHP is required, please install it first."
-msgstr ""
+msgstr "需要 PHP 的 %s 擴充功能，請先安裝。"
 
 #: chat.php:1497
 msgid "The backup is invalid or could not be decrypted."
-msgstr ""
+msgstr "備份無效或無法解密。"
 
 #: chat.php:5069
 msgid "The email address was removed."
-msgstr ""
+msgstr "電子郵件地址已移除。"
 
 #: chat.php:5064
 msgid ""
 "The email address was saved, but the verification code could not be sent. "
 "Check the SMTP configuration and try again."
-msgstr ""
+msgstr "電子郵件地址已儲存，但無法傳送驗證碼。請檢查 SMTP 設定後再試一次。"
 
 #: chat.php:5066
 msgid "The email address was saved. A verification code has been sent."
-msgstr ""
+msgstr "電子郵件地址已儲存，驗證碼已傳送。"
 
 #: chat.php:5075
 msgid ""
 "The email address was saved. Verify it before using email account options."
-msgstr ""
+msgstr "電子郵件地址已儲存。請先驗證，再使用電子郵件帳戶選項。"
 
 #: chat.php:3862
 msgid ""
 "The gpg command or the gnupg extension is required for PGP two-factor "
 "authentication."
-msgstr ""
+msgstr "PGP 雙重驗證需要 gpg 命令或 gnupg 擴充功能。"
 
 #: chat.php:3813
 msgid ""
 "The PHP exec function or the gnupg extension is required for PGP two-factor "
 "authentication."
-msgstr ""
+msgstr "PGP 雙重驗證需要 PHP exec 函式或 gnupg 擴充功能。"
 
 #: chat.php:373
 msgid "The selected role does not exist."
-msgstr ""
+msgstr "所選的角色不存在。"
 
 #: chat.php:2818
 msgid "The sodium extension is required for message encryption."
-msgstr ""
+msgstr "加密訊息需要 sodium 擴充功能。"
 
 #: chat.php:2688
 msgid "The sodium extension is required to decrypt database content."
-msgstr ""
+msgstr "解密資料庫內容需要 sodium 擴充功能。"
 
 #: chat.php:2657
 msgid "The sodium extension is required to encrypt database content."
-msgstr ""
+msgstr "加密資料庫內容需要 sodium 擴充功能。"
 
 #: chat.php:2749
 msgid "The sodium extension is required to encrypt staff logs."
-msgstr ""
+msgstr "加密員工記錄需要 sodium 擴充功能。"
 
 #: chat.php:2779
 msgid "The sodium extension is required to encrypt stored notes."
-msgstr ""
+msgstr "加密已儲存的備註需要 sodium 擴充功能。"
 
 #: chat.php:3929
 msgid "This account does not have PGP authentication configured."
-msgstr ""
+msgstr "此帳戶尚未設定 PGP 驗證。"
 
 #: chat.php:5072
 msgid "This email address is already verified."
-msgstr ""
+msgstr "此電子郵件地址已驗證。"
 
 #: chat.php:2716
 msgid "This PHP installation cannot decrypt legacy AES-GCM data."
-msgstr ""
+msgstr "此 PHP 安裝環境無法解密舊版 AES-GCM 資料。"
 
 #: chat.php:6216
 msgid ""
 "This user could not be kicked. They may be offline or have equal or higher "
 "status."
-msgstr ""
+msgstr "無法將此使用者踢出。使用者可能已離線，或權限等級相同或更高。"
 
 #: chat.php:6323
 msgid "Time"
-msgstr ""
+msgstr "時間"
 
 #: chat.php:3137
 msgid "To"
-msgstr ""
+msgstr "收件者"
 
 #: chat.php:1414
 msgid "TrueType on plaid background"
-msgstr ""
+msgstr "格紋背景上的 TrueType 字型"
 
 #: chat.php:1419
 msgid "TrueType on plaid background with spurious characters"
-msgstr ""
+msgstr "格紋背景上的 TrueType 字型，含干擾字元"
 
 #: chat.php:1399
 msgid "TrueType with hollow shapes"
-msgstr ""
+msgstr "空心 TrueType 字型"
 
 #: chat.php:1394
 msgid "TrueType with solid shapes"
-msgstr ""
+msgstr "實心 TrueType 字型"
 
 #: chat.php:1404
 msgid "TrueType with spurious characters"
-msgstr ""
+msgstr "含干擾字元的 TrueType 字型"
 
 #: chat.php:1409
 msgid "TrueType with spurious characters, monochrome"
-msgstr ""
+msgstr "含有多餘字元的 TrueType，單色"
 
 #: chat.php:957
 msgid "Type "
-msgstr ""
+msgstr "類型 "
 
 #: chat.php:953
 msgid "Type the characters connected by dotted lines:"
-msgstr ""
+msgstr "請輸入以點線連接的字元："
 
 #: chat.php:958
 msgid "Type the characters in the image:"
-msgstr ""
+msgstr "請輸入圖片中的字元："
 
 #: chat.php:955
 msgid "Type the five largest characters:"
-msgstr ""
+msgstr "請輸入最大的五個字元："
 
 #: chat.php:4142
 msgid "Unable to send the email authentication code. Please try again later."
-msgstr ""
+msgstr "無法傳送電子郵件驗證碼。請稍後再試。"
 
 #: chat.php:5986
 msgid "Unknown bot"
-msgstr ""
+msgstr "未知的機器人"
 
 #: chat.php:3543
 msgid "Verification code:"
-msgstr ""
+msgstr "驗證碼："
 
 #: chat.php:3397
 msgid ""
 "Verify an email address before using email login, password reset, or email "
 "two-factor authentication."
-msgstr ""
+msgstr "使用電子郵件登入、重設密碼或使用電子郵件雙重驗證前，請先驗證電子郵件地址。"
 
 #: chat.php:3409
 msgid "Verify email address"
-msgstr ""
+msgstr "驗證電子郵件地址"
 
 #: chat.php:2615
 msgid "View notes"
-msgstr ""
+msgstr "查看備註"
 
 #: chat.php:512
 msgid "View the staff log"
-msgstr ""
+msgstr "查看員工記錄"
 
 #: chat.php:7462
 msgid "Visit the Setup page to upgrade the database before continuing."
-msgstr ""
+msgstr "前往「設定」頁面，在繼續之前升級資料庫。"
 
 #: chat.php:2599
 msgid "Wrong note password."
-msgstr ""
+msgstr "備註密碼錯誤。"
 
 #: chat.php:4245
 msgid "Your password reset code for %s is: %s"
-msgstr ""
+msgstr "%s 的密碼重設碼為：%s"
 
 #: chat.php:3936
 msgid "Your PGP login code for %s is: %s"
-msgstr ""
+msgstr "%s 的 PGP 登入碼為：%s"
 
 #: chat.php:3901
 msgid "Your verification code for %s is: %s"
-msgstr ""
+msgstr "%s 的驗證碼為：%s"
 
 #: bots.php:67
 msgid "A bot with that name already exists."
-msgstr ""
+msgstr "已有名稱相同的機器人。"
 
 #: bots.php:61
 msgid "A user or bot already has that name."
-msgstr ""
+msgstr "已有使用者或機器人使用此名稱。"
 
 #: bots.php:188
 msgid "Active"
-msgstr ""
+msgstr "已啟用"
 
 #: bots.php:164
 msgid "Bot API guide"
-msgstr ""
+msgstr "Bot API 指南"
 
 #: bots.php:80
 msgid "Bot created. Copy the token now; it will not be shown again."
-msgstr ""
+msgstr "Bot 已建立。請立即複製權杖；之後將不會再次顯示。"
 
 #: bots.php:175
 msgid "Bot name"
-msgstr ""
+msgstr "Bot 名稱"
 
 #: bots.php:124
 msgid "Bot token revoked."
-msgstr ""
+msgstr "Bot 權杖已撤銷。"
 
 #: bots.php:7
 msgid "Chat database is not initialized. Visit the Setup page first."
-msgstr ""
+msgstr "聊天資料庫尚未初始化。請先前往「設定」頁面。"
 
 #: bots.php:169
 msgid "Copy this token now. It cannot be recovered; rotate it if you lose it."
-msgstr ""
+msgstr "請立即複製此權杖。此權杖無法復原；如果遺失，請重新產生。"
 
 #: bots.php:173
 msgid "Create a bot"
-msgstr ""
+msgstr "建立 Bot"
 
 #: bots.php:176
 msgid "Create bot"
-msgstr ""
+msgstr "建立 Bot"
 
 #: bots.php:163
 msgid ""
 "Create bots for the API, or revoke and rotate their tokens. A token is only "
 "displayed once after creation or rotation."
 msgstr ""
+"建立供 API 使用的 Bot，或撤銷並重新產生其權杖。權杖在建立或重新產生後只會顯示"
+"一次。"
 
 #: bots.php:182
 msgid "Created"
-msgstr ""
+msgstr "已建立"
 
 #: bots.php:182
 msgid "Created by"
-msgstr ""
+msgstr "建立者"
 
 #: bots.php:87
 msgid "Invalid bot identifier."
-msgstr ""
+msgstr "Bot 識別碼無效。"
 
 #: bots.php:47
 msgid "Invalid bot operation."
-msgstr ""
+msgstr "Bot 操作無效。"
 
 #: bots.php:43
 msgid "Invalid form security token. Please reload the page and try again."
-msgstr ""
+msgstr "表單安全性權杖無效。請重新載入頁面後再試一次。"
 
 #: bots.php:182
 msgid "Name"
-msgstr ""
+msgstr "名稱"
 
 #: bots.php:169
 msgid "New bot token"
-msgstr ""
+msgstr "新的 Bot 權杖"
 
 #: bots.php:180
 msgid "No bots have been created."
-msgstr ""
+msgstr "尚未建立任何 Bot。"
 
 #: bots.php:178
 msgid "Registered bots"
-msgstr ""
+msgstr "已註冊的 Bot"
 
 #: bots.php:191
 msgid "Revoke"
-msgstr ""
+msgstr "撤銷"
 
 #: bots.php:188
 msgid "Revoked"
-msgstr ""
+msgstr "已撤銷"
 
 #: bots.php:190
 msgid "Rotate token"
-msgstr ""
+msgstr "輪替權杖"
 
 #: bots.php:182
 msgid "Status"
-msgstr ""
+msgstr "狀態"
 
 #: bots.php:101
 msgid "The bot token changed concurrently. Reload the page and try again."
-msgstr ""
+msgstr "機器人權杖已同時變更。請重新載入頁面後再試一次。"
 
 #: bots.php:117
 msgid "The selected bot does not exist or has already been revoked."
-msgstr ""
+msgstr "所選的機器人不存在或已遭撤銷。"
 
 #: bots.php:93
 msgid "The selected bot does not exist or has been revoked."
-msgstr ""
+msgstr "所選的機器人不存在或已遭撤銷。"
 
 #: bots.php:104
 msgid "Token rotated. Copy the new token now; the old token no longer works."
-msgstr ""
+msgstr "權杖已輪替。請立即複製新權杖；舊權杖已無法使用。"
 
 #: bots.php:10
 msgid "Visit the Setup page to apply database updates before managing bots."
-msgstr ""
+msgstr "請前往「設定」頁面套用資料庫更新，再管理機器人。"

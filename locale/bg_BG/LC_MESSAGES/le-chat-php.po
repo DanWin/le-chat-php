@@ -8,15 +8,16 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-23 15:29+1100\n"
-"PO-Revision-Date: 2023-01-18 21:35+0100\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"PO-Revision-Date: 2026-11-30 15:41+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: Bulgarian <https://weblate.danwin1210.de/projects/DanWin/le-"
+"chat-php/bg/>\n"
 "Language: bg_BG\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.1.1\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: index.php:272 chat.php:272
 msgid "Enable applicants"
@@ -96,43 +97,43 @@ msgstr "Показване кой изхвърля хора или пречис�
 
 #: index.php:291 chat.php:291
 msgid "Hide reload post box button"
-msgstr ""
+msgstr "Скриване на бутона за презареждане на полето за публикация"
 
 #: index.php:292 chat.php:292
 msgid "Hide reload messages button"
-msgstr ""
+msgstr "Скриване на бутона за презареждане на съобщенията"
 
 #: index.php:293 chat.php:293
 msgid "Hide profile button"
-msgstr ""
+msgstr "Скриване на бутона за профила"
 
 #: index.php:294 chat.php:294
 msgid "Hide admin button"
-msgstr ""
+msgstr "Скриване на бутона за администриране"
 
 #: index.php:295 chat.php:295
 msgid "Hide notes button"
-msgstr ""
+msgstr "Скриване на бутона за бележките"
 
 #: index.php:296 chat.php:296
 msgid "Hide clone button"
-msgstr ""
+msgstr "Скриване на бутона за клониране"
 
 #: index.php:297 chat.php:297
 msgid "Hide rearrange button"
-msgstr ""
+msgstr "Скриване на бутона за пренареждане"
 
 #: index.php:298 chat.php:298
 msgid "Hide help button"
-msgstr ""
+msgstr "Скриване на бутона за помощ"
 
 #: index.php:299 chat.php:299
 msgid "Apply postbox delete button globally"
-msgstr ""
+msgstr "Прилагане на бутона за изтриване на полето за публикация глобално"
 
 #: index.php:300 chat.php:300
 msgid "Allow enhancing functionality with JavaScript"
-msgstr ""
+msgstr "Разрешаване на подобряването на функционалността с JavaScript"
 
 #: index.php:303 index.php:2229 chat.php:303 chat.php:2229
 msgid "Background colour"
@@ -216,7 +217,7 @@ msgstr "Време за изчакване в чакалнята (секунди
 
 #: index.php:327 chat.php:327
 msgid "Logout delay (seconds)"
-msgstr ""
+msgstr "Забавяне при излизане (секунди)"
 
 #: index.php:328 chat.php:328
 msgid "Captcha timeout (seconds)"
@@ -260,11 +261,11 @@ msgstr "Позволи качването на файлове"
 
 #: index.php:338 chat.php:338
 msgid "Lowest refresh rate"
-msgstr ""
+msgstr "Най-ниска честота на опресняване"
 
 #: index.php:339 chat.php:339
 msgid "Highest refresh rate"
-msgstr ""
+msgstr "Най-висока честота на опресняване"
 
 #: index.php:342 chat.php:342
 msgid "Rules (html)"
@@ -322,11 +323,11 @@ msgstr "Линк към външен CSS файл"
 
 #: index.php:356 chat.php:356
 msgid "Meta description (best 50 - 160 characters for SEO)"
-msgstr ""
+msgstr "Метаописание (най-добре 50 – 160 знака за SEO)"
 
 #: index.php:357 chat.php:357
 msgid "Show this text when a user's logout is delayed"
-msgstr ""
+msgstr "Покажете този текст, когато излизането на потребител се забави"
 
 #: index.php:358 chat.php:358
 msgid "Prepend this text to system messages"
@@ -338,7 +339,7 @@ msgstr "Промени достъпа за гост"
 
 #: index.php:362 chat.php:362
 msgid "Enable global Password"
-msgstr ""
+msgstr "Активиране на глобална парола"
 
 #: chat.php:810 chat.php:2474 chat.php:2492
 msgid "Global Password:"
@@ -379,6 +380,8 @@ msgid ""
 "Dangerous non-http link requested, copy paste this link if you are really "
 "sure: %s"
 msgstr ""
+"Заявена е опасна връзка, която не използва HTTP. Копирайте и поставете тази "
+"връзка, ако сте напълно сигурни: %s"
 
 #: index.php:610 chat.php:610
 #, php-format
@@ -470,7 +473,7 @@ msgstr "Умерено"
 
 #: index.php:909 chat.php:909
 msgid "Hard"
-msgstr ""
+msgstr "Трудно"
 
 #: index.php:914 chat.php:914
 msgid "Extreme"
@@ -530,7 +533,7 @@ msgstr "Не"
 
 #: index.php:1158 index.php:4341 chat.php:1158 chat.php:4341
 msgid "Superadmin Login"
-msgstr ""
+msgstr "Вход за суперадминистратор"
 
 #: index.php:1159 chat.php:1159
 msgid "Superadmin Nickname:"
@@ -570,7 +573,7 @@ msgstr "Вход"
 
 #: index.php:1186 chat.php:1186
 msgid "Forgot login?"
-msgstr ""
+msgstr "Забравили сте данните си за вход?"
 
 #: index.php:1199 index.php:1363 chat.php:1199 chat.php:1363
 msgid "Reset password"
@@ -582,6 +585,8 @@ msgid ""
 "Successfully reset password for username %s. Please remove the password "
 "reset define from the script again."
 msgstr ""
+"Паролата за потребителско име %s беше нулирана успешно. Моля, премахнете "
+"отново дефиницията за нулиране на паролата от скрипта."
 
 #: index.php:1210 chat.php:1210
 msgid ""
@@ -589,6 +594,9 @@ msgid ""
 "the password). Then refresh this page: define('RESET_SUPERADMIN_PASSWORD', "
 "'changeme');"
 msgstr ""
+"Моля, редактирайте скрипта и добавете следното в края му (сменете паролата). "
+"След това опреснете тази страница: define('RESET_SUPERADMIN_PASSWORD', "
+"'changeme');"
 
 #: chat.php:1373 chat.php:2204 chat.php:2212
 msgid "(choose)"
@@ -942,7 +950,7 @@ msgstr "(офлайн)"
 
 #: index.php:2078 chat.php:2078
 msgid "(logging out)"
-msgstr ""
+msgstr "(излизане)"
 
 #: index.php:2102 chat.php:2102
 msgid "Also purge messages"
@@ -1244,7 +1252,7 @@ msgstr "%d нови гости чакат одобрение"
 
 #: index.php:2577 chat.php:2577
 msgid "logging out"
-msgstr ""
+msgstr "излизане"
 
 #: index.php:2592 chat.php:2592
 msgid "Admin:"
@@ -1366,12 +1374,12 @@ msgstr "Статусът за %s бе успешно променен."
 #: index.php:3143 chat.php:3143
 #, php-format
 msgid "Successfully reset password for %s"
-msgstr ""
+msgstr "Паролата за %s беше нулирана успешно"
 
 #: index.php:3145 chat.php:3145
 #, php-format
 msgid "Can't reset password for %s"
-msgstr ""
+msgstr "Не може да се нулира паролата за %s"
 
 #: index.php:3260 chat.php:3260
 msgid "Your profile has successfully been saved."
@@ -1612,7 +1620,7 @@ msgstr "Временно забранен"
 
 #: index.php:4299 index.php:4676 chat.php:4299 chat.php:4676
 msgid "A chat community"
-msgstr ""
+msgstr "Чат общност"
 
 #: index.php:4338 chat.php:4338
 msgid "Successfully registered!"
@@ -1665,866 +1673,939 @@ msgstr ""
 
 #: chat.php:3582
 msgid "- OR -"
-msgstr ""
+msgstr "- ИЛИ -"
 
 #: chat.php:445
 msgid "A role with that name already exists."
-msgstr ""
+msgstr "Вече съществува роля с това име."
 
 #: chat.php:367
 msgid "A room with that name already exists."
-msgstr ""
+msgstr "Вече съществува стая с това име."
 
 #: chat.php:4144
 msgid ""
 "A two-factor authentication code has been sent to your verified email "
 "address."
 msgstr ""
+"Код за двуфакторно удостоверяване беше изпратен на потвърдения ви имейл "
+"адрес."
 
 #: chat.php:3394
 msgid ""
 "A verified email can also be used for passwordless login and password reset."
 msgstr ""
+"Потвърденият имейл адрес може да се използва и за вход без парола и за "
+"нулиране на паролата."
 
 #: chat.php:1369
 msgid "Accessible"
-msgstr ""
+msgstr "Достъпен"
 
 #: chat.php:6323
 msgid "Action"
-msgstr ""
+msgstr "Действие"
 
 #: chat.php:2668
 msgid "Argon2id support is required for account passwords."
-msgstr ""
+msgstr "За паролите на акаунтите е необходима поддръжка на Argon2id."
 
 #: chat.php:549
 msgid "Assign"
-msgstr ""
+msgstr "Присвои"
 
 #: chat.php:538
 msgid "Assign a role"
-msgstr ""
+msgstr "Присвои роля"
 
 #: chat.php:4343
 msgid "Back to login"
-msgstr ""
+msgstr "Обратно към входа"
 
 #: chat.php:6212
 msgid ""
 "Bot tokens cannot be kicked. Revoke the bot token from the bot management "
 "page."
 msgstr ""
+"Бот токените не могат да бъдат изритани. Отнемете бот токена от страницата "
+"за управление на ботове."
 
 #: chat.php:2416
 msgid "Chatroom"
-msgstr ""
+msgstr "Чат стая"
 
 #: chat.php:3137
 msgid "Choose a recipient"
-msgstr ""
+msgstr "Изберете получател"
 
 #: chat.php:479
 msgid "Choose an existing member and role."
-msgstr ""
+msgstr "Изберете съществуващ член и роля."
 
 #: chat.php:4334
 msgid "Confirm new password"
-msgstr ""
+msgstr "Потвърдете новата парола"
 
 #: chat.php:2614
 msgid "Confirm password"
-msgstr ""
+msgstr "Потвърдете паролата"
 
 #: chat.php:2720
 msgid "Could not authenticate encrypted database content."
-msgstr ""
+msgstr "Неуспешно удостоверяване на криптираното съдържание на базата данни."
 
 #: chat.php:3818
 msgid ""
 "Could not create a temporary directory for PGP two-factor authentication."
 msgstr ""
+"Неуспешно създаване на временна директория за двуфакторно удостоверяване с "
+"PGP."
 
 #: chat.php:2770
 msgid "Could not encrypt staff logs: %s"
-msgstr ""
+msgstr "Неуспешно криптиране на журналите на персонала: %s"
 
 #: chat.php:3843
 msgid "Could not encrypt the PGP two-factor authentication challenge."
 msgstr ""
+"Неуспешно шифроване на предизвикателството за двуфакторно удостоверяване "
+"чрез PGP."
 
 #: chat.php:5034
 msgid "Could not load your account email settings."
-msgstr ""
+msgstr "Неуспешно зареждане на настройките за имейл на акаунта ви."
 
 #: chat.php:2809
 msgid "Could not migrate database encryption: %s"
-msgstr ""
+msgstr "Неуспешна миграция на шифроването на базата данни: %s"
 
 #: chat.php:2838
 msgid "Could not migrate message encryption: %s"
-msgstr ""
+msgstr "Неуспешна миграция на шифроването на съобщенията: %s"
 
 #: chat.php:521
 msgid "Create a role"
-msgstr ""
+msgstr "Създаване на роля"
 
 #: chat.php:400
 msgid "Create a room"
-msgstr ""
+msgstr "Създаване на стая"
 
 #: chat.php:513
 msgid "Create restricted chatrooms"
-msgstr ""
+msgstr "Създаване на чат стаи с ограничен достъп"
 
 #: chat.php:526
 msgid "Create role"
-msgstr ""
+msgstr "Създаване на роля"
 
 #: chat.php:408
 msgid "Create room"
-msgstr ""
+msgstr "Създаване на стая"
 
 #: chat.php:561
 msgid "Current role assignments"
-msgstr ""
+msgstr "Текущи назначения на роли"
 
 #: chat.php:417
 msgid "Custom roles"
-msgstr ""
+msgstr "Персонализирани роли"
 
 #: chat.php:2439
 msgid "Dead man's switch"
-msgstr ""
+msgstr "Превключвател на мъртвеца"
 
 #: chat.php:4248
 msgid ""
 "Decrypt the challenge with your PGP key, then enter the code and your new "
 "password below."
 msgstr ""
+"Дешифрирайте предизвикателството с вашия PGP ключ, след което въведете кода "
+"и новата си парола по-долу."
 
 #: chat.php:3538
 msgid ""
 "Decrypt this message with your PGP private key, then enter the verification "
 "code."
 msgstr ""
+"Дешифрирайте това съобщение с вашия личен PGP ключ, след което въведете кода "
+"за потвърждение."
 
 #: chat.php:6323
 msgid "Details"
-msgstr ""
+msgstr "Подробности"
 
 #: chat.php:588
 msgid "Disable Guests private messages"
-msgstr ""
+msgstr "Забраняване на личните съобщения за гости"
 
 #: chat.php:6273
 msgid "Dismiss report"
-msgstr ""
+msgstr "Отхвърляне на сигнала"
 
 #: chat.php:3383
 msgid "Email account options"
-msgstr ""
+msgstr "Опции за имейл акаунта"
 
 #: chat.php:3386
 msgid "Email address not verified."
-msgstr ""
+msgstr "Имейл адресът не е потвърден."
 
 #: chat.php:3386
 msgid "Email address verified."
-msgstr ""
+msgstr "Имейл адресът е потвърден."
 
 #: chat.php:5097
 msgid ""
 "Email address verified. You can now enable email two-factor authentication "
 "in your profile."
 msgstr ""
+"Имейл адресът е потвърден. Вече можете да включите двуфакторно "
+"удостоверяване по имейл в профила си."
 
 #: chat.php:4096
 msgid "Email authentication"
-msgstr ""
+msgstr "Удостоверяване по имейл"
 
 #: chat.php:4135
 msgid "Email two-factor authentication requires a verified email address."
 msgstr ""
+"За двуфакторното удостоверяване по имейл е необходим потвърден имейл адрес."
 
 #: chat.php:4339
 msgid "Email verification code"
-msgstr ""
+msgstr "Код за потвърждение по имейл"
 
 #: chat.php:3409
 msgid "Email verification code:"
-msgstr ""
+msgstr "Код за потвърждение по имейл:"
 
 #: chat.php:3390
 msgid "Enable email two-factor authentication when no PGP key is configured"
 msgstr ""
+"Включване на двуфакторно удостоверяване по имейл, когато не е конфигуриран "
+"PGP ключ"
 
 #: chat.php:4330
 msgid "Encrypted PGP challenge"
-msgstr ""
+msgstr "Криптирано PGP предизвикателство"
 
 #: chat.php:3923
 msgid "Enter a nickname to log in with PGP."
-msgstr ""
+msgstr "Въведете псевдоним, с който да влезете чрез PGP."
 
 #: chat.php:2605
 msgid "Enter your note password to view or edit encrypted personal notes."
 msgstr ""
+"Въведете паролата за бележките си, за да прегледате или редактирате "
+"криптираните си лични бележки."
 
 #: chat.php:527
 msgid "Existing roles"
-msgstr ""
+msgstr "Съществуващи роли"
 
 #: chat.php:409
 msgid "Existing rooms"
-msgstr ""
+msgstr "Съществуващи стаи"
 
 #: chat.php:655
 msgid "File name or path and file name for optional GD font for captcha"
-msgstr ""
+msgstr "Име на файл или път и име на файл за незадължителен GD шрифт за CAPTCHA"
 
 #: chat.php:656
 msgid "Font name or path and filename for TrueType font used in some captchas"
 msgstr ""
+"Име на шрифта или път и име на файл за TrueType шрифт, използван в някои "
+"CAPTCHA"
 
 #: chat.php:3584
 msgid "Forgot password? Reset with PGP or email"
-msgstr ""
+msgstr "Забравена парола? Нулирайте я с PGP или по имейл"
 
 #: chat.php:402
 msgid "Guest"
-msgstr ""
+msgstr "Гост"
 
 #: chat.php:4128
 msgid ""
 "If an account with a verified email address exists, a login code has been "
 "sent."
-msgstr ""
+msgstr "Ако съществува акаунт с потвърден имейл адрес, е изпратен код за вход."
 
 #: chat.php:4263
 msgid ""
 "If an account with a verified email address exists, a password reset code "
 "has been sent."
 msgstr ""
+"Ако съществува акаунт с потвърден имейл адрес, е изпратен код за нулиране на "
+"паролата."
 
 #: chat.php:4237
 msgid ""
 "If this account has PGP authentication configured, a reset challenge can be "
 "requested."
 msgstr ""
+"Ако за този акаунт е конфигурирано PGP удостоверяване, може да бъде заявено "
+"предизвикателство за нулиране."
 
 #: chat.php:4963
 msgid "Invalid email address."
-msgstr ""
+msgstr "Невалиден имейл адрес."
 
 #: chat.php:2694
 msgid "Invalid encrypted database content."
-msgstr ""
+msgstr "Невалидно съдържание на криптираната база данни."
 
 #: chat.php:4169
 msgid "Invalid or expired email authentication code."
-msgstr ""
+msgstr "Невалиден или изтекъл код за удостоверяване по имейл."
 
 #: chat.php:4305
 msgid "Invalid or expired email password reset code."
-msgstr ""
+msgstr "Невалиден или изтекъл код за нулиране на паролата по имейл."
 
 #: chat.php:5093
 msgid "Invalid or expired email verification code."
-msgstr ""
+msgstr "Невалиден или изтекъл код за потвърждение по имейл."
 
 #: chat.php:4279
 msgid "Invalid or expired PGP password reset challenge."
 msgstr ""
+"Невалидно или изтекло предизвикателство за нулиране на паролата чрез PGP."
 
 #: chat.php:4206
 msgid "Invalid or expired PGP two-factor authentication code."
-msgstr ""
+msgstr "Невалиден или изтекъл код за двуфакторно удостоверяване чрез PGP."
 
 #: chat.php:3828
 msgid "Invalid PGP public key."
-msgstr ""
+msgstr "Невалиден публичен ключ PGP."
 
 #: chat.php:4197
 msgid "Invalid PGP two-factor authentication challenge."
-msgstr ""
+msgstr "Невалидно предизвикателство за двуфакторно удостоверяване чрез PGP."
 
 #: chat.php:438
 msgid "Invalid role name or permissions."
-msgstr ""
+msgstr "Невалидно име на роля или невалидни разрешения."
 
 #: chat.php:362
 msgid "Invalid room name or access level."
-msgstr ""
+msgstr "Невалидно име на стая или невалидно ниво на достъп."
 
 #: chat.php:6276
 msgid "Kick/ban %s for %d minutes"
-msgstr ""
+msgstr "Изгонване/блокиране на %s за %d минути"
 
 #: chat.php:6214
 msgid "Kicked %s for %d minutes."
-msgstr ""
+msgstr "%s беше изгонен за %d минути."
 
 #: chat.php:6213
 msgid "Kicked from staff inbox after report #%d by %s"
-msgstr ""
+msgstr "Изгонен от служебната входяща кутия след сигнал №%d от %s"
 
 #: chat.php:3583
 msgid "Log in with email"
-msgstr ""
+msgstr "Влизане с имейл"
 
 #: chat.php:3582
 msgid "Log in with PGP"
-msgstr ""
+msgstr "Влизане с PGP"
 
 #: chat.php:6279
 msgid "Manage bot tokens"
-msgstr ""
+msgstr "Управление на токени на ботове"
 
 #: chat.php:514
 msgid "Manage bots"
-msgstr ""
+msgstr "Управление на ботове"
 
 #: chat.php:396
 msgid "Manage chatrooms"
-msgstr ""
+msgstr "Управление на чат стаи"
 
 #: chat.php:517
 msgid "Manage custom roles"
-msgstr ""
+msgstr "Управление на персонализирани роли"
 
 #: chat.php:2436
 msgid "Manage roles"
-msgstr ""
+msgstr "Управление на роли"
 
 #: chat.php:2430
 msgid "Manage rooms"
-msgstr ""
+msgstr "Управление на стаи"
 
 #: chat.php:402
 msgid "Member"
-msgstr ""
+msgstr "Член"
 
 #: chat.php:3152
 msgid "Message"
-msgstr ""
+msgstr "Съобщение"
 
 #: chat.php:402
 msgid "Minimum built-in role"
-msgstr ""
+msgstr "Минимална вградена роля"
 
 #: chat.php:402
 msgid "Moderator"
-msgstr ""
+msgstr "Модератор"
 
 #: chat.php:4333
 msgid "New password"
-msgstr ""
+msgstr "Нова парола"
 
 #: chat.php:403
 msgid "No additional restriction"
-msgstr ""
+msgstr "Няма допълнителни ограничения"
 
 #: chat.php:2387
 msgid "No private messages yet."
-msgstr ""
+msgstr "Все още няма лични съобщения."
 
 #: chat.php:2613
 msgid "Note password"
-msgstr ""
+msgstr "Парола за бележка"
 
 #: chat.php:5085
 msgid "Only registered members can verify an email address."
-msgstr ""
+msgstr "Само регистрирани членове могат да потвърдят имейл адрес."
 
 #: chat.php:2420
 msgid "Open room"
-msgstr ""
+msgstr "Отворена стая"
 
 #: chat.php:3384
 msgid "Optional email address:"
-msgstr ""
+msgstr "Незадължителен имейл адрес:"
 
 #: chat.php:4289
 msgid ""
 "Password reset successfully. You can now sign in with your new password."
 msgstr ""
+"Паролата беше успешно нулирана. Вече можете да влезете с новата си парола."
 
 #: chat.php:3379
 msgid "Paste your PGP public key here to require PGP 2FA at login."
 msgstr ""
+"Поставете публичния си PGP ключ тук, за да изисквате PGP двуфакторно "
+"удостоверяване при влизане."
 
 #: chat.php:522
 msgid "Permissions"
-msgstr ""
+msgstr "Разрешения"
 
 #: chat.php:3537
 msgid "PGP authentication"
-msgstr ""
+msgstr "PGP удостоверяване"
 
 #: chat.php:3392
 msgid ""
 "PGP is always used for two-factor authentication when a PGP key is "
 "configured."
 msgstr ""
+"PGP винаги се използва за двуфакторно удостоверяване, когато е конфигуриран "
+"PGP ключ."
 
 #: chat.php:3378
 msgid "PGP two-factor authentication"
-msgstr ""
+msgstr "PGP двуфакторно удостоверяване"
 
 #: chat.php:4332
 msgid "PGP verification code"
-msgstr ""
+msgstr "Код за потвърждение на PGP"
 
 #: chat.php:2539
 msgid "Please enter a note password."
-msgstr ""
+msgstr "Моля, въведете парола за бележка."
 
 #: chat.php:2350
 msgid "Private messages"
-msgstr ""
+msgstr "Лични съобщения"
 
 #: chat.php:3123
 msgid "Private messages are disabled for your account."
-msgstr ""
+msgstr "Личните съобщения са деактивирани за профила ви."
 
 #: chat.php:3467
 msgid "Private messages window"
-msgstr ""
+msgstr "Прозорец за лични съобщения"
 
 #: chat.php:6274
 msgid "Remove message"
-msgstr ""
+msgstr "Премахване на съобщение"
 
 #: chat.php:3380
 msgid "Remove PGP two-factor authentication"
-msgstr ""
+msgstr "Премахване на двуфакторното удостоверяване с PGP"
 
 #: chat.php:560
 msgid "Remove role"
-msgstr ""
+msgstr "Премахване на роля"
 
 #: chat.php:5942
 msgid "Reply"
-msgstr ""
+msgstr "Отговор"
 
 #: chat.php:3019
 msgid "Replying to message #%d"
-msgstr ""
+msgstr "Отговор на съобщение #%d"
 
 #: chat.php:6270
 msgid "Report"
-msgstr ""
+msgstr "Докладвай"
 
 #: chat.php:5934
 msgid "Report message"
-msgstr ""
+msgstr "Докладвай съобщение"
 
 #: chat.php:6271
 msgid "Reported by %1$s · Posted by %2$s · %3$s"
-msgstr ""
+msgstr "Докладвано от %1$s · Публикувано от %2$s · %3$s"
 
 #: chat.php:6262
 msgid ""
 "Reported messages are visible only to staff with report-review access. "
 "Kicking a user applies the configured kick penalty."
 msgstr ""
+"Докладваните съобщения са видими само за служители с достъп за преглед на "
+"доклади. Изгонването на потребител прилага конфигурираната санкция за "
+"изгонване."
 
 #: chat.php:4327
 msgid "Request PGP challenge"
-msgstr ""
+msgstr "Заявка за PGP предизвикателство"
 
 #: chat.php:4337
 msgid "Reset password with email"
-msgstr ""
+msgstr "Нулиране на паролата чрез имейл"
 
 #: chat.php:403
 msgid "Restrict to custom role"
-msgstr ""
+msgstr "Ограничаване до персонализирана роля"
 
 #: chat.php:421
 msgid "Return to chat"
-msgstr ""
+msgstr "Обратно към чата"
 
 #: chat.php:511
 msgid "Review reported messages"
-msgstr ""
+msgstr "Преглед на докладваните съобщения"
 
 #: chat.php:544
 msgid "Role"
-msgstr ""
+msgstr "Роля"
 
 #: chat.php:499
 msgid "Role assigned."
-msgstr ""
+msgstr "Ролята е зададена."
 
 #: chat.php:450
 msgid "Role created."
-msgstr ""
+msgstr "Ролята е създадена."
 
 #: chat.php:522
 msgid "Role name"
-msgstr ""
+msgstr "Име на ролята"
 
 #: chat.php:499
 msgid "Role removed."
-msgstr ""
+msgstr "Ролята е премахната."
 
 #: chat.php:470
 msgid "Role updated."
-msgstr ""
+msgstr "Ролята е актуализирана."
 
 #: chat.php:386
 msgid "Room created."
-msgstr ""
+msgstr "Стаята е създадена."
 
 #: chat.php:401
 msgid "Room name"
-msgstr ""
+msgstr "Име на стаята"
 
 #: chat.php:536
 msgid "Save role"
-msgstr ""
+msgstr "Запазване на ролята"
 
 #: chat.php:2352
 msgid "Send a private message"
-msgstr ""
+msgstr "Изпрати лично съобщение"
 
 #: chat.php:4328
 msgid "Send email reset code"
-msgstr ""
+msgstr "Изпрати код за нулиране по имейл"
 
 #: chat.php:3153
 msgid "Send private message"
-msgstr ""
+msgstr "Изпрати лично съобщение"
 
 #: chat.php:3388
 msgid "Send verification code"
-msgstr ""
+msgstr "Изпрати код за потвърждение"
 
 #: chat.php:2424
 msgid "Staff inbox"
-msgstr ""
+msgstr "Входяща кутия на персонала"
 
 #: chat.php:2427
 msgid "Staff log"
-msgstr ""
+msgstr "Дневник на персонала"
 
 #: chat.php:6323
 msgid "Staff member"
-msgstr ""
+msgstr "Член на персонала"
 
 #: chat.php:6290
 msgid "System"
-msgstr ""
+msgstr "Система"
 
 #: chat.php:6323
 msgid "Target"
-msgstr ""
+msgstr "Цел"
 
 #: chat.php:2846
 msgid ""
 "The %s extension of PHP is required for encrypted personal notes. Please "
 "install it first."
 msgstr ""
+"Разширението %s на PHP е необходимо за криптирането на лични бележки. Моля, "
+"инсталирайте го първо."
 
 #: chat.php:86
 msgid "The %s extension of PHP is required, please install it first."
-msgstr ""
+msgstr "Разширението %s на PHP е необходимо. Моля, инсталирайте го първо."
 
 #: chat.php:1497
 msgid "The backup is invalid or could not be decrypted."
-msgstr ""
+msgstr "Архивното копие е невалидно или не може да бъде декриптирано."
 
 #: chat.php:5069
 msgid "The email address was removed."
-msgstr ""
+msgstr "Имейл адресът беше премахнат."
 
 #: chat.php:5064
 msgid ""
 "The email address was saved, but the verification code could not be sent. "
 "Check the SMTP configuration and try again."
 msgstr ""
+"Имейл адресът беше запазен, но кодът за потвърждение не можа да бъде "
+"изпратен. Проверете SMTP конфигурацията и опитайте отново."
 
 #: chat.php:5066
 msgid "The email address was saved. A verification code has been sent."
-msgstr ""
+msgstr "Имейл адресът беше запазен. Изпратен е код за потвърждение."
 
 #: chat.php:5075
 msgid ""
 "The email address was saved. Verify it before using email account options."
 msgstr ""
+"Имейл адресът беше запазен. Потвърдете го, преди да използвате опциите на "
+"имейл акаунта."
 
 #: chat.php:3862
 msgid ""
 "The gpg command or the gnupg extension is required for PGP two-factor "
 "authentication."
 msgstr ""
+"За двуфакторно удостоверяване с PGP е необходима командата gpg или "
+"разширението gnupg."
 
 #: chat.php:3813
 msgid ""
 "The PHP exec function or the gnupg extension is required for PGP two-factor "
 "authentication."
 msgstr ""
+"За двуфакторно удостоверяване с PGP е необходима функцията exec на PHP или "
+"разширението gnupg."
 
 #: chat.php:373
 msgid "The selected role does not exist."
-msgstr ""
+msgstr "Избраната роля не съществува."
 
 #: chat.php:2818
 msgid "The sodium extension is required for message encryption."
-msgstr ""
+msgstr "За шифроване на съобщения е необходимо разширението sodium."
 
 #: chat.php:2688
 msgid "The sodium extension is required to decrypt database content."
 msgstr ""
+"За дешифриране на съдържанието на базата данни е необходимо разширението "
+"sodium."
 
 #: chat.php:2657
 msgid "The sodium extension is required to encrypt database content."
 msgstr ""
+"За шифроване на съдържанието на базата данни е необходимо разширението "
+"sodium."
 
 #: chat.php:2749
 msgid "The sodium extension is required to encrypt staff logs."
 msgstr ""
+"За шифроване на журналите на персонала е необходимо разширението sodium."
 
 #: chat.php:2779
 msgid "The sodium extension is required to encrypt stored notes."
-msgstr ""
+msgstr "За шифроване на съхранените бележки е необходимо разширението sodium."
 
 #: chat.php:3929
 msgid "This account does not have PGP authentication configured."
-msgstr ""
+msgstr "За този акаунт не е конфигурирано удостоверяване с PGP."
 
 #: chat.php:5072
 msgid "This email address is already verified."
-msgstr ""
+msgstr "Този имейл адрес вече е потвърден."
 
 #: chat.php:2716
 msgid "This PHP installation cannot decrypt legacy AES-GCM data."
 msgstr ""
+"Тази инсталация на PHP не може да дешифрира данни в стария формат AES-GCM."
 
 #: chat.php:6216
 msgid ""
 "This user could not be kicked. They may be offline or have equal or higher "
 "status."
 msgstr ""
+"Този потребител не можа да бъде изгонен. Възможно е да е офлайн или да има "
+"равен или по-висок статус."
 
 #: chat.php:6323
 msgid "Time"
-msgstr ""
+msgstr "Време"
 
 #: chat.php:3137
 msgid "To"
-msgstr ""
+msgstr "До"
 
 #: chat.php:1414
 msgid "TrueType on plaid background"
-msgstr ""
+msgstr "TrueType на кариран фон"
 
 #: chat.php:1419
 msgid "TrueType on plaid background with spurious characters"
-msgstr ""
+msgstr "TrueType на кариран фон с допълнителни символи"
 
 #: chat.php:1399
 msgid "TrueType with hollow shapes"
-msgstr ""
+msgstr "TrueType с кухи форми"
 
 #: chat.php:1394
 msgid "TrueType with solid shapes"
-msgstr ""
+msgstr "TrueType с плътни форми"
 
 #: chat.php:1404
 msgid "TrueType with spurious characters"
-msgstr ""
+msgstr "TrueType с допълнителни символи"
 
 #: chat.php:1409
 msgid "TrueType with spurious characters, monochrome"
-msgstr ""
+msgstr "TrueType с паразитни символи, монохромен"
 
 #: chat.php:957
 msgid "Type "
-msgstr ""
+msgstr "Въведете "
 
 #: chat.php:953
 msgid "Type the characters connected by dotted lines:"
-msgstr ""
+msgstr "Въведете символите, свързани с пунктирани линии:"
 
 #: chat.php:958
 msgid "Type the characters in the image:"
-msgstr ""
+msgstr "Въведете символите от изображението:"
 
 #: chat.php:955
 msgid "Type the five largest characters:"
-msgstr ""
+msgstr "Въведете петте най-големи символа:"
 
 #: chat.php:4142
 msgid "Unable to send the email authentication code. Please try again later."
 msgstr ""
+"Неуспешно изпращане на кода за удостоверяване по имейл. Моля, опитайте "
+"отново по-късно."
 
 #: chat.php:5986
 msgid "Unknown bot"
-msgstr ""
+msgstr "Неизвестен бот"
 
 #: chat.php:3543
 msgid "Verification code:"
-msgstr ""
+msgstr "Код за потвърждение:"
 
 #: chat.php:3397
 msgid ""
 "Verify an email address before using email login, password reset, or email "
 "two-factor authentication."
 msgstr ""
+"Потвърдете имейл адреса, преди да използвате вход с имейл, нулиране на "
+"паролата или двуфакторно удостоверяване по имейл."
 
 #: chat.php:3409
 msgid "Verify email address"
-msgstr ""
+msgstr "Потвърдете имейл адреса"
 
 #: chat.php:2615
 msgid "View notes"
-msgstr ""
+msgstr "Преглед на бележките"
 
 #: chat.php:512
 msgid "View the staff log"
-msgstr ""
+msgstr "Преглед на журнала на персонала"
 
 #: chat.php:7462
 msgid "Visit the Setup page to upgrade the database before continuing."
 msgstr ""
+"Посетете страницата за настройка, за да надстроите базата данни, преди да "
+"продължите."
 
 #: chat.php:2599
 msgid "Wrong note password."
-msgstr ""
+msgstr "Грешна парола за бележките."
 
 #: chat.php:4245
 msgid "Your password reset code for %s is: %s"
-msgstr ""
+msgstr "Кодът ви за нулиране на паролата за %s е: %s"
 
 #: chat.php:3936
 msgid "Your PGP login code for %s is: %s"
-msgstr ""
+msgstr "Кодът ви за вход с PGP за %s е: %s"
 
 #: chat.php:3901
 msgid "Your verification code for %s is: %s"
-msgstr ""
+msgstr "Кодът ви за потвърждение за %s е: %s"
 
 #: bots.php:67
 msgid "A bot with that name already exists."
-msgstr ""
+msgstr "Вече съществува бот с това име."
 
 #: bots.php:61
 msgid "A user or bot already has that name."
-msgstr ""
+msgstr "Потребител или бот вече използва това име."
 
 #: bots.php:188
 msgid "Active"
-msgstr ""
+msgstr "Активен"
 
 #: bots.php:164
 msgid "Bot API guide"
-msgstr ""
+msgstr "Ръководство за Bot API"
 
 #: bots.php:80
 msgid "Bot created. Copy the token now; it will not be shown again."
-msgstr ""
+msgstr "Ботът е създаден. Копирайте токена сега — няма да бъде показан отново."
 
 #: bots.php:175
 msgid "Bot name"
-msgstr ""
+msgstr "Име на бота"
 
 #: bots.php:124
 msgid "Bot token revoked."
-msgstr ""
+msgstr "Токенът на бота е отнет."
 
 #: bots.php:7
 msgid "Chat database is not initialized. Visit the Setup page first."
 msgstr ""
+"Базата данни за чатовете не е инициализирана. Първо посетете страницата за "
+"настройка."
 
 #: bots.php:169
 msgid "Copy this token now. It cannot be recovered; rotate it if you lose it."
 msgstr ""
+"Копирайте този токен сега. Не може да бъде възстановен; ако го загубите, "
+"генерирайте нов."
 
 #: bots.php:173
 msgid "Create a bot"
-msgstr ""
+msgstr "Създаване на бот"
 
 #: bots.php:176
 msgid "Create bot"
-msgstr ""
+msgstr "Създаване на бот"
 
 #: bots.php:163
 msgid ""
 "Create bots for the API, or revoke and rotate their tokens. A token is only "
 "displayed once after creation or rotation."
 msgstr ""
+"Създавайте ботове за API или отнемайте и подменяйте токените им. Токенът се "
+"показва само веднъж след създаване или подмяна."
 
 #: bots.php:182
 msgid "Created"
-msgstr ""
+msgstr "Създаден"
 
 #: bots.php:182
 msgid "Created by"
-msgstr ""
+msgstr "Създаден от"
 
 #: bots.php:87
 msgid "Invalid bot identifier."
-msgstr ""
+msgstr "Невалиден идентификатор на бот."
 
 #: bots.php:47
 msgid "Invalid bot operation."
-msgstr ""
+msgstr "Невалидна операция с бот."
 
 #: bots.php:43
 msgid "Invalid form security token. Please reload the page and try again."
 msgstr ""
+"Невалиден токен за защита на формуляра. Презаредете страницата и опитайте "
+"отново."
 
 #: bots.php:182
 msgid "Name"
-msgstr ""
+msgstr "Име"
 
 #: bots.php:169
 msgid "New bot token"
-msgstr ""
+msgstr "Нов токен на бота"
 
 #: bots.php:180
 msgid "No bots have been created."
-msgstr ""
+msgstr "Не са създадени ботове."
 
 #: bots.php:178
 msgid "Registered bots"
-msgstr ""
+msgstr "Регистрирани ботове"
 
 #: bots.php:191
 msgid "Revoke"
-msgstr ""
+msgstr "Отнемане"
 
 #: bots.php:188
 msgid "Revoked"
-msgstr ""
+msgstr "Отнет"
 
 #: bots.php:190
 msgid "Rotate token"
-msgstr ""
+msgstr "Подновяване на токена"
 
 #: bots.php:182
 msgid "Status"
-msgstr ""
+msgstr "Статус"
 
 #: bots.php:101
 msgid "The bot token changed concurrently. Reload the page and try again."
 msgstr ""
+"Токенът на бота беше променен едновременно с това. Презаредете страницата и "
+"опитайте отново."
 
 #: bots.php:117
 msgid "The selected bot does not exist or has already been revoked."
-msgstr ""
+msgstr "Избраният бот не съществува или вече е оттеглен."
 
 #: bots.php:93
 msgid "The selected bot does not exist or has been revoked."
-msgstr ""
+msgstr "Избраният бот не съществува или е оттеглен."
 
 #: bots.php:104
 msgid "Token rotated. Copy the new token now; the old token no longer works."
 msgstr ""
+"Токенът беше подновен. Копирайте новия токен сега; старият вече не работи."
 
 #: bots.php:10
 msgid "Visit the Setup page to apply database updates before managing bots."
 msgstr ""
+"Отворете страницата „Настройка“, за да приложите актуализациите на базата "
+"данни, преди да управлявате ботове."

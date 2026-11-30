@@ -8,15 +8,16 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-23 15:29+1100\n"
-"PO-Revision-Date: 2023-01-18 21:37+0100\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"PO-Revision-Date: 2026-11-30 15:41+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: Finnish <https://weblate.danwin1210.de/projects/DanWin/le-"
+"chat-php/fi/>\n"
 "Language: fi_FI\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.1.1\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: index.php:272 chat.php:272
 msgid "Enable applicants"
@@ -40,7 +41,7 @@ msgstr "Jäsenet voivat heittää ulos, jos moderaattori ei ole paikalla"
 
 #: index.php:277 chat.php:277
 msgid "Members can always kick"
-msgstr ""
+msgstr "Jäsenet voivat aina potkia käyttäjiä ulos"
 
 #: index.php:278 chat.php:278
 msgid "Force redirection"
@@ -94,47 +95,47 @@ msgstr "Käytä ulosheittosuodatinta moderaattoreihin"
 
 #: index.php:290 chat.php:290
 msgid "Show who kicks people or purges all messages."
-msgstr ""
+msgstr "Näytä, kuka potkii käyttäjiä ulos tai tyhjentää kaikki viestit."
 
 #: index.php:291 chat.php:291
 msgid "Hide reload post box button"
-msgstr ""
+msgstr "Piilota viestikentän latauspainike"
 
 #: index.php:292 chat.php:292
 msgid "Hide reload messages button"
-msgstr ""
+msgstr "Piilota viestien latauspainike"
 
 #: index.php:293 chat.php:293
 msgid "Hide profile button"
-msgstr ""
+msgstr "Piilota profiilipainike"
 
 #: index.php:294 chat.php:294
 msgid "Hide admin button"
-msgstr ""
+msgstr "Piilota ylläpitopainike"
 
 #: index.php:295 chat.php:295
 msgid "Hide notes button"
-msgstr ""
+msgstr "Piilota muistiinpanopainike"
 
 #: index.php:296 chat.php:296
 msgid "Hide clone button"
-msgstr ""
+msgstr "Piilota kloonauspainike"
 
 #: index.php:297 chat.php:297
 msgid "Hide rearrange button"
-msgstr ""
+msgstr "Piilota järjestelypainike"
 
 #: index.php:298 chat.php:298
 msgid "Hide help button"
-msgstr ""
+msgstr "Piilota ohjepainike"
 
 #: index.php:299 chat.php:299
 msgid "Apply postbox delete button globally"
-msgstr ""
+msgstr "Ota viestikentän poistopainike käyttöön kaikkialla"
 
 #: index.php:300 chat.php:300
 msgid "Allow enhancing functionality with JavaScript"
-msgstr ""
+msgstr "Salli JavaScriptin avulla toiminnallisuuden parantaminen"
 
 #: index.php:303 index.php:2229 chat.php:303 chat.php:2229
 msgid "Background colour"
@@ -218,7 +219,7 @@ msgstr "Odotusaika (sekuntia)"
 
 #: index.php:327 chat.php:327
 msgid "Logout delay (seconds)"
-msgstr ""
+msgstr "Uloskirjautumisen viive (sekuntia)"
 
 #: index.php:328 chat.php:328
 msgid "Captcha timeout (seconds)"
@@ -262,11 +263,11 @@ msgstr "Ota tiedostolataukset käyttöön"
 
 #: index.php:338 chat.php:338
 msgid "Lowest refresh rate"
-msgstr ""
+msgstr "Alhaisin virkistystaajuus"
 
 #: index.php:339 chat.php:339
 msgid "Highest refresh rate"
-msgstr ""
+msgstr "Korkein virkistystaajuus"
 
 #: index.php:342 chat.php:342
 msgid "Rules (html)"
@@ -328,11 +329,11 @@ msgstr "Meta-kuvaus (50 - 160 merkkiä)"
 
 #: index.php:357 chat.php:357
 msgid "Show this text when a user's logout is delayed"
-msgstr ""
+msgstr "Näytä tämä teksti, kun käyttäjän uloskirjautuminen viivästyy"
 
 #: index.php:358 chat.php:358
 msgid "Prepend this text to system messages"
-msgstr ""
+msgstr "Lisää tämä teksti järjestelmäviestien alkuun"
 
 #: chat.php:1282
 msgid "Change Guestaccess"
@@ -340,7 +341,7 @@ msgstr "Muuta vierailijapääsyä"
 
 #: index.php:362 chat.php:362
 msgid "Enable global Password"
-msgstr ""
+msgstr "Ota käyttöön yleinen salasana"
 
 #: chat.php:810 chat.php:2474 chat.php:2492
 msgid "Global Password:"
@@ -470,7 +471,7 @@ msgstr "Keskivaikea"
 
 #: index.php:909 chat.php:909
 msgid "Hard"
-msgstr ""
+msgstr "Vaikea"
 
 #: index.php:914 chat.php:914
 msgid "Extreme"
@@ -943,7 +944,7 @@ msgstr "(offline)"
 
 #: index.php:2078 chat.php:2078
 msgid "(logging out)"
-msgstr ""
+msgstr "(kirjaudutaan ulos)"
 
 #: index.php:2102 chat.php:2102
 msgid "Also purge messages"
@@ -1221,7 +1222,7 @@ msgstr "Kohtalokas virhe: %s"
 
 #: index.php:2541 index.php:2756 chat.php:2541 chat.php:2756
 msgid "Failed login attempt(s)"
-msgstr ""
+msgstr "Epäonnistuneet kirjautumisyritykset"
 
 #: index.php:2548 chat.php:2548
 #, php-format
@@ -1235,7 +1236,7 @@ msgstr "%d vierailijaa hyväksyttävissä"
 
 #: index.php:2577 chat.php:2577
 msgid "logging out"
-msgstr ""
+msgstr "kirjautumassa ulos"
 
 #: index.php:2592 chat.php:2592
 msgid "Admin:"
@@ -1297,7 +1298,7 @@ msgstr "Väärä salasana!"
 
 #: index.php:2759 chat.php:2759
 msgid "Dismiss"
-msgstr ""
+msgstr "Sulje"
 
 #: chat.php:4176
 msgid "Password confirmation does not match!"
@@ -1362,7 +1363,7 @@ msgstr "Käyttäjän %s salasana nollattu"
 #: index.php:3145 chat.php:3145
 #, php-format
 msgid "Can't reset password for %s"
-msgstr ""
+msgstr "Käyttäjän %s salasanaa ei voi nollata"
 
 #: index.php:3260 chat.php:3260
 msgid "Your profile has successfully been saved."
@@ -1645,866 +1646,930 @@ msgstr "Memcached-lisäosan asennus vaaditaan."
 
 #: chat.php:3582
 msgid "- OR -"
-msgstr ""
+msgstr "– TAI –"
 
 #: chat.php:445
 msgid "A role with that name already exists."
-msgstr ""
+msgstr "Samanniminen rooli on jo olemassa."
 
 #: chat.php:367
 msgid "A room with that name already exists."
-msgstr ""
+msgstr "Samanniminen huone on jo olemassa."
 
 #: chat.php:4144
 msgid ""
 "A two-factor authentication code has been sent to your verified email "
 "address."
 msgstr ""
+"Kaksivaiheisen tunnistautumisen koodi on lähetetty vahvistettuun "
+"sähköpostiosoitteeseesi."
 
 #: chat.php:3394
 msgid ""
 "A verified email can also be used for passwordless login and password reset."
 msgstr ""
+"Vahvistettua sähköpostiosoitetta voi käyttää myös salasanattomaan "
+"kirjautumiseen ja salasanan palauttamiseen."
 
 #: chat.php:1369
 msgid "Accessible"
-msgstr ""
+msgstr "Esteetön"
 
 #: chat.php:6323
 msgid "Action"
-msgstr ""
+msgstr "Toiminto"
 
 #: chat.php:2668
 msgid "Argon2id support is required for account passwords."
-msgstr ""
+msgstr "Tilien salasanojen käyttö edellyttää Argon2id-tukea."
 
 #: chat.php:549
 msgid "Assign"
-msgstr ""
+msgstr "Määritä"
 
 #: chat.php:538
 msgid "Assign a role"
-msgstr ""
+msgstr "Määritä rooli"
 
 #: chat.php:4343
 msgid "Back to login"
-msgstr ""
+msgstr "Takaisin kirjautumiseen"
 
 #: chat.php:6212
 msgid ""
 "Bot tokens cannot be kicked. Revoke the bot token from the bot management "
 "page."
 msgstr ""
+"Bottien tunnuksia ei voi poistaa potkimalla. Peru botin tunnus bottien "
+"hallintasivulla."
 
 #: chat.php:2416
 msgid "Chatroom"
-msgstr ""
+msgstr "Chat-huone"
 
 #: chat.php:3137
 msgid "Choose a recipient"
-msgstr ""
+msgstr "Valitse vastaanottaja"
 
 #: chat.php:479
 msgid "Choose an existing member and role."
-msgstr ""
+msgstr "Valitse olemassa oleva jäsen ja rooli."
 
 #: chat.php:4334
 msgid "Confirm new password"
-msgstr ""
+msgstr "Vahvista uusi salasana"
 
 #: chat.php:2614
 msgid "Confirm password"
-msgstr ""
+msgstr "Vahvista salasana"
 
 #: chat.php:2720
 msgid "Could not authenticate encrypted database content."
-msgstr ""
+msgstr "Salatun tietokantasisällön aitouden tarkistaminen epäonnistui."
 
 #: chat.php:3818
 msgid ""
 "Could not create a temporary directory for PGP two-factor authentication."
 msgstr ""
+"Väliaikaisen hakemiston luominen PGP-kaksivaiheista tunnistautumista varten "
+"epäonnistui."
 
 #: chat.php:2770
 msgid "Could not encrypt staff logs: %s"
-msgstr ""
+msgstr "Henkilöstölokien salaaminen epäonnistui: %s"
 
 #: chat.php:3843
 msgid "Could not encrypt the PGP two-factor authentication challenge."
-msgstr ""
+msgstr "PGP-kaksivaiheisen tunnistautumisen haastetta ei voitu salata."
 
 #: chat.php:5034
 msgid "Could not load your account email settings."
-msgstr ""
+msgstr "Tilisi sähköpostiasetuksia ei voitu ladata."
 
 #: chat.php:2809
 msgid "Could not migrate database encryption: %s"
-msgstr ""
+msgstr "Tietokannan salauksen siirto epäonnistui: %s"
 
 #: chat.php:2838
 msgid "Could not migrate message encryption: %s"
-msgstr ""
+msgstr "Viestien salauksen siirto epäonnistui: %s"
 
 #: chat.php:521
 msgid "Create a role"
-msgstr ""
+msgstr "Luo rooli"
 
 #: chat.php:400
 msgid "Create a room"
-msgstr ""
+msgstr "Luo huone"
 
 #: chat.php:513
 msgid "Create restricted chatrooms"
-msgstr ""
+msgstr "Luo rajoitettuja keskusteluhuoneita"
 
 #: chat.php:526
 msgid "Create role"
-msgstr ""
+msgstr "Luo rooli"
 
 #: chat.php:408
 msgid "Create room"
-msgstr ""
+msgstr "Luo huone"
 
 #: chat.php:561
 msgid "Current role assignments"
-msgstr ""
+msgstr "Nykyiset roolimääritykset"
 
 #: chat.php:417
 msgid "Custom roles"
-msgstr ""
+msgstr "Mukautetut roolit"
 
 #: chat.php:2439
 msgid "Dead man's switch"
-msgstr ""
+msgstr "Kuolleen miehen kytkin"
 
 #: chat.php:4248
 msgid ""
 "Decrypt the challenge with your PGP key, then enter the code and your new "
 "password below."
 msgstr ""
+"Pura haaste salaus PGP-avaimellasi ja syötä sitten koodi ja uusi salasanasi "
+"alle."
 
 #: chat.php:3538
 msgid ""
 "Decrypt this message with your PGP private key, then enter the verification "
 "code."
 msgstr ""
+"Pura tämän viestin salaus PGP-yksityisavaimellasi ja syötä sitten "
+"vahvistuskoodi."
 
 #: chat.php:6323
 msgid "Details"
-msgstr ""
+msgstr "Tiedot"
 
 #: chat.php:588
 msgid "Disable Guests private messages"
-msgstr ""
+msgstr "Estä vieraita lähettämästä yksityisviestejä"
 
 #: chat.php:6273
 msgid "Dismiss report"
-msgstr ""
+msgstr "Hylkää ilmoitus"
 
 #: chat.php:3383
 msgid "Email account options"
-msgstr ""
+msgstr "Sähköpostitilin asetukset"
 
 #: chat.php:3386
 msgid "Email address not verified."
-msgstr ""
+msgstr "Sähköpostiosoitetta ei ole vahvistettu."
 
 #: chat.php:3386
 msgid "Email address verified."
-msgstr ""
+msgstr "Sähköpostiosoite on vahvistettu."
 
 #: chat.php:5097
 msgid ""
 "Email address verified. You can now enable email two-factor authentication "
 "in your profile."
 msgstr ""
+"Sähköpostiosoite vahvistettu. Voit nyt ottaa profiilissasi käyttöön "
+"sähköpostiin perustuvan kaksivaiheisen tunnistautumisen."
 
 #: chat.php:4096
 msgid "Email authentication"
-msgstr ""
+msgstr "Sähköpostitunnistautuminen"
 
 #: chat.php:4135
 msgid "Email two-factor authentication requires a verified email address."
 msgstr ""
+"Sähköpostiin perustuva kaksivaiheinen tunnistautuminen edellyttää "
+"vahvistettua sähköpostiosoitetta."
 
 #: chat.php:4339
 msgid "Email verification code"
-msgstr ""
+msgstr "Sähköpostin vahvistuskoodi"
 
 #: chat.php:3409
 msgid "Email verification code:"
-msgstr ""
+msgstr "Sähköpostin vahvistuskoodi:"
 
 #: chat.php:3390
 msgid "Enable email two-factor authentication when no PGP key is configured"
 msgstr ""
+"Ota sähköpostiin perustuva kaksivaiheinen tunnistautuminen käyttöön, kun PGP-"
+"avainta ei ole määritetty"
 
 #: chat.php:4330
 msgid "Encrypted PGP challenge"
-msgstr ""
+msgstr "Salattu PGP-haaste"
 
 #: chat.php:3923
 msgid "Enter a nickname to log in with PGP."
-msgstr ""
+msgstr "Anna lempinimi, jolla kirjaudut sisään PGP:llä."
 
 #: chat.php:2605
 msgid "Enter your note password to view or edit encrypted personal notes."
 msgstr ""
+"Anna muistiinpanojen salasana nähdäksesi tai muokataksesi salattuja "
+"henkilökohtaisia muistiinpanoja."
 
 #: chat.php:527
 msgid "Existing roles"
-msgstr ""
+msgstr "Olemassa olevat roolit"
 
 #: chat.php:409
 msgid "Existing rooms"
-msgstr ""
+msgstr "Olemassa olevat huoneet"
 
 #: chat.php:655
 msgid "File name or path and file name for optional GD font for captcha"
 msgstr ""
+"Tiedostonimi tai tiedostopolku ja tiedostonimi valinnaiselle GD-fontille "
+"CAPTCHAa varten"
 
 #: chat.php:656
 msgid "Font name or path and filename for TrueType font used in some captchas"
 msgstr ""
+"Joissakin CAPTCHA-tarkistuksissa käytettävän TrueType-fontin nimi tai polku "
+"ja tiedostonimi"
 
 #: chat.php:3584
 msgid "Forgot password? Reset with PGP or email"
-msgstr ""
+msgstr "Unohditko salasanasi? Palauta se PGP:llä tai sähköpostitse"
 
 #: chat.php:402
 msgid "Guest"
-msgstr ""
+msgstr "Vieras"
 
 #: chat.php:4128
 msgid ""
 "If an account with a verified email address exists, a login code has been "
 "sent."
 msgstr ""
+"Jos vahvistetulla sähköpostiosoitteella varustettu tili on olemassa, "
+"kirjautumiskoodi on lähetetty."
 
 #: chat.php:4263
 msgid ""
 "If an account with a verified email address exists, a password reset code "
 "has been sent."
 msgstr ""
+"Jos vahvistetulla sähköpostiosoitteella varustettu tili on olemassa, "
+"salasanan palautuskoodi on lähetetty."
 
 #: chat.php:4237
 msgid ""
 "If this account has PGP authentication configured, a reset challenge can be "
 "requested."
 msgstr ""
+"Jos tällä tilillä on määritetty PGP-tunnistautuminen, palautushaasteen voi "
+"pyytää."
 
 #: chat.php:4963
 msgid "Invalid email address."
-msgstr ""
+msgstr "Virheellinen sähköpostiosoite."
 
 #: chat.php:2694
 msgid "Invalid encrypted database content."
-msgstr ""
+msgstr "Virheellinen salatun tietokannan sisältö."
 
 #: chat.php:4169
 msgid "Invalid or expired email authentication code."
-msgstr ""
+msgstr "Virheellinen tai vanhentunut sähköpostin todennuskoodi."
 
 #: chat.php:4305
 msgid "Invalid or expired email password reset code."
-msgstr ""
+msgstr "Virheellinen tai vanhentunut sähköpostin salasanan palautuskoodi."
 
 #: chat.php:5093
 msgid "Invalid or expired email verification code."
-msgstr ""
+msgstr "Virheellinen tai vanhentunut sähköpostin vahvistuskoodi."
 
 #: chat.php:4279
 msgid "Invalid or expired PGP password reset challenge."
-msgstr ""
+msgstr "Virheellinen tai vanhentunut PGP-salasanan palautushaaste."
 
 #: chat.php:4206
 msgid "Invalid or expired PGP two-factor authentication code."
-msgstr ""
+msgstr "Virheellinen tai vanhentunut PGP-kaksivaiheisen todennuksen koodi."
 
 #: chat.php:3828
 msgid "Invalid PGP public key."
-msgstr ""
+msgstr "Virheellinen PGP-julkinen avain."
 
 #: chat.php:4197
 msgid "Invalid PGP two-factor authentication challenge."
-msgstr ""
+msgstr "Virheellinen PGP-kaksivaiheisen todennuksen haaste."
 
 #: chat.php:438
 msgid "Invalid role name or permissions."
-msgstr ""
+msgstr "Virheellinen roolin nimi tai käyttöoikeudet."
 
 #: chat.php:362
 msgid "Invalid room name or access level."
-msgstr ""
+msgstr "Virheellinen huoneen nimi tai käyttöoikeustaso."
 
 #: chat.php:6276
 msgid "Kick/ban %s for %d minutes"
-msgstr ""
+msgstr "Potki/anna porttikielto käyttäjälle %s %d minuutiksi"
 
 #: chat.php:6214
 msgid "Kicked %s for %d minutes."
-msgstr ""
+msgstr "Käyttäjä %s poistettiin keskustelusta %d minuutiksi."
 
 #: chat.php:6213
 msgid "Kicked from staff inbox after report #%d by %s"
 msgstr ""
+"Poistettiin henkilökunnan saapuneista ilmoituksen #%d jälkeen, ilmoittajana "
+"%s"
 
 #: chat.php:3583
 msgid "Log in with email"
-msgstr ""
+msgstr "Kirjaudu sisään sähköpostilla"
 
 #: chat.php:3582
 msgid "Log in with PGP"
-msgstr ""
+msgstr "Kirjaudu sisään PGP:llä"
 
 #: chat.php:6279
 msgid "Manage bot tokens"
-msgstr ""
+msgstr "Hallitse bottien tokeneita"
 
 #: chat.php:514
 msgid "Manage bots"
-msgstr ""
+msgstr "Hallitse botteja"
 
 #: chat.php:396
 msgid "Manage chatrooms"
-msgstr ""
+msgstr "Hallitse keskusteluhuoneita"
 
 #: chat.php:517
 msgid "Manage custom roles"
-msgstr ""
+msgstr "Hallitse mukautettuja rooleja"
 
 #: chat.php:2436
 msgid "Manage roles"
-msgstr ""
+msgstr "Hallitse rooleja"
 
 #: chat.php:2430
 msgid "Manage rooms"
-msgstr ""
+msgstr "Hallitse huoneita"
 
 #: chat.php:402
 msgid "Member"
-msgstr ""
+msgstr "Jäsen"
 
 #: chat.php:3152
 msgid "Message"
-msgstr ""
+msgstr "Viesti"
 
 #: chat.php:402
 msgid "Minimum built-in role"
-msgstr ""
+msgstr "Alin sisäänrakennettu rooli"
 
 #: chat.php:402
 msgid "Moderator"
-msgstr ""
+msgstr "Moderaattori"
 
 #: chat.php:4333
 msgid "New password"
-msgstr ""
+msgstr "Uusi salasana"
 
 #: chat.php:403
 msgid "No additional restriction"
-msgstr ""
+msgstr "Ei lisärajoituksia"
 
 #: chat.php:2387
 msgid "No private messages yet."
-msgstr ""
+msgstr "Ei yksityisviestejä vielä."
 
 #: chat.php:2613
 msgid "Note password"
-msgstr ""
+msgstr "Muistiinpanon salasana"
 
 #: chat.php:5085
 msgid "Only registered members can verify an email address."
-msgstr ""
+msgstr "Vain rekisteröityneet jäsenet voivat vahvistaa sähköpostiosoitteen."
 
 #: chat.php:2420
 msgid "Open room"
-msgstr ""
+msgstr "Avoin huone"
 
 #: chat.php:3384
 msgid "Optional email address:"
-msgstr ""
+msgstr "Valinnainen sähköpostiosoite:"
 
 #: chat.php:4289
 msgid ""
 "Password reset successfully. You can now sign in with your new password."
 msgstr ""
+"Salasanan palautus onnistui. Voit nyt kirjautua sisään uudella salasanallasi."
 
 #: chat.php:3379
 msgid "Paste your PGP public key here to require PGP 2FA at login."
 msgstr ""
+"Liitä PGP-julkinen avaimesi tähän, jos haluat vaatia PGP-kaksivaiheisen "
+"tunnistautumisen kirjautumisen yhteydessä."
 
 #: chat.php:522
 msgid "Permissions"
-msgstr ""
+msgstr "Käyttöoikeudet"
 
 #: chat.php:3537
 msgid "PGP authentication"
-msgstr ""
+msgstr "PGP-tunnistautuminen"
 
 #: chat.php:3392
 msgid ""
 "PGP is always used for two-factor authentication when a PGP key is "
 "configured."
 msgstr ""
+"PGP:tä käytetään aina kaksivaiheiseen tunnistautumiseen, kun PGP-avain on "
+"määritetty."
 
 #: chat.php:3378
 msgid "PGP two-factor authentication"
-msgstr ""
+msgstr "PGP-kaksivaiheinen tunnistautuminen"
 
 #: chat.php:4332
 msgid "PGP verification code"
-msgstr ""
+msgstr "PGP-vahvistuskoodi"
 
 #: chat.php:2539
 msgid "Please enter a note password."
-msgstr ""
+msgstr "Anna muistiinpanon salasana."
 
 #: chat.php:2350
 msgid "Private messages"
-msgstr ""
+msgstr "Yksityisviestit"
 
 #: chat.php:3123
 msgid "Private messages are disabled for your account."
-msgstr ""
+msgstr "Yksityisviestit eivät ole käytössä tililläsi."
 
 #: chat.php:3467
 msgid "Private messages window"
-msgstr ""
+msgstr "Yksityisviesti-ikkuna"
 
 #: chat.php:6274
 msgid "Remove message"
-msgstr ""
+msgstr "Poista viesti"
 
 #: chat.php:3380
 msgid "Remove PGP two-factor authentication"
-msgstr ""
+msgstr "Poista PGP-kaksivaiheinen tunnistautuminen"
 
 #: chat.php:560
 msgid "Remove role"
-msgstr ""
+msgstr "Poista rooli"
 
 #: chat.php:5942
 msgid "Reply"
-msgstr ""
+msgstr "Vastaa"
 
 #: chat.php:3019
 msgid "Replying to message #%d"
-msgstr ""
+msgstr "Vastataan viestiin #%d"
 
 #: chat.php:6270
 msgid "Report"
-msgstr ""
+msgstr "Ilmoita"
 
 #: chat.php:5934
 msgid "Report message"
-msgstr ""
+msgstr "Ilmoita viestistä"
 
 #: chat.php:6271
 msgid "Reported by %1$s · Posted by %2$s · %3$s"
-msgstr ""
+msgstr "Ilmoittanut %1$s · Lähettänyt %2$s · %3$s"
 
 #: chat.php:6262
 msgid ""
 "Reported messages are visible only to staff with report-review access. "
 "Kicking a user applies the configured kick penalty."
 msgstr ""
+"Ilmoitetut viestit näkyvät vain henkilökunnalle, jolla on oikeus tarkastella "
+"ilmoituksia. Käyttäjän ulos potkaisemiseen sovelletaan määritettyä "
+"potkurangaistusta."
 
 #: chat.php:4327
 msgid "Request PGP challenge"
-msgstr ""
+msgstr "Pyydä PGP-haastetta"
 
 #: chat.php:4337
 msgid "Reset password with email"
-msgstr ""
+msgstr "Palauta salasana sähköpostilla"
 
 #: chat.php:403
 msgid "Restrict to custom role"
-msgstr ""
+msgstr "Rajoita mukautettuun rooliin"
 
 #: chat.php:421
 msgid "Return to chat"
-msgstr ""
+msgstr "Palaa keskusteluun"
 
 #: chat.php:511
 msgid "Review reported messages"
-msgstr ""
+msgstr "Tarkista ilmoitetut viestit"
 
 #: chat.php:544
 msgid "Role"
-msgstr ""
+msgstr "Rooli"
 
 #: chat.php:499
 msgid "Role assigned."
-msgstr ""
+msgstr "Rooli määritetty."
 
 #: chat.php:450
 msgid "Role created."
-msgstr ""
+msgstr "Rooli luotu."
 
 #: chat.php:522
 msgid "Role name"
-msgstr ""
+msgstr "Roolin nimi"
 
 #: chat.php:499
 msgid "Role removed."
-msgstr ""
+msgstr "Rooli poistettu."
 
 #: chat.php:470
 msgid "Role updated."
-msgstr ""
+msgstr "Rooli päivitetty."
 
 #: chat.php:386
 msgid "Room created."
-msgstr ""
+msgstr "Huone luotu."
 
 #: chat.php:401
 msgid "Room name"
-msgstr ""
+msgstr "Huoneen nimi"
 
 #: chat.php:536
 msgid "Save role"
-msgstr ""
+msgstr "Tallenna rooli"
 
 #: chat.php:2352
 msgid "Send a private message"
-msgstr ""
+msgstr "Lähetä yksityisviesti"
 
 #: chat.php:4328
 msgid "Send email reset code"
-msgstr ""
+msgstr "Lähetä sähköpostitse nollauskoodi"
 
 #: chat.php:3153
 msgid "Send private message"
-msgstr ""
+msgstr "Lähetä yksityisviesti"
 
 #: chat.php:3388
 msgid "Send verification code"
-msgstr ""
+msgstr "Lähetä vahvistuskoodi"
 
 #: chat.php:2424
 msgid "Staff inbox"
-msgstr ""
+msgstr "Henkilökunnan postilaatikko"
 
 #: chat.php:2427
 msgid "Staff log"
-msgstr ""
+msgstr "Henkilökunnan loki"
 
 #: chat.php:6323
 msgid "Staff member"
-msgstr ""
+msgstr "Henkilökunnan jäsen"
 
 #: chat.php:6290
 msgid "System"
-msgstr ""
+msgstr "Järjestelmä"
 
 #: chat.php:6323
 msgid "Target"
-msgstr ""
+msgstr "Kohde"
 
 #: chat.php:2846
 msgid ""
 "The %s extension of PHP is required for encrypted personal notes. Please "
 "install it first."
 msgstr ""
+"PHP:n %s-laajennus tarvitaan salattuja henkilökohtaisia muistiinpanoja "
+"varten. Asenna se ensin."
 
 #: chat.php:86
 msgid "The %s extension of PHP is required, please install it first."
-msgstr ""
+msgstr "PHP:n %s-laajennus tarvitaan. Asenna se ensin."
 
 #: chat.php:1497
 msgid "The backup is invalid or could not be decrypted."
-msgstr ""
+msgstr "Varmuuskopio on virheellinen tai sen salauksen purku ei onnistunut."
 
 #: chat.php:5069
 msgid "The email address was removed."
-msgstr ""
+msgstr "Sähköpostiosoite poistettiin."
 
 #: chat.php:5064
 msgid ""
 "The email address was saved, but the verification code could not be sent. "
 "Check the SMTP configuration and try again."
 msgstr ""
+"Sähköpostiosoite tallennettiin, mutta vahvistuskoodin lähettäminen "
+"epäonnistui. Tarkista SMTP-määritykset ja yritä uudelleen."
 
 #: chat.php:5066
 msgid "The email address was saved. A verification code has been sent."
-msgstr ""
+msgstr "Sähköpostiosoite tallennettiin. Vahvistuskoodi on lähetetty."
 
 #: chat.php:5075
 msgid ""
 "The email address was saved. Verify it before using email account options."
 msgstr ""
+"Sähköpostiosoite tallennettiin. Vahvista se ennen sähköpostitilin asetusten "
+"käyttämistä."
 
 #: chat.php:3862
 msgid ""
 "The gpg command or the gnupg extension is required for PGP two-factor "
 "authentication."
 msgstr ""
+"PGP-kaksivaiheinen todennus edellyttää gpg-komentoa tai gnupg-laajennusta."
 
 #: chat.php:3813
 msgid ""
 "The PHP exec function or the gnupg extension is required for PGP two-factor "
 "authentication."
 msgstr ""
+"PGP-kaksivaiheinen todennus edellyttää PHP:n exec-funktiota tai gnupg-"
+"laajennusta."
 
 #: chat.php:373
 msgid "The selected role does not exist."
-msgstr ""
+msgstr "Valittua roolia ei ole olemassa."
 
 #: chat.php:2818
 msgid "The sodium extension is required for message encryption."
-msgstr ""
+msgstr "Viestien salaus edellyttää sodium-laajennusta."
 
 #: chat.php:2688
 msgid "The sodium extension is required to decrypt database content."
 msgstr ""
+"Tietokannan sisällön salauksen purkaminen edellyttää sodium-laajennusta."
 
 #: chat.php:2657
 msgid "The sodium extension is required to encrypt database content."
-msgstr ""
+msgstr "Tietokannan sisällön salaaminen edellyttää sodium-laajennusta."
 
 #: chat.php:2749
 msgid "The sodium extension is required to encrypt staff logs."
-msgstr ""
+msgstr "Henkilökunnan lokien salaaminen edellyttää sodium-laajennusta."
 
 #: chat.php:2779
 msgid "The sodium extension is required to encrypt stored notes."
 msgstr ""
+"Tallennettujen muistiinpanojen salaaminen edellyttää sodium-laajennusta."
 
 #: chat.php:3929
 msgid "This account does not have PGP authentication configured."
-msgstr ""
+msgstr "Tälle tilille ei ole määritetty PGP-todennusta."
 
 #: chat.php:5072
 msgid "This email address is already verified."
-msgstr ""
+msgstr "Tämä sähköpostiosoite on jo vahvistettu."
 
 #: chat.php:2716
 msgid "This PHP installation cannot decrypt legacy AES-GCM data."
-msgstr ""
+msgstr "Tämä PHP-asennus ei pysty purkamaan vanhojen AES-GCM-tietojen salausta."
 
 #: chat.php:6216
 msgid ""
 "This user could not be kicked. They may be offline or have equal or higher "
 "status."
 msgstr ""
+"Käyttäjää ei voitu poistaa. Hän saattaa olla offline-tilassa tai hänellä on "
+"sama tai korkeampi asema."
 
 #: chat.php:6323
 msgid "Time"
-msgstr ""
+msgstr "Aika"
 
 #: chat.php:3137
 msgid "To"
-msgstr ""
+msgstr "Vastaanottaja"
 
 #: chat.php:1414
 msgid "TrueType on plaid background"
-msgstr ""
+msgstr "TrueType ruututaustalla"
 
 #: chat.php:1419
 msgid "TrueType on plaid background with spurious characters"
-msgstr ""
+msgstr "TrueType ruututaustalla ja ylimääräisillä merkeillä"
 
 #: chat.php:1399
 msgid "TrueType with hollow shapes"
-msgstr ""
+msgstr "TrueType-onttokuviot"
 
 #: chat.php:1394
 msgid "TrueType with solid shapes"
-msgstr ""
+msgstr "TrueType-täyskuviot"
 
 #: chat.php:1404
 msgid "TrueType with spurious characters"
-msgstr ""
+msgstr "TrueType ylimääräisillä merkeillä"
 
 #: chat.php:1409
 msgid "TrueType with spurious characters, monochrome"
-msgstr ""
+msgstr "TrueType, ylimääräisiä merkkejä, yksivärinen"
 
 #: chat.php:957
 msgid "Type "
-msgstr ""
+msgstr "Kirjoita "
 
 #: chat.php:953
 msgid "Type the characters connected by dotted lines:"
-msgstr ""
+msgstr "Kirjoita pisteviivalla yhdistetyt merkit:"
 
 #: chat.php:958
 msgid "Type the characters in the image:"
-msgstr ""
+msgstr "Kirjoita kuvassa näkyvät merkit:"
 
 #: chat.php:955
 msgid "Type the five largest characters:"
-msgstr ""
+msgstr "Kirjoita viisi suurinta merkkiä:"
 
 #: chat.php:4142
 msgid "Unable to send the email authentication code. Please try again later."
 msgstr ""
+"Sähköpostin vahvistuskoodin lähettäminen epäonnistui. Yritä myöhemmin "
+"uudelleen."
 
 #: chat.php:5986
 msgid "Unknown bot"
-msgstr ""
+msgstr "Tuntematon botti"
 
 #: chat.php:3543
 msgid "Verification code:"
-msgstr ""
+msgstr "Vahvistuskoodi:"
 
 #: chat.php:3397
 msgid ""
 "Verify an email address before using email login, password reset, or email "
 "two-factor authentication."
 msgstr ""
+"Vahvista sähköpostiosoite ennen sähköpostikirjautumisen, salasanan "
+"palautuksen tai sähköpostiin perustuvan kaksivaiheisen tunnistautumisen "
+"käyttöä."
 
 #: chat.php:3409
 msgid "Verify email address"
-msgstr ""
+msgstr "Vahvista sähköpostiosoite"
 
 #: chat.php:2615
 msgid "View notes"
-msgstr ""
+msgstr "Näytä muistiinpanot"
 
 #: chat.php:512
 msgid "View the staff log"
-msgstr ""
+msgstr "Näytä henkilökunnan loki"
 
 #: chat.php:7462
 msgid "Visit the Setup page to upgrade the database before continuing."
-msgstr ""
+msgstr "Siirry asennussivulle päivittääksesi tietokannan ennen jatkamista."
 
 #: chat.php:2599
 msgid "Wrong note password."
-msgstr ""
+msgstr "Muistiinpanon salasana on väärä."
 
 #: chat.php:4245
 msgid "Your password reset code for %s is: %s"
-msgstr ""
+msgstr "Salasanan palautuskoodisi osoitteelle %s on: %s"
 
 #: chat.php:3936
 msgid "Your PGP login code for %s is: %s"
-msgstr ""
+msgstr "PGP-kirjautumiskoodisi osoitteelle %s on: %s"
 
 #: chat.php:3901
 msgid "Your verification code for %s is: %s"
-msgstr ""
+msgstr "Vahvistuskoodisi osoitteelle %s on: %s"
 
 #: bots.php:67
 msgid "A bot with that name already exists."
-msgstr ""
+msgstr "Samanniminen botti on jo olemassa."
 
 #: bots.php:61
 msgid "A user or bot already has that name."
-msgstr ""
+msgstr "Samanniminen käyttäjä tai botti on jo olemassa."
 
 #: bots.php:188
 msgid "Active"
-msgstr ""
+msgstr "Aktiivinen"
 
 #: bots.php:164
 msgid "Bot API guide"
-msgstr ""
+msgstr "Bot API -opas"
 
 #: bots.php:80
 msgid "Bot created. Copy the token now; it will not be shown again."
-msgstr ""
+msgstr "Botti luotu. Kopioi token nyt, sillä sitä ei näytetä enää uudelleen."
 
 #: bots.php:175
 msgid "Bot name"
-msgstr ""
+msgstr "Botin nimi"
 
 #: bots.php:124
 msgid "Bot token revoked."
-msgstr ""
+msgstr "Botin token mitätöity."
 
 #: bots.php:7
 msgid "Chat database is not initialized. Visit the Setup page first."
-msgstr ""
+msgstr "Chat-tietokantaa ei ole alustettu. Siirry ensin asennussivulle."
 
 #: bots.php:169
 msgid "Copy this token now. It cannot be recovered; rotate it if you lose it."
 msgstr ""
+"Kopioi tämä token nyt. Sitä ei voi palauttaa; luo uusi, jos kadotat sen."
 
 #: bots.php:173
 msgid "Create a bot"
-msgstr ""
+msgstr "Luo botti"
 
 #: bots.php:176
 msgid "Create bot"
-msgstr ""
+msgstr "Luo botti"
 
 #: bots.php:163
 msgid ""
 "Create bots for the API, or revoke and rotate their tokens. A token is only "
 "displayed once after creation or rotation."
 msgstr ""
+"Luo botteja API:a varten tai mitätöi niiden tokeneita ja luo uudet. Token "
+"näytetään vain kerran luomisen tai vaihtamisen jälkeen."
 
 #: bots.php:182
 msgid "Created"
-msgstr ""
+msgstr "Luotu"
 
 #: bots.php:182
 msgid "Created by"
-msgstr ""
+msgstr "Luonut"
 
 #: bots.php:87
 msgid "Invalid bot identifier."
-msgstr ""
+msgstr "Virheellinen botin tunniste."
 
 #: bots.php:47
 msgid "Invalid bot operation."
-msgstr ""
+msgstr "Virheellinen bottitoiminto."
 
 #: bots.php:43
 msgid "Invalid form security token. Please reload the page and try again."
 msgstr ""
+"Virheellinen lomakkeen suojaustunniste. Lataa sivu uudelleen ja yritä "
+"uudelleen."
 
 #: bots.php:182
 msgid "Name"
-msgstr ""
+msgstr "Nimi"
 
 #: bots.php:169
 msgid "New bot token"
-msgstr ""
+msgstr "Uusi botin token"
 
 #: bots.php:180
 msgid "No bots have been created."
-msgstr ""
+msgstr "Botteja ei ole luotu."
 
 #: bots.php:178
 msgid "Registered bots"
-msgstr ""
+msgstr "Rekisteröidyt botit"
 
 #: bots.php:191
 msgid "Revoke"
-msgstr ""
+msgstr "Mitätöi"
 
 #: bots.php:188
 msgid "Revoked"
-msgstr ""
+msgstr "Mitätöity"
 
 #: bots.php:190
 msgid "Rotate token"
-msgstr ""
+msgstr "Vaihda token"
 
 #: bots.php:182
 msgid "Status"
-msgstr ""
+msgstr "Tila"
 
 #: bots.php:101
 msgid "The bot token changed concurrently. Reload the page and try again."
 msgstr ""
+"Botin token muuttui samaan aikaan. Lataa sivu uudelleen ja yritä uudelleen."
 
 #: bots.php:117
 msgid "The selected bot does not exist or has already been revoked."
-msgstr ""
+msgstr "Valittua bottia ei ole olemassa tai se on jo peruttu."
 
 #: bots.php:93
 msgid "The selected bot does not exist or has been revoked."
-msgstr ""
+msgstr "Valittua bottia ei ole olemassa tai se on peruttu."
 
 #: bots.php:104
 msgid "Token rotated. Copy the new token now; the old token no longer works."
-msgstr ""
+msgstr "Token vaihdettiin. Kopioi uusi token nyt; vanha token ei enää toimi."
 
 #: bots.php:10
 msgid "Visit the Setup page to apply database updates before managing bots."
-msgstr ""
+msgstr "Siirry Asennus-sivulle päivittämään tietokanta ennen bottien hallintaa."

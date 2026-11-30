@@ -8,274 +8,278 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-23 15:29+1100\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-11-30 15:41+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"Language-Team: Afrikaans <https://weblate.danwin1210.de/projects/DanWin/le-"
+"chat-php/af/>\n"
 "Language: af\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: index.php:272 chat.php:272
 msgid "Enable applicants"
-msgstr ""
+msgstr "Aktiveer aansoekers"
 
 #: index.php:273 index.php:2267 chat.php:273 chat.php:2267
 msgid "Embed images"
-msgstr ""
+msgstr "Sluit beelde in"
 
 #: index.php:274 index.php:2261 chat.php:274 chat.php:2261
 msgid "Show Timestamps"
-msgstr ""
+msgstr "Wys tydstempels"
 
 #: index.php:275 chat.php:275
 msgid "Show session-IP"
-msgstr ""
+msgstr "Wys sessie-IP"
 
 #: index.php:276 chat.php:276
 msgid "Members can kick, if no moderator is present"
-msgstr ""
+msgstr "Lede kan gebruikers uitskop as geen moderator teenwoordig is nie"
 
 #: index.php:277 chat.php:277
 msgid "Members can always kick"
-msgstr ""
+msgstr "Lede kan altyd gebruikers uitskop"
 
 #: index.php:278 chat.php:278
 msgid "Force redirection"
-msgstr ""
+msgstr "Dwing herleiding af"
 
 #: index.php:279 index.php:2270 chat.php:279 chat.php:2270
 msgid "Incognito mode"
-msgstr ""
+msgstr "Incognitomodus"
 
 #: index.php:280 chat.php:280
 msgid "Send mail on new public message"
-msgstr ""
+msgstr "Stuur ’n e-pos oor nuwe openbare boodskappe"
 
 #: index.php:281 chat.php:281
 msgid "Fallback to waiting room, if no moderator is present to approve guests"
 msgstr ""
+"Val terug na die wagkamer as geen moderator teenwoordig is om gaste goed te "
+"keur nie"
 
 #: index.php:282 chat.php:282
 msgid "Disable private messages"
-msgstr ""
+msgstr "Deaktiveer privaat boodskappe"
 
 #: index.php:283 index.php:2282 chat.php:283 chat.php:2282
 msgid "Enable offline inbox"
-msgstr ""
+msgstr "Aktiveer vanlyn inkassie"
 
 #: index.php:284 chat.php:284
 msgid "Show a greeting message before showing the messages"
-msgstr ""
+msgstr "Wys ’n groetboodskap voordat die boodskappe gewys word"
 
 #: index.php:285 index.php:2263 chat.php:285 chat.php:2263
 msgid "Sort messages from top to bottom"
-msgstr ""
+msgstr "Sorteer boodskappe van bo na onder"
 
 #: index.php:286 index.php:2264 chat.php:286 chat.php:2264
 msgid "Hide list of chatters"
-msgstr ""
+msgstr "Versteek die lys van kletsers"
 
 #: chat.php:1851
 msgid "Personal notes"
-msgstr ""
+msgstr "Persoonlike notas"
 
 #: chat.php:1840 chat.php:1854 chat.php:2169
 msgid "Public notes"
-msgstr ""
+msgstr "Openbare notas"
 
 #: index.php:289 chat.php:289
 msgid "Apply kick filter on moderators"
-msgstr ""
+msgstr "Pas die skopfilter op moderators toe"
 
 #: index.php:290 chat.php:290
 msgid "Show who kicks people or purges all messages."
-msgstr ""
+msgstr "Wys wie mense skop of alle boodskappe uitvee."
 
 #: index.php:291 chat.php:291
 msgid "Hide reload post box button"
-msgstr ""
+msgstr "Versteek die herlaaiknoppie vir die plasingsboks"
 
 #: index.php:292 chat.php:292
 msgid "Hide reload messages button"
-msgstr ""
+msgstr "Versteek die herlaaiknoppie vir boodskappe"
 
 #: index.php:293 chat.php:293
 msgid "Hide profile button"
-msgstr ""
+msgstr "Versteek die profielknoppie"
 
 #: index.php:294 chat.php:294
 msgid "Hide admin button"
-msgstr ""
+msgstr "Versteek die admin-knoppie"
 
 #: index.php:295 chat.php:295
 msgid "Hide notes button"
-msgstr ""
+msgstr "Versteek die notas-knoppie"
 
 #: index.php:296 chat.php:296
 msgid "Hide clone button"
-msgstr ""
+msgstr "Versteek die kloonknoppie"
 
 #: index.php:297 chat.php:297
 msgid "Hide rearrange button"
-msgstr ""
+msgstr "Versteek die herrangskikknoppie"
 
 #: index.php:298 chat.php:298
 msgid "Hide help button"
-msgstr ""
+msgstr "Versteek die hulpknoppie"
 
 #: index.php:299 chat.php:299
 msgid "Apply postbox delete button globally"
-msgstr ""
+msgstr "Pas die plasingsboks se uitvee-knoppie wêreldwyd toe"
 
 #: index.php:300 chat.php:300
 msgid "Allow enhancing functionality with JavaScript"
-msgstr ""
+msgstr "Laat toe dat funksionaliteit met JavaScript uitgebrei word"
 
 #: index.php:303 index.php:2229 chat.php:303 chat.php:2229
 msgid "Background colour"
-msgstr ""
+msgstr "Agtergrondkleur"
 
 #: index.php:304 index.php:2226 chat.php:304 chat.php:2226
 msgid "Font colour"
-msgstr ""
+msgstr "Lettertipekleur"
 
 #: index.php:307 chat.php:307
 msgid "Entrance"
-msgstr ""
+msgstr "Aankoms"
 
 #: index.php:308 chat.php:308
 msgid "Leaving"
-msgstr ""
+msgstr "Vertrek"
 
 #: index.php:309 chat.php:309
 msgid "Member registered"
-msgstr ""
+msgstr "Lid geregistreer"
 
 #: index.php:310 chat.php:310
 msgid "Applicant registered"
-msgstr ""
+msgstr "Aansoeker geregistreer"
 
 #: index.php:311 chat.php:311
 msgid "Kicked"
-msgstr ""
+msgstr "Uitgeskop"
 
 #: index.php:312 chat.php:312
 msgid "Multiple kicked"
-msgstr ""
+msgstr "Verskeie uitgeskop"
 
 #: index.php:313 chat.php:313
 msgid "All kicked"
-msgstr ""
+msgstr "Almal uitgeskop"
 
 #: index.php:314 chat.php:314
 msgid "Room cleaned"
-msgstr ""
+msgstr "Kamer skoongemaak"
 
 #: index.php:315 chat.php:315
 msgid "Message to all"
-msgstr ""
+msgstr "Boodskap aan almal"
 
 #: index.php:316 chat.php:316
 msgid "Message to members only"
-msgstr ""
+msgstr "Boodskap slegs aan lede"
 
 #: index.php:317 chat.php:317
 msgid "Message to staff only"
-msgstr ""
+msgstr "Boodskap slegs aan personeel"
 
 #: index.php:318 chat.php:318
 msgid "Message to admins only"
-msgstr ""
+msgstr "Boodskap slegs aan administrateurs"
 
 #: index.php:319 chat.php:319
 msgid "Private message"
-msgstr ""
+msgstr "Privaat boodskap"
 
 #: index.php:320 chat.php:320
 msgid "Attachement"
-msgstr ""
+msgstr "Aanhegsel"
 
 #: index.php:323 chat.php:323
 msgid "Member timeout (minutes)"
-msgstr ""
+msgstr "Tydsbeperking vir lede (minute)"
 
 #: index.php:324 chat.php:324
 msgid "Guest timeout (minutes)"
-msgstr ""
+msgstr "Tydsbeperking vir gaste (minute)"
 
 #: index.php:325 chat.php:325
 msgid "Kick penalty (minutes)"
-msgstr ""
+msgstr "Uitsettingsboete (minute)"
 
 #: index.php:326 chat.php:326
 msgid "Waiting room time (seconds)"
-msgstr ""
+msgstr "Wagkamertyd (sekondes)"
 
 #: index.php:327 chat.php:327
 msgid "Logout delay (seconds)"
-msgstr ""
+msgstr "Uitmeldvertraging (sekondes)"
 
 #: index.php:328 chat.php:328
 msgid "Captcha timeout (seconds)"
-msgstr ""
+msgstr "Captcha-tydsbeperking (sekondes)"
 
 #: index.php:329 chat.php:329
 msgid "Message timeout (minutes)"
-msgstr ""
+msgstr "Boodskaptydsbeperking (minute)"
 
 #: index.php:330 chat.php:330
 msgid "Message limit (public)"
-msgstr ""
+msgstr "Boodskaplimiet (publiek)"
 
 #: index.php:331 chat.php:331
 msgid "Maximal message length"
-msgstr ""
+msgstr "Maksimum boodskaplengte"
 
 #: index.php:332 chat.php:332
 msgid "Maximal nickname length"
-msgstr ""
+msgstr "Maksimum bynaam lengte"
 
 #: index.php:333 chat.php:333
 msgid "Minimal password length"
-msgstr ""
+msgstr "Minimum wagwoordlengte"
 
 #: index.php:334 chat.php:334
 msgid "Default message reload time (seconds)"
-msgstr ""
+msgstr "Verstektyd vir herlaai van boodskappe (sekondes)"
 
 #: index.php:335 chat.php:335
 msgid "Number of notes revisions to keep"
-msgstr ""
+msgstr "Aantal hersienings van notas om te behou"
 
 #: index.php:336 chat.php:336
 msgid "Maximum upload size in KB"
-msgstr ""
+msgstr "Maksimum oplaaigrootte in KB"
 
 #: index.php:337 chat.php:337
 msgid "Enable file uploads"
-msgstr ""
+msgstr "Aktiveer lêeroplaaie"
 
 #: index.php:338 chat.php:338
 msgid "Lowest refresh rate"
-msgstr ""
+msgstr "Laagste herlaaitempo"
 
 #: index.php:339 chat.php:339
 msgid "Highest refresh rate"
-msgstr ""
+msgstr "Hoogste herlaaitempo"
 
 #: index.php:342 chat.php:342
 msgid "Rules (html)"
-msgstr ""
+msgstr "Reëls (html)"
 
 #: index.php:343 chat.php:343
 msgid "CSS Style"
-msgstr ""
+msgstr "CSS-styl"
 
 #: index.php:344 chat.php:344
 msgid "Chat disabled message (html)"
-msgstr ""
+msgstr "Boodskap wanneer klets gedeaktiveer is (html)"
 
 #: index.php:347 chat.php:347
 msgid ""
@@ -283,91 +287,94 @@ msgid ""
 "function.date.php#refsect1-function.date-parameters\" rel=\"noopener "
 "noreferrer\">Date formating</a>"
 msgstr ""
+"<a target=\"_blank\" href=\"https://php.net/manual/en/"
+"function.date.php#refsect1-function.date-parameters\" rel=\"noopener "
+"noreferrer\">Datumformatering</a>"
 
 #: index.php:348 chat.php:348
 msgid "Characters used in Captcha"
-msgstr ""
+msgstr "Karakters wat in Captcha gebruik word"
 
 #: index.php:349 chat.php:349
 msgid "Custom redirection script"
-msgstr ""
+msgstr "Pasgemaakte herleidingskrip"
 
 #: index.php:350 chat.php:350
 msgid "Chat name"
-msgstr ""
+msgstr "Kletsnaam"
 
 #: index.php:351 chat.php:351
 msgid "Send mail using this address"
-msgstr ""
+msgstr "Stuur e-pos met hierdie adres"
 
 #: index.php:352 chat.php:352
 msgid "Send mail to this address"
-msgstr ""
+msgstr "Stuur e-pos na hierdie adres"
 
 #: index.php:353 chat.php:353
 msgid "Nickname regex"
-msgstr ""
+msgstr "Bynaam-regex"
 
 #: index.php:354 chat.php:354
 msgid "Password regex"
-msgstr ""
+msgstr "Wagwoord-regex"
 
 #: index.php:355 chat.php:355
 msgid "Link to external CSS file (on your own server)"
-msgstr ""
+msgstr "Skakel na eksterne CSS-lêer (op jou eie bediener)"
 
 #: index.php:356 chat.php:356
 msgid "Meta description (best 50 - 160 characters for SEO)"
-msgstr ""
+msgstr "Meta-beskrywing (50–160 karakters is die beste vir SEO)"
 
 #: index.php:357 chat.php:357
 msgid "Show this text when a user's logout is delayed"
-msgstr ""
+msgstr "Wys hierdie teks wanneer ’n gebruiker se afmelding vertraag word"
 
 #: index.php:358 chat.php:358
 msgid "Prepend this text to system messages"
-msgstr ""
+msgstr "Voeg hierdie teks voor stelselboodskappe"
 
 #: chat.php:1282
 msgid "Change Guestaccess"
-msgstr ""
+msgstr "Verander gastoegang"
 
 #: index.php:362 chat.php:362
 msgid "Enable global Password"
-msgstr ""
+msgstr "Aktiveer globale wagwoord"
 
 #: chat.php:810 chat.php:2474 chat.php:2492
 msgid "Global Password:"
-msgstr ""
+msgstr "Globale wagwoord:"
 
 #: index.php:364 index.php:871 chat.php:364 chat.php:871
 msgid "Captcha"
-msgstr ""
+msgstr "Captcha"
 
 #: chat.php:887
 msgid "Only for guests"
-msgstr ""
+msgstr "Slegs vir gaste"
 
 #: index.php:366 index.php:1277 chat.php:366 chat.php:1277
 msgid "Topic"
-msgstr ""
+msgstr "Onderwerp"
 
 #: index.php:367 index.php:833 chat.php:367 chat.php:833
 msgid "Let guests register themselves"
-msgstr ""
+msgstr "Laat gaste toe om self te registreer"
 
 #: index.php:368 index.php:919 chat.php:368 chat.php:919
 msgid "Default time zone"
-msgstr ""
+msgstr "Verstektydsone"
 
 #: chat.php:1157 chat.php:4158 chat.php:4341
 msgid "Initial Setup"
-msgstr ""
+msgstr "Aanvanklike opstelling"
 
 #: index.php:601 chat.php:601
 #, php-format
 msgid "Redirecting to: %s"
-msgstr ""
+msgstr "Herlei na: %s"
 
 #: index.php:608 chat.php:608
 #, php-format
@@ -375,77 +382,79 @@ msgid ""
 "Dangerous non-http link requested, copy paste this link if you are really "
 "sure: %s"
 msgstr ""
+"’n Gevaarlike nie-HTTP-skakel is aangevra. Kopieer en plak hierdie skakel as "
+"jy heeltemal seker is: %s"
 
 #: index.php:610 chat.php:610
 #, php-format
 msgid "Non-http link requested: %s"
-msgstr ""
+msgstr "Nie-HTTP-skakel aangevra: %s"
 
 #: index.php:612 chat.php:612
 #, php-format
 msgid "If it's not working, try this one: %s"
-msgstr ""
+msgstr "As dit nie werk nie, probeer hierdie een: %s"
 
 #: index.php:622 chat.php:622
 msgid "Access denied"
-msgstr ""
+msgstr "Toegang geweier"
 
 #: index.php:622 chat.php:622
 #, php-format
 msgid "You are logged in as %s and don't have access to this section."
-msgstr ""
+msgstr "Jy is aangemeld as %s en het nie toegang tot hierdie afdeling nie."
 
 #: chat.php:972 chat.php:1268 chat.php:1450
 msgid "Logout"
-msgstr ""
+msgstr "Teken af"
 
 #: index.php:649 chat.php:649
 msgid "Copy:"
-msgstr ""
+msgstr "Kopieer:"
 
 #: index.php:776 chat.php:776
 msgid "Chat Setup"
-msgstr ""
+msgstr "Kletsopstelling"
 
 #: index.php:786 index.php:1290 chat.php:786 chat.php:1290
 msgid "Allow"
-msgstr ""
+msgstr "Laat toe"
 
 #: index.php:791 index.php:1295 chat.php:791 chat.php:1295
 msgid "Allow with waitingroom"
-msgstr ""
+msgstr "Laat toe met wagkamer"
 
 #: index.php:796 index.php:1300 chat.php:796 chat.php:1300
 msgid "Require moderator approval"
-msgstr ""
+msgstr "Vereis goedkeuring deur ’n moderator"
 
 #: index.php:801 index.php:1305 chat.php:801 chat.php:1305
 msgid "Only members"
-msgstr ""
+msgstr "Slegs lede"
 
 #: index.php:806 index.php:1308 chat.php:806 chat.php:1308
 msgid "Disable chat"
-msgstr ""
+msgstr "Deaktiveer klets"
 
 #: chat.php:817 chat.php:839 chat.php:894 chat.php:953 chat.php:2288
 msgid "Disabled"
-msgstr ""
+msgstr "Gedeaktiveer"
 
 #: chat.php:882 chat.php:958 chat.php:2278
 msgid "Enabled"
-msgstr ""
+msgstr "Geaktiveer"
 
 #: index.php:844 chat.php:844
 msgid "As applicant"
-msgstr ""
+msgstr "As aansoeker"
 
 #: index.php:849 chat.php:849
 msgid "As member"
-msgstr ""
+msgstr "As lid"
 
 #: index.php:852 chat.php:852
 msgid "System messages"
-msgstr ""
+msgstr "Stelselboodskappe"
 
 #: index.php:874 index.php:1110 chat.php:874 chat.php:1110
 #, php-format
@@ -453,122 +462,124 @@ msgid ""
 "The %s extension of PHP is required for this feature. Please install it "
 "first."
 msgstr ""
+"Die uitbreiding %s van PHP is vir hierdie funksie nodig. Installeer dit "
+"asseblief eers."
 
 #: index.php:899 chat.php:899
 msgid "Simple"
-msgstr ""
+msgstr "Eenvoudig"
 
 #: index.php:904 chat.php:904
 msgid "Moderate"
-msgstr ""
+msgstr "Matig"
 
 #: index.php:909 chat.php:909
 msgid "Hard"
-msgstr ""
+msgstr "Moeilik"
 
 #: index.php:914 chat.php:914
 msgid "Extreme"
-msgstr ""
+msgstr "Uiters moeilik"
 
 #: chat.php:1667
 msgid "Apply"
-msgstr ""
+msgstr "Pas toe"
 
 #: index.php:967 index.php:1107 chat.php:967 chat.php:1107
 msgid "Backup and restore"
-msgstr ""
+msgstr "Rugsteun en herstel"
 
 #: index.php:969 chat.php:969
 msgid "Destroy chat"
-msgstr ""
+msgstr "Vernietig klets"
 
 #: index.php:1114 index.php:1123 chat.php:1114 chat.php:1123
 msgid "Settings"
-msgstr ""
+msgstr "Instellings"
 
 #: chat.php:1632 chat.php:1679
 msgid "Filter"
-msgstr ""
+msgstr "Filter"
 
 #: chat.php:1125 chat.php:1325 chat.php:2600
 msgid "Members"
-msgstr ""
+msgstr "Lede"
 
 #: chat.php:1126 chat.php:2373 chat.php:2381
 msgid "Notes"
-msgstr ""
+msgstr "Notas"
 
 #: index.php:1118 chat.php:1118
 msgid "Backup"
-msgstr ""
+msgstr "Rugsteun"
 
 #: index.php:1127 chat.php:1127
 msgid "Restore"
-msgstr ""
+msgstr "Herstel"
 
 #: chat.php:1131 chat.php:1174 chat.php:1212 chat.php:1242 chat.php:4342
 msgid "Go to the Setup-Page"
-msgstr ""
+msgstr "Gaan na die opstelbladsy"
 
 #: chat.php:2006
 msgid "Are you sure?"
-msgstr ""
+msgstr "Is jy seker?"
 
 #: chat.php:2013
 msgid "Yes"
-msgstr ""
+msgstr "Ja"
 
 #: chat.php:2020
 msgid "No"
-msgstr ""
+msgstr "Nee"
 
 #: index.php:1158 index.php:4341 chat.php:1158 chat.php:4341
 msgid "Superadmin Login"
-msgstr ""
+msgstr "Superadmin-aanmelding"
 
 #: index.php:1159 chat.php:1159
 msgid "Superadmin Nickname:"
-msgstr ""
+msgstr "Superadmin-bynaam:"
 
 #: index.php:1160 chat.php:1160
 msgid "Superadmin Password:"
-msgstr ""
+msgstr "Superadmin-wagwoord:"
 
 #: index.php:1161 chat.php:1161
 msgid "Confirm Password:"
-msgstr ""
+msgstr "Bevestig wagwoord:"
 
 #: index.php:1162 chat.php:1162
 msgid "Initialise Chat"
-msgstr ""
+msgstr "Inisialiseer klets"
 
 #: chat.php:1163 chat.php:1187 chat.php:1213 chat.php:2336 chat.php:2498
 msgid "Change language:"
-msgstr ""
+msgstr "Verander taal:"
 
 #: index.php:1174 chat.php:1174
 msgid "Database successfully updated!"
-msgstr ""
+msgstr "Databasis suksesvol opgedateer!"
 
 #: chat.php:2466
 msgid "Nickname:"
-msgstr ""
+msgstr "Bynaam:"
 
 #: chat.php:2467
 msgid "Password:"
-msgstr ""
+msgstr "Wagwoord:"
 
 #: index.php:1185 chat.php:1185
 msgid "Login"
-msgstr ""
+msgstr "Teken in"
 
 #: index.php:1186 chat.php:1186
 msgid "Forgot login?"
-msgstr ""
+msgstr "Aanmeldbesonderhede vergeet?"
 
 #: index.php:1199 index.php:1363 chat.php:1199 chat.php:1363
 msgid "Reset password"
-msgstr ""
+msgstr "Herstel wagwoord"
 
 #: index.php:1207 chat.php:1207
 #, php-format
@@ -576,6 +587,8 @@ msgid ""
 "Successfully reset password for username %s. Please remove the password "
 "reset define from the script again."
 msgstr ""
+"Wagwoord vir gebruikersnaam %s suksesvol herstel. Verwyder asseblief die "
+"wagwoordherstel-definisie weer uit die skrip."
 
 #: index.php:1210 chat.php:1210
 msgid ""
@@ -583,293 +596,300 @@ msgid ""
 "the password). Then refresh this page: define('RESET_SUPERADMIN_PASSWORD', "
 "'changeme');"
 msgstr ""
+"Wysig asseblief die skrip en plaas die volgende onderaan (verander die "
+"wagwoord). Verfris dan hierdie bladsy: define('RESET_SUPERADMIN_PASSWORD', "
+"'changeme');"
 
 #: chat.php:1373 chat.php:2204 chat.php:2212
 msgid "(choose)"
-msgstr ""
+msgstr "(kies)"
 
 #: index.php:1227 chat.php:1227
 msgid "All guests"
-msgstr ""
+msgstr "Alle gaste"
 
 #: index.php:1239 chat.php:1239
 msgid "Administrative functions"
-msgstr ""
+msgstr "Administratiewe funksies"
 
 #: index.php:1245 chat.php:1245
 msgid "Clean messages"
-msgstr ""
+msgstr "Vee boodskappe uit"
 
 #: index.php:1248 chat.php:1248
 msgid "Whole room"
-msgstr ""
+msgstr "Hele kletskamer"
 
 #: index.php:1249 chat.php:1249
 msgid "Selection"
-msgstr ""
+msgstr "Keuse"
 
 #: index.php:1250 chat.php:1250
 msgid "Following nickname:"
-msgstr ""
+msgstr "Volgende bynaam:"
 
 #: index.php:1257 chat.php:1257
 msgid "Clean"
-msgstr ""
+msgstr "Vee uit"
 
 #: index.php:1259 chat.php:1259
 #, php-format
 msgid "Kick Chatter (%d minutes)"
-msgstr ""
+msgstr "Skop kletser uit (%d minute)"
 
 #: index.php:1261 chat.php:1261
 msgid "Kickmessage:"
-msgstr ""
+msgstr "Skopboodskap:"
 
 #: index.php:1262 chat.php:1262
 msgid "Purge messages"
-msgstr ""
+msgstr "Wis boodskappe uit"
 
 #: chat.php:1648 chat.php:2101
 msgid "Kick"
-msgstr ""
+msgstr "Skop"
 
 #: index.php:1265 chat.php:1265
 msgid "Logout inactive Chatter"
-msgstr ""
+msgstr "Meld onaktiewe kletser af"
 
 #: index.php:1269 chat.php:1269
 msgid "View active sessions"
-msgstr ""
+msgstr "Bekyk aktiewe sessies"
 
 #: index.php:1269 index.php:1660 chat.php:1269 chat.php:1660
 msgid "Linkfilter"
-msgstr ""
+msgstr "Skakelfilter"
 
 #: index.php:1274 chat.php:1274
 msgid "View"
-msgstr ""
+msgstr "Bekyk"
 
 #: chat.php:1639 chat.php:1683
 msgid "Change"
-msgstr ""
+msgstr "Verander"
 
 #: index.php:1313 chat.php:1313
 msgid "Register applicant"
-msgstr ""
+msgstr "Registreer aansoeker"
 
 #: chat.php:1385
 msgid "Register"
-msgstr ""
+msgstr "Registreer"
 
 #: index.php:1351 chat.php:1351
 msgid "Delete from database"
-msgstr ""
+msgstr "Verwyder uit databasis"
 
 #: index.php:1351 chat.php:1351
 msgid "Deny access (!)"
-msgstr ""
+msgstr "Weier toegang (!)"
 
 #: index.php:1353 chat.php:1353
 msgid "Set to applicant (SG)"
-msgstr ""
+msgstr "Stel as aansoeker (SG)"
 
 #: index.php:1355 chat.php:1355
 msgid "Set to regular member"
-msgstr ""
+msgstr "Stel as gewone lid"
 
 #: index.php:1356 chat.php:1356
 msgid "Set to moderator (M)"
-msgstr ""
+msgstr "Stel as moderator (M)"
 
 #: index.php:1357 chat.php:1357
 msgid "Set to supermod (SM)"
-msgstr ""
+msgstr "Stel as supermoderator (SM)"
 
 #: index.php:1359 chat.php:1359
 msgid "Set to admin (A)"
-msgstr ""
+msgstr "Stel as admin (A)"
 
 #: index.php:1371 chat.php:1371
 msgid "Register Guest"
-msgstr ""
+msgstr "Registreer gas"
 
 #: index.php:1381 chat.php:1381
 msgid "Register new Member"
-msgstr ""
+msgstr "Registreer nuwe lid"
 
 #: chat.php:1767 chat.php:1981
 msgid "Reload"
-msgstr ""
+msgstr "Herlaai"
 
 #: index.php:1402 chat.php:1402
 msgid "Active Sessions"
-msgstr ""
+msgstr "Aktiewe sessies"
 
 #: index.php:1403 index.php:1930 chat.php:1403 chat.php:1930
 msgid "Nickname"
-msgstr ""
+msgstr "Bynaam"
 
 #: index.php:1403 chat.php:1403
 msgid "Timeout in"
-msgstr ""
+msgstr "Tydsbeperking oor"
 
 #: index.php:1403 index.php:1930 chat.php:1403 chat.php:1930
 msgid "User-Agent"
-msgstr ""
+msgstr "Gebruikersagent"
 
 #: index.php:1407 chat.php:1407
 msgid "IP-Address"
-msgstr ""
+msgstr "IP-adres"
 
 #: index.php:1408 chat.php:1408
 msgid "Actions"
-msgstr ""
+msgstr "Aksies"
 
 #: index.php:1450 chat.php:1450
 msgid "Unban"
-msgstr ""
+msgstr "Ontban"
 
 #: index.php:1473 chat.php:1473
 msgid "Incorrect regular expression!"
-msgstr ""
+msgstr "Ongeldige reëlmatige uitdrukking!"
 
 #: index.php:1473 index.php:1481 chat.php:1473 chat.php:1481
 #, php-format
 msgid "Your match was as follows: %s"
-msgstr ""
+msgstr "Jou soekstring was soos volg: %s"
 
 #: index.php:1481 chat.php:1481
 msgid ""
 "Your match was too long. You can use max. 255 characters. Try splitting it "
 "up."
 msgstr ""
+"Jou soekstring was te lank. Jy kan maks. 255 karakters gebruik. Probeer dit "
+"opdeel."
 
 #: index.php:1598 index.php:1663 chat.php:1598 chat.php:1663
 msgid "Filter ID:"
-msgstr ""
+msgstr "Filter-ID:"
 
 #: index.php:1599 index.php:1664 chat.php:1599 chat.php:1664
 msgid "Match"
-msgstr ""
+msgstr "Pas"
 
 #: index.php:1600 index.php:1665 chat.php:1600 chat.php:1665
 msgid "Replace"
-msgstr ""
+msgstr "Vervang"
 
 #: chat.php:1646
 msgid "Allow in PM"
-msgstr ""
+msgstr "Laat toe in privaatboodskappe"
 
 #: chat.php:1682 chat.php:1690
 msgid "Regex"
-msgstr ""
+msgstr "Regex"
 
 #: chat.php:1649
 msgid "Case sensitive"
-msgstr ""
+msgstr "Hooflettergevoelig"
 
 #: index.php:1643 index.php:1687 chat.php:1643 chat.php:1687
 msgid "New filter:"
-msgstr ""
+msgstr "Nuwe filter:"
 
 #: index.php:1650 index.php:1691 chat.php:1650 chat.php:1691
 msgid "Add"
-msgstr ""
+msgstr "Voeg by"
 
 #: index.php:1748 chat.php:1748
 msgid ""
 "This chat uses <b>frames</b>. Please enable frames in your browser or use a "
 "suitable one!"
 msgstr ""
+"Hierdie klets gebruik <b>rame</b>. Aktiveer asseblief rame in jou blaaier of "
+"gebruik ’n geskikte een!"
 
 #: chat.php:2516
 msgid "Back to the login page."
-msgstr ""
+msgstr "Terug na die aanmeldbladsy."
 
 #: index.php:1766 chat.php:1766
 msgid "Bottom"
-msgstr ""
+msgstr "Onder"
 
 #: index.php:1767 chat.php:1767
 msgid "Manual refresh required"
-msgstr ""
+msgstr "Handmatige vernuwing vereis"
 
 #: index.php:1783 chat.php:1783
 msgid "Top"
-msgstr ""
+msgstr "Bo"
 
 #: chat.php:1999
 msgid "Delete selected messages"
-msgstr ""
+msgstr "Verwyder geselekteerde boodskappe"
 
 #: chat.php:1945 chat.php:2160 chat.php:2340
 msgid "Back to the chat."
-msgstr ""
+msgstr "Terug na die klets."
 
 #: index.php:1831 index.php:1848 chat.php:1831 chat.php:1848
 msgid "Admin notes"
-msgstr ""
+msgstr "Adminnotas"
 
 #: index.php:1834 index.php:1845 chat.php:1834 chat.php:1845
 msgid "Staff notes"
-msgstr ""
+msgstr "Personeelnotas"
 
 #: index.php:1868 chat.php:1868
 msgid "Notes saved!"
-msgstr ""
+msgstr "Notas gestoor!"
 
 #: index.php:1892 index.php:2181 chat.php:1892 chat.php:2181
 #, php-format
 msgid "Last edited by %1$s at %2$s"
-msgstr ""
+msgstr "Laas gewysig deur %1$s op %2$s"
 
 #: index.php:1905 chat.php:1905
 msgid "Save notes"
-msgstr ""
+msgstr "Stoor notas"
 
 #: index.php:1907 chat.php:1907
 msgid "Revisions:"
-msgstr ""
+msgstr "Hersienings:"
 
 #: index.php:1910 chat.php:1910
 msgid "Older"
-msgstr ""
+msgstr "Ouer"
 
 #: index.php:1914 chat.php:1914
 msgid "Newer"
-msgstr ""
+msgstr "Nuwer"
 
 #: index.php:1925 index.php:1971 chat.php:1925 chat.php:1971
 msgid "Waiting room"
-msgstr ""
+msgstr "Wagkamer"
 
 #: index.php:1937 chat.php:1937
 msgid "Allow checked"
-msgstr ""
+msgstr "Laat gemerkte toe"
 
 #: index.php:1938 chat.php:1938
 msgid "Allow all"
-msgstr ""
+msgstr "Laat almal toe"
 
 #: index.php:1939 chat.php:1939
 msgid "Deny checked"
-msgstr ""
+msgstr "Weier gemerkte"
 
 #: index.php:1940 chat.php:1940
 msgid "Deny all"
-msgstr ""
+msgstr "Weier almal"
 
 #: index.php:1940 chat.php:1940
 msgid "Send message to denied:"
-msgstr ""
+msgstr "Stuur boodskap aan geweierdes:"
 
 #: index.php:1941 chat.php:1941
 msgid "Submit"
-msgstr ""
+msgstr "Dien in"
 
 #: index.php:1943 chat.php:1943
 msgid "No more entry requests to approve."
-msgstr ""
+msgstr "Geen verdere toegangsversoeke om goed te keur nie."
 
 #: index.php:1973 chat.php:1973
 #, php-format
@@ -877,6 +897,8 @@ msgid ""
 "Welcome %1$s, your login has been delayed, you can access the chat in %2$d "
 "seconds."
 msgstr ""
+"Welkom %1$s, jou aanmelding is vertraag; jy kan oor %2$d sekondes toegang "
+"tot die klets kry."
 
 #: index.php:1975 chat.php:1975
 #, php-format
@@ -884,6 +906,8 @@ msgid ""
 "Welcome %1$s, your login has been delayed, you can access the chat as soon, "
 "as a moderator lets you in."
 msgstr ""
+"Welkom %1$s, jou aanmelding is vertraag; jy kan toegang tot die klets kry "
+"sodra 'n moderator jou toelaat."
 
 #: index.php:1978 chat.php:1978
 #, php-format
@@ -891,67 +915,69 @@ msgid ""
 "If this page doesn't refresh every %d seconds, use the button below to "
 "reload it manually!"
 msgstr ""
+"As hierdie bladsy nie elke %d sekondes verfris nie, gebruik die knoppie "
+"hieronder om dit handmatig te herlaai!"
 
 #: index.php:1983 index.php:2398 chat.php:1983 chat.php:2398
 msgid "Exit Chat"
-msgstr ""
+msgstr "Verlaat klets"
 
 #: chat.php:2133 chat.php:2144 chat.php:2489
 msgid "Rules"
-msgstr ""
+msgstr "Reëls"
 
 #: index.php:2042 chat.php:2042
 msgid "Send to"
-msgstr ""
+msgstr "Stuur aan"
 
 #: index.php:2047 chat.php:2047
 msgid "All chatters"
-msgstr ""
+msgstr "Alle kletsdeelnemers"
 
 #: index.php:2053 chat.php:2053
 msgid "Members only"
-msgstr ""
+msgstr "Slegs lede"
 
 #: index.php:2060 chat.php:2060
 msgid "Staff only"
-msgstr ""
+msgstr "Slegs personeel"
 
 #: index.php:2067 chat.php:2067
 msgid "Admin only"
-msgstr ""
+msgstr "Slegs administrateurs"
 
 #: index.php:2076 chat.php:2076
 msgid "(offline)"
-msgstr ""
+msgstr "(vanlyn)"
 
 #: index.php:2078 chat.php:2078
 msgid "(logging out)"
-msgstr ""
+msgstr "(besig om af te meld)"
 
 #: index.php:2102 chat.php:2102
 msgid "Also purge messages"
-msgstr ""
+msgstr "Vee ook boodskappe uit"
 
 #: index.php:2109 chat.php:2109
 msgid "Delete last message"
-msgstr ""
+msgstr "Vee laaste boodskap uit"
 
 #: index.php:2114 chat.php:2114
 msgid "Delete all messages"
-msgstr ""
+msgstr "Vee alle boodskappe uit"
 
 #: index.php:2116 chat.php:2116
 msgid "Switch to single-line"
-msgstr ""
+msgstr "Skakel oor na enkelreël"
 
 #: index.php:2118 chat.php:2118
 msgid "Switch to multi-line"
-msgstr ""
+msgstr "Skakel oor na meerreël"
 
 #: index.php:2129 chat.php:2129
 #, php-format
 msgid "Welcome %s!"
-msgstr ""
+msgstr "Welkom %s!"
 
 #: index.php:2130 chat.php:2130
 #, php-format
@@ -963,10 +989,17 @@ msgid ""
 "in case of server/proxy reload errors) you can always use the buttons at the "
 "bottom to refresh manually."
 msgstr ""
+"As hierdie raam nie binne %d sekondes herlaai nie, sal jy outomatiese "
+"herleiding (meta-verfrissing) in jou blaaier moet aktiveer. Maak ook seker "
+"dat geen webfilter, plaaslike instaanbedienerprogram of blaaierinprop "
+"outomatiese verfrissing verhinder nie! Dit kan byvoorbeeld \"Polipo\", "
+"\"NoScript\", ens. wees.<br>As ’n tydelike oplossing (of in geval van "
+"bediener-/instaanbediener-herlaaifoute) kan jy altyd die knoppies onderaan "
+"gebruik om handmatig te verfris."
 
 #: index.php:2146 chat.php:2146
 msgid "Help"
-msgstr ""
+msgstr "Hulp"
 
 #: index.php:2147 chat.php:2147
 msgid ""
@@ -975,6 +1008,10 @@ msgid ""
 "ignore users.<br><u>Note:</u> This is a chat, so if you don't keep talking, "
 "you will be automatically logged out after a while."
 msgstr ""
+"Al die funksies behoort vanselfsprekend te wees; gebruik eenvoudig die "
+"knoppies. In jou profiel kan jy die verfrissingstempo en letterkleur aanpas, "
+"asook gebruikers ignoreer.<br><u>Let wel:</u> Dit is ’n klets, dus sal jy ná "
+"’n ruk outomaties afgemeld word as jy nie aanhou gesels nie."
 
 #: index.php:2149 chat.php:2149
 msgid ""
@@ -982,6 +1019,9 @@ msgid ""
 "your image URL. Example: [img]http://example.com/images/file.jpg will embed "
 "the image in your post."
 msgstr ""
+"As jy ’n prent in jou plasing wil insluit, plaas eenvoudig [img] voor jou "
+"prent se URL. Voorbeeld: [img]http://example.com/images/file.jpg sal die "
+"prent in jou plasing insluit."
 
 #: index.php:2152 chat.php:2152
 msgid ""
@@ -989,6 +1029,8 @@ msgid ""
 "font face, change your password anytime and of course you can delete your "
 "account."
 msgstr ""
+"Lede: Jy sal nog ’n paar opsies in jou profiel hê. Jy kan jou lettertipe "
+"aanpas, jou wagwoord enige tyd verander en natuurlik jou rekening uitvee."
 
 #: index.php:2154 chat.php:2154
 msgid ""
@@ -996,234 +1038,239 @@ msgid ""
 "where you can clean the room, kick chatters, view all active sessions and "
 "disable guest access completely if needed."
 msgstr ""
+"Moderators: Let op die Admin-knoppie onderaan. Dit sal ’n bladsy oopmaak "
+"waar jy die kletskamer kan skoonmaak, kletsers kan skop, alle aktiewe "
+"sessies kan sien en g gastoegang heeltemal kan deaktiveer indien nodig."
 
 #: index.php:2156 chat.php:2156
 msgid ""
 "Admins: You'll be furthermore able to register guests, edit members and "
 "register new nicknames."
 msgstr ""
+"Administrateurs: Jy sal ook gaste kan registreer, lede kan wysig en nuwe "
+"byname kan registreer."
 
 #: index.php:2194 chat.php:2194
 msgid "Your Profile"
-msgstr ""
+msgstr "Jou profiel"
 
 #: index.php:2203 chat.php:2203
 msgid "Don't ignore anymore"
-msgstr ""
+msgstr "Moenie meer ignoreer nie"
 
 #: index.php:2211 chat.php:2211
 msgid "Ignore"
-msgstr ""
+msgstr "Ignoreer"
 
 #: index.php:2222 chat.php:2222
 #, php-format
 msgid "Refresh rate (%1$d-%2$d seconds)"
-msgstr ""
+msgstr "Verfrissingstempo (%1$d-%2$d sekondes)"
 
 #: index.php:2226 index.php:2229 chat.php:2226 chat.php:2229
 msgid "View examples"
-msgstr ""
+msgstr "Bekyk voorbeelde"
 
 #: index.php:2233 chat.php:2233
 msgid "Fontface"
-msgstr ""
+msgstr "Lettertipe"
 
 #: index.php:2234 chat.php:2234
 msgid "Room Default"
-msgstr ""
+msgstr "Kamer se verstekinstelling"
 
 #: index.php:2247 chat.php:2247
 msgid "Bold"
-msgstr ""
+msgstr "Vet"
 
 #: index.php:2251 chat.php:2251
 msgid "Italic"
-msgstr ""
+msgstr "Kursief"
 
 #: index.php:2255 chat.php:2255
 msgid "Small"
-msgstr ""
+msgstr "Klein"
 
 #: index.php:2258 chat.php:2258
 msgid "Example for your chosen font"
-msgstr ""
+msgstr "Voorbeeld van jou gekose lettertipe"
 
 #: index.php:2262 chat.php:2262
 msgid "Autoscroll (for old browsers or top-to-bottom sort)."
-msgstr ""
+msgstr "Outomatiese rol (vir ou blaaiers of sortering van bo na onder)."
 
 #: index.php:2293 chat.php:2293
 msgid "For everyone"
-msgstr ""
+msgstr "Vir almal"
 
 #: index.php:2298 chat.php:2298
 msgid "For members only"
-msgstr ""
+msgstr "Slegs vir lede"
 
 #: index.php:2303 chat.php:2303
 msgid "For staff only"
-msgstr ""
+msgstr "Slegs vir personeel"
 
 #: index.php:2307 chat.php:2307
 msgid "Time zone"
-msgstr ""
+msgstr "Tydsone"
 
 #: index.php:2320 chat.php:2320
 msgid "Change Password"
-msgstr ""
+msgstr "Verander wagwoord"
 
 #: index.php:2322 chat.php:2322
 msgid "Old password:"
-msgstr ""
+msgstr "Ou wagwoord:"
 
 #: index.php:2323 chat.php:2323
 msgid "New password:"
-msgstr ""
+msgstr "Nuwe wagwoord:"
 
 #: index.php:2324 chat.php:2324
 msgid "Confirm new password:"
-msgstr ""
+msgstr "Bevestig nuwe wagwoord:"
 
 #: index.php:2327 chat.php:2327
 msgid "Change Nickname"
-msgstr ""
+msgstr "Verander bynaam"
 
 #: index.php:2328 chat.php:2328
 msgid "New nickname:"
-msgstr ""
+msgstr "Nuwe bynaam:"
 
 #: index.php:2332 chat.php:2332
 msgid "Save changes"
-msgstr ""
+msgstr "Stoor veranderinge"
 
 #: index.php:2334 chat.php:2334
 msgid "Delete account"
-msgstr ""
+msgstr "Vee rekening uit"
 
 #: index.php:2360 chat.php:2360
 msgid "Reload Post Box"
-msgstr ""
+msgstr "Herlaai posbus"
 
 #: index.php:2363 chat.php:2363
 msgid "Reload Messages"
-msgstr ""
+msgstr "Herlaai boodskappe"
 
 #: index.php:2366 chat.php:2366
 msgid "Profile"
-msgstr ""
+msgstr "Profiel"
 
 #: index.php:2370 index.php:2590 chat.php:2370 chat.php:2590
 msgid "Admin"
-msgstr ""
+msgstr "Admin"
 
 #: index.php:2377 chat.php:2377
 msgid "View public notes"
-msgstr ""
+msgstr "Bekyk openbare notas"
 
 #: index.php:2384 chat.php:2384
 msgid "Clone"
-msgstr ""
+msgstr "Kloon"
 
 #: index.php:2393 chat.php:2393
 msgid "Rearrange"
-msgstr ""
+msgstr "Herrangskik"
 
 #: index.php:2396 chat.php:2396
 msgid "Rules & Help"
-msgstr ""
+msgstr "Reëls en hulp"
 
 #: index.php:2417 index.php:2421 chat.php:2417 chat.php:2421
 msgid "File not found!"
-msgstr ""
+msgstr "Lêer nie gevind nie!"
 
 #: index.php:2429 chat.php:2429
 #, php-format
 msgid "Bye %s, visit again soon!"
-msgstr ""
+msgstr "Totsiens %s, kom kuier gou weer!"
 
 #: index.php:2436 chat.php:2436
 msgid "Colourtable"
-msgstr ""
+msgstr "Kleurtabel"
 
 #: index.php:2447 chat.php:2447
 msgid "Back to your Profile"
-msgstr ""
+msgstr "Terug na jou profiel"
 
 #: index.php:2471 chat.php:2471
 msgid "Repeat password<br>to register"
-msgstr ""
+msgstr "Herhaal wagwoord<br>om te registreer"
 
 #: index.php:2471 chat.php:2471
 msgid "(optional)"
-msgstr ""
+msgstr "(opsioneel)"
 
 #: index.php:2476 chat.php:2476
 msgid "Guests, choose a colour:"
-msgstr ""
+msgstr "Gaste, kies 'n kleur:"
 
 #: index.php:2476 chat.php:2476
 msgid "Random Colour"
-msgstr ""
+msgstr "Willekeurige kleur"
 
 #: chat.php:2631
 msgid "Sorry, currently members only!"
-msgstr ""
+msgstr "Jammer, tans slegs vir lede!"
 
 #: index.php:2482 index.php:2496 chat.php:2482 chat.php:2496
 msgid "Enter Chat"
-msgstr ""
+msgstr "Begin klets"
 
 #: index.php:2516 chat.php:2516
 #, php-format
 msgid "Error: %s"
-msgstr ""
+msgstr "Fout: %s"
 
 #: index.php:2526 chat.php:2526
 msgid "Fatal error"
-msgstr ""
+msgstr "Ernstige fout"
 
 #: index.php:2529 chat.php:2529
 #, php-format
 msgid "Fatal error: %s"
-msgstr ""
+msgstr "Ernstige fout: %s"
 
 #: index.php:2541 index.php:2756 chat.php:2541 chat.php:2756
 msgid "Failed login attempt(s)"
-msgstr ""
+msgstr "Mislukte aanmeldpoging(e)"
 
 #: index.php:2548 chat.php:2548
 #, php-format
 msgid "Read %d messages in your inbox"
-msgstr ""
+msgstr "Lees %d boodskappe in jou inkassie"
 
 #: index.php:2557 chat.php:2557
 #, php-format
 msgid "%d new guests to approve"
-msgstr ""
+msgstr "%d nuwe gaste om goed te keur"
 
 #: index.php:2577 chat.php:2577
 msgid "logging out"
-msgstr ""
+msgstr "besig om af te meld"
 
 #: index.php:2592 chat.php:2592
 msgid "Admin:"
-msgstr ""
+msgstr "Admin:"
 
 #: index.php:2595 chat.php:2595
 msgid "Staff"
-msgstr ""
+msgstr "Personeel"
 
 #: index.php:2597 chat.php:2597
 msgid "Staff:"
-msgstr ""
+msgstr "Personeel:"
 
 #: index.php:2602 chat.php:2602
 msgid "Members:"
-msgstr ""
+msgstr "Lede:"
 
 #: index.php:2604 chat.php:2604
 msgid "Guests"
-msgstr ""
+msgstr "Gaste"
 
 #: chat.php:3063 chat.php:3267 chat.php:3738 chat.php:4172 bots.php:54
 #, php-format
@@ -1231,6 +1278,8 @@ msgid ""
 "Invalid nickname (%1$d characters maximum and has to match the regular "
 "expression \"%2$s\")"
 msgstr ""
+"Ongeldige bynaam (maksimum %1$d karakters en moet aan die reëlmatige "
+"uitdrukking \"%2$s\")"
 
 #: chat.php:3066 chat.php:3232 chat.php:4174
 #, php-format
@@ -1238,347 +1287,353 @@ msgid ""
 "Invalid password (At least %1$d characters and has to match the regular "
 "expression \"%2$s\")"
 msgstr ""
+"Ongeldige wagwoord (moet minstens %1$d karakters lank wees en aan die "
+"reëlmatige uitdrukking \"%2$s\")"
 
 #: index.php:2636 index.php:2806 chat.php:2636 chat.php:2806
 msgid "Wrong global Password!"
-msgstr ""
+msgstr "Verkeerde globale wagwoord!"
 
 #: index.php:2654 index.php:2675 chat.php:2654 chat.php:2675
 msgid "Wrong Captcha"
-msgstr ""
+msgstr "Verkeerde CAPTCHA"
 
 #: index.php:2659 index.php:2667 chat.php:2659 chat.php:2667
 msgid "Captcha already used or timed out."
-msgstr ""
+msgstr "CAPTCHA is reeds gebruik of het verval."
 
 #: index.php:2715 chat.php:2715
 msgid "A user with this nickname is already logged in."
-msgstr ""
+msgstr "'n Gebruiker met hierdie bynaam is reeds aangemeld."
 
 #: chat.php:3246
 msgid "Wrong Password!"
-msgstr ""
+msgstr "Verkeerde wagwoord!"
 
 #: index.php:2759 chat.php:2759
 msgid "Dismiss"
-msgstr ""
+msgstr "Maak toe"
 
 #: chat.php:4176
 msgid "Password confirmation does not match!"
-msgstr ""
+msgstr "Wagwoordbevestiging stem nie ooreen nie!"
 
 #: index.php:2854 chat.php:2854
 msgid "no kick message"
-msgstr ""
+msgstr "geen verwyderingsboodskap"
 
 #: index.php:2929 chat.php:2929
 msgid "Invalid/expired session"
-msgstr ""
+msgstr "Ongeldige/vervalde sessie"
 
 #: index.php:2945 index.php:3483 chat.php:2945 chat.php:3483
 msgid "You have been kicked!"
-msgstr ""
+msgstr "Jy is verwyder!"
 
 #: index.php:2955 chat.php:2955
 #, php-format
 msgid "Currently %d chatter(s) in room:"
-msgstr ""
+msgstr "Daar is tans %d kletser(s) in die kamer:"
 
 #: index.php:3003 chat.php:3003
 msgid "This nickname is a registered member."
-msgstr ""
+msgstr "Hierdie bynaam behoort aan 'n geregistreerde lid."
 
 #: index.php:3030 index.php:3071 chat.php:3030 chat.php:3071
 #, php-format
 msgid "%s is already registered."
-msgstr ""
+msgstr "%s is reeds geregistreer."
 
 #: index.php:3039 index.php:3060 chat.php:3039 chat.php:3060
 #, php-format
 msgid "Can't register %s"
-msgstr ""
+msgstr "Kan nie registreer nie: %s"
 
 #: index.php:3048 index.php:3093 chat.php:3048 chat.php:3093
 #, php-format
 msgid "%s successfully registered."
-msgstr ""
+msgstr "%s is suksesvol geregistreer."
 
 #: index.php:3101 index.php:3106 chat.php:3101 chat.php:3106
 #, php-format
 msgid "Can't change status of %s"
-msgstr ""
+msgstr "Kan nie die status van %s verander nie"
 
 #: index.php:3117 chat.php:3117
 #, php-format
 msgid "%s successfully deleted from database."
-msgstr ""
+msgstr "%s is suksesvol uit die databasis verwyder."
 
 #: index.php:3126 chat.php:3126
 #, php-format
 msgid "Status of %s successfully changed."
-msgstr ""
+msgstr "Status van %s is suksesvol verander."
 
 #: index.php:3143 chat.php:3143
 #, php-format
 msgid "Successfully reset password for %s"
-msgstr ""
+msgstr "Wagwoord vir %s is suksesvol teruggestel"
 
 #: index.php:3145 chat.php:3145
 #, php-format
 msgid "Can't reset password for %s"
-msgstr ""
+msgstr "Kan nie die wagwoord vir %s terugstel nie"
 
 #: index.php:3260 chat.php:3260
 msgid "Your profile has successfully been saved."
-msgstr ""
+msgstr "Jou profiel is suksesvol gestoor."
 
 #: index.php:3272 chat.php:3272
 msgid "Nickname is already taken"
-msgstr ""
+msgstr "Bynaam is reeds in gebruik"
 
 #: index.php:3785 chat.php:3785
 msgid "system message"
-msgstr ""
+msgstr "stelselboodskap"
 
 #: index.php:4001 chat.php:4001
 msgid "Beige"
-msgstr ""
+msgstr "Beige"
 
 #: index.php:4002 chat.php:4002
 msgid "Black"
-msgstr ""
+msgstr "Swart"
 
 #: index.php:4003 chat.php:4003
 msgid "Blue"
-msgstr ""
+msgstr "Blou"
 
 #: index.php:4004 chat.php:4004
 msgid "Blue violet"
-msgstr ""
+msgstr "Blouviolet"
 
 #: index.php:4005 chat.php:4005
 msgid "Brown"
-msgstr ""
+msgstr "Bruin"
 
 #: index.php:4006 chat.php:4006
 msgid "Cyan"
-msgstr ""
+msgstr "Siaan"
 
 #: index.php:4007 chat.php:4007
 msgid "Dark blue"
-msgstr ""
+msgstr "Donkerblou"
 
 #: index.php:4008 chat.php:4008
 msgid "Dark green"
-msgstr ""
+msgstr "Donkergroen"
 
 #: index.php:4009 chat.php:4009
 msgid "Dark red"
-msgstr ""
+msgstr "Donkerrooi"
 
 #: index.php:4010 chat.php:4010
 msgid "Dark violet"
-msgstr ""
+msgstr "Donkerviolet"
 
 #: index.php:4011 chat.php:4011
 msgid "Sky blue"
-msgstr ""
+msgstr "Hemelblou"
 
 #: index.php:4012 chat.php:4012
 msgid "Gold"
-msgstr ""
+msgstr "Goud"
 
 #: index.php:4013 chat.php:4013
 msgid "Grey"
-msgstr ""
+msgstr "Grys"
 
 #: index.php:4014 chat.php:4014
 msgid "Green"
-msgstr ""
+msgstr "Groen"
 
 #: index.php:4015 chat.php:4015
 msgid "Hot pink"
-msgstr ""
+msgstr "Fel pienk"
 
 #: index.php:4016 chat.php:4016
 msgid "Indigo"
-msgstr ""
+msgstr "Indigo"
 
 #: index.php:4017 chat.php:4017
 msgid "Light blue"
-msgstr ""
+msgstr "Ligblou"
 
 #: index.php:4018 chat.php:4018
 msgid "Light green"
-msgstr ""
+msgstr "Liggroen"
 
 #: index.php:4019 chat.php:4019
 msgid "Lime green"
-msgstr ""
+msgstr "Lemmetjiegroen"
 
 #: index.php:4020 chat.php:4020
 msgid "Magenta"
-msgstr ""
+msgstr "Magenta"
 
 #: index.php:4021 chat.php:4021
 msgid "Olive"
-msgstr ""
+msgstr "Olyfgroen"
 
 #: index.php:4022 chat.php:4022
 msgid "Orange"
-msgstr ""
+msgstr "Oranje"
 
 #: index.php:4023 chat.php:4023
 msgid "Orange red"
-msgstr ""
+msgstr "Oranjerood"
 
 #: index.php:4024 chat.php:4024
 msgid "Purple"
-msgstr ""
+msgstr "Pers"
 
 #: index.php:4025 chat.php:4025
 msgid "Red"
-msgstr ""
+msgstr "Rooi"
 
 #: index.php:4026 chat.php:4026
 msgid "Royal blue"
-msgstr ""
+msgstr "Koningsblou"
 
 #: index.php:4027 chat.php:4027
 msgid "Sea green"
-msgstr ""
+msgstr "Seegroen"
 
 #: index.php:4028 chat.php:4028
 msgid "Sienna"
-msgstr ""
+msgstr "Sienna"
 
 #: index.php:4029 chat.php:4029
 msgid "Silver"
-msgstr ""
+msgstr "Silwer"
 
 #: index.php:4030 chat.php:4030
 msgid "Tan"
-msgstr ""
+msgstr "Geelbruin"
 
 #: index.php:4031 chat.php:4031
 msgid "Teal"
-msgstr ""
+msgstr "Blougroen"
 
 #: index.php:4032 chat.php:4032
 msgid "Violet"
-msgstr ""
+msgstr "Violet"
 
 #: index.php:4033 chat.php:4033
 msgid "White"
-msgstr ""
+msgstr "Wit"
 
 #: index.php:4034 chat.php:4034
 msgid "Yellow"
-msgstr ""
+msgstr "Geel"
 
 #: index.php:4035 chat.php:4035
 msgid "Yellow green"
-msgstr ""
+msgstr "Geelgroen"
 
 #: index.php:4157 chat.php:4157
 msgid "Successfully destroyed chat"
-msgstr ""
+msgstr "Kletsgesprek suksesvol vernietig"
 
 #: index.php:4166 chat.php:4166
 msgid ""
 "Database tables already exist! To continue, you have to delete these tables "
 "manually first."
 msgstr ""
+"Databasistabelle bestaan reeds! Om voort te gaan, moet jy eers hierdie "
+"tabelle met die hand uitvee."
 
 #: index.php:4169 chat.php:4169
 msgid "A Superadmin already exists!"
-msgstr ""
+msgstr "'n Superadmin bestaan reeds!"
 
 #: index.php:4263 index.php:4451 chat.php:4263 chat.php:4451
 #, php-format
 msgid "%s - "
-msgstr ""
+msgstr "%s - "
 
 #: index.php:4264 index.php:4451 chat.php:4264 chat.php:4451
 #, php-format
 msgid "[M] %s - "
-msgstr ""
+msgstr "[M] %s - "
 
 #: index.php:4265 index.php:4451 chat.php:4265 chat.php:4451
 #, php-format
 msgid "[Staff] %s - "
-msgstr ""
+msgstr "[Personeel] %s - "
 
 #: index.php:4266 index.php:4451 chat.php:4266 chat.php:4451
 #, php-format
 msgid "[Admin] %s - "
-msgstr ""
+msgstr "[Admin] %s - "
 
 #: index.php:4267 index.php:4451 chat.php:4267 chat.php:4451
 #, php-format
 msgid "[%1$s to %2$s] - "
-msgstr ""
+msgstr "[%1$s tot %2$s] - "
 
 #: index.php:4268 chat.php:4268
 #, php-format
 msgid "%s entered the chat."
-msgstr ""
+msgstr "%s het by die klets aangesluit."
 
 #: index.php:4269 chat.php:4269
 #, php-format
 msgid "%s left the chat."
-msgstr ""
+msgstr "%s het die klets verlaat."
 
 #: index.php:4270 chat.php:4270
 #, php-format
 msgid "%s is now a registered member."
-msgstr ""
+msgstr "%s is nou 'n geregistreerde lid."
 
 #: index.php:4271 chat.php:4271
 #, php-format
 msgid "%s is now a registered applicant."
-msgstr ""
+msgstr "%s is nou 'n geregistreerde aansoeker."
 
 #: index.php:4272 chat.php:4272
 #, php-format
 msgid "%1$s has been kicked: %2$s"
-msgstr ""
+msgstr "%1$s is uitgeskop: %2$s"
 
 #: index.php:4273 chat.php:4273
 #, php-format
 msgid "%1$s have been kicked: %2$s"
-msgstr ""
+msgstr "%1$s is uitgeskop: %2$s"
 
 #: index.php:4274 chat.php:4274
 #, php-format
 msgid "All guests have been kicked: %1$s"
-msgstr ""
+msgstr "Alle gaste is uitgeskop: %1$s"
 
 #: index.php:4275 chat.php:4275
 #, php-format
 msgid "%s has been cleaned."
-msgstr ""
+msgstr "%s is skoongemaak."
 
 #: index.php:4283 index.php:4478 chat.php:4283 chat.php:4478
 msgid "Temporarily disabled"
-msgstr ""
+msgstr "Tydelik gedeaktiveer"
 
 #: index.php:4299 index.php:4676 chat.php:4299 chat.php:4676
 msgid "A chat community"
-msgstr ""
+msgstr "'n Kletsgemeenskap"
 
 #: index.php:4338 chat.php:4338
 msgid "Successfully registered!"
-msgstr ""
+msgstr "Suksesvol geregistreer!"
 
 #: chat.php:4814
 msgid "No connection to database!"
-msgstr ""
+msgstr "Geen verbinding met die databasis nie!"
 
 #: index.php:4613 chat.php:4613
 msgid ""
 "Note: Default CSS is now hardcoded and can be removed from the CSS setting"
 msgstr ""
+"Let wel: Standaard-CSS is nou hardgekodeer en kan uit die CSS-instelling "
+"verwyder word"
 
 #: index.php:4697 chat.php:4697
 #, php-format
@@ -1586,6 +1641,8 @@ msgid ""
 "The %s extension of PHP is required for the encryption feature. Please "
 "install it first or set the encrypted setting back to false."
 msgstr ""
+"Die %s-uitbreiding van PHP is nodig vir die enkripsiefunksie. Installeer dit "
+"asseblief eers of stel die geënkripteerde instelling terug na false."
 
 #: chat.php:4780
 #, php-format
@@ -1593,881 +1650,947 @@ msgid ""
 "The %s extension of PHP is required for the selected database driver. Please "
 "install it first."
 msgstr ""
+"Die %s-uitbreiding van PHP word vir die gekose databasisdrywer vereis. "
+"Installeer dit asseblief eers."
 
 #: chat.php:4801 chat.php:4805 chat.php:4812
 msgid ""
 "No connection to database, please create a database and edit the script to "
 "use the correct database with given username and password!"
 msgstr ""
+"Geen verbinding met die databasis nie. Skep asseblief ’n databasis en wysig "
+"die skrip om die korrekte databasis met die gegewe gebruikersnaam en "
+"wagwoord te gebruik!"
 
 #: index.php:4820 chat.php:4820
 msgid ""
 "The memcached extension of PHP is required for the caching feature. Please "
 "install it first or set the memcached setting back to false."
 msgstr ""
+"Die memcached-uitbreiding van PHP is nodig vir die kasfunksie. Installeer "
+"dit asseblief eers of stel die memcached-instelling terug na false."
 
 #: chat.php:3582
 msgid "- OR -"
-msgstr ""
+msgstr "- OF -"
 
 #: chat.php:445
 msgid "A role with that name already exists."
-msgstr ""
+msgstr "’n Rol met daardie naam bestaan reeds."
 
 #: chat.php:367
 msgid "A room with that name already exists."
-msgstr ""
+msgstr "’n Kamer met daardie naam bestaan reeds."
 
 #: chat.php:4144
 msgid ""
 "A two-factor authentication code has been sent to your verified email "
 "address."
 msgstr ""
+"’n Tweefaktor-verifikasiekode is na jou geverifieerde e-posadres gestuur."
 
 #: chat.php:3394
 msgid ""
 "A verified email can also be used for passwordless login and password reset."
 msgstr ""
+"’n Geverifieerde e-posadres kan ook vir aanmelding sonder ’n wagwoord en die "
+"terugstel van ’n wagwoord gebruik word."
 
 #: chat.php:1369
 msgid "Accessible"
-msgstr ""
+msgstr "Toeganklik"
 
 #: chat.php:6323
 msgid "Action"
-msgstr ""
+msgstr "Aksie"
 
 #: chat.php:2668
 msgid "Argon2id support is required for account passwords."
-msgstr ""
+msgstr "Ondersteuning vir Argon2id word vir rekeningwagwoorde vereis."
 
 #: chat.php:549
 msgid "Assign"
-msgstr ""
+msgstr "Wys toe"
 
 #: chat.php:538
 msgid "Assign a role"
-msgstr ""
+msgstr "Wys ’n rol toe"
 
 #: chat.php:4343
 msgid "Back to login"
-msgstr ""
+msgstr "Terug na aanmelding"
 
 #: chat.php:6212
 msgid ""
 "Bot tokens cannot be kicked. Revoke the bot token from the bot management "
 "page."
 msgstr ""
+"Bottekens kan nie verwyder word nie. Herroep die botteken vanaf die "
+"botbestuurbladsy."
 
 #: chat.php:2416
 msgid "Chatroom"
-msgstr ""
+msgstr "Kletskamer"
 
 #: chat.php:3137
 msgid "Choose a recipient"
-msgstr ""
+msgstr "Kies ’n ontvanger"
 
 #: chat.php:479
 msgid "Choose an existing member and role."
-msgstr ""
+msgstr "Kies ’n bestaande lid en rol."
 
 #: chat.php:4334
 msgid "Confirm new password"
-msgstr ""
+msgstr "Bevestig nuwe wagwoord"
 
 #: chat.php:2614
 msgid "Confirm password"
-msgstr ""
+msgstr "Bevestig wagwoord"
 
 #: chat.php:2720
 msgid "Could not authenticate encrypted database content."
-msgstr ""
+msgstr "Kon nie die geënkripteerde databasisinhoud verifieer nie."
 
 #: chat.php:3818
 msgid ""
 "Could not create a temporary directory for PGP two-factor authentication."
-msgstr ""
+msgstr "Kon nie ’n tydelike gids vir PGP-tweefaktor-verifikasie skep nie."
 
 #: chat.php:2770
 msgid "Could not encrypt staff logs: %s"
-msgstr ""
+msgstr "Kon nie personeel se logs enkripteer nie: %s"
 
 #: chat.php:3843
 msgid "Could not encrypt the PGP two-factor authentication challenge."
-msgstr ""
+msgstr "Kon nie die PGP-tweefaktorstawingsuitdaging enkripteer nie."
 
 #: chat.php:5034
 msgid "Could not load your account email settings."
-msgstr ""
+msgstr "Kon nie jou rekening se e-posinstellings laai nie."
 
 #: chat.php:2809
 msgid "Could not migrate database encryption: %s"
-msgstr ""
+msgstr "Kon nie databasis-enkripsie migreer nie: %s"
 
 #: chat.php:2838
 msgid "Could not migrate message encryption: %s"
-msgstr ""
+msgstr "Kon nie boodskap-enkripsie migreer nie: %s"
 
 #: chat.php:521
 msgid "Create a role"
-msgstr ""
+msgstr "Skep 'n rol"
 
 #: chat.php:400
 msgid "Create a room"
-msgstr ""
+msgstr "Skep 'n kamer"
 
 #: chat.php:513
 msgid "Create restricted chatrooms"
-msgstr ""
+msgstr "Skep beperkte kletskamers"
 
 #: chat.php:526
 msgid "Create role"
-msgstr ""
+msgstr "Skep rol"
 
 #: chat.php:408
 msgid "Create room"
-msgstr ""
+msgstr "Skep kamer"
 
 #: chat.php:561
 msgid "Current role assignments"
-msgstr ""
+msgstr "Huidige roltoewysings"
 
 #: chat.php:417
 msgid "Custom roles"
-msgstr ""
+msgstr "Pasgemaakte rolle"
 
 #: chat.php:2439
 msgid "Dead man's switch"
-msgstr ""
+msgstr "Dooie-man-skakelaar"
 
 #: chat.php:4248
 msgid ""
 "Decrypt the challenge with your PGP key, then enter the code and your new "
 "password below."
 msgstr ""
+"Ontsyfer die uitdaging met jou PGP-sleutel en voer dan die kode en jou nuwe "
+"wagwoord hieronder in."
 
 #: chat.php:3538
 msgid ""
 "Decrypt this message with your PGP private key, then enter the verification "
 "code."
 msgstr ""
+"Ontsyfer hierdie boodskap met jou PGP-privaatsleutel en voer dan die "
+"verifikasiekode in."
 
 #: chat.php:6323
 msgid "Details"
-msgstr ""
+msgstr "Besonderhede"
 
 #: chat.php:588
 msgid "Disable Guests private messages"
-msgstr ""
+msgstr "Deaktiveer Gaste se privaatboodskappe"
 
 #: chat.php:6273
 msgid "Dismiss report"
-msgstr ""
+msgstr "Verwerp verslag"
 
 #: chat.php:3383
 msgid "Email account options"
-msgstr ""
+msgstr "E-posrekeningopsies"
 
 #: chat.php:3386
 msgid "Email address not verified."
-msgstr ""
+msgstr "E-posadres nie geverifieer nie."
 
 #: chat.php:3386
 msgid "Email address verified."
-msgstr ""
+msgstr "E-posadres geverifieer."
 
 #: chat.php:5097
 msgid ""
 "Email address verified. You can now enable email two-factor authentication "
 "in your profile."
 msgstr ""
+"E-posadres geverifieer. Jy kan nou e-pos-tweefaktorverifikasie in jou "
+"profiel aktiveer."
 
 #: chat.php:4096
 msgid "Email authentication"
-msgstr ""
+msgstr "E-posverifikasie"
 
 #: chat.php:4135
 msgid "Email two-factor authentication requires a verified email address."
-msgstr ""
+msgstr "E-pos-tweefaktorverifikasie vereis ’n geverifieerde e-posadres."
 
 #: chat.php:4339
 msgid "Email verification code"
-msgstr ""
+msgstr "E-posverifikasiekode"
 
 #: chat.php:3409
 msgid "Email verification code:"
-msgstr ""
+msgstr "E-posverifikasiekode:"
 
 #: chat.php:3390
 msgid "Enable email two-factor authentication when no PGP key is configured"
 msgstr ""
+"Aktiveer e-pos-tweefaktorverifikasie wanneer geen PGP-sleutel opgestel is nie"
 
 #: chat.php:4330
 msgid "Encrypted PGP challenge"
-msgstr ""
+msgstr "Geënkripteerde PGP-uitdaging"
 
 #: chat.php:3923
 msgid "Enter a nickname to log in with PGP."
-msgstr ""
+msgstr "Voer ’n bynaam in om met PGP aan te meld."
 
 #: chat.php:2605
 msgid "Enter your note password to view or edit encrypted personal notes."
 msgstr ""
+"Voer jou notawagwoord in om geënkripteerde persoonlike notas te bekyk of te "
+"wysig."
 
 #: chat.php:527
 msgid "Existing roles"
-msgstr ""
+msgstr "Bestaande rolle"
 
 #: chat.php:409
 msgid "Existing rooms"
-msgstr ""
+msgstr "Bestaande kamers"
 
 #: chat.php:655
 msgid "File name or path and file name for optional GD font for captcha"
-msgstr ""
+msgstr "Lêernaam of pad en lêernaam vir opsionele GD-font vir captcha"
 
 #: chat.php:656
 msgid "Font name or path and filename for TrueType font used in some captchas"
 msgstr ""
+"Fontnaam of pad en lêernaam vir TrueType-font wat in sommige captchas "
+"gebruik word"
 
 #: chat.php:3584
 msgid "Forgot password? Reset with PGP or email"
-msgstr ""
+msgstr "Wagwoord vergeet? Stel dit met PGP of e-pos terug"
 
 #: chat.php:402
 msgid "Guest"
-msgstr ""
+msgstr "Gas"
 
 #: chat.php:4128
 msgid ""
 "If an account with a verified email address exists, a login code has been "
 "sent."
 msgstr ""
+"As daar ’n rekening met ’n geverifieerde e-posadres bestaan, is ’n "
+"aanmeldkode gestuur."
 
 #: chat.php:4263
 msgid ""
 "If an account with a verified email address exists, a password reset code "
 "has been sent."
 msgstr ""
+"As daar ’n rekening met ’n geverifieerde e-posadres bestaan, is ’n "
+"wagwoordterugstelkode gestuur."
 
 #: chat.php:4237
 msgid ""
 "If this account has PGP authentication configured, a reset challenge can be "
 "requested."
 msgstr ""
+"As PGP-verifikasie vir hierdie rekening opgestel is, kan ’n "
+"terugsteluitdaging aangevra word."
 
 #: chat.php:4963
 msgid "Invalid email address."
-msgstr ""
+msgstr "Ongeldige e-posadres."
 
 #: chat.php:2694
 msgid "Invalid encrypted database content."
-msgstr ""
+msgstr "Ongeldige geënkripteerde databasisinhoud."
 
 #: chat.php:4169
 msgid "Invalid or expired email authentication code."
-msgstr ""
+msgstr "Ongeldige of vervalde e-posstawingskode."
 
 #: chat.php:4305
 msgid "Invalid or expired email password reset code."
-msgstr ""
+msgstr "Ongeldige of vervalde e-poswagwoordterugstelkode."
 
 #: chat.php:5093
 msgid "Invalid or expired email verification code."
-msgstr ""
+msgstr "Ongeldige of vervalde e-posverifikasiekode."
 
 #: chat.php:4279
 msgid "Invalid or expired PGP password reset challenge."
-msgstr ""
+msgstr "Ongeldige of vervalde PGP-wagwoordterugsteluitdaging."
 
 #: chat.php:4206
 msgid "Invalid or expired PGP two-factor authentication code."
-msgstr ""
+msgstr "Ongeldige of vervalde PGP-tweefaktorstawingskode."
 
 #: chat.php:3828
 msgid "Invalid PGP public key."
-msgstr ""
+msgstr "Ongeldige PGP-openbare sleutel."
 
 #: chat.php:4197
 msgid "Invalid PGP two-factor authentication challenge."
-msgstr ""
+msgstr "Ongeldige PGP-tweefaktorstawingsuitdaging."
 
 #: chat.php:438
 msgid "Invalid role name or permissions."
-msgstr ""
+msgstr "Ongeldige rolnaam of toestemmings."
 
 #: chat.php:362
 msgid "Invalid room name or access level."
-msgstr ""
+msgstr "Ongeldige kam naam of toegangsvlak."
 
 #: chat.php:6276
 msgid "Kick/ban %s for %d minutes"
-msgstr ""
+msgstr "Skop/verban %s vir %d minute"
 
 #: chat.php:6214
 msgid "Kicked %s for %d minutes."
-msgstr ""
+msgstr "%s is vir %d minute uitgeskop."
 
 #: chat.php:6213
 msgid "Kicked from staff inbox after report #%d by %s"
-msgstr ""
+msgstr "Uit die personeelinkassie verwyder ná verslag #%d deur %s"
 
 #: chat.php:3583
 msgid "Log in with email"
-msgstr ""
+msgstr "Meld aan met e-pos"
 
 #: chat.php:3582
 msgid "Log in with PGP"
-msgstr ""
+msgstr "Meld aan met PGP"
 
 #: chat.php:6279
 msgid "Manage bot tokens"
-msgstr ""
+msgstr "Bestuur bottokens"
 
 #: chat.php:514
 msgid "Manage bots"
-msgstr ""
+msgstr "Bestuur bots"
 
 #: chat.php:396
 msgid "Manage chatrooms"
-msgstr ""
+msgstr "Bestuur kletskamers"
 
 #: chat.php:517
 msgid "Manage custom roles"
-msgstr ""
+msgstr "Bestuur pasgemaakte rolle"
 
 #: chat.php:2436
 msgid "Manage roles"
-msgstr ""
+msgstr "Bestuur rolle"
 
 #: chat.php:2430
 msgid "Manage rooms"
-msgstr ""
+msgstr "Bestuur kamers"
 
 #: chat.php:402
 msgid "Member"
-msgstr ""
+msgstr "Lid"
 
 #: chat.php:3152
 msgid "Message"
-msgstr ""
+msgstr "Boodskap"
 
 #: chat.php:402
 msgid "Minimum built-in role"
-msgstr ""
+msgstr "Minimum ingeboude rol"
 
 #: chat.php:402
 msgid "Moderator"
-msgstr ""
+msgstr "Moderator"
 
 #: chat.php:4333
 msgid "New password"
-msgstr ""
+msgstr "Nuwe wagwoord"
 
 #: chat.php:403
 msgid "No additional restriction"
-msgstr ""
+msgstr "Geen bykomende beperking"
 
 #: chat.php:2387
 msgid "No private messages yet."
-msgstr ""
+msgstr "Nog geen privaatboodskappe nie."
 
 #: chat.php:2613
 msgid "Note password"
-msgstr ""
+msgstr "Notawagwoord"
 
 #: chat.php:5085
 msgid "Only registered members can verify an email address."
-msgstr ""
+msgstr "Slegs geregistreerde lede kan 'n e-posadres verifieer."
 
 #: chat.php:2420
 msgid "Open room"
-msgstr ""
+msgstr "Oop kamer"
 
 #: chat.php:3384
 msgid "Optional email address:"
-msgstr ""
+msgstr "Opsionele e-posadres:"
 
 #: chat.php:4289
 msgid ""
 "Password reset successfully. You can now sign in with your new password."
 msgstr ""
+"Wagwoord suksesvol teruggestel. Jy kan nou met jou nuwe wagwoord aanmeld."
 
 #: chat.php:3379
 msgid "Paste your PGP public key here to require PGP 2FA at login."
 msgstr ""
+"Plak jou PGP-openbare sleutel hier om PGP-tweefaktor-verifikasie tydens "
+"aanmelding te vereis."
 
 #: chat.php:522
 msgid "Permissions"
-msgstr ""
+msgstr "Toestemmings"
 
 #: chat.php:3537
 msgid "PGP authentication"
-msgstr ""
+msgstr "PGP-verifikasie"
 
 #: chat.php:3392
 msgid ""
 "PGP is always used for two-factor authentication when a PGP key is "
 "configured."
 msgstr ""
+"PGP word altyd vir tweefaktor-verifikasie gebruik wanneer 'n PGP-sleutel "
+"opgestel is."
 
 #: chat.php:3378
 msgid "PGP two-factor authentication"
-msgstr ""
+msgstr "PGP-tweefaktor-verifikasie"
 
 #: chat.php:4332
 msgid "PGP verification code"
-msgstr ""
+msgstr "PGP-verifikasiekode"
 
 #: chat.php:2539
 msgid "Please enter a note password."
-msgstr ""
+msgstr "Voer asseblief 'n notawagwoord in."
 
 #: chat.php:2350
 msgid "Private messages"
-msgstr ""
+msgstr "Privaatboodskappe"
 
 #: chat.php:3123
 msgid "Private messages are disabled for your account."
-msgstr ""
+msgstr "Privaatboodskappe is vir jou rekening gedeaktiveer."
 
 #: chat.php:3467
 msgid "Private messages window"
-msgstr ""
+msgstr "Venster vir privaatboodskappe"
 
 #: chat.php:6274
 msgid "Remove message"
-msgstr ""
+msgstr "Verwyder boodskap"
 
 #: chat.php:3380
 msgid "Remove PGP two-factor authentication"
-msgstr ""
+msgstr "Verwyder PGP-tweefaktor-verifikasie"
 
 #: chat.php:560
 msgid "Remove role"
-msgstr ""
+msgstr "Verwyder rol"
 
 #: chat.php:5942
 msgid "Reply"
-msgstr ""
+msgstr "Antwoord"
 
 #: chat.php:3019
 msgid "Replying to message #%d"
-msgstr ""
+msgstr "Antwoord op boodskap #%d"
 
 #: chat.php:6270
 msgid "Report"
-msgstr ""
+msgstr "Rapporteer"
 
 #: chat.php:5934
 msgid "Report message"
-msgstr ""
+msgstr "Rapporteer boodskap"
 
 #: chat.php:6271
 msgid "Reported by %1$s · Posted by %2$s · %3$s"
-msgstr ""
+msgstr "Gerapporteer deur %1$s · Geplaas deur %2$s · %3$s"
 
 #: chat.php:6262
 msgid ""
 "Reported messages are visible only to staff with report-review access. "
 "Kicking a user applies the configured kick penalty."
 msgstr ""
+"Gerapporteerde boodskappe is slegs sigbaar vir personeel met toegang tot "
+"verslagbeoordeling. Wanneer 'n gebruiker uitgeskop word, word die "
+"gekonfigureerde uitskopstraf toegepas."
 
 #: chat.php:4327
 msgid "Request PGP challenge"
-msgstr ""
+msgstr "Versoek PGP-uitdaging"
 
 #: chat.php:4337
 msgid "Reset password with email"
-msgstr ""
+msgstr "Stel wagwoord met e-pos terug"
 
 #: chat.php:403
 msgid "Restrict to custom role"
-msgstr ""
+msgstr "Beperk tot pasgemaakte rol"
 
 #: chat.php:421
 msgid "Return to chat"
-msgstr ""
+msgstr "Keer terug na klets"
 
 #: chat.php:511
 msgid "Review reported messages"
-msgstr ""
+msgstr "Hersien gerapporteerde boodskappe"
 
 #: chat.php:544
 msgid "Role"
-msgstr ""
+msgstr "Rol"
 
 #: chat.php:499
 msgid "Role assigned."
-msgstr ""
+msgstr "Rol toegeken."
 
 #: chat.php:450
 msgid "Role created."
-msgstr ""
+msgstr "Rol geskep."
 
 #: chat.php:522
 msgid "Role name"
-msgstr ""
+msgstr "Rolnaam"
 
 #: chat.php:499
 msgid "Role removed."
-msgstr ""
+msgstr "Rol verwyder."
 
 #: chat.php:470
 msgid "Role updated."
-msgstr ""
+msgstr "Rol opgedateer."
 
 #: chat.php:386
 msgid "Room created."
-msgstr ""
+msgstr "Kamer geskep."
 
 #: chat.php:401
 msgid "Room name"
-msgstr ""
+msgstr "Kamernaam"
 
 #: chat.php:536
 msgid "Save role"
-msgstr ""
+msgstr "Stoor rol"
 
 #: chat.php:2352
 msgid "Send a private message"
-msgstr ""
+msgstr "Stuur ’n privaat boodskap"
 
 #: chat.php:4328
 msgid "Send email reset code"
-msgstr ""
+msgstr "Stuur terugstelkode per e-pos"
 
 #: chat.php:3153
 msgid "Send private message"
-msgstr ""
+msgstr "Stuur privaat boodskap"
 
 #: chat.php:3388
 msgid "Send verification code"
-msgstr ""
+msgstr "Stuur verifikasiekode"
 
 #: chat.php:2424
 msgid "Staff inbox"
-msgstr ""
+msgstr "Personeel se inkassie"
 
 #: chat.php:2427
 msgid "Staff log"
-msgstr ""
+msgstr "Personeellogboek"
 
 #: chat.php:6323
 msgid "Staff member"
-msgstr ""
+msgstr "Personeellid"
 
 #: chat.php:6290
 msgid "System"
-msgstr ""
+msgstr "Stelsel"
 
 #: chat.php:6323
 msgid "Target"
-msgstr ""
+msgstr "Teiken"
 
 #: chat.php:2846
 msgid ""
 "The %s extension of PHP is required for encrypted personal notes. Please "
 "install it first."
 msgstr ""
+"Die %s-uitbreiding van PHP is nodig vir geënkripteerde persoonlike notas. "
+"Installeer dit asseblief eers."
 
 #: chat.php:86
 msgid "The %s extension of PHP is required, please install it first."
-msgstr ""
+msgstr "Die %s-uitbreiding van PHP is nodig. Installeer dit asseblief eers."
 
 #: chat.php:1497
 msgid "The backup is invalid or could not be decrypted."
-msgstr ""
+msgstr "Die rugsteun is ongeldig of kon nie ontsleutel word nie."
 
 #: chat.php:5069
 msgid "The email address was removed."
-msgstr ""
+msgstr "Die e-posadres is verwyder."
 
 #: chat.php:5064
 msgid ""
 "The email address was saved, but the verification code could not be sent. "
 "Check the SMTP configuration and try again."
 msgstr ""
+"Die e-posadres is gestoor, maar die verifikasiekode kon nie gestuur word "
+"nie. Gaan die SMTP-opstelling na en probeer weer."
 
 #: chat.php:5066
 msgid "The email address was saved. A verification code has been sent."
-msgstr ""
+msgstr "Die e-posadres is gestoor. ’n Verifikasiekode is gestuur."
 
 #: chat.php:5075
 msgid ""
 "The email address was saved. Verify it before using email account options."
 msgstr ""
+"Die e-posadres is gestoor. Verifieer dit voordat jy e-posrekeningopsies "
+"gebruik."
 
 #: chat.php:3862
 msgid ""
 "The gpg command or the gnupg extension is required for PGP two-factor "
 "authentication."
 msgstr ""
+"Die gpg-opdrag of die gnupg-uitbreiding word vir PGP-tweefaktor-verifikasie "
+"vereis."
 
 #: chat.php:3813
 msgid ""
 "The PHP exec function or the gnupg extension is required for PGP two-factor "
 "authentication."
 msgstr ""
+"Die PHP exec-funksie of die gnupg-uitbreiding word vir PGP-tweefaktor-"
+"verifikasie vereis."
 
 #: chat.php:373
 msgid "The selected role does not exist."
-msgstr ""
+msgstr "Die gekose rol bestaan nie."
 
 #: chat.php:2818
 msgid "The sodium extension is required for message encryption."
-msgstr ""
+msgstr "Die sodium-uitbreiding word vir boodskapenkripsie vereis."
 
 #: chat.php:2688
 msgid "The sodium extension is required to decrypt database content."
-msgstr ""
+msgstr "Die sodium-uitbreiding word vereis om databasisinhoud te dekripteer."
 
 #: chat.php:2657
 msgid "The sodium extension is required to encrypt database content."
-msgstr ""
+msgstr "Die sodium-uitbreiding word vereis om databasisinhoud te enkripteer."
 
 #: chat.php:2749
 msgid "The sodium extension is required to encrypt staff logs."
-msgstr ""
+msgstr "Die sodium-uitbreiding word vereis om personeel-logboeke te enkripteer."
 
 #: chat.php:2779
 msgid "The sodium extension is required to encrypt stored notes."
-msgstr ""
+msgstr "Die sodium-uitbreiding word vereis om gestoorde notas te enkripteer."
 
 #: chat.php:3929
 msgid "This account does not have PGP authentication configured."
-msgstr ""
+msgstr "PGP-verifikasie is nie vir hierdie rekening opgestel nie."
 
 #: chat.php:5072
 msgid "This email address is already verified."
-msgstr ""
+msgstr "Hierdie e-posadres is reeds geverifieer."
 
 #: chat.php:2716
 msgid "This PHP installation cannot decrypt legacy AES-GCM data."
-msgstr ""
+msgstr "Hierdie PHP-installasie kan nie verouderde AES-GCM-data dekripteer nie."
 
 #: chat.php:6216
 msgid ""
 "This user could not be kicked. They may be offline or have equal or higher "
 "status."
 msgstr ""
+"Hierdie gebruiker kon nie uitgeskop word nie. Hulle is dalk vanlyn of het "
+"gelyke of hoër status."
 
 #: chat.php:6323
 msgid "Time"
-msgstr ""
+msgstr "Tyd"
 
 #: chat.php:3137
 msgid "To"
-msgstr ""
+msgstr "Aan"
 
 #: chat.php:1414
 msgid "TrueType on plaid background"
-msgstr ""
+msgstr "TrueType op 'n geruite agtergrond"
 
 #: chat.php:1419
 msgid "TrueType on plaid background with spurious characters"
-msgstr ""
+msgstr "TrueType op 'n geruite agtergrond met vreemde karakters"
 
 #: chat.php:1399
 msgid "TrueType with hollow shapes"
-msgstr ""
+msgstr "TrueType met hol vorms"
 
 #: chat.php:1394
 msgid "TrueType with solid shapes"
-msgstr ""
+msgstr "TrueType met soliede vorms"
 
 #: chat.php:1404
 msgid "TrueType with spurious characters"
-msgstr ""
+msgstr "TrueType met vreemde karakters"
 
 #: chat.php:1409
 msgid "TrueType with spurious characters, monochrome"
-msgstr ""
+msgstr "TrueType met vals karakters, monochroom"
 
 #: chat.php:957
 msgid "Type "
-msgstr ""
+msgstr "Tik "
 
 #: chat.php:953
 msgid "Type the characters connected by dotted lines:"
-msgstr ""
+msgstr "Tik die karakters wat deur stippellyne verbind word:"
 
 #: chat.php:958
 msgid "Type the characters in the image:"
-msgstr ""
+msgstr "Tik die karakters in die prent:"
 
 #: chat.php:955
 msgid "Type the five largest characters:"
-msgstr ""
+msgstr "Tik die vyf grootste karakters:"
 
 #: chat.php:4142
 msgid "Unable to send the email authentication code. Please try again later."
 msgstr ""
+"Die e-posverifikasiekode kon nie gestuur word nie. Probeer asseblief later "
+"weer."
 
 #: chat.php:5986
 msgid "Unknown bot"
-msgstr ""
+msgstr "Onbekende bot"
 
 #: chat.php:3543
 msgid "Verification code:"
-msgstr ""
+msgstr "Verifikasiekode:"
 
 #: chat.php:3397
 msgid ""
 "Verify an email address before using email login, password reset, or email "
 "two-factor authentication."
 msgstr ""
+"Verifieer ’n e-posadres voordat jy e-posaanmelding, wagwoordterugstelling of "
+"e-pოსტ-tweefaktorverifikasie gebruik."
 
 #: chat.php:3409
 msgid "Verify email address"
-msgstr ""
+msgstr "Verifieer e-posadres"
 
 #: chat.php:2615
 msgid "View notes"
-msgstr ""
+msgstr "Bekyk notas"
 
 #: chat.php:512
 msgid "View the staff log"
-msgstr ""
+msgstr "Bekyk die personeel-logboek"
 
 #: chat.php:7462
 msgid "Visit the Setup page to upgrade the database before continuing."
 msgstr ""
+"Besoek die Opstelling-bladsy om die databasis op te gradeer voordat jy "
+"voortgaan."
 
 #: chat.php:2599
 msgid "Wrong note password."
-msgstr ""
+msgstr "Verkeerde notawagwoord."
 
 #: chat.php:4245
 msgid "Your password reset code for %s is: %s"
-msgstr ""
+msgstr "Jou wagwoordterugstellingskode vir %s is: %s"
 
 #: chat.php:3936
 msgid "Your PGP login code for %s is: %s"
-msgstr ""
+msgstr "Jou PGP-aanmeldkode vir %s is: %s"
 
 #: chat.php:3901
 msgid "Your verification code for %s is: %s"
-msgstr ""
+msgstr "Jou verifikasiekode vir %s is: %s"
 
 #: bots.php:67
 msgid "A bot with that name already exists."
-msgstr ""
+msgstr "’n Bot met daardie naam bestaan reeds."
 
 #: bots.php:61
 msgid "A user or bot already has that name."
-msgstr ""
+msgstr "’n Gebruiker of bot het reeds daardie naam."
 
 #: bots.php:188
 msgid "Active"
-msgstr ""
+msgstr "Aktief"
 
 #: bots.php:164
 msgid "Bot API guide"
-msgstr ""
+msgstr "Bot-API-gids"
 
 #: bots.php:80
 msgid "Bot created. Copy the token now; it will not be shown again."
-msgstr ""
+msgstr "Bot geskep. Kopieer die token nou; dit sal nie weer vertoon word nie."
 
 #: bots.php:175
 msgid "Bot name"
-msgstr ""
+msgstr "Botnaam"
 
 #: bots.php:124
 msgid "Bot token revoked."
-msgstr ""
+msgstr "Bot-token herroep."
 
 #: bots.php:7
 msgid "Chat database is not initialized. Visit the Setup page first."
 msgstr ""
+"Die kletsdatabasis is nie geïnisialiseer nie. Besoek eers die Opstelling-"
+"bladsy."
 
 #: bots.php:169
 msgid "Copy this token now. It cannot be recovered; rotate it if you lose it."
 msgstr ""
+"Kopieer hierdie token nou. Dit kan nie herwin word nie; vervang dit as jy "
+"dit verloor."
 
 #: bots.php:173
 msgid "Create a bot"
-msgstr ""
+msgstr "Skep ’n bot"
 
 #: bots.php:176
 msgid "Create bot"
-msgstr ""
+msgstr "Skep bot"
 
 #: bots.php:163
 msgid ""
 "Create bots for the API, or revoke and rotate their tokens. A token is only "
 "displayed once after creation or rotation."
 msgstr ""
+"Skep bots vir die API, of herroep en vervang hul tokens. ’n Token word net "
+"een keer vertoon nadat dit geskep of vervang is."
 
 #: bots.php:182
 msgid "Created"
-msgstr ""
+msgstr "Geskep"
 
 #: bots.php:182
 msgid "Created by"
-msgstr ""
+msgstr "Geskep deur"
 
 #: bots.php:87
 msgid "Invalid bot identifier."
-msgstr ""
+msgstr "Ongeldige bot-identifiseerder."
 
 #: bots.php:47
 msgid "Invalid bot operation."
-msgstr ""
+msgstr "Ongeldige botbewerking."
 
 #: bots.php:43
 msgid "Invalid form security token. Please reload the page and try again."
 msgstr ""
+"Ongeldige vormsekuriteitstoken. Herlaai asseblief die bladsy en probeer weer."
 
 #: bots.php:182
 msgid "Name"
-msgstr ""
+msgstr "Naam"
 
 #: bots.php:169
 msgid "New bot token"
-msgstr ""
+msgstr "Nuwe bot-token"
 
 #: bots.php:180
 msgid "No bots have been created."
-msgstr ""
+msgstr "Geen bots is geskep nie."
 
 #: bots.php:178
 msgid "Registered bots"
-msgstr ""
+msgstr "Geregistreerde bots"
 
 #: bots.php:191
 msgid "Revoke"
-msgstr ""
+msgstr "Herroep"
 
 #: bots.php:188
 msgid "Revoked"
-msgstr ""
+msgstr "Herroep"
 
 #: bots.php:190
 msgid "Rotate token"
-msgstr ""
+msgstr "Vervang token"
 
 #: bots.php:182
 msgid "Status"
-msgstr ""
+msgstr "Status"
 
 #: bots.php:101
 msgid "The bot token changed concurrently. Reload the page and try again."
 msgstr ""
+"Die bot-token het intussen verander. Herlaai die bladsy en probeer weer."
 
 #: bots.php:117
 msgid "The selected bot does not exist or has already been revoked."
-msgstr ""
+msgstr "Die gekose bot bestaan nie of is reeds herroep nie."
 
 #: bots.php:93
 msgid "The selected bot does not exist or has been revoked."
-msgstr ""
+msgstr "Die gekose bot bestaan nie of is herroep nie."
 
 #: bots.php:104
 msgid "Token rotated. Copy the new token now; the old token no longer works."
 msgstr ""
+"Token vervang. Kopieer die nuwe token nou; die ou token werk nie meer nie."
 
 #: bots.php:10
 msgid "Visit the Setup page to apply database updates before managing bots."
 msgstr ""
+"Besoek die Opstelling-bladsy om databasisopdaterings toe te pas voordat jy "
+"bots bestuur."

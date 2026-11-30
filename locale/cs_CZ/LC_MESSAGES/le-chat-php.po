@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-23 15:29+1100\n"
-"PO-Revision-Date: 2023-02-13 20:19+0000\n"
-"Last-Translator: Zdeněk Grůza <me@zgruza.me>\n"
+"PO-Revision-Date: 2026-11-30 15:41+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Czech <https://weblate.danwin1210.de/projects/DanWin/le-chat-"
 "php/cs/>\n"
 "Language: cs_CZ\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Weblate 4.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: index.php:272 chat.php:272
 msgid "Enable applicants"
@@ -219,7 +219,7 @@ msgstr "Čas čekací místnosti (sekund)"
 
 #: index.php:327 chat.php:327
 msgid "Logout delay (seconds)"
-msgstr ""
+msgstr "Zpoždění odhlášení (v sekundách)"
 
 #: index.php:328 chat.php:328
 msgid "Captcha timeout (seconds)"
@@ -329,7 +329,7 @@ msgstr "Popis metadat (nejlépe 50–160 znaků pro SEO)"
 
 #: index.php:357 chat.php:357
 msgid "Show this text when a user's logout is delayed"
-msgstr ""
+msgstr "Zobrazit tento text, když je odhlášení uživatele zpožděno"
 
 #: index.php:358 chat.php:358
 msgid "Prepend this text to system messages"
@@ -474,7 +474,7 @@ msgstr "Mírný"
 
 #: index.php:909 chat.php:909
 msgid "Hard"
-msgstr ""
+msgstr "Tvrdý"
 
 #: index.php:914 chat.php:914
 msgid "Extreme"
@@ -950,7 +950,7 @@ msgstr "(offline)"
 
 #: index.php:2078 chat.php:2078
 msgid "(logging out)"
-msgstr ""
+msgstr "(probíhá odhlašování)"
 
 #: index.php:2102 chat.php:2102
 msgid "Also purge messages"
@@ -1249,7 +1249,7 @@ msgstr "%d noví hsté ke schválení"
 
 #: index.php:2577 chat.php:2577
 msgid "logging out"
-msgstr ""
+msgstr "probíhá odhlašování"
 
 #: index.php:2592 chat.php:2592
 msgid "Admin:"
@@ -1668,866 +1668,917 @@ msgstr ""
 
 #: chat.php:3582
 msgid "- OR -"
-msgstr ""
+msgstr "- NEBO -"
 
 #: chat.php:445
 msgid "A role with that name already exists."
-msgstr ""
+msgstr "Role s tímto názvem již existuje."
 
 #: chat.php:367
 msgid "A room with that name already exists."
-msgstr ""
+msgstr "Místnost s tímto názvem již existuje."
 
 #: chat.php:4144
 msgid ""
 "A two-factor authentication code has been sent to your verified email "
 "address."
 msgstr ""
+"Kód dvoufaktorového ověření byl odeslán na vaši ověřenou e-mailovou adresu."
 
 #: chat.php:3394
 msgid ""
 "A verified email can also be used for passwordless login and password reset."
-msgstr ""
+msgstr "Ověřený e-mail lze použít také k přihlášení bez hesla a obnovení hesla."
 
 #: chat.php:1369
 msgid "Accessible"
-msgstr ""
+msgstr "Přístupné"
 
 #: chat.php:6323
 msgid "Action"
-msgstr ""
+msgstr "Akce"
 
 #: chat.php:2668
 msgid "Argon2id support is required for account passwords."
-msgstr ""
+msgstr "Podpora Argon2id je pro hesla k účtům povinná."
 
 #: chat.php:549
 msgid "Assign"
-msgstr ""
+msgstr "Přiřadit"
 
 #: chat.php:538
 msgid "Assign a role"
-msgstr ""
+msgstr "Přiřadit roli"
 
 #: chat.php:4343
 msgid "Back to login"
-msgstr ""
+msgstr "Zpět k přihlášení"
 
 #: chat.php:6212
 msgid ""
 "Bot tokens cannot be kicked. Revoke the bot token from the bot management "
 "page."
 msgstr ""
+"Boty nelze vykopnout. Zrušte platnost tokenu bota na stránce správy botů."
 
 #: chat.php:2416
 msgid "Chatroom"
-msgstr ""
+msgstr "Chatovací místnost"
 
 #: chat.php:3137
 msgid "Choose a recipient"
-msgstr ""
+msgstr "Vyberte příjemce"
 
 #: chat.php:479
 msgid "Choose an existing member and role."
-msgstr ""
+msgstr "Vyberte existujícího člena a roli."
 
 #: chat.php:4334
 msgid "Confirm new password"
-msgstr ""
+msgstr "Potvrďte nové heslo"
 
 #: chat.php:2614
 msgid "Confirm password"
-msgstr ""
+msgstr "Potvrďte heslo"
 
 #: chat.php:2720
 msgid "Could not authenticate encrypted database content."
-msgstr ""
+msgstr "Nepodařilo se ověřit pravost zašifrovaného obsahu databáze."
 
 #: chat.php:3818
 msgid ""
 "Could not create a temporary directory for PGP two-factor authentication."
-msgstr ""
+msgstr "Nepodařilo se vytvořit dočasný adresář pro dvoufaktorové ověření PGP."
 
 #: chat.php:2770
 msgid "Could not encrypt staff logs: %s"
-msgstr ""
+msgstr "Nepodařilo se zašifrovat protokoly zaměstnanců: %s"
 
 #: chat.php:3843
 msgid "Could not encrypt the PGP two-factor authentication challenge."
-msgstr ""
+msgstr "Nepodařilo se zašifrovat výzvu pro dvoufaktorové ověření PGP."
 
 #: chat.php:5034
 msgid "Could not load your account email settings."
-msgstr ""
+msgstr "Nepodařilo se načíst nastavení e-mailu vašeho účtu."
 
 #: chat.php:2809
 msgid "Could not migrate database encryption: %s"
-msgstr ""
+msgstr "Nepodařilo se migrovat šifrování databáze: %s"
 
 #: chat.php:2838
 msgid "Could not migrate message encryption: %s"
-msgstr ""
+msgstr "Nepodařilo se migrovat šifrování zpráv: %s"
 
 #: chat.php:521
 msgid "Create a role"
-msgstr ""
+msgstr "Vytvořit roli"
 
 #: chat.php:400
 msgid "Create a room"
-msgstr ""
+msgstr "Vytvořit místnost"
 
 #: chat.php:513
 msgid "Create restricted chatrooms"
-msgstr ""
+msgstr "Vytvářet omezené chatovací místnosti"
 
 #: chat.php:526
 msgid "Create role"
-msgstr ""
+msgstr "Vytvořit roli"
 
 #: chat.php:408
 msgid "Create room"
-msgstr ""
+msgstr "Vytvořit místnost"
 
 #: chat.php:561
 msgid "Current role assignments"
-msgstr ""
+msgstr "Aktuální přiřazení rolí"
 
 #: chat.php:417
 msgid "Custom roles"
-msgstr ""
+msgstr "Vlastní role"
 
 #: chat.php:2439
 msgid "Dead man's switch"
-msgstr ""
+msgstr "Pojistka mrtvého muže"
 
 #: chat.php:4248
 msgid ""
 "Decrypt the challenge with your PGP key, then enter the code and your new "
 "password below."
-msgstr ""
+msgstr "Rozšifrujte výzvu svým klíčem PGP a poté níže zadejte kód a nové heslo."
 
 #: chat.php:3538
 msgid ""
 "Decrypt this message with your PGP private key, then enter the verification "
 "code."
 msgstr ""
+"Rozšifrujte tuto zprávu svým soukromým klíčem PGP a poté zadejte ověřovací "
+"kód."
 
 #: chat.php:6323
 msgid "Details"
-msgstr ""
+msgstr "Podrobnosti"
 
 #: chat.php:588
 msgid "Disable Guests private messages"
-msgstr ""
+msgstr "Zakázat hostům soukromé zprávy"
 
 #: chat.php:6273
 msgid "Dismiss report"
-msgstr ""
+msgstr "Zamítnout hlášení"
 
 #: chat.php:3383
 msgid "Email account options"
-msgstr ""
+msgstr "Možnosti e-mailového účtu"
 
 #: chat.php:3386
 msgid "Email address not verified."
-msgstr ""
+msgstr "E-mailová adresa není ověřena."
 
 #: chat.php:3386
 msgid "Email address verified."
-msgstr ""
+msgstr "E-mailová adresa je ověřena."
 
 #: chat.php:5097
 msgid ""
 "Email address verified. You can now enable email two-factor authentication "
 "in your profile."
 msgstr ""
+"E-mailová adresa byla ověřena. Nyní můžete ve svém profilu zapnout "
+"dvoufaktorové ověřování e-mailem."
 
 #: chat.php:4096
 msgid "Email authentication"
-msgstr ""
+msgstr "Ověřování e-mailem"
 
 #: chat.php:4135
 msgid "Email two-factor authentication requires a verified email address."
-msgstr ""
+msgstr "Dvoufaktorové ověřování e-mailem vyžaduje ověřenou e-mailovou adresu."
 
 #: chat.php:4339
 msgid "Email verification code"
-msgstr ""
+msgstr "Ověřovací kód z e-mailu"
 
 #: chat.php:3409
 msgid "Email verification code:"
-msgstr ""
+msgstr "Ověřovací kód z e-mailu:"
 
 #: chat.php:3390
 msgid "Enable email two-factor authentication when no PGP key is configured"
 msgstr ""
+"Zapnout dvoufaktorové ověřování e-mailem, pokud není nakonfigurován klíč PGP"
 
 #: chat.php:4330
 msgid "Encrypted PGP challenge"
-msgstr ""
+msgstr "Šifrovaná výzva PGP"
 
 #: chat.php:3923
 msgid "Enter a nickname to log in with PGP."
-msgstr ""
+msgstr "Zadejte přezdívku pro přihlášení pomocí PGP."
 
 #: chat.php:2605
 msgid "Enter your note password to view or edit encrypted personal notes."
 msgstr ""
+"Zadejte heslo k poznámkám, abyste mohli zobrazit nebo upravovat šifrované "
+"osobní poznámky."
 
 #: chat.php:527
 msgid "Existing roles"
-msgstr ""
+msgstr "Existující role"
 
 #: chat.php:409
 msgid "Existing rooms"
-msgstr ""
+msgstr "Existující místnosti"
 
 #: chat.php:655
 msgid "File name or path and file name for optional GD font for captcha"
 msgstr ""
+"Název souboru nebo cesta a název souboru volitelného písma GD pro CAPTCHA"
 
 #: chat.php:656
 msgid "Font name or path and filename for TrueType font used in some captchas"
 msgstr ""
+"Název písma nebo cesta a název souboru písma TrueType používaného v "
+"některých CAPTCHA"
 
 #: chat.php:3584
 msgid "Forgot password? Reset with PGP or email"
-msgstr ""
+msgstr "Zapomněli jste heslo? Obnovte ho pomocí PGP nebo e-mailu"
 
 #: chat.php:402
 msgid "Guest"
-msgstr ""
+msgstr "Host"
 
 #: chat.php:4128
 msgid ""
 "If an account with a verified email address exists, a login code has been "
 "sent."
 msgstr ""
+"Pokud existuje účet s ověřenou e-mailovou adresou, byl na ni odeslán "
+"přihlašovací kód."
 
 #: chat.php:4263
 msgid ""
 "If an account with a verified email address exists, a password reset code "
 "has been sent."
 msgstr ""
+"Pokud existuje účet s ověřenou e-mailovou adresou, byl na ni odeslán kód pro "
+"obnovení hesla."
 
 #: chat.php:4237
 msgid ""
 "If this account has PGP authentication configured, a reset challenge can be "
 "requested."
 msgstr ""
+"Pokud má tento účet nakonfigurované ověřování PGP, lze požádat o výzvu k "
+"obnovení."
 
 #: chat.php:4963
 msgid "Invalid email address."
-msgstr ""
+msgstr "Neplatná e-mailová adresa."
 
 #: chat.php:2694
 msgid "Invalid encrypted database content."
-msgstr ""
+msgstr "Neplatný obsah šifrované databáze."
 
 #: chat.php:4169
 msgid "Invalid or expired email authentication code."
-msgstr ""
+msgstr "Neplatný nebo prošlý e-mailový autentizační kód."
 
 #: chat.php:4305
 msgid "Invalid or expired email password reset code."
-msgstr ""
+msgstr "Neplatný nebo prošlý kód pro obnovení hesla zaslaný e-mailem."
 
 #: chat.php:5093
 msgid "Invalid or expired email verification code."
-msgstr ""
+msgstr "Neplatný nebo prošlý ověřovací kód e-mailu."
 
 #: chat.php:4279
 msgid "Invalid or expired PGP password reset challenge."
-msgstr ""
+msgstr "Neplatná nebo prošlá výzva k obnovení hesla PGP."
 
 #: chat.php:4206
 msgid "Invalid or expired PGP two-factor authentication code."
-msgstr ""
+msgstr "Neplatný nebo prošlý kód dvoufaktorového ověření PGP."
 
 #: chat.php:3828
 msgid "Invalid PGP public key."
-msgstr ""
+msgstr "Neplatný veřejný klíč PGP."
 
 #: chat.php:4197
 msgid "Invalid PGP two-factor authentication challenge."
-msgstr ""
+msgstr "Neplatná výzva k dvoufaktorovému ověření PGP."
 
 #: chat.php:438
 msgid "Invalid role name or permissions."
-msgstr ""
+msgstr "Neplatný název role nebo oprávnění."
 
 #: chat.php:362
 msgid "Invalid room name or access level."
-msgstr ""
+msgstr "Neplatný název místnosti nebo úroveň přístupu."
 
 #: chat.php:6276
 msgid "Kick/ban %s for %d minutes"
-msgstr ""
+msgstr "Vyhodit/zakázat %s na %d minut"
 
 #: chat.php:6214
 msgid "Kicked %s for %d minutes."
-msgstr ""
+msgstr "Uživatel %s byl vykázán na %d minut."
 
 #: chat.php:6213
 msgid "Kicked from staff inbox after report #%d by %s"
-msgstr ""
+msgstr "Vyřazen z doručené pošty moderátorů po nahlášení č. %d uživatelem %s"
 
 #: chat.php:3583
 msgid "Log in with email"
-msgstr ""
+msgstr "Přihlásit se e-mailem"
 
 #: chat.php:3582
 msgid "Log in with PGP"
-msgstr ""
+msgstr "Přihlásit se pomocí PGP"
 
 #: chat.php:6279
 msgid "Manage bot tokens"
-msgstr ""
+msgstr "Spravovat tokeny botů"
 
 #: chat.php:514
 msgid "Manage bots"
-msgstr ""
+msgstr "Spravovat boty"
 
 #: chat.php:396
 msgid "Manage chatrooms"
-msgstr ""
+msgstr "Spravovat chatovací místnosti"
 
 #: chat.php:517
 msgid "Manage custom roles"
-msgstr ""
+msgstr "Spravovat vlastní role"
 
 #: chat.php:2436
 msgid "Manage roles"
-msgstr ""
+msgstr "Spravovat role"
 
 #: chat.php:2430
 msgid "Manage rooms"
-msgstr ""
+msgstr "Spravovat místnosti"
 
 #: chat.php:402
 msgid "Member"
-msgstr ""
+msgstr "Člen"
 
 #: chat.php:3152
 msgid "Message"
-msgstr ""
+msgstr "Zpráva"
 
 #: chat.php:402
 msgid "Minimum built-in role"
-msgstr ""
+msgstr "Nejnižší vestavěná role"
 
 #: chat.php:402
 msgid "Moderator"
-msgstr ""
+msgstr "Moderátor"
 
 #: chat.php:4333
 msgid "New password"
-msgstr ""
+msgstr "Nové heslo"
 
 #: chat.php:403
 msgid "No additional restriction"
-msgstr ""
+msgstr "Žádné další omezení"
 
 #: chat.php:2387
 msgid "No private messages yet."
-msgstr ""
+msgstr "Zatím žádné soukromé zprávy."
 
 #: chat.php:2613
 msgid "Note password"
-msgstr ""
+msgstr "Heslo k poznámce"
 
 #: chat.php:5085
 msgid "Only registered members can verify an email address."
-msgstr ""
+msgstr "E-mailovou adresu mohou ověřit pouze registrovaní členové."
 
 #: chat.php:2420
 msgid "Open room"
-msgstr ""
+msgstr "Otevřená místnost"
 
 #: chat.php:3384
 msgid "Optional email address:"
-msgstr ""
+msgstr "Volitelná e-mailová adresa:"
 
 #: chat.php:4289
 msgid ""
 "Password reset successfully. You can now sign in with your new password."
 msgstr ""
+"Heslo bylo úspěšně resetováno. Nyní se můžete přihlásit pomocí nového hesla."
 
 #: chat.php:3379
 msgid "Paste your PGP public key here to require PGP 2FA at login."
 msgstr ""
+"Vložte sem svůj veřejný klíč PGP, abyste při přihlášení vyžadovali "
+"dvoufaktorové ověření PGP."
 
 #: chat.php:522
 msgid "Permissions"
-msgstr ""
+msgstr "Oprávnění"
 
 #: chat.php:3537
 msgid "PGP authentication"
-msgstr ""
+msgstr "Ověřování PGP"
 
 #: chat.php:3392
 msgid ""
 "PGP is always used for two-factor authentication when a PGP key is "
 "configured."
 msgstr ""
+"Pokud je nakonfigurován klíč PGP, PGP se vždy používá pro dvoufaktorové "
+"ověřování."
 
 #: chat.php:3378
 msgid "PGP two-factor authentication"
-msgstr ""
+msgstr "Dvoufaktorové ověřování PGP"
 
 #: chat.php:4332
 msgid "PGP verification code"
-msgstr ""
+msgstr "Ověřovací kód PGP"
 
 #: chat.php:2539
 msgid "Please enter a note password."
-msgstr ""
+msgstr "Zadejte prosím heslo k poznámce."
 
 #: chat.php:2350
 msgid "Private messages"
-msgstr ""
+msgstr "Soukromé zprávy"
 
 #: chat.php:3123
 msgid "Private messages are disabled for your account."
-msgstr ""
+msgstr "Soukromé zprávy jsou pro váš účet zakázány."
 
 #: chat.php:3467
 msgid "Private messages window"
-msgstr ""
+msgstr "Okno soukromých zpráv"
 
 #: chat.php:6274
 msgid "Remove message"
-msgstr ""
+msgstr "Odebrat zprávu"
 
 #: chat.php:3380
 msgid "Remove PGP two-factor authentication"
-msgstr ""
+msgstr "Odebrat dvoufaktorové ověřování PGP"
 
 #: chat.php:560
 msgid "Remove role"
-msgstr ""
+msgstr "Odebrat roli"
 
 #: chat.php:5942
 msgid "Reply"
-msgstr ""
+msgstr "Odpovědět"
 
 #: chat.php:3019
 msgid "Replying to message #%d"
-msgstr ""
+msgstr "Odpověď na zprávu #%d"
 
 #: chat.php:6270
 msgid "Report"
-msgstr ""
+msgstr "Nahlásit"
 
 #: chat.php:5934
 msgid "Report message"
-msgstr ""
+msgstr "Nahlásit zprávu"
 
 #: chat.php:6271
 msgid "Reported by %1$s · Posted by %2$s · %3$s"
-msgstr ""
+msgstr "Nahlásil %1$s · Zveřejnil %2$s · %3$s"
 
 #: chat.php:6262
 msgid ""
 "Reported messages are visible only to staff with report-review access. "
 "Kicking a user applies the configured kick penalty."
 msgstr ""
+"Nahlášené zprávy jsou viditelné pouze pracovníkům s přístupem k jejich "
+"kontrole. Vykopnutí uživatele použije nastavený trest za vykopnutí."
 
 #: chat.php:4327
 msgid "Request PGP challenge"
-msgstr ""
+msgstr "Vyžádat výzvu PGP"
 
 #: chat.php:4337
 msgid "Reset password with email"
-msgstr ""
+msgstr "Obnovit heslo pomocí e-mailu"
 
 #: chat.php:403
 msgid "Restrict to custom role"
-msgstr ""
+msgstr "Omezit na vlastní roli"
 
 #: chat.php:421
 msgid "Return to chat"
-msgstr ""
+msgstr "Zpět do chatu"
 
 #: chat.php:511
 msgid "Review reported messages"
-msgstr ""
+msgstr "Zkontrolovat nahlášené zprávy"
 
 #: chat.php:544
 msgid "Role"
-msgstr ""
+msgstr "Role"
 
 #: chat.php:499
 msgid "Role assigned."
-msgstr ""
+msgstr "Role byla přiřazena."
 
 #: chat.php:450
 msgid "Role created."
-msgstr ""
+msgstr "Role byla vytvořena."
 
 #: chat.php:522
 msgid "Role name"
-msgstr ""
+msgstr "Název role"
 
 #: chat.php:499
 msgid "Role removed."
-msgstr ""
+msgstr "Role byla odebrána."
 
 #: chat.php:470
 msgid "Role updated."
-msgstr ""
+msgstr "Role byla aktualizována."
 
 #: chat.php:386
 msgid "Room created."
-msgstr ""
+msgstr "Místnost byla vytvořena."
 
 #: chat.php:401
 msgid "Room name"
-msgstr ""
+msgstr "Název místnosti"
 
 #: chat.php:536
 msgid "Save role"
-msgstr ""
+msgstr "Uložit roli"
 
 #: chat.php:2352
 msgid "Send a private message"
-msgstr ""
+msgstr "Odeslat soukromou zprávu"
 
 #: chat.php:4328
 msgid "Send email reset code"
-msgstr ""
+msgstr "Odeslat e-mailem kód pro obnovení"
 
 #: chat.php:3153
 msgid "Send private message"
-msgstr ""
+msgstr "Odeslat soukromou zprávu"
 
 #: chat.php:3388
 msgid "Send verification code"
-msgstr ""
+msgstr "Odeslat ověřovací kód"
 
 #: chat.php:2424
 msgid "Staff inbox"
-msgstr ""
+msgstr "Doručená pošta zaměstnanců"
 
 #: chat.php:2427
 msgid "Staff log"
-msgstr ""
+msgstr "Protokol zaměstnanců"
 
 #: chat.php:6323
 msgid "Staff member"
-msgstr ""
+msgstr "Zaměstnanec"
 
 #: chat.php:6290
 msgid "System"
-msgstr ""
+msgstr "Systém"
 
 #: chat.php:6323
 msgid "Target"
-msgstr ""
+msgstr "Cíl"
 
 #: chat.php:2846
 msgid ""
 "The %s extension of PHP is required for encrypted personal notes. Please "
 "install it first."
 msgstr ""
+"Pro šifrování osobních poznámek je vyžadováno rozšíření PHP %s. Nejprve ho "
+"prosím nainstalujte."
 
 #: chat.php:86
 msgid "The %s extension of PHP is required, please install it first."
-msgstr ""
+msgstr "Je vyžadováno rozšíření PHP %s, nejprve ho prosím nainstalujte."
 
 #: chat.php:1497
 msgid "The backup is invalid or could not be decrypted."
-msgstr ""
+msgstr "Záloha je neplatná nebo ji nelze dešifrovat."
 
 #: chat.php:5069
 msgid "The email address was removed."
-msgstr ""
+msgstr "E-mailová adresa byla odebrána."
 
 #: chat.php:5064
 msgid ""
 "The email address was saved, but the verification code could not be sent. "
 "Check the SMTP configuration and try again."
 msgstr ""
+"E-mailová adresa byla uložena, ale ověřovací kód se nepodařilo odeslat. "
+"Zkontrolujte konfiguraci SMTP a zkuste to znovu."
 
 #: chat.php:5066
 msgid "The email address was saved. A verification code has been sent."
-msgstr ""
+msgstr "E-mailová adresa byla uložena. Byl odeslán ověřovací kód."
 
 #: chat.php:5075
 msgid ""
 "The email address was saved. Verify it before using email account options."
 msgstr ""
+"E-mailová adresa byla uložena. Před použitím možností e-mailového účtu ji "
+"ověřte."
 
 #: chat.php:3862
 msgid ""
 "The gpg command or the gnupg extension is required for PGP two-factor "
 "authentication."
 msgstr ""
+"Pro dvoufaktorové ověřování PGP je vyžadován příkaz gpg nebo rozšíření gnupg."
 
 #: chat.php:3813
 msgid ""
 "The PHP exec function or the gnupg extension is required for PGP two-factor "
 "authentication."
 msgstr ""
+"Pro dvoufaktorové ověřování PGP je vyžadována funkce PHP exec nebo rozšíření "
+"gnupg."
 
 #: chat.php:373
 msgid "The selected role does not exist."
-msgstr ""
+msgstr "Vybraná role neexistuje."
 
 #: chat.php:2818
 msgid "The sodium extension is required for message encryption."
-msgstr ""
+msgstr "Pro šifrování zpráv je vyžadováno rozšíření sodium."
 
 #: chat.php:2688
 msgid "The sodium extension is required to decrypt database content."
-msgstr ""
+msgstr "Pro dešifrování obsahu databáze je vyžadováno rozšíření sodium."
 
 #: chat.php:2657
 msgid "The sodium extension is required to encrypt database content."
-msgstr ""
+msgstr "Pro šifrování obsahu databáze je vyžadováno rozšíření sodium."
 
 #: chat.php:2749
 msgid "The sodium extension is required to encrypt staff logs."
-msgstr ""
+msgstr "Pro šifrování protokolů zaměstnanců je vyžadováno rozšíření sodium."
 
 #: chat.php:2779
 msgid "The sodium extension is required to encrypt stored notes."
-msgstr ""
+msgstr "Pro šifrování uložených poznámek je vyžadováno rozšíření sodium."
 
 #: chat.php:3929
 msgid "This account does not have PGP authentication configured."
-msgstr ""
+msgstr "U tohoto účtu není nakonfigurováno ověřování PGP."
 
 #: chat.php:5072
 msgid "This email address is already verified."
-msgstr ""
+msgstr "Tato e-mailová adresa je již ověřena."
 
 #: chat.php:2716
 msgid "This PHP installation cannot decrypt legacy AES-GCM data."
-msgstr ""
+msgstr "Tato instalace PHP nedokáže dešifrovat starší data AES-GCM."
 
 #: chat.php:6216
 msgid ""
 "This user could not be kicked. They may be offline or have equal or higher "
 "status."
 msgstr ""
+"Tohoto uživatele nebylo možné vykázat. Může být offline nebo mít stejné či "
+"vyšší oprávnění."
 
 #: chat.php:6323
 msgid "Time"
-msgstr ""
+msgstr "Čas"
 
 #: chat.php:3137
 msgid "To"
-msgstr ""
+msgstr "Komu"
 
 #: chat.php:1414
 msgid "TrueType on plaid background"
-msgstr ""
+msgstr "TrueType na kostkovaném pozadí"
 
 #: chat.php:1419
 msgid "TrueType on plaid background with spurious characters"
-msgstr ""
+msgstr "TrueType na kostkovaném pozadí s rušivými znaky"
 
 #: chat.php:1399
 msgid "TrueType with hollow shapes"
-msgstr ""
+msgstr "TrueType s dutými tvary"
 
 #: chat.php:1394
 msgid "TrueType with solid shapes"
-msgstr ""
+msgstr "TrueType s plnými tvary"
 
 #: chat.php:1404
 msgid "TrueType with spurious characters"
-msgstr ""
+msgstr "TrueType s rušivými znaky"
 
 #: chat.php:1409
 msgid "TrueType with spurious characters, monochrome"
-msgstr ""
+msgstr "TrueType s nadbytečnými znaky, monochromatické"
 
 #: chat.php:957
 msgid "Type "
-msgstr ""
+msgstr "Zadejte "
 
 #: chat.php:953
 msgid "Type the characters connected by dotted lines:"
-msgstr ""
+msgstr "Zadejte znaky spojené tečkovanými čarami:"
 
 #: chat.php:958
 msgid "Type the characters in the image:"
-msgstr ""
+msgstr "Zadejte znaky na obrázku:"
 
 #: chat.php:955
 msgid "Type the five largest characters:"
-msgstr ""
+msgstr "Zadejte pět největších znaků:"
 
 #: chat.php:4142
 msgid "Unable to send the email authentication code. Please try again later."
-msgstr ""
+msgstr "Nepodařilo se odeslat ověřovací kód e-mailem. Zkuste to prosím později."
 
 #: chat.php:5986
 msgid "Unknown bot"
-msgstr ""
+msgstr "Neznámý bot"
 
 #: chat.php:3543
 msgid "Verification code:"
-msgstr ""
+msgstr "Ověřovací kód:"
 
 #: chat.php:3397
 msgid ""
 "Verify an email address before using email login, password reset, or email "
 "two-factor authentication."
 msgstr ""
+"Před přihlášením e-mailem, obnovením hesla nebo použitím dvoufaktorového "
+"ověřování e-mailem ověřte svou e-mailovou adresu."
 
 #: chat.php:3409
 msgid "Verify email address"
-msgstr ""
+msgstr "Ověřit e-mailovou adresu"
 
 #: chat.php:2615
 msgid "View notes"
-msgstr ""
+msgstr "Zobrazit poznámky"
 
 #: chat.php:512
 msgid "View the staff log"
-msgstr ""
+msgstr "Zobrazit protokol zaměstnanců"
 
 #: chat.php:7462
 msgid "Visit the Setup page to upgrade the database before continuing."
 msgstr ""
+"Před pokračováním přejděte na stránku Nastavení a proveďte upgrade databáze."
 
 #: chat.php:2599
 msgid "Wrong note password."
-msgstr ""
+msgstr "Nesprávné heslo k poznámce."
 
 #: chat.php:4245
 msgid "Your password reset code for %s is: %s"
-msgstr ""
+msgstr "Váš kód pro obnovení hesla pro %s je: %s"
 
 #: chat.php:3936
 msgid "Your PGP login code for %s is: %s"
-msgstr ""
+msgstr "Váš přihlašovací kód PGP pro %s je: %s"
 
 #: chat.php:3901
 msgid "Your verification code for %s is: %s"
-msgstr ""
+msgstr "Váš ověřovací kód pro %s je: %s"
 
 #: bots.php:67
 msgid "A bot with that name already exists."
-msgstr ""
+msgstr "Bot s tímto názvem již existuje."
 
 #: bots.php:61
 msgid "A user or bot already has that name."
-msgstr ""
+msgstr "Uživatel nebo bot již má toto jméno."
 
 #: bots.php:188
 msgid "Active"
-msgstr ""
+msgstr "Aktivní"
 
 #: bots.php:164
 msgid "Bot API guide"
-msgstr ""
+msgstr "Průvodce Bot API"
 
 #: bots.php:80
 msgid "Bot created. Copy the token now; it will not be shown again."
-msgstr ""
+msgstr "Bot byl vytvořen. Zkopírujte si token, teď už se znovu nezobrazí."
 
 #: bots.php:175
 msgid "Bot name"
-msgstr ""
+msgstr "Název bota"
 
 #: bots.php:124
 msgid "Bot token revoked."
-msgstr ""
+msgstr "Token bota byl zrušen."
 
 #: bots.php:7
 msgid "Chat database is not initialized. Visit the Setup page first."
 msgstr ""
+"Databáze chatu není inicializována. Nejprve přejděte na stránku nastavení."
 
 #: bots.php:169
 msgid "Copy this token now. It cannot be recovered; rotate it if you lose it."
 msgstr ""
+"Zkopírujte si tento token. Nelze ho obnovit; pokud ho ztratíte, vygenerujte "
+"nový."
 
 #: bots.php:173
 msgid "Create a bot"
-msgstr ""
+msgstr "Vytvořit bota"
 
 #: bots.php:176
 msgid "Create bot"
-msgstr ""
+msgstr "Vytvořit bota"
 
 #: bots.php:163
 msgid ""
 "Create bots for the API, or revoke and rotate their tokens. A token is only "
 "displayed once after creation or rotation."
 msgstr ""
+"Vytvářejte boty pro API nebo zrušte jejich tokeny a vygenerujte nové. Token "
+"se po vytvoření nebo vygenerování nového zobrazí pouze jednou."
 
 #: bots.php:182
 msgid "Created"
-msgstr ""
+msgstr "Vytvořeno"
 
 #: bots.php:182
 msgid "Created by"
-msgstr ""
+msgstr "Vytvořil(a)"
 
 #: bots.php:87
 msgid "Invalid bot identifier."
-msgstr ""
+msgstr "Neplatný identifikátor bota."
 
 #: bots.php:47
 msgid "Invalid bot operation."
-msgstr ""
+msgstr "Neplatná operace s botem."
 
 #: bots.php:43
 msgid "Invalid form security token. Please reload the page and try again."
 msgstr ""
+"Neplatný bezpečnostní token formuláře. Znovu načtěte stránku a zkuste to "
+"znovu."
 
 #: bots.php:182
 msgid "Name"
-msgstr ""
+msgstr "Název"
 
 #: bots.php:169
 msgid "New bot token"
-msgstr ""
+msgstr "Nový token bota"
 
 #: bots.php:180
 msgid "No bots have been created."
-msgstr ""
+msgstr "Nebyli vytvořeni žádní boti."
 
 #: bots.php:178
 msgid "Registered bots"
-msgstr ""
+msgstr "Registrovaní boti"
 
 #: bots.php:191
 msgid "Revoke"
-msgstr ""
+msgstr "Zrušit"
 
 #: bots.php:188
 msgid "Revoked"
-msgstr ""
+msgstr "Zrušeno"
 
 #: bots.php:190
 msgid "Rotate token"
-msgstr ""
+msgstr "Obnovit token"
 
 #: bots.php:182
 msgid "Status"
-msgstr ""
+msgstr "Stav"
 
 #: bots.php:101
 msgid "The bot token changed concurrently. Reload the page and try again."
 msgstr ""
+"Token robota se mezitím změnil. Znovu načtěte stránku a zkuste to znovu."
 
 #: bots.php:117
 msgid "The selected bot does not exist or has already been revoked."
-msgstr ""
+msgstr "Vybraný bot neexistuje nebo už byl odvolán."
 
 #: bots.php:93
 msgid "The selected bot does not exist or has been revoked."
-msgstr ""
+msgstr "Vybraný bot neexistuje nebo byl odvolán."
 
 #: bots.php:104
 msgid "Token rotated. Copy the new token now; the old token no longer works."
 msgstr ""
+"Token byl obnoven. Zkopírujte si nový token hned teď; starý token už "
+"nefunguje."
 
 #: bots.php:10
 msgid "Visit the Setup page to apply database updates before managing bots."
 msgstr ""
+"Před správou botů přejděte na stránku Nastavení a proveďte aktualizace "
+"databáze."

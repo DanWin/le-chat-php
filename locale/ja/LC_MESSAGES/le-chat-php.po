@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-23 15:29+1100\n"
-"PO-Revision-Date: 2026-11-30 14:53+0000\n"
+"PO-Revision-Date: 2026-11-30 15:41+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Japanese <https://weblate.danwin1210.de/projects/DanWin/le-"
 "chat-php/ja/>\n"
@@ -217,7 +217,7 @@ msgstr "待機室の時間（秒）"
 
 #: index.php:327 chat.php:327
 msgid "Logout delay (seconds)"
-msgstr ""
+msgstr "ログアウト遅延（秒）"
 
 #: index.php:328 chat.php:328
 msgid "Captcha timeout (seconds)"
@@ -327,7 +327,7 @@ msgstr "メタディスクリプション（SEOに最適な50〜160文字）"
 
 #: index.php:357 chat.php:357
 msgid "Show this text when a user's logout is delayed"
-msgstr ""
+msgstr "ユーザーのログアウトが遅延しているときに、このテキストを表示します"
 
 #: index.php:358 chat.php:358
 msgid "Prepend this text to system messages"
@@ -949,7 +949,7 @@ msgstr "(オフライン)"
 
 #: index.php:2078 chat.php:2078
 msgid "(logging out)"
-msgstr ""
+msgstr "（ログアウト中）"
 
 #: index.php:2102 chat.php:2102
 msgid "Also purge messages"
@@ -1247,7 +1247,7 @@ msgstr "%d件の新しいゲストの承認が必要です"
 
 #: index.php:2577 chat.php:2577
 msgid "logging out"
-msgstr ""
+msgstr "ログアウト中"
 
 #: index.php:2592 chat.php:2592
 msgid "Admin:"
@@ -1547,12 +1547,12 @@ msgstr "スーパー管理者は既に存在します！"
 #: index.php:4263 index.php:4451 chat.php:4263 chat.php:4451
 #, php-format
 msgid "%s - "
-msgstr ""
+msgstr "%s - "
 
 #: index.php:4264 index.php:4451 chat.php:4264 chat.php:4451
 #, php-format
 msgid "[M] %s - "
-msgstr ""
+msgstr "[M] %s - "
 
 #: index.php:4265 index.php:4451 chat.php:4265 chat.php:4451
 #, php-format
@@ -1942,83 +1942,83 @@ msgstr "暗号化されたデータベースの内容が無効です。"
 
 #: chat.php:4169
 msgid "Invalid or expired email authentication code."
-msgstr ""
+msgstr "無効または期限切れのメール認証コードです。"
 
 #: chat.php:4305
 msgid "Invalid or expired email password reset code."
-msgstr ""
+msgstr "無効または期限切れのメールパスワードリセットコードです。"
 
 #: chat.php:5093
 msgid "Invalid or expired email verification code."
-msgstr ""
+msgstr "無効または期限切れのメール確認コードです。"
 
 #: chat.php:4279
 msgid "Invalid or expired PGP password reset challenge."
-msgstr ""
+msgstr "無効または期限切れのPGPパスワードリセット用チャレンジです。"
 
 #: chat.php:4206
 msgid "Invalid or expired PGP two-factor authentication code."
-msgstr ""
+msgstr "無効または期限切れのPGP二要素認証コードです。"
 
 #: chat.php:3828
 msgid "Invalid PGP public key."
-msgstr ""
+msgstr "無効なPGP公開鍵です。"
 
 #: chat.php:4197
 msgid "Invalid PGP two-factor authentication challenge."
-msgstr ""
+msgstr "無効なPGP二要素認証チャレンジです。"
 
 #: chat.php:438
 msgid "Invalid role name or permissions."
-msgstr ""
+msgstr "無効なロール名または権限です。"
 
 #: chat.php:362
 msgid "Invalid room name or access level."
-msgstr ""
+msgstr "無効なルーム名またはアクセスレベルです。"
 
 #: chat.php:6276
 msgid "Kick/ban %s for %d minutes"
-msgstr ""
+msgstr "%sを%d分間キック／BANする"
 
 #: chat.php:6214
 msgid "Kicked %s for %d minutes."
-msgstr ""
+msgstr "%sを%d分間キックしました。"
 
 #: chat.php:6213
 msgid "Kicked from staff inbox after report #%d by %s"
-msgstr ""
+msgstr "%sによる報告 #%dを受け、スタッフ用受信箱からキックされました"
 
 #: chat.php:3583
 msgid "Log in with email"
-msgstr ""
+msgstr "メールアドレスでログイン"
 
 #: chat.php:3582
 msgid "Log in with PGP"
-msgstr ""
+msgstr "PGPでログイン"
 
 #: chat.php:6279
 msgid "Manage bot tokens"
-msgstr ""
+msgstr "ボットトークンを管理"
 
 #: chat.php:514
 msgid "Manage bots"
-msgstr ""
+msgstr "ボットを管理"
 
 #: chat.php:396
 msgid "Manage chatrooms"
-msgstr ""
+msgstr "チャットルームを管理"
 
 #: chat.php:517
 msgid "Manage custom roles"
-msgstr ""
+msgstr "カスタムロールを管理"
 
 #: chat.php:2436
 msgid "Manage roles"
-msgstr ""
+msgstr "ロールを管理"
 
 #: chat.php:2430
 msgid "Manage rooms"
-msgstr ""
+msgstr "ルームを管理"
 
 #: chat.php:402
 msgid "Member"
@@ -2546,28 +2546,32 @@ msgstr "無効化済み"
 
 #: bots.php:190
 msgid "Rotate token"
-msgstr ""
+msgstr "トークンを再生成"
 
 #: bots.php:182
 msgid "Status"
-msgstr ""
+msgstr "ステータス"
 
 #: bots.php:101
 msgid "The bot token changed concurrently. Reload the page and try again."
 msgstr ""
+"ボットトークンが同時に変更されました。ページを再読み込みして、もう一度お試し"
+"ください。"
 
 #: bots.php:117
 msgid "The selected bot does not exist or has already been revoked."
-msgstr ""
+msgstr "選択したボットは存在しないか、すでに無効化されています。"
 
 #: bots.php:93
 msgid "The selected bot does not exist or has been revoked."
-msgstr ""
+msgstr "選択したボットは存在しないか、無効化されています。"
 
 #: bots.php:104
 msgid "Token rotated. Copy the new token now; the old token no longer works."
 msgstr ""
+"トークンを再生成しました。新しいトークンを今すぐコピーしてください。古い"
+"トークンは使用できなくなりました。"
 
 #: bots.php:10
 msgid "Visit the Setup page to apply database updates before managing bots."
-msgstr ""
+msgstr "ボットを管理する前に、セットアップページでデータベースを更新してください。"

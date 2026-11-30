@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-23 15:29+1100\n"
-"PO-Revision-Date: 2023-08-31 16:27+0000\n"
-"Last-Translator: Johan Gerards <vpwbpyzaba@rocketestate724.com>\n"
+"PO-Revision-Date: 2026-11-30 15:41+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Dutch <https://weblate.danwin1210.de/projects/DanWin/le-chat-"
 "php/nl/>\n"
-"Language: nl\n"
+"Language: nl_NL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.18.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: index.php:272 chat.php:272
 msgid "Enable applicants"
@@ -221,7 +221,7 @@ msgstr "Wachtkamertijd (seconden)"
 
 #: index.php:327 chat.php:327
 msgid "Logout delay (seconds)"
-msgstr ""
+msgstr "Vertraging bij afmelden (seconden)"
 
 #: index.php:328 chat.php:328
 msgid "Captcha timeout (seconds)"
@@ -331,7 +331,7 @@ msgstr "Metabeschrijving (beste 50 - 160 tekens voor SEO)"
 
 #: index.php:357 chat.php:357
 msgid "Show this text when a user's logout is delayed"
-msgstr ""
+msgstr "Toon deze tekst wanneer het afmelden van een gebruiker is vertraagd"
 
 #: index.php:358 chat.php:358
 msgid "Prepend this text to system messages"
@@ -476,7 +476,7 @@ msgstr "Modereren"
 
 #: index.php:909 chat.php:909
 msgid "Hard"
-msgstr ""
+msgstr "Hard"
 
 #: index.php:914 chat.php:914
 msgid "Extreme"
@@ -954,7 +954,7 @@ msgstr "(offline)"
 
 #: index.php:2078 chat.php:2078
 msgid "(logging out)"
-msgstr ""
+msgstr "(wordt afgemeld)"
 
 #: index.php:2102 chat.php:2102
 msgid "Also purge messages"
@@ -1255,7 +1255,7 @@ msgstr "%d nieuwe gasten om goed te keuren"
 
 #: index.php:2577 chat.php:2577
 msgid "logging out"
-msgstr ""
+msgstr "wordt afgemeld"
 
 #: index.php:2592 chat.php:2592
 msgid "Admin:"
@@ -1677,866 +1677,936 @@ msgstr ""
 
 #: chat.php:3582
 msgid "- OR -"
-msgstr ""
+msgstr "- OF -"
 
 #: chat.php:445
 msgid "A role with that name already exists."
-msgstr ""
+msgstr "Er bestaat al een rol met die naam."
 
 #: chat.php:367
 msgid "A room with that name already exists."
-msgstr ""
+msgstr "Er bestaat al een ruimte met die naam."
 
 #: chat.php:4144
 msgid ""
 "A two-factor authentication code has been sent to your verified email "
 "address."
 msgstr ""
+"Er is een tweestapsverificatiecode naar je geverifieerde e-mailadres "
+"gestuurd."
 
 #: chat.php:3394
 msgid ""
 "A verified email can also be used for passwordless login and password reset."
 msgstr ""
+"Een geverifieerd e-mailadres kan ook worden gebruikt om zonder wachtwoord in "
+"te loggen en je wachtwoord opnieuw in te stellen."
 
 #: chat.php:1369
 msgid "Accessible"
-msgstr ""
+msgstr "Toegankelijk"
 
 #: chat.php:6323
 msgid "Action"
-msgstr ""
+msgstr "Actie"
 
 #: chat.php:2668
 msgid "Argon2id support is required for account passwords."
-msgstr ""
+msgstr "Ondersteuning voor Argon2id is vereist voor accountwachtwoorden."
 
 #: chat.php:549
 msgid "Assign"
-msgstr ""
+msgstr "Toewijzen"
 
 #: chat.php:538
 msgid "Assign a role"
-msgstr ""
+msgstr "Een rol toewijzen"
 
 #: chat.php:4343
 msgid "Back to login"
-msgstr ""
+msgstr "Terug naar inloggen"
 
 #: chat.php:6212
 msgid ""
 "Bot tokens cannot be kicked. Revoke the bot token from the bot management "
 "page."
 msgstr ""
+"Bot-tokens kunnen niet uit de chat worden verwijderd. Trek het bot-token in "
+"via de botbeheerpagina."
 
 #: chat.php:2416
 msgid "Chatroom"
-msgstr ""
+msgstr "Chatruimte"
 
 #: chat.php:3137
 msgid "Choose a recipient"
-msgstr ""
+msgstr "Kies een ontvanger"
 
 #: chat.php:479
 msgid "Choose an existing member and role."
-msgstr ""
+msgstr "Kies een bestaand lid en een bestaande rol."
 
 #: chat.php:4334
 msgid "Confirm new password"
-msgstr ""
+msgstr "Nieuw wachtwoord bevestigen"
 
 #: chat.php:2614
 msgid "Confirm password"
-msgstr ""
+msgstr "Wachtwoord bevestigen"
 
 #: chat.php:2720
 msgid "Could not authenticate encrypted database content."
-msgstr ""
+msgstr "De versleutelde database-inhoud kon niet worden geverifieerd."
 
 #: chat.php:3818
 msgid ""
 "Could not create a temporary directory for PGP two-factor authentication."
 msgstr ""
+"Er kon geen tijdelijke map worden aangemaakt voor PGP-tweestapsverificatie."
 
 #: chat.php:2770
 msgid "Could not encrypt staff logs: %s"
-msgstr ""
+msgstr "De personeelslogboeken konden niet worden versleuteld: %s"
 
 #: chat.php:3843
 msgid "Could not encrypt the PGP two-factor authentication challenge."
-msgstr ""
+msgstr "De PGP-tweestapsverificatie-uitdaging kon niet worden versleuteld."
 
 #: chat.php:5034
 msgid "Could not load your account email settings."
-msgstr ""
+msgstr "De e-mailinstellingen van je account konden niet worden geladen."
 
 #: chat.php:2809
 msgid "Could not migrate database encryption: %s"
-msgstr ""
+msgstr "De databaseversleuteling kon niet worden gemigreerd: %s"
 
 #: chat.php:2838
 msgid "Could not migrate message encryption: %s"
-msgstr ""
+msgstr "De berichtversleuteling kon niet worden gemigreerd: %s"
 
 #: chat.php:521
 msgid "Create a role"
-msgstr ""
+msgstr "Een rol aanmaken"
 
 #: chat.php:400
 msgid "Create a room"
-msgstr ""
+msgstr "Een chatruimte aanmaken"
 
 #: chat.php:513
 msgid "Create restricted chatrooms"
-msgstr ""
+msgstr "Beperkte chatruimtes aanmaken"
 
 #: chat.php:526
 msgid "Create role"
-msgstr ""
+msgstr "Rol aanmaken"
 
 #: chat.php:408
 msgid "Create room"
-msgstr ""
+msgstr "Chatruimte aanmaken"
 
 #: chat.php:561
 msgid "Current role assignments"
-msgstr ""
+msgstr "Huidige roltoewijzingen"
 
 #: chat.php:417
 msgid "Custom roles"
-msgstr ""
+msgstr "Aangepaste rollen"
 
 #: chat.php:2439
 msgid "Dead man's switch"
-msgstr ""
+msgstr "Dodemansknop"
 
 #: chat.php:4248
 msgid ""
 "Decrypt the challenge with your PGP key, then enter the code and your new "
 "password below."
 msgstr ""
+"Ontsleutel de uitdaging met je PGP-sleutel en voer vervolgens hieronder de "
+"code en je nieuwe wachtwoord in."
 
 #: chat.php:3538
 msgid ""
 "Decrypt this message with your PGP private key, then enter the verification "
 "code."
 msgstr ""
+"Ontsleutel dit bericht met je PGP-privésleutel en voer vervolgens de "
+"verificatiecode in."
 
 #: chat.php:6323
 msgid "Details"
-msgstr ""
+msgstr "Details"
 
 #: chat.php:588
 msgid "Disable Guests private messages"
-msgstr ""
+msgstr "Privéberichten voor gasten uitschakelen"
 
 #: chat.php:6273
 msgid "Dismiss report"
-msgstr ""
+msgstr "Rapport afwijzen"
 
 #: chat.php:3383
 msgid "Email account options"
-msgstr ""
+msgstr "E-mailaccountopties"
 
 #: chat.php:3386
 msgid "Email address not verified."
-msgstr ""
+msgstr "E-mailadres niet geverifieerd."
 
 #: chat.php:3386
 msgid "Email address verified."
-msgstr ""
+msgstr "E-mailadres geverifieerd."
 
 #: chat.php:5097
 msgid ""
 "Email address verified. You can now enable email two-factor authentication "
 "in your profile."
 msgstr ""
+"E-mailadres geverifieerd. Je kunt nu tweestapsverificatie via e-mail "
+"inschakelen in je profiel."
 
 #: chat.php:4096
 msgid "Email authentication"
-msgstr ""
+msgstr "E-mailauthenticatie"
 
 #: chat.php:4135
 msgid "Email two-factor authentication requires a verified email address."
 msgstr ""
+"Voor tweestapsverificatie via e-mail is een geverifieerd e-mailadres vereist."
 
 #: chat.php:4339
 msgid "Email verification code"
-msgstr ""
+msgstr "E-mailverificatiecode"
 
 #: chat.php:3409
 msgid "Email verification code:"
-msgstr ""
+msgstr "E-mailverificatiecode:"
 
 #: chat.php:3390
 msgid "Enable email two-factor authentication when no PGP key is configured"
 msgstr ""
+"Tweestapsverificatie via e-mail inschakelen wanneer er geen PGP-sleutel is "
+"geconfigureerd"
 
 #: chat.php:4330
 msgid "Encrypted PGP challenge"
-msgstr ""
+msgstr "Versleutelde PGP-uitdaging"
 
 #: chat.php:3923
 msgid "Enter a nickname to log in with PGP."
-msgstr ""
+msgstr "Voer een bijnaam in om met PGP in te loggen."
 
 #: chat.php:2605
 msgid "Enter your note password to view or edit encrypted personal notes."
 msgstr ""
+"Voer het wachtwoord voor je notities in om versleutelde persoonlijke "
+"notities te bekijken of te bewerken."
 
 #: chat.php:527
 msgid "Existing roles"
-msgstr ""
+msgstr "Bestaande rollen"
 
 #: chat.php:409
 msgid "Existing rooms"
-msgstr ""
+msgstr "Bestaande chatruimtes"
 
 #: chat.php:655
 msgid "File name or path and file name for optional GD font for captcha"
 msgstr ""
+"Bestandsnaam of pad en bestandsnaam van het optionele GD-lettertype voor "
+"captcha"
 
 #: chat.php:656
 msgid "Font name or path and filename for TrueType font used in some captchas"
 msgstr ""
+"Lettertypenaam of pad en bestandsnaam van het TrueType-lettertype dat in "
+"sommige captcha's wordt gebruikt"
 
 #: chat.php:3584
 msgid "Forgot password? Reset with PGP or email"
-msgstr ""
+msgstr "Wachtwoord vergeten? Herstel het met PGP of e-mail"
 
 #: chat.php:402
 msgid "Guest"
-msgstr ""
+msgstr "Gast"
 
 #: chat.php:4128
 msgid ""
 "If an account with a verified email address exists, a login code has been "
 "sent."
 msgstr ""
+"Als er een account met een geverifieerd e-mailadres bestaat, is er een "
+"inlogcode verzonden."
 
 #: chat.php:4263
 msgid ""
 "If an account with a verified email address exists, a password reset code "
 "has been sent."
 msgstr ""
+"Als er een account met een geverifieerd e-mailadres bestaat, is er een code "
+"voor het opnieuw instellen van het wachtwoord verzonden."
 
 #: chat.php:4237
 msgid ""
 "If this account has PGP authentication configured, a reset challenge can be "
 "requested."
 msgstr ""
+"Als PGP-authenticatie is geconfigureerd voor dit account, kan een "
+"hersteluitdaging worden aangevraagd."
 
 #: chat.php:4963
 msgid "Invalid email address."
-msgstr ""
+msgstr "Ongeldig e-mailadres."
 
 #: chat.php:2694
 msgid "Invalid encrypted database content."
-msgstr ""
+msgstr "Ongeldige versleutelde database-inhoud."
 
 #: chat.php:4169
 msgid "Invalid or expired email authentication code."
-msgstr ""
+msgstr "Ongeldige of verlopen e-mailverificatiecode."
 
 #: chat.php:4305
 msgid "Invalid or expired email password reset code."
 msgstr ""
+"Ongeldige of verlopen code voor het opnieuw instellen van het e-"
+"mailwachtwoord."
 
 #: chat.php:5093
 msgid "Invalid or expired email verification code."
-msgstr ""
+msgstr "Ongeldige of verlopen e-mailverificatiecode."
 
 #: chat.php:4279
 msgid "Invalid or expired PGP password reset challenge."
 msgstr ""
+"Ongeldige of verlopen PGP-uitdaging voor het opnieuw instellen van het "
+"wachtwoord."
 
 #: chat.php:4206
 msgid "Invalid or expired PGP two-factor authentication code."
-msgstr ""
+msgstr "Ongeldige of verlopen PGP-code voor tweefactorauthenticatie."
 
 #: chat.php:3828
 msgid "Invalid PGP public key."
-msgstr ""
+msgstr "Ongeldige PGP-openbare sleutel."
 
 #: chat.php:4197
 msgid "Invalid PGP two-factor authentication challenge."
-msgstr ""
+msgstr "Ongeldige PGP-uitdaging voor tweefactorauthenticatie."
 
 #: chat.php:438
 msgid "Invalid role name or permissions."
-msgstr ""
+msgstr "Ongeldige roltitel of machtigingen."
 
 #: chat.php:362
 msgid "Invalid room name or access level."
-msgstr ""
+msgstr "Ongeldige kamernaam of toegangsniveau."
 
 #: chat.php:6276
 msgid "Kick/ban %s for %d minutes"
-msgstr ""
+msgstr "Uit de chat zetten/verbannen %s voor %d minuten"
 
 #: chat.php:6214
 msgid "Kicked %s for %d minutes."
-msgstr ""
+msgstr "%s voor %d minuten uit de chat gezet."
 
 #: chat.php:6213
 msgid "Kicked from staff inbox after report #%d by %s"
-msgstr ""
+msgstr "Uit de inbox van het team verwijderd na melding #%d door %s"
 
 #: chat.php:3583
 msgid "Log in with email"
-msgstr ""
+msgstr "Inloggen met e-mail"
 
 #: chat.php:3582
 msgid "Log in with PGP"
-msgstr ""
+msgstr "Inloggen met PGP"
 
 #: chat.php:6279
 msgid "Manage bot tokens"
-msgstr ""
+msgstr "Bot-tokens beheren"
 
 #: chat.php:514
 msgid "Manage bots"
-msgstr ""
+msgstr "Bots beheren"
 
 #: chat.php:396
 msgid "Manage chatrooms"
-msgstr ""
+msgstr "Chatruimtes beheren"
 
 #: chat.php:517
 msgid "Manage custom roles"
-msgstr ""
+msgstr "Aangepaste rollen beheren"
 
 #: chat.php:2436
 msgid "Manage roles"
-msgstr ""
+msgstr "Rollen beheren"
 
 #: chat.php:2430
 msgid "Manage rooms"
-msgstr ""
+msgstr "Kamers beheren"
 
 #: chat.php:402
 msgid "Member"
-msgstr ""
+msgstr "Lid"
 
 #: chat.php:3152
 msgid "Message"
-msgstr ""
+msgstr "Bericht"
 
 #: chat.php:402
 msgid "Minimum built-in role"
-msgstr ""
+msgstr "Minimale ingebouwde rol"
 
 #: chat.php:402
 msgid "Moderator"
-msgstr ""
+msgstr "Moderator"
 
 #: chat.php:4333
 msgid "New password"
-msgstr ""
+msgstr "Nieuw wachtwoord"
 
 #: chat.php:403
 msgid "No additional restriction"
-msgstr ""
+msgstr "Geen aanvullende beperking"
 
 #: chat.php:2387
 msgid "No private messages yet."
-msgstr ""
+msgstr "Nog geen privéberichten."
 
 #: chat.php:2613
 msgid "Note password"
-msgstr ""
+msgstr "Wachtwoord voor notities"
 
 #: chat.php:5085
 msgid "Only registered members can verify an email address."
-msgstr ""
+msgstr "Alleen geregistreerde leden kunnen een e-mailadres verifiëren."
 
 #: chat.php:2420
 msgid "Open room"
-msgstr ""
+msgstr "Open ruimte"
 
 #: chat.php:3384
 msgid "Optional email address:"
-msgstr ""
+msgstr "Optioneel e-mailadres:"
 
 #: chat.php:4289
 msgid ""
 "Password reset successfully. You can now sign in with your new password."
 msgstr ""
+"Het wachtwoord is opnieuw ingesteld. Je kunt nu inloggen met je nieuwe "
+"wachtwoord."
 
 #: chat.php:3379
 msgid "Paste your PGP public key here to require PGP 2FA at login."
 msgstr ""
+"Plak hier je openbare PGP-sleutel om PGP-tweefactorauthenticatie bij het "
+"inloggen te vereisen."
 
 #: chat.php:522
 msgid "Permissions"
-msgstr ""
+msgstr "Machtigingen"
 
 #: chat.php:3537
 msgid "PGP authentication"
-msgstr ""
+msgstr "PGP-authenticatie"
 
 #: chat.php:3392
 msgid ""
 "PGP is always used for two-factor authentication when a PGP key is "
 "configured."
 msgstr ""
+"PGP wordt altijd gebruikt voor tweefactorauthenticatie wanneer er een PGP-"
+"sleutel is ingesteld."
 
 #: chat.php:3378
 msgid "PGP two-factor authentication"
-msgstr ""
+msgstr "PGP-tweefactorauthenticatie"
 
 #: chat.php:4332
 msgid "PGP verification code"
-msgstr ""
+msgstr "PGP-verificatiecode"
 
 #: chat.php:2539
 msgid "Please enter a note password."
-msgstr ""
+msgstr "Voer een wachtwoord voor notities in."
 
 #: chat.php:2350
 msgid "Private messages"
-msgstr ""
+msgstr "Privéberichten"
 
 #: chat.php:3123
 msgid "Private messages are disabled for your account."
-msgstr ""
+msgstr "Privéberichten zijn uitgeschakeld voor je account."
 
 #: chat.php:3467
 msgid "Private messages window"
-msgstr ""
+msgstr "Venster voor privéberichten"
 
 #: chat.php:6274
 msgid "Remove message"
-msgstr ""
+msgstr "Bericht verwijderen"
 
 #: chat.php:3380
 msgid "Remove PGP two-factor authentication"
-msgstr ""
+msgstr "PGP-tweestapsverificatie verwijderen"
 
 #: chat.php:560
 msgid "Remove role"
-msgstr ""
+msgstr "Rol verwijderen"
 
 #: chat.php:5942
 msgid "Reply"
-msgstr ""
+msgstr "Beantwoorden"
 
 #: chat.php:3019
 msgid "Replying to message #%d"
-msgstr ""
+msgstr "Reageren op bericht #%d"
 
 #: chat.php:6270
 msgid "Report"
-msgstr ""
+msgstr "Melden"
 
 #: chat.php:5934
 msgid "Report message"
-msgstr ""
+msgstr "Bericht melden"
 
 #: chat.php:6271
 msgid "Reported by %1$s · Posted by %2$s · %3$s"
-msgstr ""
+msgstr "Gemeld door %1$s · Geplaatst door %2$s · %3$s"
 
 #: chat.php:6262
 msgid ""
 "Reported messages are visible only to staff with report-review access. "
 "Kicking a user applies the configured kick penalty."
 msgstr ""
+"Gemelde berichten zijn alleen zichtbaar voor medewerkers met toegang tot de "
+"beoordeling van meldingen. Als je een gebruiker uit de chat verwijdert, "
+"wordt de ingestelde verwijderingsstraf toegepast."
 
 #: chat.php:4327
 msgid "Request PGP challenge"
-msgstr ""
+msgstr "PGP-uitdaging aanvragen"
 
 #: chat.php:4337
 msgid "Reset password with email"
-msgstr ""
+msgstr "Wachtwoord opnieuw instellen via e-mail"
 
 #: chat.php:403
 msgid "Restrict to custom role"
-msgstr ""
+msgstr "Beperken tot een aangepaste rol"
 
 #: chat.php:421
 msgid "Return to chat"
-msgstr ""
+msgstr "Terug naar de chat"
 
 #: chat.php:511
 msgid "Review reported messages"
-msgstr ""
+msgstr "Gemelde berichten beoordelen"
 
 #: chat.php:544
 msgid "Role"
-msgstr ""
+msgstr "Rol"
 
 #: chat.php:499
 msgid "Role assigned."
-msgstr ""
+msgstr "Rol toegewezen."
 
 #: chat.php:450
 msgid "Role created."
-msgstr ""
+msgstr "Rol aangemaakt."
 
 #: chat.php:522
 msgid "Role name"
-msgstr ""
+msgstr "Rolnaam"
 
 #: chat.php:499
 msgid "Role removed."
-msgstr ""
+msgstr "Rol verwijderd."
 
 #: chat.php:470
 msgid "Role updated."
-msgstr ""
+msgstr "Rol bijgewerkt."
 
 #: chat.php:386
 msgid "Room created."
-msgstr ""
+msgstr "Ruimte aangemaakt."
 
 #: chat.php:401
 msgid "Room name"
-msgstr ""
+msgstr "Naam van de ruimte"
 
 #: chat.php:536
 msgid "Save role"
-msgstr ""
+msgstr "Rol opslaan"
 
 #: chat.php:2352
 msgid "Send a private message"
-msgstr ""
+msgstr "Een privébericht sturen"
 
 #: chat.php:4328
 msgid "Send email reset code"
-msgstr ""
+msgstr "E-mailresetcode verzenden"
 
 #: chat.php:3153
 msgid "Send private message"
-msgstr ""
+msgstr "Privébericht verzenden"
 
 #: chat.php:3388
 msgid "Send verification code"
-msgstr ""
+msgstr "Verificatiecode verzenden"
 
 #: chat.php:2424
 msgid "Staff inbox"
-msgstr ""
+msgstr "Inbox voor medewerkers"
 
 #: chat.php:2427
 msgid "Staff log"
-msgstr ""
+msgstr "Medewerkerslogboek"
 
 #: chat.php:6323
 msgid "Staff member"
-msgstr ""
+msgstr "Medewerker"
 
 #: chat.php:6290
 msgid "System"
-msgstr ""
+msgstr "Systeem"
 
 #: chat.php:6323
 msgid "Target"
-msgstr ""
+msgstr "Doel"
 
 #: chat.php:2846
 msgid ""
 "The %s extension of PHP is required for encrypted personal notes. Please "
 "install it first."
 msgstr ""
+"De PHP-extensie %s is vereist voor versleutelde persoonlijke notities. "
+"Installeer deze eerst."
 
 #: chat.php:86
 msgid "The %s extension of PHP is required, please install it first."
-msgstr ""
+msgstr "De PHP-extensie %s is vereist. Installeer deze eerst."
 
 #: chat.php:1497
 msgid "The backup is invalid or could not be decrypted."
-msgstr ""
+msgstr "De back-up is ongeldig of kon niet worden ontsleuteld."
 
 #: chat.php:5069
 msgid "The email address was removed."
-msgstr ""
+msgstr "Het e-mailadres is verwijderd."
 
 #: chat.php:5064
 msgid ""
 "The email address was saved, but the verification code could not be sent. "
 "Check the SMTP configuration and try again."
 msgstr ""
+"Het e-mailadres is opgeslagen, maar de verificatiecode kon niet worden "
+"verzonden. Controleer de SMTP-configuratie en probeer het opnieuw."
 
 #: chat.php:5066
 msgid "The email address was saved. A verification code has been sent."
-msgstr ""
+msgstr "Het e-mailadres is opgeslagen. Er is een verificatiecode verzonden."
 
 #: chat.php:5075
 msgid ""
 "The email address was saved. Verify it before using email account options."
 msgstr ""
+"Het e-mailadres is opgeslagen. Verifieer het voordat je de opties voor het e-"
+"mailaccount gebruikt."
 
 #: chat.php:3862
 msgid ""
 "The gpg command or the gnupg extension is required for PGP two-factor "
 "authentication."
 msgstr ""
+"De opdracht gpg of de extensie gnupg is vereist voor PGP-"
+"tweefactorauthenticatie."
 
 #: chat.php:3813
 msgid ""
 "The PHP exec function or the gnupg extension is required for PGP two-factor "
 "authentication."
 msgstr ""
+"De PHP-functie exec of de extensie gnupg is vereist voor PGP-"
+"tweefactorauthenticatie."
 
 #: chat.php:373
 msgid "The selected role does not exist."
-msgstr ""
+msgstr "De geselecteerde rol bestaat niet."
 
 #: chat.php:2818
 msgid "The sodium extension is required for message encryption."
-msgstr ""
+msgstr "De sodium-extensie is vereist voor berichtversleuteling."
 
 #: chat.php:2688
 msgid "The sodium extension is required to decrypt database content."
-msgstr ""
+msgstr "De sodium-extensie is vereist om database-inhoud te ontsleutelen."
 
 #: chat.php:2657
 msgid "The sodium extension is required to encrypt database content."
-msgstr ""
+msgstr "De sodium-extensie is vereist om database-inhoud te versleutelen."
 
 #: chat.php:2749
 msgid "The sodium extension is required to encrypt staff logs."
-msgstr ""
+msgstr "De sodium-extensie is vereist om personeelslogboeken te versleutelen."
 
 #: chat.php:2779
 msgid "The sodium extension is required to encrypt stored notes."
-msgstr ""
+msgstr "De sodium-extensie is vereist om opgeslagen notities te versleutelen."
 
 #: chat.php:3929
 msgid "This account does not have PGP authentication configured."
-msgstr ""
+msgstr "Voor dit account is geen PGP-authenticatie ingesteld."
 
 #: chat.php:5072
 msgid "This email address is already verified."
-msgstr ""
+msgstr "Dit e-mailadres is al geverifieerd."
 
 #: chat.php:2716
 msgid "This PHP installation cannot decrypt legacy AES-GCM data."
-msgstr ""
+msgstr "Deze PHP-installatie kan oudere AES-GCM-gegevens niet ontsleutelen."
 
 #: chat.php:6216
 msgid ""
 "This user could not be kicked. They may be offline or have equal or higher "
 "status."
 msgstr ""
+"Deze gebruiker kon niet uit de chat worden verwijderd. Mogelijk is die "
+"offline of heeft die dezelfde of een hogere status."
 
 #: chat.php:6323
 msgid "Time"
-msgstr ""
+msgstr "Tijd"
 
 #: chat.php:3137
 msgid "To"
-msgstr ""
+msgstr "Aan"
 
 #: chat.php:1414
 msgid "TrueType on plaid background"
-msgstr ""
+msgstr "TrueType op een geruite achtergrond"
 
 #: chat.php:1419
 msgid "TrueType on plaid background with spurious characters"
-msgstr ""
+msgstr "TrueType op een geruite achtergrond met storende tekens"
 
 #: chat.php:1399
 msgid "TrueType with hollow shapes"
-msgstr ""
+msgstr "TrueType met holle vormen"
 
 #: chat.php:1394
 msgid "TrueType with solid shapes"
-msgstr ""
+msgstr "TrueType met gevulde vormen"
 
 #: chat.php:1404
 msgid "TrueType with spurious characters"
-msgstr ""
+msgstr "TrueType met storende tekens"
 
 #: chat.php:1409
 msgid "TrueType with spurious characters, monochrome"
-msgstr ""
+msgstr "TrueType met overbodige tekens, monochroom"
 
 #: chat.php:957
 msgid "Type "
-msgstr ""
+msgstr "Typ "
 
 #: chat.php:953
 msgid "Type the characters connected by dotted lines:"
-msgstr ""
+msgstr "Typ de tekens die door stippellijnen met elkaar verbonden zijn:"
 
 #: chat.php:958
 msgid "Type the characters in the image:"
-msgstr ""
+msgstr "Typ de tekens in de afbeelding:"
 
 #: chat.php:955
 msgid "Type the five largest characters:"
-msgstr ""
+msgstr "Typ de vijf grootste tekens:"
 
 #: chat.php:4142
 msgid "Unable to send the email authentication code. Please try again later."
-msgstr ""
+msgstr "Kan de e-mailverificatiecode niet verzenden. Probeer het later opnieuw."
 
 #: chat.php:5986
 msgid "Unknown bot"
-msgstr ""
+msgstr "Onbekende bot"
 
 #: chat.php:3543
 msgid "Verification code:"
-msgstr ""
+msgstr "Verificatiecode:"
 
 #: chat.php:3397
 msgid ""
 "Verify an email address before using email login, password reset, or email "
 "two-factor authentication."
 msgstr ""
+"Verifieer een e-mailadres voordat je e-maillogin, wachtwoordherstel of "
+"tweestapsverificatie via e-mail gebruikt."
 
 #: chat.php:3409
 msgid "Verify email address"
-msgstr ""
+msgstr "E-mailadres verifiëren"
 
 #: chat.php:2615
 msgid "View notes"
-msgstr ""
+msgstr "Notities bekijken"
 
 #: chat.php:512
 msgid "View the staff log"
-msgstr ""
+msgstr "Het medewerkerslogboek bekijken"
 
 #: chat.php:7462
 msgid "Visit the Setup page to upgrade the database before continuing."
 msgstr ""
+"Ga naar de installatiepagina om de database bij te werken voordat je "
+"verdergaat."
 
 #: chat.php:2599
 msgid "Wrong note password."
-msgstr ""
+msgstr "Onjuist notitiewachtwoord."
 
 #: chat.php:4245
 msgid "Your password reset code for %s is: %s"
-msgstr ""
+msgstr "Je code voor het opnieuw instellen van het wachtwoord voor %s is: %s"
 
 #: chat.php:3936
 msgid "Your PGP login code for %s is: %s"
-msgstr ""
+msgstr "Je PGP-inlogcode voor %s is: %s"
 
 #: chat.php:3901
 msgid "Your verification code for %s is: %s"
-msgstr ""
+msgstr "Je verificatiecode voor %s is: %s"
 
 #: bots.php:67
 msgid "A bot with that name already exists."
-msgstr ""
+msgstr "Er bestaat al een bot met die naam."
 
 #: bots.php:61
 msgid "A user or bot already has that name."
-msgstr ""
+msgstr "Een gebruiker of bot heeft die naam al."
 
 #: bots.php:188
 msgid "Active"
-msgstr ""
+msgstr "Actief"
 
 #: bots.php:164
 msgid "Bot API guide"
-msgstr ""
+msgstr "Bot-API-handleiding"
 
 #: bots.php:80
 msgid "Bot created. Copy the token now; it will not be shown again."
 msgstr ""
+"Bot aangemaakt. Kopieer het token nu; het wordt niet opnieuw weergegeven."
 
 #: bots.php:175
 msgid "Bot name"
-msgstr ""
+msgstr "Botnaam"
 
 #: bots.php:124
 msgid "Bot token revoked."
-msgstr ""
+msgstr "Bottoken ingetrokken."
 
 #: bots.php:7
 msgid "Chat database is not initialized. Visit the Setup page first."
 msgstr ""
+"De chatdatabase is niet geïnitialiseerd. Ga eerst naar de installatiepagina."
 
 #: bots.php:169
 msgid "Copy this token now. It cannot be recovered; rotate it if you lose it."
 msgstr ""
+"Kopieer dit token nu. Het kan niet worden hersteld; genereer een nieuw token "
+"als je het kwijtraakt."
 
 #: bots.php:173
 msgid "Create a bot"
-msgstr ""
+msgstr "Een bot aanmaken"
 
 #: bots.php:176
 msgid "Create bot"
-msgstr ""
+msgstr "Bot aanmaken"
 
 #: bots.php:163
 msgid ""
 "Create bots for the API, or revoke and rotate their tokens. A token is only "
 "displayed once after creation or rotation."
 msgstr ""
+"Maak bots voor de API aan of trek hun tokens in en genereer nieuwe. Een "
+"token wordt na het aanmaken of vernieuwen slechts één keer weergegeven."
 
 #: bots.php:182
 msgid "Created"
-msgstr ""
+msgstr "Aangemaakt"
 
 #: bots.php:182
 msgid "Created by"
-msgstr ""
+msgstr "Aangemaakt door"
 
 #: bots.php:87
 msgid "Invalid bot identifier."
-msgstr ""
+msgstr "Ongeldige bot-ID."
 
 #: bots.php:47
 msgid "Invalid bot operation."
-msgstr ""
+msgstr "Ongeldige botbewerking."
 
 #: bots.php:43
 msgid "Invalid form security token. Please reload the page and try again."
 msgstr ""
+"Ongeldig beveiligingstoken voor het formulier. Laad de pagina opnieuw en "
+"probeer het nogmaals."
 
 #: bots.php:182
 msgid "Name"
-msgstr ""
+msgstr "Naam"
 
 #: bots.php:169
 msgid "New bot token"
-msgstr ""
+msgstr "Nieuw bottoken"
 
 #: bots.php:180
 msgid "No bots have been created."
-msgstr ""
+msgstr "Er zijn geen bots aangemaakt."
 
 #: bots.php:178
 msgid "Registered bots"
-msgstr ""
+msgstr "Geregistreerde bots"
 
 #: bots.php:191
 msgid "Revoke"
-msgstr ""
+msgstr "Intrekken"
 
 #: bots.php:188
 msgid "Revoked"
-msgstr ""
+msgstr "Ingetrokken"
 
 #: bots.php:190
 msgid "Rotate token"
-msgstr ""
+msgstr "Token roteren"
 
 #: bots.php:182
 msgid "Status"
-msgstr ""
+msgstr "Status"
 
 #: bots.php:101
 msgid "The bot token changed concurrently. Reload the page and try again."
 msgstr ""
+"Het bot-token is gelijktijdig gewijzigd. Laad de pagina opnieuw en probeer "
+"het opnieuw."
 
 #: bots.php:117
 msgid "The selected bot does not exist or has already been revoked."
-msgstr ""
+msgstr "De geselecteerde bot bestaat niet of is al ingetrokken."
 
 #: bots.php:93
 msgid "The selected bot does not exist or has been revoked."
-msgstr ""
+msgstr "De geselecteerde bot bestaat niet of is ingetrokken."
 
 #: bots.php:104
 msgid "Token rotated. Copy the new token now; the old token no longer works."
 msgstr ""
+"Token geroteerd. Kopieer het nieuwe token nu; het oude token werkt niet meer."
 
 #: bots.php:10
 msgid "Visit the Setup page to apply database updates before managing bots."
 msgstr ""
+"Ga naar de configuratiepagina om database-updates toe te passen voordat je "
+"bots beheert."
