@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 15:29+1100\n"
+"POT-Creation-Date: 2026-11-18 03:57+0100\n"
 "PO-Revision-Date: 2026-11-30 15:41+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Czech <https://weblate.danwin1210.de/projects/DanWin/le-chat-"
@@ -19,269 +19,439 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Generator: Weblate 2026.11.2\n"
 
-#: index.php:272 chat.php:272
+#: chat.php:86 api/auth.php:23
+#, php-format
+msgid "The %s extension of PHP is required, please install it first."
+msgstr "Je vyžadováno rozšíření PHP %s, nejprve ho prosím nainstalujte."
+
+#: chat.php:362
+msgid "Invalid room name or access level."
+msgstr "Neplatný název místnosti nebo úroveň přístupu."
+
+#: chat.php:367
+msgid "A room with that name already exists."
+msgstr "Místnost s tímto názvem již existuje."
+
+#: chat.php:373 chat.php:485
+msgid "The selected role does not exist."
+msgstr "Vybraná role neexistuje."
+
+#: chat.php:386
+msgid "Room created."
+msgstr "Místnost byla vytvořena."
+
+#: chat.php:396
+msgid "Manage chatrooms"
+msgstr "Spravovat chatovací místnosti"
+
+#: chat.php:400
+msgid "Create a room"
+msgstr "Vytvořit místnost"
+
+#: chat.php:401
+msgid "Room name"
+msgstr "Název místnosti"
+
+#: chat.php:402 chat.php:415
+msgid "Minimum built-in role"
+msgstr "Nejnižší vestavěná role"
+
+#: chat.php:402
+msgid "Guest"
+msgstr "Host"
+
+#: chat.php:402 chat.php:539 chat.php:550 chat.php:561
+msgid "Member"
+msgstr "Člen"
+
+#: chat.php:402
+msgid "Moderator"
+msgstr "Moderátor"
+
+#: chat.php:402 chat.php:3448 chat.php:3698
+msgid "Admin"
+msgstr "Administrátor"
+
+#: chat.php:403
+msgid "Restrict to custom role"
+msgstr "Omezit na vlastní roli"
+
+#: chat.php:403
+msgid "No additional restriction"
+msgstr "Žádné další omezení"
+
+#: chat.php:408
+msgid "Create room"
+msgstr "Vytvořit místnost"
+
+#: chat.php:409
+msgid "Existing rooms"
+msgstr "Existující místnosti"
+
+#: chat.php:417
+msgid "Custom roles"
+msgstr "Vlastní role"
+
+#: chat.php:421 chat.php:567 chat.php:6283 chat.php:6332 bots.php:199
+#: admin/dms/checkin.php:287
+msgid "Return to chat"
+msgstr "Zpět do chatu"
+
+#: chat.php:438 chat.php:458
+msgid "Invalid role name or permissions."
+msgstr "Neplatný název role nebo oprávnění."
+
+#: chat.php:445 chat.php:465
+msgid "A role with that name already exists."
+msgstr "Role s tímto názvem již existuje."
+
+#: chat.php:450
+msgid "Role created."
+msgstr "Role byla vytvořena."
+
+#: chat.php:470
+msgid "Role updated."
+msgstr "Role byla aktualizována."
+
+#: chat.php:479
+msgid "Choose an existing member and role."
+msgstr "Vyberte existujícího člena a roli."
+
+#: chat.php:499
+msgid "Role assigned."
+msgstr "Role byla přiřazena."
+
+#: chat.php:499
+msgid "Role removed."
+msgstr "Role byla odebrána."
+
+#: chat.php:511
+msgid "Review reported messages"
+msgstr "Zkontrolovat nahlášené zprávy"
+
+#: chat.php:512
+msgid "View the staff log"
+msgstr "Zobrazit protokol zaměstnanců"
+
+#: chat.php:513
+msgid "Create restricted chatrooms"
+msgstr "Vytvářet omezené chatovací místnosti"
+
+#: chat.php:514 chat.php:2433 bots.php:162
+msgid "Manage bots"
+msgstr "Spravovat boty"
+
+#: chat.php:517
+msgid "Manage custom roles"
+msgstr "Spravovat vlastní role"
+
+#: chat.php:521
+msgid "Create a role"
+msgstr "Vytvořit roli"
+
+#: chat.php:522 chat.php:531
+msgid "Role name"
+msgstr "Název role"
+
+#: chat.php:522 chat.php:531
+msgid "Permissions"
+msgstr "Oprávnění"
+
+#: chat.php:526
+msgid "Create role"
+msgstr "Vytvořit roli"
+
+#: chat.php:527
+msgid "Existing roles"
+msgstr "Existující role"
+
+#: chat.php:536
+msgid "Save role"
+msgstr "Uložit roli"
+
+#: chat.php:538
+msgid "Assign a role"
+msgstr "Přiřadit roli"
+
+#: chat.php:544 chat.php:555 chat.php:561
+msgid "Role"
+msgstr "Role"
+
+#: chat.php:549
+msgid "Assign"
+msgstr "Přiřadit"
+
+#: chat.php:560
+msgid "Remove role"
+msgstr "Odebrat roli"
+
+#: chat.php:561
+msgid "Current role assignments"
+msgstr "Aktuální přiřazení rolí"
+
+#: chat.php:578
 msgid "Enable applicants"
 msgstr "Povolit žadatele"
 
-#: index.php:273 index.php:2267 chat.php:273 chat.php:2267
+#: chat.php:579 chat.php:3318
 msgid "Embed images"
 msgstr "Embed obzrázky"
 
-#: index.php:274 index.php:2261 chat.php:274 chat.php:2261
+#: chat.php:580 chat.php:3312
 msgid "Show Timestamps"
 msgstr "Zobrazit časové značky"
 
-#: index.php:275 chat.php:275
+#: chat.php:581
 msgid "Show session-IP"
 msgstr "Zobrazit IP relace"
 
-#: index.php:276 chat.php:276
+#: chat.php:582
 msgid "Members can kick, if no moderator is present"
 msgstr "Členové mohou vyhazovat, pokud není přítomen žádný moderátor"
 
-#: index.php:277 chat.php:277
+#: chat.php:583
 msgid "Members can always kick"
 msgstr "Členové mohou vždy vyhazovat"
 
-#: index.php:278 chat.php:278
+#: chat.php:584
 msgid "Force redirection"
 msgstr "Vynucené přesměrování"
 
-#: index.php:279 index.php:2270 chat.php:279 chat.php:2270
+#: chat.php:585 chat.php:3321
 msgid "Incognito mode"
 msgstr "Režim inkognito"
 
-#: index.php:280 chat.php:280
+#: chat.php:586
 msgid "Send mail on new public message"
 msgstr "Odeslat mail na novou veřejnou zprávu"
 
-#: index.php:281 chat.php:281
+#: chat.php:587
 msgid "Fallback to waiting room, if no moderator is present to approve guests"
 msgstr ""
 "Zpět do čekaí místnosti, pokud není přítomen žádný moderátor, který "
 "schvaluje hosty"
 
-#: index.php:282 chat.php:282
+#: chat.php:588
+msgid "Disable Guests private messages"
+msgstr "Zakázat hostům soukromé zprávy"
+
+#: chat.php:589
 msgid "Disable private messages"
 msgstr "Zakázat soukromé zprávy"
 
-#: index.php:283 index.php:2282 chat.php:283 chat.php:2282
+#: chat.php:590 chat.php:3333
 msgid "Enable offline inbox"
 msgstr "Povolit offline doručenou poštu"
 
-#: index.php:284 chat.php:284
+#: chat.php:591
 msgid "Show a greeting message before showing the messages"
 msgstr "Před zobrazením zpráv zobrazte uvítací zprávu"
 
-#: index.php:285 index.php:2263 chat.php:285 chat.php:2263
+#: chat.php:592 chat.php:3314
 msgid "Sort messages from top to bottom"
 msgstr "Seřadit zprávy shora dolů"
 
-#: index.php:286 index.php:2264 chat.php:286 chat.php:2264
+#: chat.php:593 chat.php:3315
 msgid "Hide list of chatters"
 msgstr "Skrýt seznam chatujících"
 
-#: chat.php:1851
+#: chat.php:594 chat.php:2512 chat.php:2526
 msgid "Personal notes"
 msgstr "Osobní poznámky"
 
-#: chat.php:1840 chat.php:1854 chat.php:2169
+#: chat.php:595 chat.php:2515 chat.php:2529 chat.php:3201
 msgid "Public notes"
 msgstr "Poznámky publikovaný"
 
-#: index.php:289 chat.php:289
+#: chat.php:596
 msgid "Apply kick filter on moderators"
 msgstr "Použít vyhazovací filtr na moderátory"
 
-#: index.php:290 chat.php:290
+#: chat.php:597
 msgid "Show who kicks people or purges all messages."
 msgstr "Ukažte, kdo vyloučí lidi nebo vyčistí všechny zprávy."
 
-#: index.php:291 chat.php:291
+#: chat.php:598
 msgid "Hide reload post box button"
 msgstr "Skrýt tlačítko \"znovu načíst poštovní schránku\""
 
-#: index.php:292 chat.php:292
+#: chat.php:599
 msgid "Hide reload messages button"
 msgstr "Skrýt tlačítko \"znovu načíst zprávy\""
 
-#: index.php:293 chat.php:293
+#: chat.php:600
 msgid "Hide profile button"
 msgstr "Skrýt tlačítko \"Profil\""
 
-#: index.php:294 chat.php:294
+#: chat.php:601
 msgid "Hide admin button"
 msgstr "Skrýt tlačítko \"admin\""
 
-#: index.php:295 chat.php:295
+#: chat.php:602
 msgid "Hide notes button"
 msgstr "Skrýt tlačítko \"poznámky\""
 
-#: index.php:296 chat.php:296
+#: chat.php:603
 msgid "Hide clone button"
 msgstr "Skrýt tlačítko \"klon\""
 
-#: index.php:297 chat.php:297
+#: chat.php:604
 msgid "Hide rearrange button"
 msgstr "Skrýt tlačítko \"změny uspořádání\""
 
-#: index.php:298 chat.php:298
+#: chat.php:605
 msgid "Hide help button"
 msgstr "Skrýt tlačítko \"nápověda\""
 
-#: index.php:299 chat.php:299
+#: chat.php:606
 msgid "Apply postbox delete button globally"
 msgstr "Použít tlačítko pro odstranění poštovní schránky globálně"
 
-#: index.php:300 chat.php:300
-msgid "Allow enhancing functionality with JavaScript"
-msgstr "Povolit vylepšení funkcí pomocí JavaScriptu"
-
-#: index.php:303 index.php:2229 chat.php:303 chat.php:2229
+#: chat.php:609 chat.php:3280
 msgid "Background colour"
 msgstr "Barva pozadí"
 
-#: index.php:304 index.php:2226 chat.php:304 chat.php:2226
+#: chat.php:610 chat.php:3277
 msgid "Font colour"
 msgstr "Barva písma"
 
-#: index.php:307 chat.php:307
+#: chat.php:613
 msgid "Entrance"
 msgstr "Vstup"
 
-#: index.php:308 chat.php:308
+#: chat.php:614
 msgid "Leaving"
 msgstr "Odchod"
 
-#: index.php:309 chat.php:309
+#: chat.php:615
 msgid "Member registered"
 msgstr "Registrovaný člen"
 
-#: index.php:310 chat.php:310
+#: chat.php:616
 msgid "Applicant registered"
 msgstr "Žadatel se zaregistroval"
 
-#: index.php:311 chat.php:311
+#: chat.php:617
 msgid "Kicked"
 msgstr "Vyhozen"
 
-#: index.php:312 chat.php:312
+#: chat.php:618
 msgid "Multiple kicked"
 msgstr "Vyhozeno více členů"
 
-#: index.php:313 chat.php:313
+#: chat.php:619
 msgid "All kicked"
 msgstr "Všichni byli vyhozeni"
 
-#: index.php:314 chat.php:314
+#: chat.php:620
 msgid "Room cleaned"
 msgstr "Místnost byla vyčištěna"
 
-#: index.php:315 chat.php:315
+#: chat.php:621
 msgid "Message to all"
 msgstr "Zpráva všem"
 
-#: index.php:316 chat.php:316
+#: chat.php:622
 msgid "Message to members only"
 msgstr "Zpráva jen pro členy"
 
-#: index.php:317 chat.php:317
+#: chat.php:623
 msgid "Message to staff only"
 msgstr "Zpráva jen pro personál"
 
-#: index.php:318 chat.php:318
+#: chat.php:624
 msgid "Message to admins only"
 msgstr "Zpráva jen Administrátorům"
 
-#: index.php:319 chat.php:319
+#: chat.php:625
 msgid "Private message"
 msgstr "Soukromá zpráva"
 
-#: index.php:320 chat.php:320
+#: chat.php:626
 msgid "Attachement"
 msgstr "Příloha"
 
-#: index.php:323 chat.php:323
+#: chat.php:629
 msgid "Member timeout (minutes)"
 msgstr "Členský časový limit (minut)"
 
-#: index.php:324 chat.php:324
+#: chat.php:630
 msgid "Guest timeout (minutes)"
 msgstr "Host timeout (minut)"
 
-#: index.php:325 chat.php:325
+#: chat.php:631
 msgid "Kick penalty (minutes)"
 msgstr "Kick penalty (minut)"
 
-#: index.php:326 chat.php:326
+#: chat.php:632
 msgid "Waiting room time (seconds)"
 msgstr "Čas čekací místnosti (sekund)"
 
-#: index.php:327 chat.php:327
+#: chat.php:633
 msgid "Logout delay (seconds)"
 msgstr "Zpoždění odhlášení (v sekundách)"
 
-#: index.php:328 chat.php:328
+#: chat.php:634
 msgid "Captcha timeout (seconds)"
 msgstr "Časový limit Captcha (sekund)"
 
-#: index.php:329 chat.php:329
+#: chat.php:635
 msgid "Message timeout (minutes)"
 msgstr "Časový limit zprávy (minut)"
 
-#: index.php:330 chat.php:330
+#: chat.php:636
 msgid "Message limit (public)"
 msgstr "Limit zprávy (veřejnost)"
 
-#: index.php:331 chat.php:331
+#: chat.php:637
 msgid "Maximal message length"
 msgstr "Maximální délka zprávy"
 
-#: index.php:332 chat.php:332
+#: chat.php:638
 msgid "Maximal nickname length"
 msgstr "Maximální délka přezdívky"
 
-#: index.php:333 chat.php:333
+#: chat.php:639
 msgid "Minimal password length"
 msgstr "Minimální délka hesla"
 
-#: index.php:334 chat.php:334
+#: chat.php:640
 msgid "Default message reload time (seconds)"
 msgstr "Výchozí doba načtení zprávy (reload) (sekund)"
 
-#: index.php:335 chat.php:335
+#: chat.php:641
 msgid "Number of notes revisions to keep"
 msgstr "Počet poznámek, které je nutné zachovat"
 
-#: index.php:336 chat.php:336
+#: chat.php:642
 msgid "Maximum upload size in KB"
 msgstr "Maximální velikost nahrávaných souborů v KB"
 
-#: index.php:337 chat.php:337
+#: chat.php:643
 msgid "Enable file uploads"
 msgstr "Povolit nahrávání souborů"
 
-#: index.php:338 chat.php:338
+#: chat.php:644
 msgid "Lowest refresh rate"
 msgstr "Nejnižší obnovovací frekvence"
 
-#: index.php:339 chat.php:339
+#: chat.php:645
 msgid "Highest refresh rate"
 msgstr "Nejvyšší obnovovací frekvence"
 
-#: index.php:342 chat.php:342
+#: chat.php:648
 msgid "Rules (html)"
 msgstr "Pravidla (html)"
 
-#: index.php:343 chat.php:343
+#: chat.php:649
 msgid "CSS Style"
 msgstr "CSS Styl"
 
-#: index.php:344 chat.php:344
+#: chat.php:650
 msgid "Chat disabled message (html)"
 msgstr "Deaktivovat zprávu v chatu (html)"
 
-#: index.php:347 chat.php:347
+#: chat.php:653
 msgid ""
 "<a target=\"_blank\" href=\"https://php.net/manual/en/"
 "function.date.php#refsect1-function.date-parameters\" rel=\"noopener "
@@ -291,92 +461,103 @@ msgstr ""
 "function.date.php#refsect1-function.date-parameters\" rel=\"noopener "
 "noreferrer\">Formát datumu</a>"
 
-#: index.php:348 chat.php:348
+#: chat.php:654
 msgid "Characters used in Captcha"
 msgstr "Znaky použité v Captcha"
 
-#: index.php:349 chat.php:349
+#: chat.php:655
+msgid "File name or path and file name for optional GD font for captcha"
+msgstr ""
+"Název souboru nebo cesta a název souboru volitelného písma GD pro CAPTCHA"
+
+#: chat.php:656
+msgid "Font name or path and filename for TrueType font used in some captchas"
+msgstr ""
+"Název písma nebo cesta a název souboru písma TrueType používaného v "
+"některých CAPTCHA"
+
+#: chat.php:657
 msgid "Custom redirection script"
 msgstr "Vlastní skript přesměrování"
 
-#: index.php:350 chat.php:350
+#: chat.php:658
 msgid "Chat name"
 msgstr "Název chatu"
 
-#: index.php:351 chat.php:351
+#: chat.php:659
 msgid "Send mail using this address"
 msgstr "Odeslat mail pomocí této adresy"
 
-#: index.php:352 chat.php:352
+#: chat.php:660
 msgid "Send mail to this address"
 msgstr "Odeslat mail do této adresy"
 
-#: index.php:353 chat.php:353
+#: chat.php:661
 msgid "Nickname regex"
 msgstr "Přezdívka regex"
 
-#: index.php:354 chat.php:354
+#: chat.php:662
 msgid "Password regex"
 msgstr "Heslo regex"
 
-#: index.php:355 chat.php:355
+#: chat.php:663
 msgid "Link to external CSS file (on your own server)"
 msgstr "Link pro externí CSS soubor"
 
-#: index.php:356 chat.php:356
+#: chat.php:664
 msgid "Meta description (best 50 - 160 characters for SEO)"
 msgstr "Popis metadat (nejlépe 50–160 znaků pro SEO)"
 
-#: index.php:357 chat.php:357
+#: chat.php:665
 msgid "Show this text when a user's logout is delayed"
 msgstr "Zobrazit tento text, když je odhlášení uživatele zpožděno"
 
-#: index.php:358 chat.php:358
+#: chat.php:666
 msgid "Prepend this text to system messages"
 msgstr "Tento text předchází zprávám ze systému"
 
-#: chat.php:1282
+#: chat.php:669 chat.php:1250 chat.php:1868
 msgid "Change Guestaccess"
 msgstr "Změnit přístup pro hosty"
 
-#: index.php:362 chat.php:362
+#: chat.php:670
 msgid "Enable global Password"
 msgstr "Povolit globální heslo"
 
-#: chat.php:810 chat.php:2474 chat.php:2492
+#: chat.php:671 chat.php:1280 chat.php:3573 chat.php:3594
 msgid "Global Password:"
 msgstr "Globální heslo:"
 
-#: index.php:364 index.php:871 chat.php:364 chat.php:871
+#: chat.php:672 chat.php:1341
 msgid "Captcha"
 msgstr "Captcha"
 
-#: chat.php:887
+#: chat.php:673 chat.php:1297 chat.php:1357
 msgid "Only for guests"
 msgstr "Pouze pro hosty"
 
-#: index.php:366 index.php:1277 chat.php:366 chat.php:1277
+#: chat.php:674 chat.php:1863
 msgid "Topic"
 msgstr "Téma"
 
-#: index.php:367 index.php:833 chat.php:367 chat.php:833
+#: chat.php:675 chat.php:1303
 msgid "Let guests register themselves"
 msgstr "Nechte hosty zaregistrovat se"
 
-#: index.php:368 index.php:919 chat.php:368 chat.php:919
+#: chat.php:676 chat.php:1424
 msgid "Default time zone"
 msgstr "Výchozí časové pásmo"
 
-#: chat.php:1157 chat.php:4158 chat.php:4341
+#: chat.php:878 chat.php:1743 chat.php:6712 chat.php:6920
 msgid "Initial Setup"
 msgstr "Počáteční nastavení"
 
-#: index.php:601 chat.php:601
+#: chat.php:898
 #, php-format
 msgid "Redirecting to: %s"
 msgstr "Přesměrování na: %s"
 
-#: index.php:608 chat.php:608
+#: chat.php:905
 #, php-format
 msgid ""
 "Dangerous non-http link requested, copy paste this link if you are really "
@@ -385,78 +566,90 @@ msgstr ""
 "Je požadován nebezpečný odkaz mimo http, zkopírujte a vložte tento odkaz jen "
 "pokud jste si opravdu jisti: %s"
 
-#: index.php:610 chat.php:610
+#: chat.php:907
 #, php-format
 msgid "Non-http link requested: %s"
 msgstr "Požadovaný odkaz bez http: %s"
 
-#: index.php:612 chat.php:612
+#: chat.php:909
 #, php-format
 msgid "If it's not working, try this one: %s"
 msgstr "Pokud to nefunguje, zkuste tohle: %s"
 
-#: index.php:622 chat.php:622
+#: chat.php:919
 msgid "Access denied"
 msgstr "Přístup zamítnut"
 
-#: index.php:622 chat.php:622
+#: chat.php:919
 #, php-format
 msgid "You are logged in as %s and don't have access to this section."
 msgstr "Jste přihlášeni jako %s a nemáte přístup k této části."
 
-#: chat.php:972 chat.php:1268 chat.php:1450
+#: chat.php:921 chat.php:1477 chat.php:1854 chat.php:2036
 msgid "Logout"
 msgstr "Odhlásit"
 
-#: index.php:649 chat.php:649
-msgid "Copy:"
-msgstr "Přepiš:"
+#: chat.php:953
+msgid "Type the characters connected by dotted lines:"
+msgstr "Zadejte znaky spojené tečkovanými čarami:"
 
-#: index.php:776 chat.php:776
+#: chat.php:955
+msgid "Type the five largest characters:"
+msgstr "Zadejte pět největších znaků:"
+
+#: chat.php:957
+msgid "Type "
+msgstr "Zadejte "
+
+#: chat.php:958
+msgid "Type the characters in the image:"
+msgstr "Zadejte znaky na obrázku:"
+
+#: chat.php:1246
 msgid "Chat Setup"
 msgstr "Nastavení Chatu"
 
-#: index.php:786 index.php:1290 chat.php:786 chat.php:1290
+#: chat.php:1256 chat.php:1876
 msgid "Allow"
 msgstr "Povolit"
 
-#: index.php:791 index.php:1295 chat.php:791 chat.php:1295
+#: chat.php:1261 chat.php:1881
 msgid "Allow with waitingroom"
 msgstr "Povolit s čekající možností"
 
-#: index.php:796 index.php:1300 chat.php:796 chat.php:1300
+#: chat.php:1266 chat.php:1886
 msgid "Require moderator approval"
 msgstr "Požadovat schválení moderátorem"
 
-#: index.php:801 index.php:1305 chat.php:801 chat.php:1305
+#: chat.php:1271 chat.php:1891
 msgid "Only members"
 msgstr "Jen členové"
 
-#: index.php:806 index.php:1308 chat.php:806 chat.php:1308
+#: chat.php:1276 chat.php:1894
 msgid "Disable chat"
 msgstr "Vypnout chat"
 
-#: chat.php:817 chat.php:839 chat.php:894 chat.php:953 chat.php:2288
+#: chat.php:1287 chat.php:1309 chat.php:1364 chat.php:1458 chat.php:3339
 msgid "Disabled"
 msgstr "Zakázáno"
 
-#: chat.php:882 chat.php:958 chat.php:2278
+#: chat.php:1292 chat.php:1352 chat.php:1463 chat.php:3329
 msgid "Enabled"
 msgstr "Povoleno"
 
-#: index.php:844 chat.php:844
+#: chat.php:1314
 msgid "As applicant"
 msgstr "Jako žadatel"
 
-#: index.php:849 chat.php:849
+#: chat.php:1319
 msgid "As member"
 msgstr "Jako členové"
 
-#: index.php:852 chat.php:852
+#: chat.php:1322
 msgid "System messages"
 msgstr "Systémové zprávy"
 
-#: index.php:874 index.php:1110 chat.php:874 chat.php:1110
+#: chat.php:1344 chat.php:1696
 #, php-format
 msgid ""
 "The %s extension of PHP is required for this feature. Please install it "
@@ -464,123 +657,156 @@ msgid ""
 msgstr ""
 "Rozšíření PHP %s je pro tuto funkci vyžadováno. Nejprve ho nainstalujte."
 
-#: index.php:899 chat.php:899
+#: chat.php:1369
+msgid "Accessible"
+msgstr "Přístupné"
+
+#: chat.php:1374
 msgid "Simple"
 msgstr "Jednoduchý"
 
-#: index.php:904 chat.php:904
+#: chat.php:1379
 msgid "Moderate"
 msgstr "Mírný"
 
-#: index.php:909 chat.php:909
+#: chat.php:1384
 msgid "Hard"
 msgstr "Tvrdý"
 
-#: index.php:914 chat.php:914
+#: chat.php:1389
 msgid "Extreme"
 msgstr "Extrémní"
 
-#: chat.php:1667
+#: chat.php:1394
+msgid "TrueType with solid shapes"
+msgstr "TrueType s plnými tvary"
+
+#: chat.php:1399
+msgid "TrueType with hollow shapes"
+msgstr "TrueType s dutými tvary"
+
+#: chat.php:1404
+msgid "TrueType with spurious characters"
+msgstr "TrueType s rušivými znaky"
+
+#: chat.php:1409
+msgid "TrueType with spurious characters, monochrome"
+msgstr "TrueType s nadbytečnými znaky, monochromatické"
+
+#: chat.php:1414
+msgid "TrueType on plaid background"
+msgstr "TrueType na kostkovaném pozadí"
+
+#: chat.php:1419
+msgid "TrueType on plaid background with spurious characters"
+msgstr "TrueType na kostkovaném pozadí s rušivými znaky"
+
+#: chat.php:1468 chat.php:2191 chat.php:2253
 msgid "Apply"
 msgstr "Použít"
 
-#: index.php:967 index.php:1107 chat.php:967 chat.php:1107
+#: chat.php:1472 chat.php:1693
 msgid "Backup and restore"
 msgstr "Zálohování a obnovení"
 
-#: index.php:969 chat.php:969
+#: chat.php:1474
 msgid "Destroy chat"
 msgstr "Zničit chat"
 
-#: index.php:1114 index.php:1123 chat.php:1114 chat.php:1123
+#: chat.php:1497
+msgid "The backup is invalid or could not be decrypted."
+msgstr "Záloha je neplatná nebo ji nelze dešifrovat."
+
+#: chat.php:1700 chat.php:1709
 msgid "Settings"
 msgstr "Nastavení"
 
-#: chat.php:1632 chat.php:1679
+#: chat.php:1701 chat.php:1710 chat.php:1855 chat.php:2181 chat.php:2218
+#: chat.php:2265
 msgid "Filter"
 msgstr "Filtr"
 
-#: chat.php:1125 chat.php:1325 chat.php:2600
+#: chat.php:1702 chat.php:1711 chat.php:1911 chat.php:3708
 msgid "Members"
 msgstr "Členové"
 
-#: chat.php:1126 chat.php:2373 chat.php:2381
+#: chat.php:1703 chat.php:1712 chat.php:3451 chat.php:3459
 msgid "Notes"
 msgstr "Poznámky"
 
-#: index.php:1118 chat.php:1118
+#: chat.php:1704
 msgid "Backup"
 msgstr "Zalohování"
 
-#: index.php:1127 chat.php:1127
+#: chat.php:1713
 msgid "Restore"
 msgstr "Obnovení"
 
-#: chat.php:1131 chat.php:1174 chat.php:1212 chat.php:1242 chat.php:4342
+#: chat.php:1717 chat.php:1760 chat.php:1798 chat.php:1828 chat.php:6921
 msgid "Go to the Setup-Page"
 msgstr "Přejděte na stránku nastavení"
 
-#: chat.php:2006
+#: chat.php:1725 chat.php:1734 chat.php:2979
 msgid "Are you sure?"
 msgstr "Jsi si jistý?"
 
-#: chat.php:2013
+#: chat.php:1726 chat.php:1735 chat.php:2986
 msgid "Yes"
 msgstr "Ano"
 
-#: chat.php:2020
+#: chat.php:1727 chat.php:1736 chat.php:2993
 msgid "No"
 msgstr "Ne"
 
-#: index.php:1158 index.php:4341 chat.php:1158 chat.php:4341
+#: chat.php:1744 chat.php:6920
 msgid "Superadmin Login"
 msgstr "Superadmin Přihlášení"
 
-#: index.php:1159 chat.php:1159
+#: chat.php:1745
 msgid "Superadmin Nickname:"
 msgstr "Superadmin Přezdívka:"
 
-#: index.php:1160 chat.php:1160
+#: chat.php:1746
 msgid "Superadmin Password:"
 msgstr "Superadmin Heslo:"
 
-#: index.php:1161 chat.php:1161
+#: chat.php:1747
 msgid "Confirm Password:"
 msgstr "Potvrzení hesla:"
 
-#: index.php:1162 chat.php:1162
+#: chat.php:1748
 msgid "Initialise Chat"
 msgstr "Inicializace chatu"
 
-#: chat.php:1163 chat.php:1187 chat.php:1213 chat.php:2336 chat.php:2498
+#: chat.php:1749 chat.php:1773 chat.php:1799 chat.php:3414 chat.php:3600
 msgid "Change language:"
 msgstr "Změnit jazyk:"
 
-#: index.php:1174 chat.php:1174
+#: chat.php:1760
 msgid "Database successfully updated!"
 msgstr "Databáze byla úspěšně aktualizována!"
 
-#: chat.php:2466
+#: chat.php:1768 chat.php:1969 chat.php:3565
 msgid "Nickname:"
 msgstr "Přezdívka:"
 
-#: chat.php:2467
+#: chat.php:1769 chat.php:1970 chat.php:3566
 msgid "Password:"
 msgstr "Heslo:"
 
-#: index.php:1185 chat.php:1185
+#: chat.php:1771
 msgid "Login"
 msgstr "Přihlásit se"
 
-#: index.php:1186 chat.php:1186
+#: chat.php:1772
 msgid "Forgot login?"
 msgstr "Zapomenuté heslo?"
 
-#: index.php:1199 index.php:1363 chat.php:1199 chat.php:1363
+#: chat.php:1785 chat.php:1949 chat.php:4323 chat.php:4334 chat.php:4341
 msgid "Reset password"
 msgstr "Reset hesla"
 
-#: index.php:1207 chat.php:1207
+#: chat.php:1793
 #, php-format
 msgid ""
 "Successfully reset password for username %s. Please remove the password "
@@ -589,7 +815,7 @@ msgstr ""
 "Heslo pro uživatelské jméno %s bylo úspěšně resetováno. Znovu prosím "
 "odstraňte ze skriptu definici resetování hesla."
 
-#: index.php:1210 chat.php:1210
+#: chat.php:1796
 msgid ""
 "Please modify the script and put the following at the bottom of it (change "
 "the password). Then refresh this page: define('RESET_SUPERADMIN_PASSWORD', "
@@ -598,161 +824,165 @@ msgstr ""
 "Upravte skript a na jeho konec vložte následující (změňte heslo). Poté "
 "obnovte tuto stránku: define('RESET_SUPERADMIN_PASSWORD', 'changeme');"
 
-#: chat.php:1373 chat.php:2204 chat.php:2212
+#: chat.php:1812 chat.php:1836 chat.php:1901 chat.php:1913 chat.php:1937
+#: chat.php:1951 chat.php:1959 chat.php:3255 chat.php:3263
 msgid "(choose)"
 msgstr "(vybrat)"
 
-#: index.php:1227 chat.php:1227
+#: chat.php:1813
 msgid "All guests"
 msgstr "Všichni hosté"
 
-#: index.php:1239 chat.php:1239
+#: chat.php:1825
 msgid "Administrative functions"
 msgstr "Administrativní funkce"
 
-#: index.php:1245 chat.php:1245
+#: chat.php:1831
 msgid "Clean messages"
 msgstr "Vyčistit zprávy"
 
-#: index.php:1248 chat.php:1248
+#: chat.php:1834
 msgid "Whole room"
 msgstr "Celá místnost"
 
-#: index.php:1249 chat.php:1249
+#: chat.php:1835
 msgid "Selection"
 msgstr "Výběr"
 
-#: index.php:1250 chat.php:1250
+#: chat.php:1836
 msgid "Following nickname:"
 msgstr "Následující přezdívka:"
 
-#: index.php:1257 chat.php:1257
+#: chat.php:1843
 msgid "Clean"
 msgstr "Vyčistit"
 
-#: index.php:1259 chat.php:1259
+#: chat.php:1845
 #, php-format
 msgid "Kick Chatter (%d minutes)"
 msgstr "Vyhodit chatujícího (%d minutes)"
 
-#: index.php:1261 chat.php:1261
+#: chat.php:1847
 msgid "Kickmessage:"
 msgstr "Důvod vyhození:"
 
-#: index.php:1262 chat.php:1262
+#: chat.php:1848
 msgid "Purge messages"
 msgstr "Vyčistit zprávy"
 
-#: chat.php:1648 chat.php:2101
+#: chat.php:1849 chat.php:2031 chat.php:2189 chat.php:2223 chat.php:2234
+#: chat.php:3093
 msgid "Kick"
 msgstr "Vyhodit"
 
-#: index.php:1265 chat.php:1265
+#: chat.php:1851
 msgid "Logout inactive Chatter"
 msgstr "Odhlásit neaktivní chatující"
 
-#: index.php:1269 chat.php:1269
+#: chat.php:1855
 msgid "View active sessions"
 msgstr "Zobrazit aktivní relace"
 
-#: index.php:1269 index.php:1660 chat.php:1269 chat.php:1660
+#: chat.php:1855 chat.php:2246
 msgid "Linkfilter"
 msgstr "Filtr odkazů"
 
-#: index.php:1274 chat.php:1274
+#: chat.php:1860
 msgid "View"
 msgstr "Zobrazit"
 
-#: chat.php:1639 chat.php:1683
+#: chat.php:1866 chat.php:1896 chat.php:1947 chat.php:1955 chat.php:2225
+#: chat.php:2269
 msgid "Change"
 msgstr "Změnit"
 
-#: index.php:1313 chat.php:1313
+#: chat.php:1899
 msgid "Register applicant"
 msgstr "Zaregistrovat žadatele"
 
-#: chat.php:1385
+#: chat.php:1907 chat.php:1965 chat.php:1971
 msgid "Register"
 msgstr "Registrovat"
 
-#: index.php:1351 chat.php:1351
+#: chat.php:1937
 msgid "Delete from database"
 msgstr "Odstranit z databáze"
 
-#: index.php:1351 chat.php:1351
+#: chat.php:1937
 msgid "Deny access (!)"
 msgstr "Zamítnout přístup (!)"
 
-#: index.php:1353 chat.php:1353
+#: chat.php:1939
 msgid "Set to applicant (SG)"
 msgstr "Nastavit na žadatele (SG)"
 
-#: index.php:1355 chat.php:1355
+#: chat.php:1941
 msgid "Set to regular member"
 msgstr "Nastavte na řádného člena"
 
-#: index.php:1356 chat.php:1356
+#: chat.php:1942
 msgid "Set to moderator (M)"
 msgstr "Nastavit na moderátory (M)"
 
-#: index.php:1357 chat.php:1357
+#: chat.php:1943
 msgid "Set to supermod (SM)"
 msgstr "Nastavit na supermod (SM)"
 
-#: index.php:1359 chat.php:1359
+#: chat.php:1945
 msgid "Set to admin (A)"
 msgstr "Nastavit pro Administrátory (A)"
 
-#: index.php:1371 chat.php:1371
+#: chat.php:1957
 msgid "Register Guest"
 msgstr "Registrovat hosta"
 
-#: index.php:1381 chat.php:1381
+#: chat.php:1967
 msgid "Register new Member"
 msgstr "Registrovat nového Člena"
 
-#: chat.php:1767 chat.php:1981
+#: chat.php:1975 chat.php:2051 chat.php:2238 chat.php:2279 chat.php:2414
+#: chat.php:2954
 msgid "Reload"
 msgstr "Znovu načíst"
 
-#: index.php:1402 chat.php:1402
+#: chat.php:1988
 msgid "Active Sessions"
 msgstr "Aktivní relace"
 
-#: index.php:1403 index.php:1930 chat.php:1403 chat.php:1930
+#: chat.php:1989 chat.php:2903 chat.php:4327 chat.php:4328
 msgid "Nickname"
 msgstr "Přezdívka"
 
-#: index.php:1403 chat.php:1403
+#: chat.php:1989
 msgid "Timeout in"
 msgstr "Časový limit (Timeout) v"
 
-#: index.php:1403 index.php:1930 chat.php:1403 chat.php:1930
+#: chat.php:1989 chat.php:2903
 msgid "User-Agent"
 msgstr "User-Agent"
 
-#: index.php:1407 chat.php:1407
+#: chat.php:1993
 msgid "IP-Address"
 msgstr "IP-Addresa"
 
-#: index.php:1408 chat.php:1408
+#: chat.php:1994 bots.php:182
 msgid "Actions"
 msgstr "Akce"
 
-#: index.php:1450 chat.php:1450
+#: chat.php:2036
 msgid "Unban"
 msgstr "Odbanovat"
 
-#: index.php:1473 chat.php:1473
+#: chat.php:2059
 msgid "Incorrect regular expression!"
 msgstr "Nesprávný regulární výraz!"
 
-#: index.php:1473 index.php:1481 chat.php:1473 chat.php:1481
+#: chat.php:2059 chat.php:2067
 #, php-format
 msgid "Your match was as follows: %s"
 msgstr "Vaše hledání bylo následující: %s"
 
-#: index.php:1481 chat.php:1481
+#: chat.php:2067
 msgid ""
 "Your match was too long. You can use max. 255 characters. Try splitting it "
 "up."
@@ -760,39 +990,57 @@ msgstr ""
 "Vaše hledání bylo příliš dlouhé. Můžete použít max. 255 znaků. Zkuste to "
 "rozdělit."
 
-#: index.php:1598 index.php:1663 chat.php:1598 chat.php:1663
+#: chat.php:2184 chat.php:2249
 msgid "Filter ID:"
 msgstr "ID filtru:"
 
-#: index.php:1599 index.php:1664 chat.php:1599 chat.php:1664
+#: chat.php:2185 chat.php:2250
 msgid "Match"
 msgstr "Odpovídající výraz"
 
-#: index.php:1600 index.php:1665 chat.php:1600 chat.php:1665
+#: chat.php:2186 chat.php:2251
 msgid "Replace"
 msgstr "Nahradit"
 
-#: chat.php:1646
+#: chat.php:2187 chat.php:2221 chat.php:2232
 msgid "Allow in PM"
 msgstr "Povolit v PM"
 
-#: chat.php:1682 chat.php:1690
+#: chat.php:2188 chat.php:2222 chat.php:2233 chat.php:2252 chat.php:2268
+#: chat.php:2276
 msgid "Regex"
 msgstr "Regex"
 
-#: chat.php:1649
+#: chat.php:2190 chat.php:2224 chat.php:2235
 msgid "Case sensitive"
 msgstr "Velká a malá písmena"
 
-#: index.php:1643 index.php:1687 chat.php:1643 chat.php:1687
+#: chat.php:2229 chat.php:2273
 msgid "New filter:"
 msgstr "Nový filtr:"
 
-#: index.php:1650 index.php:1691 chat.php:1650 chat.php:1691
+#: chat.php:2236 chat.php:2277
 msgid "Add"
 msgstr "Přidat"
 
-#: index.php:1748 chat.php:1748
+#: chat.php:2350 chat.php:2351 chat.php:2370
+msgid "Private messages"
+msgstr "Soukromé zprávy"
+
+#: chat.php:2352 chat.php:3121
+msgid "Send a private message"
+msgstr "Odeslat soukromou zprávu"
+
+#: chat.php:2371
+#, fuzzy
+msgid "Reload messages"
+msgstr "Znovu načíst zprávy"
+
+#: chat.php:2387
+msgid "No private messages yet."
+msgstr "Zatím žádné soukromé zprávy."
+
+#: chat.php:2394
 msgid ""
 "This chat uses <b>frames</b>. Please enable frames in your browser or use a "
 "suitable one!"
@@ -800,96 +1048,215 @@ msgstr ""
 "Tento chat používá <b>rámečky</b>. Povolte rámečky ve vašem prohlížeči nebo "
 "použijte jiný!"
 
-#: chat.php:2516
+#: chat.php:2394 chat.php:3511 chat.php:3545 chat.php:3621 chat.php:4099
 msgid "Back to the login page."
 msgstr "Zpět na přihlašovací stránku."
 
-#: index.php:1766 chat.php:1766
+#: chat.php:2413
 msgid "Bottom"
 msgstr "Dolní"
 
-#: index.php:1767 chat.php:1767
+#: chat.php:2414
 msgid "Manual refresh required"
 msgstr "Nutná ruční aktualizace"
 
-#: index.php:1783 chat.php:1783
+#: chat.php:2416 chat.php:3030 chat.php:6169
+msgid "Chatroom"
+msgstr "Chatovací místnost"
+
+#: chat.php:2420
+msgid "Open room"
+msgstr "Otevřená místnost"
+
+#: chat.php:2424 chat.php:6261
+msgid "Staff inbox"
+msgstr "Doručená pošta zaměstnanců"
+
+#: chat.php:2427 chat.php:6323
+msgid "Staff log"
+msgstr "Protokol zaměstnanců"
+
+#: chat.php:2430
+msgid "Manage rooms"
+msgstr "Spravovat místnosti"
+
+#: chat.php:2436
+msgid "Manage roles"
+msgstr "Spravovat role"
+
+#: chat.php:2439 admin/dms/checkin.php:234
+msgid "Dead man's switch"
+msgstr "Pojistka mrtvého muže"
+
+#: chat.php:2458
 msgid "Top"
 msgstr "Horní"
 
-#: chat.php:1999
+#: chat.php:2466 chat.php:2970 chat.php:2972
 msgid "Delete selected messages"
 msgstr "Odstranit vybrané zprávy"
 
-#: chat.php:1945 chat.php:2160 chat.php:2340
+#: chat.php:2493 chat.php:2918 chat.php:3192 chat.php:3418
 msgid "Back to the chat."
 msgstr "Zpět do chatu."
 
-#: index.php:1831 index.php:1848 chat.php:1831 chat.php:1848
+#: chat.php:2506 chat.php:2523
 msgid "Admin notes"
 msgstr "Poznámky Administrátorů"
 
-#: index.php:1834 index.php:1845 chat.php:1834 chat.php:1845
+#: chat.php:2509 chat.php:2520
 msgid "Staff notes"
 msgstr "Poznámky zaměstnanců"
 
-#: index.php:1868 chat.php:1868
+#: chat.php:2539
+msgid "Please enter a note password."
+msgstr "Zadejte prosím heslo k poznámce."
+
+#: chat.php:2542 chat.php:4281 chat.php:4307 chat.php:4538 chat.php:5010
+#: chat.php:6730
+msgid "Password confirmation does not match!"
+msgstr "Hesla se neshodují!"
+
+#: chat.php:2557
 msgid "Notes saved!"
 msgstr "Poznámky uloženy!"
 
-#: index.php:1892 index.php:2181 chat.php:1892 chat.php:2181
+#: chat.php:2583 chat.php:3211
 #, php-format
 msgid "Last edited by %1$s at %2$s"
 msgstr "Naposledy upraveno %1$s at %2$s"
 
-#: index.php:1905 chat.php:1905
+#: chat.php:2599
+msgid "Wrong note password."
+msgstr "Nesprávné heslo k poznámce."
+
+#: chat.php:2605
+msgid "Enter your note password to view or edit encrypted personal notes."
+msgstr ""
+"Zadejte heslo k poznámkám, abyste mohli zobrazit nebo upravovat šifrované "
+"osobní poznámky."
+
+#: chat.php:2613
+msgid "Note password"
+msgstr "Heslo k poznámce"
+
+#: chat.php:2614
+msgid "Confirm password"
+msgstr "Potvrďte heslo"
+
+#: chat.php:2615
+msgid "View notes"
+msgstr "Zobrazit poznámky"
+
+#: chat.php:2617
 msgid "Save notes"
 msgstr "Uložit poznámky"
 
-#: index.php:1907 chat.php:1907
+#: chat.php:2619
 msgid "Revisions:"
 msgstr "Revize:"
 
-#: index.php:1910 chat.php:1910
+#: chat.php:2622
 msgid "Older"
 msgstr "Starší"
 
-#: index.php:1914 chat.php:1914
+#: chat.php:2626
 msgid "Newer"
 msgstr "Novější"
 
-#: index.php:1925 index.php:1971 chat.php:1925 chat.php:1971
+#: chat.php:2657
+msgid "The sodium extension is required to encrypt database content."
+msgstr "Pro šifrování obsahu databáze je vyžadováno rozšíření sodium."
+
+#: chat.php:2668
+msgid "Argon2id support is required for account passwords."
+msgstr "Podpora Argon2id je pro hesla k účtům povinná."
+
+#: chat.php:2688
+msgid "The sodium extension is required to decrypt database content."
+msgstr "Pro dešifrování obsahu databáze je vyžadováno rozšíření sodium."
+
+#: chat.php:2694 chat.php:2699 chat.php:2707
+msgid "Invalid encrypted database content."
+msgstr "Neplatný obsah šifrované databáze."
+
+#: chat.php:2716
+msgid "This PHP installation cannot decrypt legacy AES-GCM data."
+msgstr "Tato instalace PHP nedokáže dešifrovat starší data AES-GCM."
+
+#: chat.php:2720
+msgid "Could not authenticate encrypted database content."
+msgstr "Nepodařilo se ověřit pravost zašifrovaného obsahu databáze."
+
+#: chat.php:2749
+msgid "The sodium extension is required to encrypt staff logs."
+msgstr "Pro šifrování protokolů zaměstnanců je vyžadováno rozšíření sodium."
+
+#: chat.php:2770
+#, php-format
+msgid "Could not encrypt staff logs: %s"
+msgstr "Nepodařilo se zašifrovat protokoly zaměstnanců: %s"
+
+#: chat.php:2779
+msgid "The sodium extension is required to encrypt stored notes."
+msgstr "Pro šifrování uložených poznámek je vyžadováno rozšíření sodium."
+
+#: chat.php:2809
+#, php-format
+msgid "Could not migrate database encryption: %s"
+msgstr "Nepodařilo se migrovat šifrování databáze: %s"
+
+#: chat.php:2818
+msgid "The sodium extension is required for message encryption."
+msgstr "Pro šifrování zpráv je vyžadováno rozšíření sodium."
+
+#: chat.php:2838
+#, php-format
+msgid "Could not migrate message encryption: %s"
+msgstr "Nepodařilo se migrovat šifrování zpráv: %s"
+
+#: chat.php:2846 chat.php:2870
+#, php-format
+msgid ""
+"The %s extension of PHP is required for encrypted personal notes. Please "
+"install it first."
+msgstr ""
+"Pro šifrování osobních poznámek je vyžadováno rozšíření PHP %s. Nejprve ho "
+"prosím nainstalujte."
+
+#: chat.php:2898 chat.php:2944
 msgid "Waiting room"
 msgstr "Čekárna"
 
-#: index.php:1937 chat.php:1937
+#: chat.php:2910
 msgid "Allow checked"
 msgstr "Povolit vybrané"
 
-#: index.php:1938 chat.php:1938
+#: chat.php:2911
 msgid "Allow all"
 msgstr "Povolit vše"
 
-#: index.php:1939 chat.php:1939
+#: chat.php:2912
 msgid "Deny checked"
 msgstr "Zakázat vybrané"
 
-#: index.php:1940 chat.php:1940
+#: chat.php:2913
 msgid "Deny all"
 msgstr "Zakázat vše"
 
-#: index.php:1940 chat.php:1940
+#: chat.php:2913
 msgid "Send message to denied:"
 msgstr "Poslat zprávu odepřeným:"
 
-#: index.php:1941 chat.php:1941
+#: chat.php:2914
 msgid "Submit"
 msgstr "Odeslat"
 
-#: index.php:1943 chat.php:1943
+#: chat.php:2916
 msgid "No more entry requests to approve."
 msgstr "Žádná další žádost o schválení."
 
-#: index.php:1973 chat.php:1973
+#: chat.php:2946
 #, php-format
 msgid ""
 "Welcome %1$s, your login has been delayed, you can access the chat in %2$d "
@@ -898,7 +1265,7 @@ msgstr ""
 "Vítejte %1$s, vaše přihlášení bylo odloženo, přístup k chatu je možný v %2$d "
 "sekundách."
 
-#: index.php:1975 chat.php:1975
+#: chat.php:2948
 #, php-format
 msgid ""
 "Welcome %1$s, your login has been delayed, you can access the chat as soon, "
@@ -907,7 +1274,7 @@ msgstr ""
 "Vítejte %1$s, vaše přihlašovací údaje byly odloženy, můžete k chatu "
 "přistupovat až to moderátor dovolí."
 
-#: index.php:1978 chat.php:1978
+#: chat.php:2951
 #, php-format
 msgid ""
 "If this page doesn't refresh every %d seconds, use the button below to "
@@ -916,68 +1283,93 @@ msgstr ""
 "Pokud se tato stránka neobnoví každých %d sekund, použijte tlačítko níže, "
 "abyste ji znovu načítali ručně!"
 
-#: index.php:1983 index.php:2398 chat.php:1983 chat.php:2398
+#: chat.php:2956 chat.php:3480
 msgid "Exit Chat"
 msgstr "Opustit chat"
 
-#: chat.php:2133 chat.php:2144 chat.php:2489
+#: chat.php:2959 chat.php:3165 chat.php:3176 chat.php:3591
 msgid "Rules"
 msgstr "Pravidla"
 
-#: index.php:2042 chat.php:2042
+#: chat.php:3019 chat.php:3135
+#, php-format
+msgid "Replying to message #%d"
+msgstr "Odpověď na zprávu #%d"
+
+#: chat.php:3030
 msgid "Send to"
 msgstr "Mluvit s"
 
-#: index.php:2047 chat.php:2047
+#: chat.php:3039
 msgid "All chatters"
 msgstr "Všem"
 
-#: index.php:2053 chat.php:2053
+#: chat.php:3045
 msgid "Members only"
 msgstr "Jen členové"
 
-#: index.php:2060 chat.php:2060
+#: chat.php:3052
 msgid "Staff only"
 msgstr "Jen zaměstnanci"
 
-#: index.php:2067 chat.php:2067
+#: chat.php:3059
 msgid "Admin only"
 msgstr "Jen administrátoři"
 
-#: index.php:2076 chat.php:2076
+#: chat.php:3068 chat.php:3146
 msgid "(offline)"
 msgstr "(offline)"
 
-#: index.php:2078 chat.php:2078
+#: chat.php:3070 chat.php:3148
 msgid "(logging out)"
 msgstr "(probíhá odhlašování)"
 
-#: index.php:2102 chat.php:2102
+#: chat.php:3094
 msgid "Also purge messages"
 msgstr "Také vyčistit zprávy"
 
-#: index.php:2109 chat.php:2109
+#: chat.php:3101
 msgid "Delete last message"
 msgstr "Vymazat poslední zprávu"
 
-#: index.php:2114 chat.php:2114
+#: chat.php:3106
 msgid "Delete all messages"
 msgstr "Vymazat všechny zprávy"
 
-#: index.php:2116 chat.php:2116
+#: chat.php:3108
 msgid "Switch to single-line"
 msgstr "Přepnout na jednorázovou linku"
 
-#: index.php:2118 chat.php:2118
+#: chat.php:3110
 msgid "Switch to multi-line"
 msgstr "Přepnout na víceřádkový"
 
-#: index.php:2129 chat.php:2129
+#: chat.php:3123
+msgid "Private messages are disabled for your account."
+msgstr "Soukromé zprávy jsou pro váš účet zakázány."
+
+#: chat.php:3137
+msgid "To"
+msgstr "Komu"
+
+#: chat.php:3137
+msgid "Choose a recipient"
+msgstr "Vyberte příjemce"
+
+#: chat.php:3152 chat.php:6270
+msgid "Message"
+msgstr "Zpráva"
+
+#: chat.php:3153
+msgid "Send private message"
+msgstr "Odeslat soukromou zprávu"
+
+#: chat.php:3161
 #, php-format
 msgid "Welcome %s!"
 msgstr "Vítej %s!"
 
-#: index.php:2130 chat.php:2130
+#: chat.php:3162
 #, php-format
 msgid ""
 "If this frame does not reload in %d seconds, you'll have to enable automatic "
@@ -994,11 +1386,11 @@ msgstr ""
 "atd.<br>Jako řešení (nebo v případě chyby načtení serveru / serveru proxy) "
 "můžete ručně obnovit tlačítka v dolní části."
 
-#: index.php:2146 chat.php:2146
+#: chat.php:3178
 msgid "Help"
 msgstr "Pomoc"
 
-#: index.php:2147 chat.php:2147
+#: chat.php:3179
 msgid ""
 "All functions should be pretty much self-explaining, just use the buttons. "
 "In your profile you can adjust the refresh rate and font colour, as well as "
@@ -1010,7 +1402,7 @@ msgstr ""
 "ignorovat uživatele. <br> <u>Poznámka:</u> Jedná se o chat, takže pokud "
 "nebudete mluvit, budete automaticky po chvíli odhlášeni."
 
-#: index.php:2149 chat.php:2149
+#: chat.php:3181
 msgid ""
 "If you want to embed an image in your post, simply put [img] in front of "
 "your image URL. Example: [img]http://example.com/images/file.jpg will embed "
@@ -1020,7 +1412,7 @@ msgstr ""
 "vaší adresou URL obrázku. Například: [img]http://example.com/images/file.jpg "
 "vloží obrázek do příspěvku."
 
-#: index.php:2152 chat.php:2152
+#: chat.php:3184
 msgid ""
 "Members: You'll have some more options in your profile. You can adjust your "
 "font face, change your password anytime and of course you can delete your "
@@ -1029,7 +1421,7 @@ msgstr ""
 "Členové: Ve svém profilu budete mít další možnosti. Můžete nastavit tvar "
 "písma, změnit heslo kdykoli a samozřejmě můžete svůj účet smazat."
 
-#: index.php:2154 chat.php:2154
+#: chat.php:3186
 msgid ""
 "Moderators: Notice the Admin-button at the bottom. It'll bring up a page "
 "where you can clean the room, kick chatters, view all active sessions and "
@@ -1039,7 +1431,7 @@ msgstr ""
 "můžete čistit místnost, vyhodit cahtující, prohlížet všechny aktivní relace "
 "a v případě potřeby úplně zakázat přístup pro hosty."
 
-#: index.php:2156 chat.php:2156
+#: chat.php:3188
 msgid ""
 "Admins: You'll be furthermore able to register guests, edit members and "
 "register new nicknames."
@@ -1047,1030 +1439,92 @@ msgstr ""
 "Administrátoři: Budete dále moci registrovat hosty, editovat členy a "
 "registrovat nové přezdívky."
 
-#: index.php:2194 chat.php:2194
+#: chat.php:3224
 msgid "Your Profile"
 msgstr "Váš profil"
 
-#: index.php:2203 chat.php:2203
+#: chat.php:3254
 msgid "Don't ignore anymore"
 msgstr "Již neignorovat"
 
-#: index.php:2211 chat.php:2211
+#: chat.php:3262
 msgid "Ignore"
 msgstr "Ignorovat"
 
-#: index.php:2222 chat.php:2222
+#: chat.php:3273
 #, php-format
 msgid "Refresh rate (%1$d-%2$d seconds)"
 msgstr "Obnovovací frekvence (%1$d-%2$d sekund)"
 
-#: index.php:2226 index.php:2229 chat.php:2226 chat.php:2229
+#: chat.php:3277 chat.php:3280
 msgid "View examples"
 msgstr "Zobrazit příklady"
 
-#: index.php:2233 chat.php:2233
+#: chat.php:3284
 msgid "Fontface"
 msgstr "Tvar písma"
 
-#: index.php:2234 chat.php:2234
+#: chat.php:3285
 msgid "Room Default"
 msgstr "Výchozí místnost"
 
-#: index.php:2247 chat.php:2247
+#: chat.php:3298
 msgid "Bold"
 msgstr "Tučně"
 
-#: index.php:2251 chat.php:2251
+#: chat.php:3302
 msgid "Italic"
 msgstr "Kurzíva"
 
-#: index.php:2255 chat.php:2255
+#: chat.php:3306
 msgid "Small"
 msgstr "Malý"
 
-#: index.php:2258 chat.php:2258
+#: chat.php:3309
 msgid "Example for your chosen font"
 msgstr "Příklad vybraného písma"
 
-#: index.php:2262 chat.php:2262
+#: chat.php:3313
 msgid "Autoscroll (for old browsers or top-to-bottom sort)."
 msgstr ""
 "Automatické procházení (pro staré prohlížeče nebo třídění od nejvyššího "
 "dole)."
 
-#: index.php:2293 chat.php:2293
+#: chat.php:3344
 msgid "For everyone"
 msgstr "Pro všechny"
 
-#: index.php:2298 chat.php:2298
+#: chat.php:3349
 msgid "For members only"
 msgstr "Jen pro členy"
 
-#: index.php:2303 chat.php:2303
+#: chat.php:3354
 msgid "For staff only"
 msgstr "Jen pro personál"
 
-#: index.php:2307 chat.php:2307
+#: chat.php:3358
 msgid "Time zone"
 msgstr "Časové pásmo"
 
-#: index.php:2320 chat.php:2320
+#: chat.php:3371
 msgid "Change Password"
 msgstr "Změnit heslo"
 
-#: index.php:2322 chat.php:2322
+#: chat.php:3373
 msgid "Old password:"
 msgstr "Staré heslo:"
 
-#: index.php:2323 chat.php:2323
+#: chat.php:3374
 msgid "New password:"
 msgstr "Nové heslo:"
 
-#: index.php:2324 chat.php:2324
+#: chat.php:3375
 msgid "Confirm new password:"
 msgstr "Potvrdit nové heslo:"
 
-#: index.php:2327 chat.php:2327
-msgid "Change Nickname"
-msgstr "Změnit přezdívku"
-
-#: index.php:2328 chat.php:2328
-msgid "New nickname:"
-msgstr "Nová přezdívka:"
-
-#: index.php:2332 chat.php:2332
-msgid "Save changes"
-msgstr "Uložit"
-
-#: index.php:2334 chat.php:2334
-msgid "Delete account"
-msgstr "Odstranit účet"
-
-#: index.php:2360 chat.php:2360
-msgid "Reload Post Box"
-msgstr "Znovu načíst poštovní schránku"
-
-#: index.php:2363 chat.php:2363
-msgid "Reload Messages"
-msgstr "Znovu načíst zprávy"
-
-#: index.php:2366 chat.php:2366
-msgid "Profile"
-msgstr "Profil"
-
-#: index.php:2370 index.php:2590 chat.php:2370 chat.php:2590
-msgid "Admin"
-msgstr "Administrátor"
-
-#: index.php:2377 chat.php:2377
-msgid "View public notes"
-msgstr "Zobrazit poznámky publikovaný"
-
-#: index.php:2384 chat.php:2384
-msgid "Clone"
-msgstr "Klonovat"
-
-#: index.php:2393 chat.php:2393
-msgid "Rearrange"
-msgstr "Změňit uspořádání"
-
-#: index.php:2396 chat.php:2396
-msgid "Rules & Help"
-msgstr "Pravidla & Pomoc"
-
-#: index.php:2417 index.php:2421 chat.php:2417 chat.php:2421
-msgid "File not found!"
-msgstr "Soubor nebyl nalezen!"
-
-#: index.php:2429 chat.php:2429
-#, php-format
-msgid "Bye %s, visit again soon!"
-msgstr "Sbohem %s, navštivte nás brzy!"
-
-#: index.php:2436 chat.php:2436
-msgid "Colourtable"
-msgstr "Barevný"
-
-#: index.php:2447 chat.php:2447
-msgid "Back to your Profile"
-msgstr "Zpět do profilu"
-
-#: index.php:2471 chat.php:2471
-msgid "Repeat password<br>to register"
-msgstr "Zopakujte heslo<br>pro registraci"
-
-#: index.php:2471 chat.php:2471
-msgid "(optional)"
-msgstr "(volitelný)"
-
-#: index.php:2476 chat.php:2476
-msgid "Guests, choose a colour:"
-msgstr "Hosté, vyberte barvu:"
-
-#: index.php:2476 chat.php:2476
-msgid "Random Colour"
-msgstr "Náhodná barva"
-
-#: chat.php:2631
-msgid "Sorry, currently members only!"
-msgstr "Omlouváme se, v současné době pouze členové!"
-
-#: index.php:2482 index.php:2496 chat.php:2482 chat.php:2496
-msgid "Enter Chat"
-msgstr "Vstoupit"
-
-#: index.php:2516 chat.php:2516
-#, php-format
-msgid "Error: %s"
-msgstr "Chyba: %s"
-
-#: index.php:2526 chat.php:2526
-msgid "Fatal error"
-msgstr "Fatální chyba"
-
-#: index.php:2529 chat.php:2529
-#, php-format
-msgid "Fatal error: %s"
-msgstr "Závažná chyba: %s"
-
-#: index.php:2541 index.php:2756 chat.php:2541 chat.php:2756
-msgid "Failed login attempt(s)"
-msgstr "Neúspěšné pokusy o přihlášení"
-
-#: index.php:2548 chat.php:2548
-#, php-format
-msgid "Read %d messages in your inbox"
-msgstr "Přečtěte si %d zprávy ve vaší doručené poště"
-
-#: index.php:2557 chat.php:2557
-#, php-format
-msgid "%d new guests to approve"
-msgstr "%d noví hsté ke schválení"
-
-#: index.php:2577 chat.php:2577
-msgid "logging out"
-msgstr "probíhá odhlašování"
-
-#: index.php:2592 chat.php:2592
-msgid "Admin:"
-msgstr "Administrátorů:"
-
-#: index.php:2595 chat.php:2595
-msgid "Staff"
-msgstr "Stnanc"
-
-#: index.php:2597 chat.php:2597
-msgid "Staff:"
-msgstr "Stnanc:"
-
-#: index.php:2602 chat.php:2602
-msgid "Members:"
-msgstr "Členové:"
-
-#: index.php:2604 chat.php:2604
-msgid "Guests"
-msgstr "Hosté"
-
-#: chat.php:3063 chat.php:3267 chat.php:3738 chat.php:4172 bots.php:54
-#, php-format
-msgid ""
-"Invalid nickname (%1$d characters maximum and has to match the regular "
-"expression \"%2$s\")"
-msgstr ""
-"Neplatná přezdívka (%1$d znaků maximální a musí odpovídat regulární výraz "
-"\"%2$s\")"
-
-#: chat.php:3066 chat.php:3232 chat.php:4174
-#, php-format
-msgid ""
-"Invalid password (At least %1$d characters and has to match the regular "
-"expression \"%2$s\")"
-msgstr ""
-"Neplatné heslo (Alespoň %1$d znaků a musí odpovídat regulární výraz \"%2$s\")"
-
-#: index.php:2636 index.php:2806 chat.php:2636 chat.php:2806
-msgid "Wrong global Password!"
-msgstr "Špatné globální heslo!"
-
-#: index.php:2654 index.php:2675 chat.php:2654 chat.php:2675
-msgid "Wrong Captcha"
-msgstr "Špatná Captcha"
-
-#: index.php:2659 index.php:2667 chat.php:2659 chat.php:2667
-msgid "Captcha already used or timed out."
-msgstr "Captcha byla již použitá nebo vypršel čas."
-
-#: index.php:2715 chat.php:2715
-msgid "A user with this nickname is already logged in."
-msgstr "Uživatel s touto přezdívkou je již přihlášen."
-
-#: chat.php:3246
-msgid "Wrong Password!"
-msgstr "Špatné heslo!"
-
-#: index.php:2759 chat.php:2759
-msgid "Dismiss"
-msgstr "Uznal"
-
-#: chat.php:4176
-msgid "Password confirmation does not match!"
-msgstr "Hesla se neshodují!"
-
-#: index.php:2854 chat.php:2854
-msgid "no kick message"
-msgstr "Důvod vyhození:"
-
-#: index.php:2929 chat.php:2929
-msgid "Invalid/expired session"
-msgstr "Neplatná/relace vypršela"
-
-#: index.php:2945 index.php:3483 chat.php:2945 chat.php:3483
-msgid "You have been kicked!"
-msgstr "Byl jsi vyhozen!"
-
-#: index.php:2955 chat.php:2955
-#, php-format
-msgid "Currently %d chatter(s) in room:"
-msgstr "Právě teď %d chatujících v místnosti:"
-
-#: index.php:3003 chat.php:3003
-msgid "This nickname is a registered member."
-msgstr "Tato přezdívka používá registrovaný člen."
-
-#: index.php:3030 index.php:3071 chat.php:3030 chat.php:3071
-#, php-format
-msgid "%s is already registered."
-msgstr "%s je již zaregistrovaný."
-
-#: index.php:3039 index.php:3060 chat.php:3039 chat.php:3060
-#, php-format
-msgid "Can't register %s"
-msgstr "Nelze zaregistrovat %s"
-
-#: index.php:3048 index.php:3093 chat.php:3048 chat.php:3093
-#, php-format
-msgid "%s successfully registered."
-msgstr "%s byl úspěšně zaregistrován."
-
-#: index.php:3101 index.php:3106 chat.php:3101 chat.php:3106
-#, php-format
-msgid "Can't change status of %s"
-msgstr "Nelze změnit status uživatele %s"
-
-#: index.php:3117 chat.php:3117
-#, php-format
-msgid "%s successfully deleted from database."
-msgstr "%s byl úspěšně vymazán z databáze."
-
-#: index.php:3126 chat.php:3126
-#, php-format
-msgid "Status of %s successfully changed."
-msgstr "Status %s byl úspěšně změněn."
-
-#: index.php:3143 chat.php:3143
-#, php-format
-msgid "Successfully reset password for %s"
-msgstr "Heslo pro %s bylo úspěšně resetováno"
-
-#: index.php:3145 chat.php:3145
-#, php-format
-msgid "Can't reset password for %s"
-msgstr "Nelze resetovat heslo pro %s"
-
-#: index.php:3260 chat.php:3260
-msgid "Your profile has successfully been saved."
-msgstr "Váš profil byl úspěšně uložen."
-
-#: index.php:3272 chat.php:3272
-msgid "Nickname is already taken"
-msgstr "Přezdívku již někdo používá"
-
-#: index.php:3785 chat.php:3785
-msgid "system message"
-msgstr "systémová zpráva"
-
-#: index.php:4001 chat.php:4001
-msgid "Beige"
-msgstr "Béžový"
-
-#: index.php:4002 chat.php:4002
-msgid "Black"
-msgstr "Černý"
-
-#: index.php:4003 chat.php:4003
-msgid "Blue"
-msgstr "Modrý"
-
-#: index.php:4004 chat.php:4004
-msgid "Blue violet"
-msgstr "Modro-fialová"
-
-#: index.php:4005 chat.php:4005
-msgid "Brown"
-msgstr "Hnědá"
-
-#: index.php:4006 chat.php:4006
-msgid "Cyan"
-msgstr "Tyrkysová"
-
-#: index.php:4007 chat.php:4007
-msgid "Dark blue"
-msgstr "Tmavě modrá"
-
-#: index.php:4008 chat.php:4008
-msgid "Dark green"
-msgstr "Tmavě zelená"
-
-#: index.php:4009 chat.php:4009
-msgid "Dark red"
-msgstr "Tmavě červená"
-
-#: index.php:4010 chat.php:4010
-msgid "Dark violet"
-msgstr "Tmavě fialová"
-
-#: index.php:4011 chat.php:4011
-msgid "Sky blue"
-msgstr "Modré nebe"
-
-#: index.php:4012 chat.php:4012
-msgid "Gold"
-msgstr "Zlatá"
-
-#: index.php:4013 chat.php:4013
-msgid "Grey"
-msgstr "Šedá"
-
-#: index.php:4014 chat.php:4014
-msgid "Green"
-msgstr "Zelená"
-
-#: index.php:4015 chat.php:4015
-msgid "Hot pink"
-msgstr "Hot růžová"
-
-#: index.php:4016 chat.php:4016
-msgid "Indigo"
-msgstr "Indigo"
-
-#: index.php:4017 chat.php:4017
-msgid "Light blue"
-msgstr "Světle modrá"
-
-#: index.php:4018 chat.php:4018
-msgid "Light green"
-msgstr "Světle zelená"
-
-#: index.php:4019 chat.php:4019
-msgid "Lime green"
-msgstr "Limetkově zelená"
-
-#: index.php:4020 chat.php:4020
-msgid "Magenta"
-msgstr "Purpurová"
-
-#: index.php:4021 chat.php:4021
-msgid "Olive"
-msgstr "Olivová"
-
-#: index.php:4022 chat.php:4022
-msgid "Orange"
-msgstr "Oranžová"
-
-#: index.php:4023 chat.php:4023
-msgid "Orange red"
-msgstr "Oranžově-červená"
-
-#: index.php:4024 chat.php:4024
-msgid "Purple"
-msgstr "Purpurová"
-
-#: index.php:4025 chat.php:4025
-msgid "Red"
-msgstr "Červená"
-
-#: index.php:4026 chat.php:4026
-msgid "Royal blue"
-msgstr "Královsky modrá"
-
-#: index.php:4027 chat.php:4027
-msgid "Sea green"
-msgstr "Zelené moře"
-
-#: index.php:4028 chat.php:4028
-msgid "Sienna"
-msgstr "Oranžově žlutá"
-
-#: index.php:4029 chat.php:4029
-msgid "Silver"
-msgstr "Stříbrný"
-
-#: index.php:4030 chat.php:4030
-msgid "Tan"
-msgstr "Bronz"
-
-#: index.php:4031 chat.php:4031
-msgid "Teal"
-msgstr "Teal"
-
-#: index.php:4032 chat.php:4032
-msgid "Violet"
-msgstr "Fialová"
-
-#: index.php:4033 chat.php:4033
-msgid "White"
-msgstr "Bílá"
-
-#: index.php:4034 chat.php:4034
-msgid "Yellow"
-msgstr "Žlutá"
-
-#: index.php:4035 chat.php:4035
-msgid "Yellow green"
-msgstr "Žluto zelená"
-
-#: index.php:4157 chat.php:4157
-msgid "Successfully destroyed chat"
-msgstr "Chat byl úspěšně zničen"
-
-#: index.php:4166 chat.php:4166
-msgid ""
-"Database tables already exist! To continue, you have to delete these tables "
-"manually first."
-msgstr ""
-"Databázové tabulky již existují! Chcete-li pokračovat, musíte tyto tabulky "
-"nejprve ručně odstranit."
-
-#: index.php:4169 chat.php:4169
-msgid "A Superadmin already exists!"
-msgstr "Superadmin již existuje!"
-
-#: index.php:4263 index.php:4451 chat.php:4263 chat.php:4451
-#, php-format
-msgid "%s - "
-msgstr "%s - "
-
-#: index.php:4264 index.php:4451 chat.php:4264 chat.php:4451
-#, php-format
-msgid "[M] %s - "
-msgstr "[M] %s - "
-
-#: index.php:4265 index.php:4451 chat.php:4265 chat.php:4451
-#, php-format
-msgid "[Staff] %s - "
-msgstr "[Personál] %s - "
-
-#: index.php:4266 index.php:4451 chat.php:4266 chat.php:4451
-#, php-format
-msgid "[Admin] %s - "
-msgstr "[Administrátor] %s - "
-
-#: index.php:4267 index.php:4451 chat.php:4267 chat.php:4451
-#, php-format
-msgid "[%1$s to %2$s] - "
-msgstr "[%1$s do %2$s] - "
-
-#: index.php:4268 chat.php:4268
-#, php-format
-msgid "%s entered the chat."
-msgstr "%s vstoupil do chatu."
-
-#: index.php:4269 chat.php:4269
-#, php-format
-msgid "%s left the chat."
-msgstr "%s opustil chat."
-
-#: index.php:4270 chat.php:4270
-#, php-format
-msgid "%s is now a registered member."
-msgstr "%s se stal registrovaným členem."
-
-#: index.php:4271 chat.php:4271
-#, php-format
-msgid "%s is now a registered applicant."
-msgstr "%s je nyní registrovaným žadatelem."
-
-#: index.php:4272 chat.php:4272
-#, php-format
-msgid "%1$s has been kicked: %2$s"
-msgstr "%s byl vyhozen."
-
-#: index.php:4273 chat.php:4273
-#, php-format
-msgid "%1$s have been kicked: %2$s"
-msgstr "%s byli vyhozeni."
-
-#: index.php:4274 chat.php:4274
-#, php-format
-msgid "All guests have been kicked: %1$s"
-msgstr "Všichni hosté byli vyhozeni."
-
-#: index.php:4275 chat.php:4275
-#, php-format
-msgid "%s has been cleaned."
-msgstr "%s byl vyčištěn."
-
-#: index.php:4283 index.php:4478 chat.php:4283 chat.php:4478
-msgid "Temporarily disabled"
-msgstr "Dočasně zakázáno"
-
-#: index.php:4299 index.php:4676 chat.php:4299 chat.php:4676
-msgid "A chat community"
-msgstr "Chatovací komunita"
-
-#: index.php:4338 chat.php:4338
-msgid "Successfully registered!"
-msgstr "Byl jsi úspěšně zaregistrován!"
-
-#: chat.php:4814
-msgid "No connection to database!"
-msgstr "Chyba databáze!"
-
-#: index.php:4613 chat.php:4613
-msgid ""
-"Note: Default CSS is now hardcoded and can be removed from the CSS setting"
-msgstr ""
-"Poznámka: Výchozí CSS je nyní napevno a může být odstraněn z nastavení CSS"
-
-#: index.php:4697 chat.php:4697
-#, php-format
-msgid ""
-"The %s extension of PHP is required for the encryption feature. Please "
-"install it first or set the encrypted setting back to false."
-msgstr ""
-"Pro funkci šifrování je vyžadováno rozšíření PHP %s. Nejprve ho nainstalujte "
-"nebo nastavte šifrované nastavení zpět na hodnotu false."
-
-#: chat.php:4780
-#, php-format
-msgid ""
-"The %s extension of PHP is required for the selected database driver. Please "
-"install it first."
-msgstr ""
-"Rozšíření %s PHP je vyžadováno pro zvolený ovladač databáze. Nejprve ho "
-"nainstalujte."
-
-#: chat.php:4801 chat.php:4805 chat.php:4812
-msgid ""
-"No connection to database, please create a database and edit the script to "
-"use the correct database with given username and password!"
-msgstr ""
-"Žádné připojení k databázi, prosím vytvořte databázi a upravte script pro "
-"použití správné databáze se zadaným uživatelským jménem a heslem!"
-
-#: index.php:4820 chat.php:4820
-msgid ""
-"The memcached extension of PHP is required for the caching feature. Please "
-"install it first or set the memcached setting back to false."
-msgstr ""
-"Pro funkci ukládání do mezipaměti je vyžadováno memcached rozšíření PHP. "
-"Nejprve ho nainstalujte, nebo nastavte parametr memcached na hodnotu false."
-
-#: chat.php:3582
-msgid "- OR -"
-msgstr "- NEBO -"
-
-#: chat.php:445
-msgid "A role with that name already exists."
-msgstr "Role s tímto názvem již existuje."
-
-#: chat.php:367
-msgid "A room with that name already exists."
-msgstr "Místnost s tímto názvem již existuje."
-
-#: chat.php:4144
-msgid ""
-"A two-factor authentication code has been sent to your verified email "
-"address."
-msgstr ""
-"Kód dvoufaktorového ověření byl odeslán na vaši ověřenou e-mailovou adresu."
-
-#: chat.php:3394
-msgid ""
-"A verified email can also be used for passwordless login and password reset."
-msgstr "Ověřený e-mail lze použít také k přihlášení bez hesla a obnovení hesla."
-
-#: chat.php:1369
-msgid "Accessible"
-msgstr "Přístupné"
-
-#: chat.php:6323
-msgid "Action"
-msgstr "Akce"
-
-#: chat.php:2668
-msgid "Argon2id support is required for account passwords."
-msgstr "Podpora Argon2id je pro hesla k účtům povinná."
-
-#: chat.php:549
-msgid "Assign"
-msgstr "Přiřadit"
-
-#: chat.php:538
-msgid "Assign a role"
-msgstr "Přiřadit roli"
-
-#: chat.php:4343
-msgid "Back to login"
-msgstr "Zpět k přihlášení"
-
-#: chat.php:6212
-msgid ""
-"Bot tokens cannot be kicked. Revoke the bot token from the bot management "
-"page."
-msgstr ""
-"Boty nelze vykopnout. Zrušte platnost tokenu bota na stránce správy botů."
-
-#: chat.php:2416
-msgid "Chatroom"
-msgstr "Chatovací místnost"
-
-#: chat.php:3137
-msgid "Choose a recipient"
-msgstr "Vyberte příjemce"
-
-#: chat.php:479
-msgid "Choose an existing member and role."
-msgstr "Vyberte existujícího člena a roli."
-
-#: chat.php:4334
-msgid "Confirm new password"
-msgstr "Potvrďte nové heslo"
-
-#: chat.php:2614
-msgid "Confirm password"
-msgstr "Potvrďte heslo"
-
-#: chat.php:2720
-msgid "Could not authenticate encrypted database content."
-msgstr "Nepodařilo se ověřit pravost zašifrovaného obsahu databáze."
-
-#: chat.php:3818
-msgid ""
-"Could not create a temporary directory for PGP two-factor authentication."
-msgstr "Nepodařilo se vytvořit dočasný adresář pro dvoufaktorové ověření PGP."
-
-#: chat.php:2770
-msgid "Could not encrypt staff logs: %s"
-msgstr "Nepodařilo se zašifrovat protokoly zaměstnanců: %s"
-
-#: chat.php:3843
-msgid "Could not encrypt the PGP two-factor authentication challenge."
-msgstr "Nepodařilo se zašifrovat výzvu pro dvoufaktorové ověření PGP."
-
-#: chat.php:5034
-msgid "Could not load your account email settings."
-msgstr "Nepodařilo se načíst nastavení e-mailu vašeho účtu."
-
-#: chat.php:2809
-msgid "Could not migrate database encryption: %s"
-msgstr "Nepodařilo se migrovat šifrování databáze: %s"
-
-#: chat.php:2838
-msgid "Could not migrate message encryption: %s"
-msgstr "Nepodařilo se migrovat šifrování zpráv: %s"
-
-#: chat.php:521
-msgid "Create a role"
-msgstr "Vytvořit roli"
-
-#: chat.php:400
-msgid "Create a room"
-msgstr "Vytvořit místnost"
-
-#: chat.php:513
-msgid "Create restricted chatrooms"
-msgstr "Vytvářet omezené chatovací místnosti"
-
-#: chat.php:526
-msgid "Create role"
-msgstr "Vytvořit roli"
-
-#: chat.php:408
-msgid "Create room"
-msgstr "Vytvořit místnost"
-
-#: chat.php:561
-msgid "Current role assignments"
-msgstr "Aktuální přiřazení rolí"
-
-#: chat.php:417
-msgid "Custom roles"
-msgstr "Vlastní role"
-
-#: chat.php:2439
-msgid "Dead man's switch"
-msgstr "Pojistka mrtvého muže"
-
-#: chat.php:4248
-msgid ""
-"Decrypt the challenge with your PGP key, then enter the code and your new "
-"password below."
-msgstr "Rozšifrujte výzvu svým klíčem PGP a poté níže zadejte kód a nové heslo."
-
-#: chat.php:3538
-msgid ""
-"Decrypt this message with your PGP private key, then enter the verification "
-"code."
-msgstr ""
-"Rozšifrujte tuto zprávu svým soukromým klíčem PGP a poté zadejte ověřovací "
-"kód."
-
-#: chat.php:6323
-msgid "Details"
-msgstr "Podrobnosti"
-
-#: chat.php:588
-msgid "Disable Guests private messages"
-msgstr "Zakázat hostům soukromé zprávy"
-
-#: chat.php:6273
-msgid "Dismiss report"
-msgstr "Zamítnout hlášení"
-
-#: chat.php:3383
-msgid "Email account options"
-msgstr "Možnosti e-mailového účtu"
-
-#: chat.php:3386
-msgid "Email address not verified."
-msgstr "E-mailová adresa není ověřena."
-
-#: chat.php:3386
-msgid "Email address verified."
-msgstr "E-mailová adresa je ověřena."
-
-#: chat.php:5097
-msgid ""
-"Email address verified. You can now enable email two-factor authentication "
-"in your profile."
-msgstr ""
-"E-mailová adresa byla ověřena. Nyní můžete ve svém profilu zapnout "
-"dvoufaktorové ověřování e-mailem."
-
-#: chat.php:4096
-msgid "Email authentication"
-msgstr "Ověřování e-mailem"
-
-#: chat.php:4135
-msgid "Email two-factor authentication requires a verified email address."
-msgstr "Dvoufaktorové ověřování e-mailem vyžaduje ověřenou e-mailovou adresu."
-
-#: chat.php:4339
-msgid "Email verification code"
-msgstr "Ověřovací kód z e-mailu"
-
-#: chat.php:3409
-msgid "Email verification code:"
-msgstr "Ověřovací kód z e-mailu:"
-
-#: chat.php:3390
-msgid "Enable email two-factor authentication when no PGP key is configured"
-msgstr ""
-"Zapnout dvoufaktorové ověřování e-mailem, pokud není nakonfigurován klíč PGP"
-
-#: chat.php:4330
-msgid "Encrypted PGP challenge"
-msgstr "Šifrovaná výzva PGP"
-
-#: chat.php:3923
-msgid "Enter a nickname to log in with PGP."
-msgstr "Zadejte přezdívku pro přihlášení pomocí PGP."
-
-#: chat.php:2605
-msgid "Enter your note password to view or edit encrypted personal notes."
-msgstr ""
-"Zadejte heslo k poznámkám, abyste mohli zobrazit nebo upravovat šifrované "
-"osobní poznámky."
-
-#: chat.php:527
-msgid "Existing roles"
-msgstr "Existující role"
-
-#: chat.php:409
-msgid "Existing rooms"
-msgstr "Existující místnosti"
-
-#: chat.php:655
-msgid "File name or path and file name for optional GD font for captcha"
-msgstr ""
-"Název souboru nebo cesta a název souboru volitelného písma GD pro CAPTCHA"
-
-#: chat.php:656
-msgid "Font name or path and filename for TrueType font used in some captchas"
-msgstr ""
-"Název písma nebo cesta a název souboru písma TrueType používaného v "
-"některých CAPTCHA"
-
-#: chat.php:3584
-msgid "Forgot password? Reset with PGP or email"
-msgstr "Zapomněli jste heslo? Obnovte ho pomocí PGP nebo e-mailu"
-
-#: chat.php:402
-msgid "Guest"
-msgstr "Host"
-
-#: chat.php:4128
-msgid ""
-"If an account with a verified email address exists, a login code has been "
-"sent."
-msgstr ""
-"Pokud existuje účet s ověřenou e-mailovou adresou, byl na ni odeslán "
-"přihlašovací kód."
-
-#: chat.php:4263
-msgid ""
-"If an account with a verified email address exists, a password reset code "
-"has been sent."
-msgstr ""
-"Pokud existuje účet s ověřenou e-mailovou adresou, byl na ni odeslán kód pro "
-"obnovení hesla."
-
-#: chat.php:4237
-msgid ""
-"If this account has PGP authentication configured, a reset challenge can be "
-"requested."
-msgstr ""
-"Pokud má tento účet nakonfigurované ověřování PGP, lze požádat o výzvu k "
-"obnovení."
-
-#: chat.php:4963
-msgid "Invalid email address."
-msgstr "Neplatná e-mailová adresa."
-
-#: chat.php:2694
-msgid "Invalid encrypted database content."
-msgstr "Neplatný obsah šifrované databáze."
-
-#: chat.php:4169
-msgid "Invalid or expired email authentication code."
-msgstr "Neplatný nebo prošlý e-mailový autentizační kód."
-
-#: chat.php:4305
-msgid "Invalid or expired email password reset code."
-msgstr "Neplatný nebo prošlý kód pro obnovení hesla zaslaný e-mailem."
-
-#: chat.php:5093
-msgid "Invalid or expired email verification code."
-msgstr "Neplatný nebo prošlý ověřovací kód e-mailu."
-
-#: chat.php:4279
-msgid "Invalid or expired PGP password reset challenge."
-msgstr "Neplatná nebo prošlá výzva k obnovení hesla PGP."
-
-#: chat.php:4206
-msgid "Invalid or expired PGP two-factor authentication code."
-msgstr "Neplatný nebo prošlý kód dvoufaktorového ověření PGP."
-
-#: chat.php:3828
-msgid "Invalid PGP public key."
-msgstr "Neplatný veřejný klíč PGP."
-
-#: chat.php:4197
-msgid "Invalid PGP two-factor authentication challenge."
-msgstr "Neplatná výzva k dvoufaktorovému ověření PGP."
-
-#: chat.php:438
-msgid "Invalid role name or permissions."
-msgstr "Neplatný název role nebo oprávnění."
-
-#: chat.php:362
-msgid "Invalid room name or access level."
-msgstr "Neplatný název místnosti nebo úroveň přístupu."
-
-#: chat.php:6276
-msgid "Kick/ban %s for %d minutes"
-msgstr "Vyhodit/zakázat %s na %d minut"
-
-#: chat.php:6214
-msgid "Kicked %s for %d minutes."
-msgstr "Uživatel %s byl vykázán na %d minut."
-
-#: chat.php:6213
-msgid "Kicked from staff inbox after report #%d by %s"
-msgstr "Vyřazen z doručené pošty moderátorů po nahlášení č. %d uživatelem %s"
-
-#: chat.php:3583
-msgid "Log in with email"
-msgstr "Přihlásit se e-mailem"
-
-#: chat.php:3582
-msgid "Log in with PGP"
-msgstr "Přihlásit se pomocí PGP"
-
-#: chat.php:6279
-msgid "Manage bot tokens"
-msgstr "Spravovat tokeny botů"
-
-#: chat.php:514
-msgid "Manage bots"
-msgstr "Spravovat boty"
-
-#: chat.php:396
-msgid "Manage chatrooms"
-msgstr "Spravovat chatovací místnosti"
-
-#: chat.php:517
-msgid "Manage custom roles"
-msgstr "Spravovat vlastní role"
-
-#: chat.php:2436
-msgid "Manage roles"
-msgstr "Spravovat role"
-
-#: chat.php:2430
-msgid "Manage rooms"
-msgstr "Spravovat místnosti"
-
-#: chat.php:402
-msgid "Member"
-msgstr "Člen"
-
-#: chat.php:3152
-msgid "Message"
-msgstr "Zpráva"
-
-#: chat.php:402
-msgid "Minimum built-in role"
-msgstr "Nejnižší vestavěná role"
-
-#: chat.php:402
-msgid "Moderator"
-msgstr "Moderátor"
-
-#: chat.php:4333
-msgid "New password"
-msgstr "Nové heslo"
-
-#: chat.php:403
-msgid "No additional restriction"
-msgstr "Žádné další omezení"
-
-#: chat.php:2387
-msgid "No private messages yet."
-msgstr "Zatím žádné soukromé zprávy."
-
-#: chat.php:2613
-msgid "Note password"
-msgstr "Heslo k poznámce"
-
-#: chat.php:5085
-msgid "Only registered members can verify an email address."
-msgstr "E-mailovou adresu mohou ověřit pouze registrovaní členové."
-
-#: chat.php:2420
-msgid "Open room"
-msgstr "Otevřená místnost"
-
-#: chat.php:3384
-msgid "Optional email address:"
-msgstr "Volitelná e-mailová adresa:"
-
-#: chat.php:4289
-msgid ""
-"Password reset successfully. You can now sign in with your new password."
-msgstr ""
-"Heslo bylo úspěšně resetováno. Nyní se můžete přihlásit pomocí nového hesla."
+#: chat.php:3378
+msgid "PGP two-factor authentication"
+msgstr "Dvoufaktorové ověřování PGP"
 
 #: chat.php:3379
 msgid "Paste your PGP public key here to require PGP 2FA at login."
@@ -2078,13 +1532,34 @@ msgstr ""
 "Vložte sem svůj veřejný klíč PGP, abyste při přihlášení vyžadovali "
 "dvoufaktorové ověření PGP."
 
-#: chat.php:522
-msgid "Permissions"
-msgstr "Oprávnění"
+#: chat.php:3380
+msgid "Remove PGP two-factor authentication"
+msgstr "Odebrat dvoufaktorové ověřování PGP"
 
-#: chat.php:3537
-msgid "PGP authentication"
-msgstr "Ověřování PGP"
+#: chat.php:3383
+msgid "Email account options"
+msgstr "Možnosti e-mailového účtu"
+
+#: chat.php:3384
+msgid "Optional email address:"
+msgstr "Volitelná e-mailová adresa:"
+
+#: chat.php:3386
+msgid "Email address verified."
+msgstr "E-mailová adresa je ověřena."
+
+#: chat.php:3386
+msgid "Email address not verified."
+msgstr "E-mailová adresa není ověřena."
+
+#: chat.php:3388
+msgid "Send verification code"
+msgstr "Odeslat ověřovací kód"
+
+#: chat.php:3390
+msgid "Enable email two-factor authentication when no PGP key is configured"
+msgstr ""
+"Zapnout dvoufaktorové ověřování e-mailem, pokud není nakonfigurován klíč PGP"
 
 #: chat.php:3392
 msgid ""
@@ -2094,181 +1569,475 @@ msgstr ""
 "Pokud je nakonfigurován klíč PGP, PGP se vždy používá pro dvoufaktorové "
 "ověřování."
 
-#: chat.php:3378
-msgid "PGP two-factor authentication"
-msgstr "Dvoufaktorové ověřování PGP"
+#: chat.php:3394
+msgid ""
+"A verified email can also be used for passwordless login and password reset."
+msgstr ""
+"Ověřený e-mail lze použít také k přihlášení bez hesla a obnovení hesla."
 
-#: chat.php:4332
-msgid "PGP verification code"
-msgstr "Ověřovací kód PGP"
+#: chat.php:3397
+msgid ""
+"Verify an email address before using email login, password reset, or email "
+"two-factor authentication."
+msgstr ""
+"Před přihlášením e-mailem, obnovením hesla nebo použitím dvoufaktorového "
+"ověřování e-mailem ověřte svou e-mailovou adresu."
 
-#: chat.php:2539
-msgid "Please enter a note password."
-msgstr "Zadejte prosím heslo k poznámce."
+#: chat.php:3401
+msgid "Change Nickname"
+msgstr "Změnit přezdívku"
 
-#: chat.php:2350
-msgid "Private messages"
-msgstr "Soukromé zprávy"
+#: chat.php:3402
+msgid "New nickname:"
+msgstr "Nová přezdívka:"
 
-#: chat.php:3123
-msgid "Private messages are disabled for your account."
-msgstr "Soukromé zprávy jsou pro váš účet zakázány."
+#: chat.php:3406
+msgid "Save changes"
+msgstr "Uložit"
+
+#: chat.php:3409 chat.php:4098
+msgid "Email verification code:"
+msgstr "Ověřovací kód z e-mailu:"
+
+#: chat.php:3409
+msgid "Verify email address"
+msgstr "Ověřit e-mailovou adresu"
+
+#: chat.php:3412
+msgid "Delete account"
+msgstr "Odstranit účet"
+
+#: chat.php:3438
+msgid "Reload Post Box"
+msgstr "Znovu načíst poštovní schránku"
+
+#: chat.php:3441
+msgid "Reload Messages"
+msgstr "Znovu načíst zprávy"
+
+#: chat.php:3444
+msgid "Profile"
+msgstr "Profil"
+
+#: chat.php:3455
+msgid "View public notes"
+msgstr "Zobrazit poznámky publikovaný"
+
+#: chat.php:3462
+msgid "Clone"
+msgstr "Klonovat"
 
 #: chat.php:3467
 msgid "Private messages window"
 msgstr "Okno soukromých zpráv"
 
-#: chat.php:6274
-msgid "Remove message"
-msgstr "Odebrat zprávu"
+#: chat.php:3475
+msgid "Rearrange"
+msgstr "Změňit uspořádání"
 
-#: chat.php:3380
-msgid "Remove PGP two-factor authentication"
-msgstr "Odebrat dvoufaktorové ověřování PGP"
+#: chat.php:3478
+msgid "Rules & Help"
+msgstr "Pravidla & Pomoc"
 
-#: chat.php:560
-msgid "Remove role"
-msgstr "Odebrat roli"
+#: chat.php:3499 chat.php:3503
+msgid "File not found!"
+msgstr "Soubor nebyl nalezen!"
 
-#: chat.php:5942
-msgid "Reply"
-msgstr "Odpovědět"
+#: chat.php:3511
+#, php-format
+msgid "Bye %s, visit again soon!"
+msgstr "Sbohem %s, navštivte nás brzy!"
 
-#: chat.php:3019
-msgid "Replying to message #%d"
-msgstr "Odpověď na zprávu #%d"
+#: chat.php:3518
+msgid "Colourtable"
+msgstr "Barevný"
 
-#: chat.php:6270
-msgid "Report"
-msgstr "Nahlásit"
+#: chat.php:3529
+msgid "Back to your Profile"
+msgstr "Zpět do profilu"
 
-#: chat.php:5934
-msgid "Report message"
-msgstr "Nahlásit zprávu"
+#: chat.php:3537
+msgid "PGP authentication"
+msgstr "Ověřování PGP"
 
-#: chat.php:6271
-msgid "Reported by %1$s · Posted by %2$s · %3$s"
-msgstr "Nahlásil %1$s · Zveřejnil %2$s · %3$s"
-
-#: chat.php:6262
+#: chat.php:3538
 msgid ""
-"Reported messages are visible only to staff with report-review access. "
-"Kicking a user applies the configured kick penalty."
+"Decrypt this message with your PGP private key, then enter the verification "
+"code."
 msgstr ""
-"Nahlášené zprávy jsou viditelné pouze pracovníkům s přístupem k jejich "
-"kontrole. Vykopnutí uživatele použije nastavený trest za vykopnutí."
+"Rozšifrujte tuto zprávu svým soukromým klíčem PGP a poté zadejte ověřovací "
+"kód."
+
+#: chat.php:3543
+msgid "Verification code:"
+msgstr "Ověřovací kód:"
+
+#: chat.php:3544 chat.php:3581 chat.php:3598 chat.php:4098
+msgid "Enter Chat"
+msgstr "Vstoupit"
+
+#: chat.php:3570
+msgid "Repeat password<br>to register"
+msgstr "Zopakujte heslo<br>pro registraci"
+
+#: chat.php:3570
+msgid "(optional)"
+msgstr "(volitelný)"
+
+#: chat.php:3575
+msgid "Guests, choose a colour:"
+msgstr "Hosté, vyberte barvu:"
+
+#: chat.php:3575
+msgid "Random Colour"
+msgstr "Náhodná barva"
+
+#: chat.php:3579 chat.php:3596 chat.php:3744
+msgid "Sorry, currently members only!"
+msgstr "Omlouváme se, v současné době pouze členové!"
+
+#: chat.php:3582 chat.php:3583
+msgid "- OR -"
+msgstr "- NEBO -"
+
+#: chat.php:3582
+msgid "Log in with PGP"
+msgstr "Přihlásit se pomocí PGP"
+
+#: chat.php:3583
+msgid "Log in with email"
+msgstr "Přihlásit se e-mailem"
+
+#: chat.php:3584
+msgid "Forgot password? Reset with PGP or email"
+msgstr "Zapomněli jste heslo? Obnovte ho pomocí PGP nebo e-mailu"
+
+#: chat.php:3621
+#, php-format
+msgid "Error: %s"
+msgstr "Chyba: %s"
+
+#: chat.php:3634
+msgid "Fatal error"
+msgstr "Fatální chyba"
+
+#: chat.php:3637
+#, php-format
+msgid "Fatal error: %s"
+msgstr "Závažná chyba: %s"
+
+#: chat.php:3649 chat.php:4461
+msgid "Failed login attempt(s)"
+msgstr "Neúspěšné pokusy o přihlášení"
+
+#: chat.php:3656
+#, php-format
+msgid "Read %d messages in your inbox"
+msgstr "Přečtěte si %d zprávy ve vaší doručené poště"
+
+#: chat.php:3665
+#, php-format
+msgid "%d new guests to approve"
+msgstr "%d noví hsté ke schválení"
+
+#: chat.php:3685
+msgid "logging out"
+msgstr "probíhá odhlašování"
+
+#: chat.php:3700
+msgid "Admin:"
+msgstr "Administrátorů:"
+
+#: chat.php:3703
+msgid "Staff"
+msgstr "Stnanc"
+
+#: chat.php:3705
+msgid "Staff:"
+msgstr "Stnanc:"
+
+#: chat.php:3710
+msgid "Members:"
+msgstr "Členové:"
+
+#: chat.php:3712
+msgid "Guests"
+msgstr "Hosté"
+
+#: chat.php:3738 chat.php:4805 chat.php:5104 chat.php:6726 bots.php:54
+#, php-format
+msgid ""
+"Invalid nickname (%1$d characters maximum and has to match the regular "
+"expression \"%2$s\")"
+msgstr ""
+"Neplatná přezdívka (%1$d znaků maximální a musí odpovídat regulární výraz "
+"\"%2$s\")"
+
+#: chat.php:3741 chat.php:4283 chat.php:4309 chat.php:4808 chat.php:5001
+#: chat.php:6728
+#, php-format
+msgid ""
+"Invalid password (At least %1$d characters and has to match the regular "
+"expression \"%2$s\")"
+msgstr ""
+"Neplatné heslo (Alespoň %1$d znaků a musí odpovídat regulární výraz \"%2$s\")"
+
+#: chat.php:3749 chat.php:3915 chat.php:4110 chat.php:4530
+msgid "Wrong global Password!"
+msgstr "Špatné globální heslo!"
+
+#: chat.php:3813
+msgid ""
+"The PHP exec function or the gnupg extension is required for PGP two-factor "
+"authentication."
+msgstr ""
+"Pro dvoufaktorové ověřování PGP je vyžadována funkce PHP exec nebo rozšíření "
+"gnupg."
+
+#: chat.php:3818
+msgid ""
+"Could not create a temporary directory for PGP two-factor authentication."
+msgstr "Nepodařilo se vytvořit dočasný adresář pro dvoufaktorové ověření PGP."
+
+#: chat.php:3828 chat.php:3839
+msgid "Invalid PGP public key."
+msgstr "Neplatný veřejný klíč PGP."
+
+#: chat.php:3843
+msgid "Could not encrypt the PGP two-factor authentication challenge."
+msgstr "Nepodařilo se zašifrovat výzvu pro dvoufaktorové ověření PGP."
+
+#: chat.php:3862
+msgid ""
+"The gpg command or the gnupg extension is required for PGP two-factor "
+"authentication."
+msgstr ""
+"Pro dvoufaktorové ověřování PGP je vyžadován příkaz gpg nebo rozšíření gnupg."
+
+#: chat.php:3901
+#, php-format
+msgid "Your verification code for %s is: %s"
+msgstr "Váš ověřovací kód pro %s je: %s"
+
+#: chat.php:3923
+msgid "Enter a nickname to log in with PGP."
+msgstr "Zadejte přezdívku pro přihlášení pomocí PGP."
+
+#: chat.php:3929
+msgid "This account does not have PGP authentication configured."
+msgstr "U tohoto účtu není nakonfigurováno ověřování PGP."
+
+#: chat.php:3936
+#, php-format
+msgid "Your PGP login code for %s is: %s"
+msgstr "Váš přihlašovací kód PGP pro %s je: %s"
+
+#: chat.php:4096
+msgid "Email authentication"
+msgstr "Ověřování e-mailem"
+
+#: chat.php:4128
+msgid ""
+"If an account with a verified email address exists, a login code has been "
+"sent."
+msgstr ""
+"Pokud existuje účet s ověřenou e-mailovou adresou, byl na ni odeslán "
+"přihlašovací kód."
+
+#: chat.php:4135
+msgid "Email two-factor authentication requires a verified email address."
+msgstr "Dvoufaktorové ověřování e-mailem vyžaduje ověřenou e-mailovou adresu."
+
+#: chat.php:4142
+msgid "Unable to send the email authentication code. Please try again later."
+msgstr ""
+"Nepodařilo se odeslat ověřovací kód e-mailem. Zkuste to prosím později."
+
+#: chat.php:4144
+msgid ""
+"A two-factor authentication code has been sent to your verified email "
+"address."
+msgstr ""
+"Kód dvoufaktorového ověření byl odeslán na vaši ověřenou e-mailovou adresu."
+
+#: chat.php:4169
+msgid "Invalid or expired email authentication code."
+msgstr "Neplatný nebo prošlý e-mailový autentizační kód."
+
+#: chat.php:4197
+msgid "Invalid PGP two-factor authentication challenge."
+msgstr "Neplatná výzva k dvoufaktorovému ověření PGP."
+
+#: chat.php:4206
+msgid "Invalid or expired PGP two-factor authentication code."
+msgstr "Neplatný nebo prošlý kód dvoufaktorového ověření PGP."
+
+#: chat.php:4237
+msgid ""
+"If this account has PGP authentication configured, a reset challenge can be "
+"requested."
+msgstr ""
+"Pokud má tento účet nakonfigurované ověřování PGP, lze požádat o výzvu k "
+"obnovení."
+
+#: chat.php:4245
+#, php-format
+msgid "Your password reset code for %s is: %s"
+msgstr "Váš kód pro obnovení hesla pro %s je: %s"
+
+#: chat.php:4248
+msgid ""
+"Decrypt the challenge with your PGP key, then enter the code and your new "
+"password below."
+msgstr ""
+"Rozšifrujte výzvu svým klíčem PGP a poté níže zadejte kód a nové heslo."
+
+#: chat.php:4263
+msgid ""
+"If an account with a verified email address exists, a password reset code "
+"has been sent."
+msgstr ""
+"Pokud existuje účet s ověřenou e-mailovou adresou, byl na ni odeslán kód pro "
+"obnovení hesla."
+
+#: chat.php:4279
+msgid "Invalid or expired PGP password reset challenge."
+msgstr "Neplatná nebo prošlá výzva k obnovení hesla PGP."
+
+#: chat.php:4289 chat.php:4315
+msgid ""
+"Password reset successfully. You can now sign in with your new password."
+msgstr ""
+"Heslo bylo úspěšně resetováno. Nyní se můžete přihlásit pomocí nového hesla."
+
+#: chat.php:4305
+msgid "Invalid or expired email password reset code."
+msgstr "Neplatný nebo prošlý kód pro obnovení hesla zaslaný e-mailem."
 
 #: chat.php:4327
 msgid "Request PGP challenge"
 msgstr "Vyžádat výzvu PGP"
 
-#: chat.php:4337
-msgid "Reset password with email"
-msgstr "Obnovit heslo pomocí e-mailu"
-
-#: chat.php:403
-msgid "Restrict to custom role"
-msgstr "Omezit na vlastní roli"
-
-#: chat.php:421
-msgid "Return to chat"
-msgstr "Zpět do chatu"
-
-#: chat.php:511
-msgid "Review reported messages"
-msgstr "Zkontrolovat nahlášené zprávy"
-
-#: chat.php:544
-msgid "Role"
-msgstr "Role"
-
-#: chat.php:499
-msgid "Role assigned."
-msgstr "Role byla přiřazena."
-
-#: chat.php:450
-msgid "Role created."
-msgstr "Role byla vytvořena."
-
-#: chat.php:522
-msgid "Role name"
-msgstr "Název role"
-
-#: chat.php:499
-msgid "Role removed."
-msgstr "Role byla odebrána."
-
-#: chat.php:470
-msgid "Role updated."
-msgstr "Role byla aktualizována."
-
-#: chat.php:386
-msgid "Room created."
-msgstr "Místnost byla vytvořena."
-
-#: chat.php:401
-msgid "Room name"
-msgstr "Název místnosti"
-
-#: chat.php:536
-msgid "Save role"
-msgstr "Uložit roli"
-
-#: chat.php:2352
-msgid "Send a private message"
-msgstr "Odeslat soukromou zprávu"
-
 #: chat.php:4328
 msgid "Send email reset code"
 msgstr "Odeslat e-mailem kód pro obnovení"
 
-#: chat.php:3153
-msgid "Send private message"
-msgstr "Odeslat soukromou zprávu"
+#: chat.php:4330
+msgid "Encrypted PGP challenge"
+msgstr "Šifrovaná výzva PGP"
 
-#: chat.php:3388
-msgid "Send verification code"
-msgstr "Odeslat ověřovací kód"
+#: chat.php:4332
+msgid "PGP verification code"
+msgstr "Ověřovací kód PGP"
 
-#: chat.php:2424
-msgid "Staff inbox"
-msgstr "Doručená pošta zaměstnanců"
+#: chat.php:4333 chat.php:4340
+msgid "New password"
+msgstr "Nové heslo"
 
-#: chat.php:2427
-msgid "Staff log"
-msgstr "Protokol zaměstnanců"
+#: chat.php:4334 chat.php:4341
+msgid "Confirm new password"
+msgstr "Potvrďte nové heslo"
 
-#: chat.php:6323
-msgid "Staff member"
-msgstr "Zaměstnanec"
+#: chat.php:4337
+msgid "Reset password with email"
+msgstr "Obnovit heslo pomocí e-mailu"
 
-#: chat.php:6290
-msgid "System"
-msgstr "Systém"
+#: chat.php:4339
+msgid "Email verification code"
+msgstr "Ověřovací kód z e-mailu"
 
-#: chat.php:6323
-msgid "Target"
-msgstr "Cíl"
+#: chat.php:4343
+msgid "Back to login"
+msgstr "Zpět k přihlášení"
 
-#: chat.php:2846
-msgid ""
-"The %s extension of PHP is required for encrypted personal notes. Please "
-"install it first."
-msgstr ""
-"Pro šifrování osobních poznámek je vyžadováno rozšíření PHP %s. Nejprve ho "
-"prosím nainstalujte."
+#: chat.php:4353 chat.php:4374
+msgid "Wrong Captcha"
+msgstr "Špatná Captcha"
 
-#: chat.php:86
-msgid "The %s extension of PHP is required, please install it first."
-msgstr "Je vyžadováno rozšíření PHP %s, nejprve ho prosím nainstalujte."
+#: chat.php:4358 chat.php:4366
+msgid "Captcha already used or timed out."
+msgstr "Captcha byla již použitá nebo vypršel čas."
 
-#: chat.php:1497
-msgid "The backup is invalid or could not be decrypted."
-msgstr "Záloha je neplatná nebo ji nelze dešifrovat."
+#: chat.php:4420
+msgid "A user with this nickname is already logged in."
+msgstr "Uživatel s touto přezdívkou je již přihlášen."
 
-#: chat.php:5069
-msgid "The email address was removed."
-msgstr "E-mailová adresa byla odebrána."
+#: chat.php:4420 chat.php:4742 chat.php:5015
+msgid "Wrong Password!"
+msgstr "Špatné heslo!"
+
+#: chat.php:4464
+msgid "Dismiss"
+msgstr "Uznal"
+
+#: chat.php:4579
+msgid "no kick message"
+msgstr "Důvod vyhození:"
+
+#: chat.php:4663
+msgid "Invalid/expired session"
+msgstr "Neplatná/relace vypršela"
+
+#: chat.php:4679 chat.php:5467
+msgid "You have been kicked!"
+msgstr "Byl jsi vyhozen!"
+
+#: chat.php:4689
+#, php-format
+msgid "Currently %d chatter(s) in room:"
+msgstr "Právě teď %d chatujících v místnosti:"
+
+#: chat.php:4742
+msgid "This nickname is a registered member."
+msgstr "Tato přezdívka používá registrovaný člen."
+
+#: chat.php:4771 chat.php:4813
+#, php-format
+msgid "%s is already registered."
+msgstr "%s je již zaregistrovaný."
+
+#: chat.php:4780 chat.php:4802
+#, php-format
+msgid "Can't register %s"
+msgstr "Nelze zaregistrovat %s"
+
+#: chat.php:4790 chat.php:4836
+#, php-format
+msgid "%s successfully registered."
+msgstr "%s byl úspěšně zaregistrován."
+
+#: chat.php:4844 chat.php:4849
+#, php-format
+msgid "Can't change status of %s"
+msgstr "Nelze změnit status uživatele %s"
+
+#: chat.php:4863
+#, php-format
+msgid "%s successfully deleted from database."
+msgstr "%s byl úspěšně vymazán z databáze."
+
+#: chat.php:4873
+#, php-format
+msgid "Status of %s successfully changed."
+msgstr "Status %s byl úspěšně změněn."
+
+#: chat.php:4891
+#, php-format
+msgid "Successfully reset password for %s"
+msgstr "Heslo pro %s bylo úspěšně resetováno"
+
+#: chat.php:4893
+#, php-format
+msgid "Can't reset password for %s"
+msgstr "Nelze resetovat heslo pro %s"
+
+#: chat.php:4963 chat.php:4967
+msgid "Invalid email address."
+msgstr "Neplatná e-mailová adresa."
+
+#: chat.php:5034
+msgid "Could not load your account email settings."
+msgstr "Nepodařilo se načíst nastavení e-mailu vašeho účtu."
 
 #: chat.php:5064
 msgid ""
@@ -2282,6 +2051,14 @@ msgstr ""
 msgid "The email address was saved. A verification code has been sent."
 msgstr "E-mailová adresa byla uložena. Byl odeslán ověřovací kód."
 
+#: chat.php:5069
+msgid "The email address was removed."
+msgstr "E-mailová adresa byla odebrána."
+
+#: chat.php:5072
+msgid "This email address is already verified."
+msgstr "Tato e-mailová adresa je již ověřena."
+
 #: chat.php:5075
 msgid ""
 "The email address was saved. Verify it before using email account options."
@@ -2289,56 +2066,62 @@ msgstr ""
 "E-mailová adresa byla uložena. Před použitím možností e-mailového účtu ji "
 "ověřte."
 
-#: chat.php:3862
+#: chat.php:5078
+msgid "Your profile has successfully been saved."
+msgstr "Váš profil byl úspěšně uložen."
+
+#: chat.php:5085
+msgid "Only registered members can verify an email address."
+msgstr "E-mailovou adresu mohou ověřit pouze registrovaní členové."
+
+#: chat.php:5093
+msgid "Invalid or expired email verification code."
+msgstr "Neplatný nebo prošlý ověřovací kód e-mailu."
+
+#: chat.php:5097
 msgid ""
-"The gpg command or the gnupg extension is required for PGP two-factor "
-"authentication."
+"Email address verified. You can now enable email two-factor authentication "
+"in your profile."
 msgstr ""
-"Pro dvoufaktorové ověřování PGP je vyžadován příkaz gpg nebo rozšíření gnupg."
+"E-mailová adresa byla ověřena. Nyní můžete ve svém profilu zapnout "
+"dvoufaktorové ověřování e-mailem."
 
-#: chat.php:3813
+#: chat.php:5109
+msgid "Nickname is already taken"
+msgstr "Přezdívku již někdo používá"
+
+#: chat.php:5902
+msgid "system message"
+msgstr "systémová zpráva"
+
+#: chat.php:5934
+msgid "Report message"
+msgstr "Nahlásit zprávu"
+
+#: chat.php:5942
+msgid "Reply"
+msgstr "Odpovědět"
+
+#: chat.php:5986
+msgid "Unknown bot"
+msgstr "Neznámý bot"
+
+#: chat.php:6212
 msgid ""
-"The PHP exec function or the gnupg extension is required for PGP two-factor "
-"authentication."
+"Bot tokens cannot be kicked. Revoke the bot token from the bot management "
+"page."
 msgstr ""
-"Pro dvoufaktorové ověřování PGP je vyžadována funkce PHP exec nebo rozšíření "
-"gnupg."
+"Boty nelze vykopnout. Zrušte platnost tokenu bota na stránce správy botů."
 
-#: chat.php:373
-msgid "The selected role does not exist."
-msgstr "Vybraná role neexistuje."
+#: chat.php:6213
+#, php-format
+msgid "Kicked from staff inbox after report #%d by %s"
+msgstr "Vyřazen z doručené pošty moderátorů po nahlášení č. %d uživatelem %s"
 
-#: chat.php:2818
-msgid "The sodium extension is required for message encryption."
-msgstr "Pro šifrování zpráv je vyžadováno rozšíření sodium."
-
-#: chat.php:2688
-msgid "The sodium extension is required to decrypt database content."
-msgstr "Pro dešifrování obsahu databáze je vyžadováno rozšíření sodium."
-
-#: chat.php:2657
-msgid "The sodium extension is required to encrypt database content."
-msgstr "Pro šifrování obsahu databáze je vyžadováno rozšíření sodium."
-
-#: chat.php:2749
-msgid "The sodium extension is required to encrypt staff logs."
-msgstr "Pro šifrování protokolů zaměstnanců je vyžadováno rozšíření sodium."
-
-#: chat.php:2779
-msgid "The sodium extension is required to encrypt stored notes."
-msgstr "Pro šifrování uložených poznámek je vyžadováno rozšíření sodium."
-
-#: chat.php:3929
-msgid "This account does not have PGP authentication configured."
-msgstr "U tohoto účtu není nakonfigurováno ověřování PGP."
-
-#: chat.php:5072
-msgid "This email address is already verified."
-msgstr "Tato e-mailová adresa je již ověřena."
-
-#: chat.php:2716
-msgid "This PHP installation cannot decrypt legacy AES-GCM data."
-msgstr "Tato instalace PHP nedokáže dešifrovat starší data AES-GCM."
+#: chat.php:6214
+#, php-format
+msgid "Kicked %s for %d minutes."
+msgstr "Uživatel %s byl vykázán na %d minut."
 
 #: chat.php:6216
 msgid ""
@@ -2348,139 +2131,412 @@ msgstr ""
 "Tohoto uživatele nebylo možné vykázat. Může být offline nebo mít stejné či "
 "vyšší oprávnění."
 
+#: chat.php:6262
+msgid ""
+"Reported messages are visible only to staff with report-review access. "
+"Kicking a user applies the configured kick penalty."
+msgstr ""
+"Nahlášené zprávy jsou viditelné pouze pracovníkům s přístupem k jejich "
+"kontrole. Vykopnutí uživatele použije nastavený trest za vykopnutí."
+
+#: chat.php:6270
+msgid "Report"
+msgstr "Nahlásit"
+
+#: chat.php:6271
+#, php-format
+msgid "Reported by %1$s · Posted by %2$s · %3$s"
+msgstr "Nahlásil %1$s · Zveřejnil %2$s · %3$s"
+
+#: chat.php:6273
+msgid "Dismiss report"
+msgstr "Zamítnout hlášení"
+
+#: chat.php:6274
+msgid "Remove message"
+msgstr "Odebrat zprávu"
+
+#: chat.php:6276
+#, php-format
+msgid "Kick/ban %s for %d minutes"
+msgstr "Vyhodit/zakázat %s na %d minut"
+
+#: chat.php:6279
+msgid "Manage bot tokens"
+msgstr "Spravovat tokeny botů"
+
+#: chat.php:6290
+msgid "System"
+msgstr "Systém"
+
 #: chat.php:6323
 msgid "Time"
 msgstr "Čas"
 
-#: chat.php:3137
-msgid "To"
-msgstr "Komu"
+#: chat.php:6323
+msgid "Staff member"
+msgstr "Zaměstnanec"
 
-#: chat.php:1414
-msgid "TrueType on plaid background"
-msgstr "TrueType na kostkovaném pozadí"
+#: chat.php:6323
+msgid "Action"
+msgstr "Akce"
 
-#: chat.php:1419
-msgid "TrueType on plaid background with spurious characters"
-msgstr "TrueType na kostkovaném pozadí s rušivými znaky"
+#: chat.php:6323
+msgid "Target"
+msgstr "Cíl"
 
-#: chat.php:1399
-msgid "TrueType with hollow shapes"
-msgstr "TrueType s dutými tvary"
+#: chat.php:6323
+msgid "Details"
+msgstr "Podrobnosti"
 
-#: chat.php:1394
-msgid "TrueType with solid shapes"
-msgstr "TrueType s plnými tvary"
+#: chat.php:6539
+msgid "Beige"
+msgstr "Béžový"
 
-#: chat.php:1404
-msgid "TrueType with spurious characters"
-msgstr "TrueType s rušivými znaky"
+#: chat.php:6540
+msgid "Black"
+msgstr "Černý"
 
-#: chat.php:1409
-msgid "TrueType with spurious characters, monochrome"
-msgstr "TrueType s nadbytečnými znaky, monochromatické"
+#: chat.php:6541
+msgid "Blue"
+msgstr "Modrý"
 
-#: chat.php:957
-msgid "Type "
-msgstr "Zadejte "
+#: chat.php:6542
+msgid "Blue violet"
+msgstr "Modro-fialová"
 
-#: chat.php:953
-msgid "Type the characters connected by dotted lines:"
-msgstr "Zadejte znaky spojené tečkovanými čarami:"
+#: chat.php:6543
+msgid "Brown"
+msgstr "Hnědá"
 
-#: chat.php:958
-msgid "Type the characters in the image:"
-msgstr "Zadejte znaky na obrázku:"
+#: chat.php:6544
+msgid "Cyan"
+msgstr "Tyrkysová"
 
-#: chat.php:955
-msgid "Type the five largest characters:"
-msgstr "Zadejte pět největších znaků:"
+#: chat.php:6545
+msgid "Dark blue"
+msgstr "Tmavě modrá"
 
-#: chat.php:4142
-msgid "Unable to send the email authentication code. Please try again later."
-msgstr "Nepodařilo se odeslat ověřovací kód e-mailem. Zkuste to prosím později."
+#: chat.php:6546
+msgid "Dark green"
+msgstr "Tmavě zelená"
 
-#: chat.php:5986
-msgid "Unknown bot"
-msgstr "Neznámý bot"
+#: chat.php:6547
+msgid "Dark red"
+msgstr "Tmavě červená"
 
-#: chat.php:3543
-msgid "Verification code:"
-msgstr "Ověřovací kód:"
+#: chat.php:6548
+msgid "Dark violet"
+msgstr "Tmavě fialová"
 
-#: chat.php:3397
+#: chat.php:6549
+msgid "Sky blue"
+msgstr "Modré nebe"
+
+#: chat.php:6550
+msgid "Gold"
+msgstr "Zlatá"
+
+#: chat.php:6551
+msgid "Grey"
+msgstr "Šedá"
+
+#: chat.php:6552
+msgid "Green"
+msgstr "Zelená"
+
+#: chat.php:6553
+msgid "Hot pink"
+msgstr "Hot růžová"
+
+#: chat.php:6554
+msgid "Indigo"
+msgstr "Indigo"
+
+#: chat.php:6555
+msgid "Light blue"
+msgstr "Světle modrá"
+
+#: chat.php:6556
+msgid "Light green"
+msgstr "Světle zelená"
+
+#: chat.php:6557
+msgid "Lime green"
+msgstr "Limetkově zelená"
+
+#: chat.php:6558
+msgid "Magenta"
+msgstr "Purpurová"
+
+#: chat.php:6559
+msgid "Olive"
+msgstr "Olivová"
+
+#: chat.php:6560
+msgid "Orange"
+msgstr "Oranžová"
+
+#: chat.php:6561
+msgid "Orange red"
+msgstr "Oranžově-červená"
+
+#: chat.php:6562
+msgid "Purple"
+msgstr "Purpurová"
+
+#: chat.php:6563
+msgid "Red"
+msgstr "Červená"
+
+#: chat.php:6564
+msgid "Royal blue"
+msgstr "Královsky modrá"
+
+#: chat.php:6565
+msgid "Sea green"
+msgstr "Zelené moře"
+
+#: chat.php:6566
+msgid "Sienna"
+msgstr "Oranžově žlutá"
+
+#: chat.php:6567
+msgid "Silver"
+msgstr "Stříbrný"
+
+#: chat.php:6568
+msgid "Tan"
+msgstr "Bronz"
+
+#: chat.php:6569
+msgid "Teal"
+msgstr "Teal"
+
+#: chat.php:6570
+msgid "Violet"
+msgstr "Fialová"
+
+#: chat.php:6571
+msgid "White"
+msgstr "Bílá"
+
+#: chat.php:6572
+msgid "Yellow"
+msgstr "Žlutá"
+
+#: chat.php:6573
+msgid "Yellow green"
+msgstr "Žluto zelená"
+
+#: chat.php:6711
+msgid "Successfully destroyed chat"
+msgstr "Chat byl úspěšně zničen"
+
+#: chat.php:6720
 msgid ""
-"Verify an email address before using email login, password reset, or email "
-"two-factor authentication."
+"Database tables already exist! To continue, you have to delete these tables "
+"manually first."
 msgstr ""
-"Před přihlášením e-mailem, obnovením hesla nebo použitím dvoufaktorového "
-"ověřování e-mailem ověřte svou e-mailovou adresu."
+"Databázové tabulky již existují! Chcete-li pokračovat, musíte tyto tabulky "
+"nejprve ručně odstranit."
 
-#: chat.php:3409
-msgid "Verify email address"
-msgstr "Ověřit e-mailovou adresu"
+#: chat.php:6723
+msgid "A Superadmin already exists!"
+msgstr "Superadmin již existuje!"
 
-#: chat.php:2615
-msgid "View notes"
-msgstr "Zobrazit poznámky"
+#: chat.php:6840 chat.php:7031
+#, php-format
+msgid "%s - "
+msgstr "%s - "
 
-#: chat.php:512
-msgid "View the staff log"
-msgstr "Zobrazit protokol zaměstnanců"
+#: chat.php:6841 chat.php:7031
+#, php-format
+msgid "[M] %s - "
+msgstr "[M] %s - "
+
+#: chat.php:6842 chat.php:7031
+#, php-format
+msgid "[Staff] %s - "
+msgstr "[Personál] %s - "
+
+#: chat.php:6843 chat.php:7031
+#, php-format
+msgid "[Admin] %s - "
+msgstr "[Administrátor] %s - "
+
+#: chat.php:6844 chat.php:7031
+#, php-format
+msgid "[%1$s to %2$s] - "
+msgstr "[%1$s do %2$s] - "
+
+#: chat.php:6845
+#, php-format
+msgid "%s entered the chat."
+msgstr "%s vstoupil do chatu."
+
+#: chat.php:6846
+#, php-format
+msgid "%s left the chat."
+msgstr "%s opustil chat."
+
+#: chat.php:6847
+#, php-format
+msgid "%s is now a registered member."
+msgstr "%s se stal registrovaným členem."
+
+#: chat.php:6848
+#, php-format
+msgid "%s is now a registered applicant."
+msgstr "%s je nyní registrovaným žadatelem."
+
+#: chat.php:6849
+#, php-format
+msgid "%1$s has been kicked: %2$s"
+msgstr "%s byl vyhozen."
+
+#: chat.php:6850
+#, php-format
+msgid "%1$s have been kicked: %2$s"
+msgstr "%s byli vyhozeni."
+
+#: chat.php:6851
+#, php-format
+msgid "All guests have been kicked: %1$s"
+msgstr "Všichni hosté byli vyhozeni."
+
+#: chat.php:6852
+#, php-format
+msgid "%s has been cleaned."
+msgstr "%s byl vyčištěn."
+
+#: chat.php:6860 chat.php:7058
+msgid "Temporarily disabled"
+msgstr "Dočasně zakázáno"
+
+#: chat.php:6876 chat.php:7256
+msgid "A chat community"
+msgstr "Chatovací komunita"
+
+#: chat.php:6917
+msgid "Successfully registered!"
+msgstr "Byl jsi úspěšně zaregistrován!"
+
+#: chat.php:7184 chat.php:7435 chat.php:7442
+msgid "No connection to database!"
+msgstr "Chyba databáze!"
+
+#: chat.php:7193
+msgid ""
+"Note: Default CSS is now hardcoded and can be removed from the CSS setting"
+msgstr ""
+"Poznámka: Výchozí CSS je nyní napevno a může být odstraněn z nastavení CSS"
+
+#: chat.php:7398 chat.php:7403 chat.php:7408
+#, php-format
+msgid ""
+"The %s extension of PHP is required for the selected database driver. Please "
+"install it first."
+msgstr ""
+"Rozšíření %s PHP je vyžadováno pro zvolený ovladač databáze. Nejprve ho "
+"nainstalujte."
+
+#: chat.php:7421 chat.php:7429 chat.php:7433 chat.php:7440
+msgid ""
+"No connection to database, please create a database and edit the script to "
+"use the correct database with given username and password!"
+msgstr ""
+"Žádné připojení k databázi, prosím vytvořte databázi a upravte script pro "
+"použití správné databáze se zadaným uživatelským jménem a heslem!"
+
+#: chat.php:7448
+msgid ""
+"The memcached extension of PHP is required for the caching feature. Please "
+"install it first or set the memcached setting back to false."
+msgstr ""
+"Pro funkci ukládání do mezipaměti je vyžadováno memcached rozšíření PHP. "
+"Nejprve ho nainstalujte, nebo nastavte parametr memcached na hodnotu false."
 
 #: chat.php:7462
 msgid "Visit the Setup page to upgrade the database before continuing."
 msgstr ""
 "Před pokračováním přejděte na stránku Nastavení a proveďte upgrade databáze."
 
-#: chat.php:2599
-msgid "Wrong note password."
-msgstr "Nesprávné heslo k poznámce."
+#: bots.php:7
+msgid "Chat database is not initialized. Visit the Setup page first."
+msgstr ""
+"Databáze chatu není inicializována. Nejprve přejděte na stránku nastavení."
 
-#: chat.php:4245
-msgid "Your password reset code for %s is: %s"
-msgstr "Váš kód pro obnovení hesla pro %s je: %s"
+#: bots.php:10
+msgid "Visit the Setup page to apply database updates before managing bots."
+msgstr ""
+"Před správou botů přejděte na stránku Nastavení a proveďte aktualizace "
+"databáze."
 
-#: chat.php:3936
-msgid "Your PGP login code for %s is: %s"
-msgstr "Váš přihlašovací kód PGP pro %s je: %s"
+#: bots.php:43 admin/dms/checkin.php:53
+msgid "Invalid form security token. Please reload the page and try again."
+msgstr ""
+"Neplatný bezpečnostní token formuláře. Znovu načtěte stránku a zkuste to "
+"znovu."
 
-#: chat.php:3901
-msgid "Your verification code for %s is: %s"
-msgstr "Váš ověřovací kód pro %s je: %s"
-
-#: bots.php:67
-msgid "A bot with that name already exists."
-msgstr "Bot s tímto názvem již existuje."
+#: bots.php:47 bots.php:129
+msgid "Invalid bot operation."
+msgstr "Neplatná operace s botem."
 
 #: bots.php:61
 msgid "A user or bot already has that name."
 msgstr "Uživatel nebo bot již má toto jméno."
 
-#: bots.php:188
-msgid "Active"
-msgstr "Aktivní"
-
-#: bots.php:164
-msgid "Bot API guide"
-msgstr "Průvodce Bot API"
+#: bots.php:67
+msgid "A bot with that name already exists."
+msgstr "Bot s tímto názvem již existuje."
 
 #: bots.php:80
 msgid "Bot created. Copy the token now; it will not be shown again."
 msgstr "Bot byl vytvořen. Zkopírujte si token, teď už se znovu nezobrazí."
 
-#: bots.php:175
-msgid "Bot name"
-msgstr "Název bota"
+#: bots.php:87 bots.php:111
+msgid "Invalid bot identifier."
+msgstr "Neplatný identifikátor bota."
+
+#: bots.php:93
+msgid "The selected bot does not exist or has been revoked."
+msgstr "Vybraný bot neexistuje nebo byl odvolán."
+
+#: bots.php:101
+msgid "The bot token changed concurrently. Reload the page and try again."
+msgstr ""
+"Token robota se mezitím změnil. Znovu načtěte stránku a zkuste to znovu."
+
+#: bots.php:104
+msgid "Token rotated. Copy the new token now; the old token no longer works."
+msgstr ""
+"Token byl obnoven. Zkopírujte si nový token hned teď; starý token už "
+"nefunguje."
+
+#: bots.php:117
+msgid "The selected bot does not exist or has already been revoked."
+msgstr "Vybraný bot neexistuje nebo už byl odvolán."
 
 #: bots.php:124
 msgid "Bot token revoked."
 msgstr "Token bota byl zrušen."
 
-#: bots.php:7
-msgid "Chat database is not initialized. Visit the Setup page first."
+#: bots.php:163
+msgid ""
+"Create bots for the API, or revoke and rotate their tokens. A token is only "
+"displayed once after creation or rotation."
 msgstr ""
-"Databáze chatu není inicializována. Nejprve přejděte na stránku nastavení."
+"Vytvářejte boty pro API nebo zrušte jejich tokeny a vygenerujte nové. Token "
+"se po vytvoření nebo vygenerování nového zobrazí pouze jednou."
+
+#: bots.php:164
+msgid "Bot API guide"
+msgstr "Průvodce Bot API"
+
+#: bots.php:169
+msgid "New bot token"
+msgstr "Nový token bota"
 
 #: bots.php:169
 msgid "Copy this token now. It cannot be recovered; rotate it if you lose it."
@@ -2492,59 +2548,41 @@ msgstr ""
 msgid "Create a bot"
 msgstr "Vytvořit bota"
 
+#: bots.php:175
+msgid "Bot name"
+msgstr "Název bota"
+
 #: bots.php:176
 msgid "Create bot"
 msgstr "Vytvořit bota"
 
-#: bots.php:163
-msgid ""
-"Create bots for the API, or revoke and rotate their tokens. A token is only "
-"displayed once after creation or rotation."
-msgstr ""
-"Vytvářejte boty pro API nebo zrušte jejich tokeny a vygenerujte nové. Token "
-"se po vytvoření nebo vygenerování nového zobrazí pouze jednou."
+#: bots.php:178
+msgid "Registered bots"
+msgstr "Registrovaní boti"
+
+#: bots.php:180
+msgid "No bots have been created."
+msgstr "Nebyli vytvořeni žádní boti."
+
+#: bots.php:182
+msgid "Name"
+msgstr "Název"
+
+#: bots.php:182
+msgid "Created by"
+msgstr "Vytvořil(a)"
 
 #: bots.php:182
 msgid "Created"
 msgstr "Vytvořeno"
 
 #: bots.php:182
-msgid "Created by"
-msgstr "Vytvořil(a)"
+msgid "Status"
+msgstr "Stav"
 
-#: bots.php:87
-msgid "Invalid bot identifier."
-msgstr "Neplatný identifikátor bota."
-
-#: bots.php:47
-msgid "Invalid bot operation."
-msgstr "Neplatná operace s botem."
-
-#: bots.php:43
-msgid "Invalid form security token. Please reload the page and try again."
-msgstr ""
-"Neplatný bezpečnostní token formuláře. Znovu načtěte stránku a zkuste to "
-"znovu."
-
-#: bots.php:182
-msgid "Name"
-msgstr "Název"
-
-#: bots.php:169
-msgid "New bot token"
-msgstr "Nový token bota"
-
-#: bots.php:180
-msgid "No bots have been created."
-msgstr "Nebyli vytvořeni žádní boti."
-
-#: bots.php:178
-msgid "Registered bots"
-msgstr "Registrovaní boti"
-
-#: bots.php:191
-msgid "Revoke"
-msgstr "Zrušit"
+#: bots.php:188
+msgid "Active"
+msgstr "Aktivní"
 
 #: bots.php:188
 msgid "Revoked"
@@ -2554,31 +2592,259 @@ msgstr "Zrušeno"
 msgid "Rotate token"
 msgstr "Obnovit token"
 
-#: bots.php:182
-msgid "Status"
-msgstr "Stav"
+#: bots.php:191
+msgid "Revoke"
+msgstr "Zrušit"
 
-#: bots.php:101
-msgid "The bot token changed concurrently. Reload the page and try again."
+#: admin/dms/checkin.php:42
+msgid ""
+"DMS settings could not be authenticated. Check ENCRYPTKEY_PASS and database "
+"integrity."
 msgstr ""
-"Token robota se mezitím změnil. Znovu načtěte stránku a zkuste to znovu."
 
-#: bots.php:117
-msgid "The selected bot does not exist or has already been revoked."
-msgstr "Vybraný bot neexistuje nebo už byl odvolán."
+#: admin/dms/checkin.php:57
+#, fuzzy
+msgid "Invalid DMS operation."
+msgstr "Neplatná operace s botem."
 
-#: bots.php:93
-msgid "The selected bot does not exist or has been revoked."
-msgstr "Vybraný bot neexistuje nebo byl odvolán."
-
-#: bots.php:104
-msgid "Token rotated. Copy the new token now; the old token no longer works."
+#: admin/dms/checkin.php:73
+msgid "Please provide valid DMS setup values."
 msgstr ""
-"Token byl obnoven. Zkopírujte si nový token hned teď; starý token už "
-"nefunguje."
 
-#: bots.php:10
-msgid "Visit the Setup page to apply database updates before managing bots."
+#: admin/dms/checkin.php:76
+msgid ""
+"The check-in password must be at least 12 characters and both password "
+"fields must match."
 msgstr ""
-"Před správou botů přejděte na stránku Nastavení a proveďte aktualizace "
-"databáze."
+
+#: admin/dms/checkin.php:79
+msgid ""
+"The separate DMS encryption password must be at least 16 characters and both "
+"password fields must match."
+msgstr ""
+
+#: admin/dms/checkin.php:82 admin/dms/checkin.php:179 admin/dms/checkin.php:182
+msgid "The check-in password and DMS encryption password must be different."
+msgstr ""
+
+#: admin/dms/checkin.php:85
+msgid "PHP must support Argon2id password hashing to set up the DMS."
+msgstr ""
+
+#: admin/dms/checkin.php:91
+msgid "The one-time DMS bootstrap password is incorrect."
+msgstr ""
+
+#: admin/dms/checkin.php:94
+msgid "The bootstrap password must be different from both new DMS passwords."
+msgstr ""
+
+#: admin/dms/checkin.php:113
+msgid ""
+"Dead man's switch configured. The first check-in is due after the selected "
+"interval."
+msgstr ""
+
+#: admin/dms/checkin.php:118
+msgid "DMS setup failed: "
+msgstr ""
+
+#: admin/dms/checkin.php:122
+msgid "The dead man's switch is not enabled."
+msgstr ""
+
+#: admin/dms/checkin.php:126
+#, php-format
+msgid "Too many incorrect attempts. Try again after %s."
+msgstr ""
+
+#: admin/dms/checkin.php:130
+#, fuzzy
+msgid "Invalid check-in password."
+msgstr "Neplatná e-mailová adresa."
+
+#: admin/dms/checkin.php:136
+msgid "Incorrect check-in password."
+msgstr ""
+
+#: admin/dms/checkin.php:148
+msgid "Check-in successful. The next deadline has been reset."
+msgstr ""
+
+#: admin/dms/checkin.php:153
+msgid "Check-in failed: "
+msgstr ""
+
+#: admin/dms/checkin.php:164
+msgid "Please provide valid DMS settings."
+msgstr ""
+
+#: admin/dms/checkin.php:167
+msgid ""
+"A new check-in password must be at least 12 characters and both password "
+"fields must match."
+msgstr ""
+
+#: admin/dms/checkin.php:170
+msgid ""
+"A new DMS encryption password must be at least 16 characters and both "
+"password fields must match."
+msgstr ""
+
+#: admin/dms/checkin.php:173
+msgid "Set a new check-in password when rotating the DMS encryption password."
+msgstr ""
+
+#: admin/dms/checkin.php:176
+msgid ""
+"PHP must support Argon2id password hashing to change the DMS check-in "
+"password."
+msgstr ""
+
+#: admin/dms/checkin.php:210
+msgid "DMS settings saved."
+msgstr ""
+
+#: admin/dms/checkin.php:215
+msgid "Saving DMS settings failed: "
+msgstr ""
+
+#: admin/dms/checkin.php:240
+msgid ""
+"Initial setup requires the one-time Argon2id bootstrap password from admin/"
+"auth.php. Choose separate passwords for check-in and DMS encryption."
+msgstr ""
+
+#: admin/dms/checkin.php:242
+#, fuzzy
+msgid "Bootstrap password"
+msgstr "Heslo k poznámce"
+
+#: admin/dms/checkin.php:243
+msgid "New check-in password (12+ characters)"
+msgstr ""
+
+#: admin/dms/checkin.php:244
+#, fuzzy
+msgid "Confirm check-in password"
+msgstr "Potvrďte nové heslo"
+
+#: admin/dms/checkin.php:245
+msgid "Separate DMS encryption password (16+ characters)"
+msgstr ""
+
+#: admin/dms/checkin.php:246
+#, fuzzy
+msgid "Confirm DMS encryption password"
+msgstr "Potvrďte nové heslo"
+
+#: admin/dms/checkin.php:247 admin/dms/checkin.php:275
+msgid "Check-in interval in hours"
+msgstr ""
+
+#: admin/dms/checkin.php:248 admin/dms/checkin.php:276
+#, fuzzy
+msgid "Enable the dead man's switch"
+msgstr "Pojistka mrtvého muže"
+
+#: admin/dms/checkin.php:249 admin/dms/checkin.php:277
+msgid "Destroy chat database tables after a missed check-in (irreversible)"
+msgstr ""
+
+#: admin/dms/checkin.php:250
+msgid "Complete PHP source to replace chat.php after a missed check-in"
+msgstr ""
+
+#: admin/dms/checkin.php:251
+msgid "Set up DMS"
+msgstr ""
+
+#: admin/dms/checkin.php:253
+msgid ""
+"The dead man's switch has not been configured. Only a Super-Admin can set it "
+"up."
+msgstr ""
+
+#: admin/dms/checkin.php:258
+#, fuzzy
+msgid "DMS is enabled."
+msgstr "Zakázáno"
+
+#: admin/dms/checkin.php:260
+#, php-format
+msgid "Next check-in deadline: %s"
+msgstr ""
+
+#: admin/dms/checkin.php:263
+#, php-format
+msgid "Last missed deadline: %s"
+msgstr ""
+
+#: admin/dms/checkin.php:266
+#, fuzzy
+msgid "DMS check-in password"
+msgstr "Nové heslo"
+
+#: admin/dms/checkin.php:267
+msgid "Check in"
+msgstr ""
+
+#: admin/dms/checkin.php:269
+#, fuzzy
+msgid "DMS is disabled."
+msgstr "Zakázáno"
+
+#: admin/dms/checkin.php:272
+#, fuzzy
+msgid "DMS settings"
+msgstr "Nastavení"
+
+#: admin/dms/checkin.php:273
+#, php-format
+msgid "Last successful check-in: %s"
+msgstr ""
+
+#: admin/dms/checkin.php:278
+msgid "Replacement PHP source"
+msgstr ""
+
+#: admin/dms/checkin.php:279
+msgid "New check-in password (leave blank to keep current)"
+msgstr ""
+
+#: admin/dms/checkin.php:280
+#, fuzzy
+msgid "Confirm new check-in password"
+msgstr "Potvrďte nové heslo"
+
+#: admin/dms/checkin.php:281
+msgid "New DMS encryption password (leave blank to keep current)"
+msgstr ""
+
+#: admin/dms/checkin.php:282
+#, fuzzy
+msgid "Confirm new DMS encryption password"
+msgstr "Potvrďte nové heslo"
+
+#: admin/dms/checkin.php:283
+#, fuzzy
+msgid "Save DMS settings"
+msgstr "Nastavení"
+
+#: includes/identity.php:522
+msgid "Identity data migration failed. Check the server log before retrying."
+msgstr ""
+
+#~ msgid "Allow enhancing functionality with JavaScript"
+#~ msgstr "Povolit vylepšení funkcí pomocí JavaScriptu"
+
+#~ msgid "Copy:"
+#~ msgstr "Přepiš:"
+
+#, php-format
+#~ msgid ""
+#~ "The %s extension of PHP is required for the encryption feature. Please "
+#~ "install it first or set the encrypted setting back to false."
+#~ msgstr ""
+#~ "Pro funkci šifrování je vyžadováno rozšíření PHP %s. Nejprve ho "
+#~ "nainstalujte nebo nastavte šifrované nastavení zpět na hodnotu false."

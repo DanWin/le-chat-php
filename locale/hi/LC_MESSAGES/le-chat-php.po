@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 15:29+1100\n"
+"POT-Creation-Date: 2026-11-18 03:57+0100\n"
 "PO-Revision-Date: 2026-11-30 14:53+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Hindi <https://weblate.danwin1210.de/projects/DanWin/le-chat-"
@@ -19,268 +19,438 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Weblate 2026.11.2\n"
 
-#: index.php:272 chat.php:272
+#: chat.php:86 api/auth.php:23
+#, php-format
+msgid "The %s extension of PHP is required, please install it first."
+msgstr "PHP का %s एक्सटेंशन आवश्यक है, कृपया इसे पहले इंस्टॉल करें।"
+
+#: chat.php:362
+msgid "Invalid room name or access level."
+msgstr "रूम का नाम या पहुँच स्तर अमान्य है।"
+
+#: chat.php:367
+msgid "A room with that name already exists."
+msgstr "इस नाम का कमरा पहले से मौजूद है।"
+
+#: chat.php:373 chat.php:485
+msgid "The selected role does not exist."
+msgstr "चयनित भूमिका मौजूद नहीं है।"
+
+#: chat.php:386
+msgid "Room created."
+msgstr "रूम बनाया गया।"
+
+#: chat.php:396
+msgid "Manage chatrooms"
+msgstr "चैटरूम प्रबंधित करें"
+
+#: chat.php:400
+msgid "Create a room"
+msgstr "कमरा बनाएँ"
+
+#: chat.php:401
+msgid "Room name"
+msgstr "रूम का नाम"
+
+#: chat.php:402 chat.php:415
+msgid "Minimum built-in role"
+msgstr "न्यूनतम अंतर्निहित भूमिका"
+
+#: chat.php:402
+msgid "Guest"
+msgstr "अतिथि"
+
+#: chat.php:402 chat.php:539 chat.php:550 chat.php:561
+msgid "Member"
+msgstr "सदस्य"
+
+#: chat.php:402
+msgid "Moderator"
+msgstr "मॉडरेटर"
+
+#: chat.php:402 chat.php:3448 chat.php:3698
+msgid "Admin"
+msgstr "व्यवस्थापक"
+
+#: chat.php:403
+msgid "Restrict to custom role"
+msgstr "कस्टम भूमिका तक सीमित करें"
+
+#: chat.php:403
+msgid "No additional restriction"
+msgstr "कोई अतिरिक्त प्रतिबंध नहीं"
+
+#: chat.php:408
+msgid "Create room"
+msgstr "कमरा बनाएँ"
+
+#: chat.php:409
+msgid "Existing rooms"
+msgstr "मौजूदा कमरे"
+
+#: chat.php:417
+msgid "Custom roles"
+msgstr "कस्टम भूमिकाएँ"
+
+#: chat.php:421 chat.php:567 chat.php:6283 chat.php:6332 bots.php:199
+#: admin/dms/checkin.php:287
+msgid "Return to chat"
+msgstr "चैट पर लौटें"
+
+#: chat.php:438 chat.php:458
+msgid "Invalid role name or permissions."
+msgstr "भूमिका का नाम या अनुमतियाँ अमान्य हैं।"
+
+#: chat.php:445 chat.php:465
+msgid "A role with that name already exists."
+msgstr "इस नाम की भूमिका पहले से मौजूद है।"
+
+#: chat.php:450
+msgid "Role created."
+msgstr "भूमिका बनाई गई।"
+
+#: chat.php:470
+msgid "Role updated."
+msgstr "भूमिका अपडेट की गई।"
+
+#: chat.php:479
+msgid "Choose an existing member and role."
+msgstr "मौजूदा सदस्य और भूमिका चुनें।"
+
+#: chat.php:499
+msgid "Role assigned."
+msgstr "भूमिका असाइन की गई।"
+
+#: chat.php:499
+msgid "Role removed."
+msgstr "भूमिका हटाई गई।"
+
+#: chat.php:511
+msgid "Review reported messages"
+msgstr "रिपोर्ट किए गए संदेशों की समीक्षा करें"
+
+#: chat.php:512
+msgid "View the staff log"
+msgstr "कर्मचारियों का लॉग देखें"
+
+#: chat.php:513
+msgid "Create restricted chatrooms"
+msgstr "प्रतिबंधित चैटरूम बनाएँ"
+
+#: chat.php:514 chat.php:2433 bots.php:162
+msgid "Manage bots"
+msgstr "बॉट प्रबंधित करें"
+
+#: chat.php:517
+msgid "Manage custom roles"
+msgstr "कस्टम भूमिकाएँ प्रबंधित करें"
+
+#: chat.php:521
+msgid "Create a role"
+msgstr "भूमिका बनाएँ"
+
+#: chat.php:522 chat.php:531
+msgid "Role name"
+msgstr "भूमिका का नाम"
+
+#: chat.php:522 chat.php:531
+msgid "Permissions"
+msgstr "अनुमतियाँ"
+
+#: chat.php:526
+msgid "Create role"
+msgstr "भूमिका बनाएँ"
+
+#: chat.php:527
+msgid "Existing roles"
+msgstr "मौजूदा भूमिकाएँ"
+
+#: chat.php:536
+msgid "Save role"
+msgstr "भूमिका सहेजें"
+
+#: chat.php:538
+msgid "Assign a role"
+msgstr "भूमिका आवंटित करें"
+
+#: chat.php:544 chat.php:555 chat.php:561
+msgid "Role"
+msgstr "भूमिका"
+
+#: chat.php:549
+msgid "Assign"
+msgstr "आवंटित करें"
+
+#: chat.php:560
+msgid "Remove role"
+msgstr "भूमिका हटाएँ"
+
+#: chat.php:561
+msgid "Current role assignments"
+msgstr "वर्तमान भूमिका असाइनमेंट"
+
+#: chat.php:578
 msgid "Enable applicants"
 msgstr "आवेदकों को सक्षम करें"
 
-#: index.php:273 index.php:2267 chat.php:273 chat.php:2267
+#: chat.php:579 chat.php:3318
 msgid "Embed images"
 msgstr "फोटोज एम्बेड करें"
 
-#: index.php:274 index.php:2261 chat.php:274 chat.php:2261
+#: chat.php:580 chat.php:3312
 msgid "Show Timestamps"
 msgstr "टाइमस्टैम्प दिखाएँ"
 
-#: index.php:275 chat.php:275
+#: chat.php:581
 msgid "Show session-IP"
 msgstr "सेशन-आईपी दिखाएँ"
 
-#: index.php:276 chat.php:276
+#: chat.php:582
 msgid "Members can kick, if no moderator is present"
 msgstr "यदि कोई मॉडरेटर मौजूद नहीं है, तो सदस्य बाहर निकाल सकते हैं"
 
-#: index.php:277 chat.php:277
+#: chat.php:583
 msgid "Members can always kick"
 msgstr "सदस्य हमेशा बाहर निकाल सकते हैं"
 
-#: index.php:278 chat.php:278
+#: chat.php:584
 msgid "Force redirection"
 msgstr "बलपूर्वक पुनर्निर्देशन"
 
-#: index.php:279 index.php:2270 chat.php:279 chat.php:2270
+#: chat.php:585 chat.php:3321
 msgid "Incognito mode"
 msgstr "इंकॉग्निटो मोड"
 
-#: index.php:280 chat.php:280
+#: chat.php:586
 msgid "Send mail on new public message"
 msgstr "नए सार्वजनिक संदेश पर मेल भेजें"
 
-#: index.php:281 chat.php:281
+#: chat.php:587
 msgid "Fallback to waiting room, if no moderator is present to approve guests"
 msgstr ""
 "यदि मेहमानों को मंजूरी देने के लिए कोई मॉडरेटर मौजूद नहीं है, तो प्रतीक्षा कक्ष में वापस जाएँ"
 
-#: index.php:282 chat.php:282
+#: chat.php:588
+msgid "Disable Guests private messages"
+msgstr "मेहमानों के निजी संदेश अक्षम करें"
+
+#: chat.php:589
 msgid "Disable private messages"
 msgstr "निजी संदेश बंद करें"
 
-#: index.php:283 index.php:2282 chat.php:283 chat.php:2282
+#: chat.php:590 chat.php:3333
 msgid "Enable offline inbox"
 msgstr "ऑफ़लाइन इनबॉक्स सक्षम करें"
 
-#: index.php:284 chat.php:284
+#: chat.php:591
 msgid "Show a greeting message before showing the messages"
 msgstr "संदेश दिखाने से पहले शुभकामना संदेश दिखाएँ"
 
-#: index.php:285 index.php:2263 chat.php:285 chat.php:2263
+#: chat.php:592 chat.php:3314
 msgid "Sort messages from top to bottom"
 msgstr "संदेशों को ऊपर से नीचे तक क्रमबद्ध करें"
 
-#: index.php:286 index.php:2264 chat.php:286 chat.php:2264
+#: chat.php:593 chat.php:3315
 msgid "Hide list of chatters"
 msgstr "ज्यादा बाते करने वालों की सूची छुपाएं"
 
-#: chat.php:1851
+#: chat.php:594 chat.php:2512 chat.php:2526
 msgid "Personal notes"
 msgstr "व्यक्तिगत नोट्स"
 
-#: chat.php:1840 chat.php:1854 chat.php:2169
+#: chat.php:595 chat.php:2515 chat.php:2529 chat.php:3201
 msgid "Public notes"
 msgstr "सार्वजनिक नोट्स"
 
-#: index.php:289 chat.php:289
+#: chat.php:596
 msgid "Apply kick filter on moderators"
 msgstr "मॉडरेटर पर किक फ़िल्टर लागू करें"
 
-#: index.php:290 chat.php:290
+#: chat.php:597
 msgid "Show who kicks people or purges all messages."
 msgstr "दिखाएँ कि कौन लोगों को बाहर निकालता है, या सभी संदेशों को मिटा देता है।"
 
-#: index.php:291 chat.php:291
+#: chat.php:598
 msgid "Hide reload post box button"
 msgstr "रिलोड पोस्ट बॉक्स बटन छिपाएँ"
 
-#: index.php:292 chat.php:292
+#: chat.php:599
 msgid "Hide reload messages button"
 msgstr "संदेश रिलोड बटन छिपाएँ"
 
-#: index.php:293 chat.php:293
+#: chat.php:600
 msgid "Hide profile button"
 msgstr "प्रोफ़ाइल बटन छुपाएं"
 
-#: index.php:294 chat.php:294
+#: chat.php:601
 msgid "Hide admin button"
 msgstr "व्यवस्थापक बटन छिपाएँ"
 
-#: index.php:295 chat.php:295
+#: chat.php:602
 msgid "Hide notes button"
 msgstr "नोट्स बटन छिपाएँ"
 
-#: index.php:296 chat.php:296
+#: chat.php:603
 msgid "Hide clone button"
 msgstr "क्लोन बटन छिपाएँ"
 
-#: index.php:297 chat.php:297
+#: chat.php:604
 msgid "Hide rearrange button"
 msgstr "रिअरेंज बटन छिपाएँ"
 
-#: index.php:298 chat.php:298
+#: chat.php:605
 msgid "Hide help button"
 msgstr "सहायता बटन छिपाएँ"
 
-#: index.php:299 chat.php:299
+#: chat.php:606
 msgid "Apply postbox delete button globally"
 msgstr "ग्लोबल स्तर पर पोस्टबॉक्स डिलीट बटन लागू करें"
 
-#: index.php:300 chat.php:300
-msgid "Allow enhancing functionality with JavaScript"
-msgstr "जावास्क्रिप्ट के साथ कार्यक्षमता बढ़ाने की अनुमति दें"
-
-#: index.php:303 index.php:2229 chat.php:303 chat.php:2229
+#: chat.php:609 chat.php:3280
 msgid "Background colour"
 msgstr "पृष्ठभूमि का रंग"
 
-#: index.php:304 index.php:2226 chat.php:304 chat.php:2226
+#: chat.php:610 chat.php:3277
 msgid "Font colour"
 msgstr "फ़ॉन्ट रंग"
 
-#: index.php:307 chat.php:307
+#: chat.php:613
 msgid "Entrance"
 msgstr "प्रवेश"
 
-#: index.php:308 chat.php:308
+#: chat.php:614
 msgid "Leaving"
 msgstr "छोडे"
 
-#: index.php:309 chat.php:309
+#: chat.php:615
 msgid "Member registered"
 msgstr "सदस्य पंजीकृत"
 
-#: index.php:310 chat.php:310
+#: chat.php:616
 msgid "Applicant registered"
 msgstr "आवेदक पंजीकृत"
 
-#: index.php:311 chat.php:311
+#: chat.php:617
 msgid "Kicked"
 msgstr "बाहर निकाला"
 
-#: index.php:312 chat.php:312
+#: chat.php:618
 msgid "Multiple kicked"
 msgstr "एकाधिक बाहर निकाला"
 
-#: index.php:313 chat.php:313
+#: chat.php:619
 msgid "All kicked"
 msgstr "सबको बाहर निकाला"
 
-#: index.php:314 chat.php:314
+#: chat.php:620
 msgid "Room cleaned"
 msgstr "रूम साफ़ किया"
 
-#: index.php:315 chat.php:315
+#: chat.php:621
 msgid "Message to all"
 msgstr "सभी को संदेश"
 
-#: index.php:316 chat.php:316
+#: chat.php:622
 msgid "Message to members only"
 msgstr "केवल सदस्यों को संदेश"
 
-#: index.php:317 chat.php:317
+#: chat.php:623
 msgid "Message to staff only"
 msgstr "केवल स्टाफ के लिए संदेश"
 
-#: index.php:318 chat.php:318
+#: chat.php:624
 msgid "Message to admins only"
 msgstr "केवल व्यवस्थापकों के लिए संदेश"
 
-#: index.php:319 chat.php:319
+#: chat.php:625
 msgid "Private message"
 msgstr "निजी संदेश"
 
-#: index.php:320 chat.php:320
+#: chat.php:626
 msgid "Attachement"
 msgstr "अनुलग्न फाईल"
 
-#: index.php:323 chat.php:323
+#: chat.php:629
 msgid "Member timeout (minutes)"
 msgstr "सदस्य टाईमआउट (मिनट)"
 
-#: index.php:324 chat.php:324
+#: chat.php:630
 msgid "Guest timeout (minutes)"
 msgstr "अतिथि टाईमआउट (मिनट)"
 
-#: index.php:325 chat.php:325
+#: chat.php:631
 msgid "Kick penalty (minutes)"
 msgstr "किक पेनल्टी (मिनट)"
 
-#: index.php:326 chat.php:326
+#: chat.php:632
 msgid "Waiting room time (seconds)"
 msgstr "प्रतीक्षा का समय (सेकंड)"
 
-#: index.php:327 chat.php:327
+#: chat.php:633
 msgid "Logout delay (seconds)"
 msgstr "लॉगआउट में देरी (सेकंड)"
 
-#: index.php:328 chat.php:328
+#: chat.php:634
 msgid "Captcha timeout (seconds)"
 msgstr "कैप्चा टाइमआउट (सेकंड)"
 
-#: index.php:329 chat.php:329
+#: chat.php:635
 msgid "Message timeout (minutes)"
 msgstr "संदेश टाईमआउट (मिनट)"
 
-#: index.php:330 chat.php:330
+#: chat.php:636
 msgid "Message limit (public)"
 msgstr "संदेश सीमा (सार्वजनिक)"
 
-#: index.php:331 chat.php:331
+#: chat.php:637
 msgid "Maximal message length"
 msgstr "अधिकतम संदेश लंबाई"
 
-#: index.php:332 chat.php:332
+#: chat.php:638
 msgid "Maximal nickname length"
 msgstr "अधिकतम उपनाम लंबाई"
 
-#: index.php:333 chat.php:333
+#: chat.php:639
 msgid "Minimal password length"
 msgstr "न्यूनतम पासवर्ड लंबाई"
 
-#: index.php:334 chat.php:334
+#: chat.php:640
 msgid "Default message reload time (seconds)"
 msgstr "डिफ़ॉल्ट संदेश रिलोड समय (सेकंड)"
 
-#: index.php:335 chat.php:335
+#: chat.php:641
 msgid "Number of notes revisions to keep"
 msgstr "नोट्स रिविजन की संख्या"
 
-#: index.php:336 chat.php:336
+#: chat.php:642
 msgid "Maximum upload size in KB"
 msgstr "अधिकतम अपलोड आकार KB में"
 
-#: index.php:337 chat.php:337
+#: chat.php:643
 msgid "Enable file uploads"
 msgstr "फ़ाइल अपलोड सक्षम करें"
 
-#: index.php:338 chat.php:338
+#: chat.php:644
 msgid "Lowest refresh rate"
 msgstr "सबसे कम रिफ्रेश दर"
 
-#: index.php:339 chat.php:339
+#: chat.php:645
 msgid "Highest refresh rate"
 msgstr "उच्चतम रिफ्रेश दर"
 
-#: index.php:342 chat.php:342
+#: chat.php:648
 msgid "Rules (html)"
 msgstr "नियम (HTML)"
 
-#: index.php:343 chat.php:343
+#: chat.php:649
 msgid "CSS Style"
 msgstr "सी.एस.एस."
 
-#: index.php:344 chat.php:344
+#: chat.php:650
 msgid "Chat disabled message (html)"
 msgstr "चैट अक्षम संदेश (HTML)"
 
-#: index.php:347 chat.php:347
+#: chat.php:653
 msgid ""
 "<a target=\"_blank\" href=\"https://php.net/manual/en/"
 "function.date.php#refsect1-function.date-parameters\" rel=\"noopener "
@@ -290,92 +460,100 @@ msgstr ""
 "function.date.php#refsect1-function.date-parameters' rel='noopener "
 "noreferrer'>दिनांक फोर्माटिंग</a>"
 
-#: index.php:348 chat.php:348
+#: chat.php:654
 msgid "Characters used in Captcha"
 msgstr "कैप्चा में प्रयुक्त अक्षर"
 
-#: index.php:349 chat.php:349
+#: chat.php:655
+msgid "File name or path and file name for optional GD font for captcha"
+msgstr "कैप्चा के लिए वैकल्पिक GD फ़ॉन्ट का फ़ाइल नाम या पथ और फ़ाइल नाम"
+
+#: chat.php:656
+msgid "Font name or path and filename for TrueType font used in some captchas"
+msgstr "कुछ कैप्चा में उपयोग किए जाने वाले TrueType फ़ॉन्ट का नाम या पथ और फ़ाइल नाम"
+
+#: chat.php:657
 msgid "Custom redirection script"
 msgstr "कस्टम पुनर्निर्देशन स्क्रिप्ट"
 
-#: index.php:350 chat.php:350
+#: chat.php:658
 msgid "Chat name"
 msgstr "चैट नाम"
 
-#: index.php:351 chat.php:351
+#: chat.php:659
 msgid "Send mail using this address"
 msgstr "इस पते से मेल भेजें"
 
-#: index.php:352 chat.php:352
+#: chat.php:660
 msgid "Send mail to this address"
 msgstr "इस पते पर मेल भेजें"
 
-#: index.php:353 chat.php:353
+#: chat.php:661
 msgid "Nickname regex"
 msgstr "उपनाम रेगेक्स"
 
-#: index.php:354 chat.php:354
+#: chat.php:662
 msgid "Password regex"
 msgstr "पासवर्ड रेगेक्स"
 
-#: index.php:355 chat.php:355
+#: chat.php:663
 msgid "Link to external CSS file (on your own server)"
 msgstr "बाहरी सीएसएस फ़ाइल से लिंक करें (अपने सर्वर पर)"
 
-#: index.php:356 chat.php:356
+#: chat.php:664
 msgid "Meta description (best 50 - 160 characters for SEO)"
 msgstr "मेटा विवरण (एस.ई.ओ. के लिए सर्वोत्तम 50 - 160 अक्षर)"
 
-#: index.php:357 chat.php:357
+#: chat.php:665
 msgid "Show this text when a user's logout is delayed"
 msgstr "जब किसी उपयोगकर्ता के लॉगआउट में देरी हो, तब यह टेक्स्ट दिखाएँ"
 
-#: index.php:358 chat.php:358
+#: chat.php:666
 msgid "Prepend this text to system messages"
 msgstr "इस टेक्स्ट को सिस्टम संदेशों के साथ जोड़ें"
 
-#: chat.php:1282
+#: chat.php:669 chat.php:1250 chat.php:1868
 msgid "Change Guestaccess"
 msgstr "गेस्ट एक्सेस बदलें"
 
-#: index.php:362 chat.php:362
+#: chat.php:670
 msgid "Enable global Password"
 msgstr "ग्लोबल पासवर्ड सक्षम करें"
 
-#: chat.php:810 chat.php:2474 chat.php:2492
+#: chat.php:671 chat.php:1280 chat.php:3573 chat.php:3594
 msgid "Global Password:"
 msgstr "ग्लोबल पासवर्ड:"
 
-#: index.php:364 index.php:871 chat.php:364 chat.php:871
+#: chat.php:672 chat.php:1341
 msgid "Captcha"
 msgstr "कॅप्चा"
 
-#: chat.php:887
+#: chat.php:673 chat.php:1297 chat.php:1357
 msgid "Only for guests"
 msgstr "केवल मेहमानों के लिए"
 
-#: index.php:366 index.php:1277 chat.php:366 chat.php:1277
+#: chat.php:674 chat.php:1863
 msgid "Topic"
 msgstr "विषय"
 
-#: index.php:367 index.php:833 chat.php:367 chat.php:833
+#: chat.php:675 chat.php:1303
 msgid "Let guests register themselves"
 msgstr "मेहमानों को अपना पंजीकरण कराने दें"
 
-#: index.php:368 index.php:919 chat.php:368 chat.php:919
+#: chat.php:676 chat.php:1424
 msgid "Default time zone"
 msgstr "डिफ़ॉल्ट समय क्षेत्र"
 
-#: chat.php:1157 chat.php:4158 chat.php:4341
+#: chat.php:878 chat.php:1743 chat.php:6712 chat.php:6920
 msgid "Initial Setup"
 msgstr "प्रारंभिक व्यवस्था"
 
-#: index.php:601 chat.php:601
+#: chat.php:898
 #, php-format
 msgid "Redirecting to: %s"
 msgstr "इस पर पुनर्निर्देशित किया जा रहा है: %s"
 
-#: index.php:608 chat.php:608
+#: chat.php:905
 #, php-format
 msgid ""
 "Dangerous non-http link requested, copy paste this link if you are really "
@@ -384,201 +562,246 @@ msgstr ""
 "असुरक्षित गैर-http लिंक का अनुरोध किया गया है, यदि आप वास्तव में आश्वस्त हैं तो इस लिंक को "
 "कॉपी पेस्ट करें: %s"
 
-#: index.php:610 chat.php:610
+#: chat.php:907
 #, php-format
 msgid "Non-http link requested: %s"
 msgstr "गैर-http लिंक का अनुरोध: %s"
 
-#: index.php:612 chat.php:612
+#: chat.php:909
 #, php-format
 msgid "If it's not working, try this one: %s"
 msgstr "यदि यह काम नहीं कर रहा है, तो इसे आज़माएँ: %s"
 
-#: index.php:622 chat.php:622
+#: chat.php:919
 msgid "Access denied"
 msgstr "पहुंच अस्वीकृत"
 
-#: index.php:622 chat.php:622
+#: chat.php:919
 #, php-format
 msgid "You are logged in as %s and don't have access to this section."
 msgstr "आप %s के रूप में लॉग इन हैं और इस सेक्शन तक आपकी पहुंच नहीं है।"
 
-#: chat.php:972 chat.php:1268 chat.php:1450
+#: chat.php:921 chat.php:1477 chat.php:1854 chat.php:2036
 msgid "Logout"
 msgstr "लॉग आउट"
 
-#: index.php:649 chat.php:649
-msgid "Copy:"
-msgstr "कॉपी:"
+#: chat.php:953
+msgid "Type the characters connected by dotted lines:"
+msgstr "बिंदीदार रेखाओं से जुड़े वर्ण टाइप करें:"
 
-#: index.php:776 chat.php:776
+#: chat.php:955
+msgid "Type the five largest characters:"
+msgstr "पाँच सबसे बड़े वर्ण टाइप करें:"
+
+#: chat.php:957
+msgid "Type "
+msgstr "टाइप करें "
+
+#: chat.php:958
+msgid "Type the characters in the image:"
+msgstr "चित्र में दिए गए वर्ण टाइप करें:"
+
+#: chat.php:1246
 msgid "Chat Setup"
 msgstr "चैट सेटअप"
 
-#: index.php:786 index.php:1290 chat.php:786 chat.php:1290
+#: chat.php:1256 chat.php:1876
 msgid "Allow"
 msgstr "अनुमति दें"
 
-#: index.php:791 index.php:1295 chat.php:791 chat.php:1295
+#: chat.php:1261 chat.php:1881
 msgid "Allow with waitingroom"
 msgstr "प्रतीक्षालय के साथ अनुमति दें"
 
-#: index.php:796 index.php:1300 chat.php:796 chat.php:1300
+#: chat.php:1266 chat.php:1886
 msgid "Require moderator approval"
 msgstr "मॉडरेटर के अनुमती की आवश्यकता है"
 
-#: index.php:801 index.php:1305 chat.php:801 chat.php:1305
+#: chat.php:1271 chat.php:1891
 msgid "Only members"
 msgstr "केवल सदस्य"
 
-#: index.php:806 index.php:1308 chat.php:806 chat.php:1308
+#: chat.php:1276 chat.php:1894
 msgid "Disable chat"
 msgstr "चैट अक्षम करें"
 
-#: chat.php:817 chat.php:839 chat.php:894 chat.php:953 chat.php:2288
+#: chat.php:1287 chat.php:1309 chat.php:1364 chat.php:1458 chat.php:3339
 msgid "Disabled"
 msgstr "अक्षम"
 
-#: chat.php:882 chat.php:958 chat.php:2278
+#: chat.php:1292 chat.php:1352 chat.php:1463 chat.php:3329
 msgid "Enabled"
 msgstr "सक्रिय"
 
-#: index.php:844 chat.php:844
+#: chat.php:1314
 msgid "As applicant"
 msgstr "आवेदक के रूप में"
 
-#: index.php:849 chat.php:849
+#: chat.php:1319
 msgid "As member"
 msgstr "सदस्य के रूप में"
 
-#: index.php:852 chat.php:852
+#: chat.php:1322
 msgid "System messages"
 msgstr "सिस्टम संदेश"
 
-#: index.php:874 index.php:1110 chat.php:874 chat.php:1110
+#: chat.php:1344 chat.php:1696
 #, php-format
 msgid ""
 "The %s extension of PHP is required for this feature. Please install it "
 "first."
 msgstr "इस सुविधा के लिए PHP का %s एक्सटेंशन आवश्यक है। कृपया पहले इसे इंस्टॉल करें."
 
-#: index.php:899 chat.php:899
+#: chat.php:1369
+msgid "Accessible"
+msgstr "सुलभ"
+
+#: chat.php:1374
 msgid "Simple"
 msgstr "सरल"
 
-#: index.php:904 chat.php:904
+#: chat.php:1379
 msgid "Moderate"
 msgstr "मध्यम"
 
-#: index.php:909 chat.php:909
+#: chat.php:1384
 msgid "Hard"
 msgstr "कठिन"
 
-#: index.php:914 chat.php:914
+#: chat.php:1389
 msgid "Extreme"
 msgstr "ज्यादा"
 
-#: chat.php:1667
+#: chat.php:1394
+msgid "TrueType with solid shapes"
+msgstr "ठोस आकृतियों वाला TrueType"
+
+#: chat.php:1399
+msgid "TrueType with hollow shapes"
+msgstr "खोखली आकृतियों वाला TrueType"
+
+#: chat.php:1404
+msgid "TrueType with spurious characters"
+msgstr "अवांछित अक्षरों वाला TrueType"
+
+#: chat.php:1409
+msgid "TrueType with spurious characters, monochrome"
+msgstr "अनावश्यक वर्णों वाला TrueType, मोनोक्रोम"
+
+#: chat.php:1414
+msgid "TrueType on plaid background"
+msgstr "चेकदार पृष्ठभूमि पर TrueType"
+
+#: chat.php:1419
+msgid "TrueType on plaid background with spurious characters"
+msgstr "अवांछित अक्षरों सहित चेकदार पृष्ठभूमि पर TrueType"
+
+#: chat.php:1468 chat.php:2191 chat.php:2253
 msgid "Apply"
 msgstr "आवेदन करना"
 
-#: index.php:967 index.php:1107 chat.php:967 chat.php:1107
+#: chat.php:1472 chat.php:1693
 msgid "Backup and restore"
 msgstr "बैकअप और पुनर्स्थापना"
 
-#: index.php:969 chat.php:969
+#: chat.php:1474
 msgid "Destroy chat"
 msgstr "चैट नष्ट करें"
 
-#: index.php:1114 index.php:1123 chat.php:1114 chat.php:1123
+#: chat.php:1497
+msgid "The backup is invalid or could not be decrypted."
+msgstr "बैकअप अमान्य है या उसे डिक्रिप्ट नहीं किया जा सका।"
+
+#: chat.php:1700 chat.php:1709
 msgid "Settings"
 msgstr "सेटिग्ज"
 
-#: chat.php:1632 chat.php:1679
+#: chat.php:1701 chat.php:1710 chat.php:1855 chat.php:2181 chat.php:2218
+#: chat.php:2265
 msgid "Filter"
 msgstr "फ़िल्टर"
 
-#: chat.php:1125 chat.php:1325 chat.php:2600
+#: chat.php:1702 chat.php:1711 chat.php:1911 chat.php:3708
 msgid "Members"
 msgstr "सदस्य"
 
-#: chat.php:1126 chat.php:2373 chat.php:2381
+#: chat.php:1703 chat.php:1712 chat.php:3451 chat.php:3459
 msgid "Notes"
 msgstr "नोटस"
 
-#: index.php:1118 chat.php:1118
+#: chat.php:1704
 msgid "Backup"
 msgstr "बैकअप"
 
-#: index.php:1127 chat.php:1127
+#: chat.php:1713
 msgid "Restore"
 msgstr "रिस्टोर"
 
-#: chat.php:1131 chat.php:1174 chat.php:1212 chat.php:1242 chat.php:4342
+#: chat.php:1717 chat.php:1760 chat.php:1798 chat.php:1828 chat.php:6921
 msgid "Go to the Setup-Page"
 msgstr "सेटअप-पेज पर जाएँ"
 
-#: chat.php:2006
+#: chat.php:1725 chat.php:1734 chat.php:2979
 msgid "Are you sure?"
 msgstr "क्या आपको यकीन है?"
 
-#: chat.php:2013
+#: chat.php:1726 chat.php:1735 chat.php:2986
 msgid "Yes"
 msgstr "हाँ"
 
-#: chat.php:2020
+#: chat.php:1727 chat.php:1736 chat.php:2993
 msgid "No"
 msgstr "नहीं"
 
-#: index.php:1158 index.php:4341 chat.php:1158 chat.php:4341
+#: chat.php:1744 chat.php:6920
 msgid "Superadmin Login"
 msgstr "सुपरएडमिन लॉगिन"
 
-#: index.php:1159 chat.php:1159
+#: chat.php:1745
 msgid "Superadmin Nickname:"
 msgstr "सुपरएडमिन उपनाम:"
 
-#: index.php:1160 chat.php:1160
+#: chat.php:1746
 msgid "Superadmin Password:"
 msgstr "सुपरएडमिन पासवर्ड:"
 
-#: index.php:1161 chat.php:1161
+#: chat.php:1747
 msgid "Confirm Password:"
 msgstr "पासवर्ड की पुष्टि कीजिये:"
 
-#: index.php:1162 chat.php:1162
+#: chat.php:1748
 msgid "Initialise Chat"
 msgstr "चैट आरंभ करें"
 
-#: chat.php:1163 chat.php:1187 chat.php:1213 chat.php:2336 chat.php:2498
+#: chat.php:1749 chat.php:1773 chat.php:1799 chat.php:3414 chat.php:3600
 msgid "Change language:"
 msgstr "भाषा बदलें:"
 
-#: index.php:1174 chat.php:1174
+#: chat.php:1760
 msgid "Database successfully updated!"
 msgstr "डेटाबेस सफलतापूर्वक अपडेट किया गया!"
 
-#: chat.php:2466
+#: chat.php:1768 chat.php:1969 chat.php:3565
 msgid "Nickname:"
 msgstr "उपनाम:"
 
-#: chat.php:2467
+#: chat.php:1769 chat.php:1970 chat.php:3566
 msgid "Password:"
 msgstr "पासवर्ड:"
 
-#: index.php:1185 chat.php:1185
+#: chat.php:1771
 msgid "Login"
 msgstr "लॉग इन करें"
 
-#: index.php:1186 chat.php:1186
+#: chat.php:1772
 msgid "Forgot login?"
 msgstr "लॉगिन भूल गए?"
 
-#: index.php:1199 index.php:1363 chat.php:1199 chat.php:1363
+#: chat.php:1785 chat.php:1949 chat.php:4323 chat.php:4334 chat.php:4341
 msgid "Reset password"
 msgstr "पासवर्ड रीसेट"
 
-#: index.php:1207 chat.php:1207
+#: chat.php:1793
 #, php-format
 msgid ""
 "Successfully reset password for username %s. Please remove the password "
@@ -587,7 +810,7 @@ msgstr ""
 "उपयोक्तानाम %s के लिए पासवर्ड सफलतापूर्वक रीसेट किया गया। कृपया स्क्रिप्ट से पासवर्ड "
 "रीसेट को दोबारा हटा दें।"
 
-#: index.php:1210 chat.php:1210
+#: chat.php:1796
 msgid ""
 "Please modify the script and put the following at the bottom of it (change "
 "the password). Then refresh this page: define('RESET_SUPERADMIN_PASSWORD', "
@@ -596,161 +819,165 @@ msgstr ""
 "कृपया स्क्रिप्ट को मोडीफाय करें और उसके नीचे निम्नलिखित डालें (पासवर्ड बदलें)। फिर इस पृष्ठ "
 "को रिफ्रेश करें: define('RESET_SUPERADMIN_PASSWORD', 'changeme');"
 
-#: chat.php:1373 chat.php:2204 chat.php:2212
+#: chat.php:1812 chat.php:1836 chat.php:1901 chat.php:1913 chat.php:1937
+#: chat.php:1951 chat.php:1959 chat.php:3255 chat.php:3263
 msgid "(choose)"
 msgstr "(चुनना)"
 
-#: index.php:1227 chat.php:1227
+#: chat.php:1813
 msgid "All guests"
 msgstr "सभी मेहमान"
 
-#: index.php:1239 chat.php:1239
+#: chat.php:1825
 msgid "Administrative functions"
 msgstr "प्रशासनिक कार्य"
 
-#: index.php:1245 chat.php:1245
+#: chat.php:1831
 msgid "Clean messages"
 msgstr "संदेश हटा दे"
 
-#: index.php:1248 chat.php:1248
+#: chat.php:1834
 msgid "Whole room"
 msgstr "पूरी रूम"
 
-#: index.php:1249 chat.php:1249
+#: chat.php:1835
 msgid "Selection"
 msgstr "चयन"
 
-#: index.php:1250 chat.php:1250
+#: chat.php:1836
 msgid "Following nickname:"
 msgstr "निम्नलिखित उपनाम:"
 
-#: index.php:1257 chat.php:1257
+#: chat.php:1843
 msgid "Clean"
 msgstr "साफ"
 
-#: index.php:1259 chat.php:1259
+#: chat.php:1845
 #, php-format
 msgid "Kick Chatter (%d minutes)"
 msgstr "ज्यादा बाते करणे वाले को बाहर निकाले (%d मिनट)"
 
-#: index.php:1261 chat.php:1261
+#: chat.php:1847
 msgid "Kickmessage:"
 msgstr "किकमैसेज:"
 
-#: index.php:1262 chat.php:1262
+#: chat.php:1848
 msgid "Purge messages"
 msgstr "संदेशों को शुद्ध करें"
 
-#: chat.php:1648 chat.php:2101
+#: chat.php:1849 chat.php:2031 chat.php:2189 chat.php:2223 chat.php:2234
+#: chat.php:3093
 msgid "Kick"
 msgstr "बाहर निकाले"
 
-#: index.php:1265 chat.php:1265
+#: chat.php:1851
 msgid "Logout inactive Chatter"
 msgstr "लॉगआउट निष्क्रिय चैटर"
 
-#: index.php:1269 chat.php:1269
+#: chat.php:1855
 msgid "View active sessions"
 msgstr "सक्रिय सेशन देखें"
 
-#: index.php:1269 index.php:1660 chat.php:1269 chat.php:1660
+#: chat.php:1855 chat.php:2246
 msgid "Linkfilter"
 msgstr "लिंकफ़िल्टर"
 
-#: index.php:1274 chat.php:1274
+#: chat.php:1860
 msgid "View"
 msgstr "विव्ह"
 
-#: chat.php:1639 chat.php:1683
+#: chat.php:1866 chat.php:1896 chat.php:1947 chat.php:1955 chat.php:2225
+#: chat.php:2269
 msgid "Change"
 msgstr "परिवर्तन"
 
-#: index.php:1313 chat.php:1313
+#: chat.php:1899
 msgid "Register applicant"
 msgstr "आवेदक का पंजीकरण करें"
 
-#: chat.php:1385
+#: chat.php:1907 chat.php:1965 chat.php:1971
 msgid "Register"
 msgstr "पंजीकरण करे"
 
-#: index.php:1351 chat.php:1351
+#: chat.php:1937
 msgid "Delete from database"
 msgstr "डेटाबेस से हटाएँ"
 
-#: index.php:1351 chat.php:1351
+#: chat.php:1937
 msgid "Deny access (!)"
 msgstr "पहुँच को अस्वीकार (!)"
 
-#: index.php:1353 chat.php:1353
+#: chat.php:1939
 msgid "Set to applicant (SG)"
 msgstr "आवेदक पर सेट करें (SG)"
 
-#: index.php:1355 chat.php:1355
+#: chat.php:1941
 msgid "Set to regular member"
 msgstr "नियमित सदस्य पर सेट करें"
 
-#: index.php:1356 chat.php:1356
+#: chat.php:1942
 msgid "Set to moderator (M)"
 msgstr "मॉडरेटर पर सेट करें (M)"
 
-#: index.php:1357 chat.php:1357
+#: chat.php:1943
 msgid "Set to supermod (SM)"
 msgstr "सुपरमॉड पर सेट करें (SM)"
 
-#: index.php:1359 chat.php:1359
+#: chat.php:1945
 msgid "Set to admin (A)"
 msgstr "व्यवस्थापक पर सेट करें (A)"
 
-#: index.php:1371 chat.php:1371
+#: chat.php:1957
 msgid "Register Guest"
 msgstr "अतिथि पंजीकृत करें"
 
-#: index.php:1381 chat.php:1381
+#: chat.php:1967
 msgid "Register new Member"
 msgstr "नये सदस्य का पंजीकरण करें"
 
-#: chat.php:1767 chat.php:1981
+#: chat.php:1975 chat.php:2051 chat.php:2238 chat.php:2279 chat.php:2414
+#: chat.php:2954
 msgid "Reload"
 msgstr "पुनः लोड करें"
 
-#: index.php:1402 chat.php:1402
+#: chat.php:1988
 msgid "Active Sessions"
 msgstr "सक्रिय सेशन"
 
-#: index.php:1403 index.php:1930 chat.php:1403 chat.php:1930
+#: chat.php:1989 chat.php:2903 chat.php:4327 chat.php:4328
 msgid "Nickname"
 msgstr "उपनाम"
 
-#: index.php:1403 chat.php:1403
+#: chat.php:1989
 msgid "Timeout in"
 msgstr "टाईमआउट इन"
 
-#: index.php:1403 index.php:1930 chat.php:1403 chat.php:1930
+#: chat.php:1989 chat.php:2903
 msgid "User-Agent"
 msgstr "उपयोगकर्ता एजेंट"
 
-#: index.php:1407 chat.php:1407
+#: chat.php:1993
 msgid "IP-Address"
 msgstr "आईपी अड्रेस"
 
-#: index.php:1408 chat.php:1408
+#: chat.php:1994 bots.php:182
 msgid "Actions"
 msgstr "कार्रवाई"
 
-#: index.php:1450 chat.php:1450
+#: chat.php:2036
 msgid "Unban"
 msgstr "अप्रतिबंधित करें"
 
-#: index.php:1473 chat.php:1473
+#: chat.php:2059
 msgid "Incorrect regular expression!"
 msgstr "ग़लत रेगुलर एक्सप्रेशन!"
 
-#: index.php:1473 index.php:1481 chat.php:1473 chat.php:1481
+#: chat.php:2059 chat.php:2067
 #, php-format
 msgid "Your match was as follows: %s"
 msgstr "आपका मिलान इस प्रकार था: %s"
 
-#: index.php:1481 chat.php:1481
+#: chat.php:2067
 msgid ""
 "Your match was too long. You can use max. 255 characters. Try splitting it "
 "up."
@@ -758,39 +985,57 @@ msgstr ""
 "आपका मैच बहुत लंबा था. आप अधिकतम 255 अक्षर उपयोग कर सकते हैं. इसे विभाजित करने का "
 "प्रयास करें।"
 
-#: index.php:1598 index.php:1663 chat.php:1598 chat.php:1663
+#: chat.php:2184 chat.php:2249
 msgid "Filter ID:"
 msgstr "फ़िल्टर आईडी:"
 
-#: index.php:1599 index.php:1664 chat.php:1599 chat.php:1664
+#: chat.php:2185 chat.php:2250
 msgid "Match"
 msgstr "मिलान"
 
-#: index.php:1600 index.php:1665 chat.php:1600 chat.php:1665
+#: chat.php:2186 chat.php:2251
 msgid "Replace"
 msgstr "रिप्लेस करें"
 
-#: chat.php:1646
+#: chat.php:2187 chat.php:2221 chat.php:2232
 msgid "Allow in PM"
 msgstr "पीएम में अनुमति दें"
 
-#: chat.php:1682 chat.php:1690
+#: chat.php:2188 chat.php:2222 chat.php:2233 chat.php:2252 chat.php:2268
+#: chat.php:2276
 msgid "Regex"
 msgstr "regex"
 
-#: chat.php:1649
+#: chat.php:2190 chat.php:2224 chat.php:2235
 msgid "Case sensitive"
 msgstr "केस सेन्सेटिव्ह"
 
-#: index.php:1643 index.php:1687 chat.php:1643 chat.php:1687
+#: chat.php:2229 chat.php:2273
 msgid "New filter:"
 msgstr "नया फ़िल्टर:"
 
-#: index.php:1650 index.php:1691 chat.php:1650 chat.php:1691
+#: chat.php:2236 chat.php:2277
 msgid "Add"
 msgstr "जोडे"
 
-#: index.php:1748 chat.php:1748
+#: chat.php:2350 chat.php:2351 chat.php:2370
+msgid "Private messages"
+msgstr "निजी संदेश"
+
+#: chat.php:2352 chat.php:3121
+msgid "Send a private message"
+msgstr "निजी संदेश भेजें"
+
+#: chat.php:2371
+#, fuzzy
+msgid "Reload messages"
+msgstr "संदेश पुनः लोड करें"
+
+#: chat.php:2387
+msgid "No private messages yet."
+msgstr "अभी तक कोई निजी संदेश नहीं है।"
+
+#: chat.php:2394
 msgid ""
 "This chat uses <b>frames</b>. Please enable frames in your browser or use a "
 "suitable one!"
@@ -798,96 +1043,214 @@ msgstr ""
 "यह चैट <b>frames</b> का उपयोग करती है. कृपया अपने ब्राउज़र में फ़्रेम सक्षम करें या उपयुक्त "
 "ब्राउज़र का उपयोग करें!"
 
-#: chat.php:2516
+#: chat.php:2394 chat.php:3511 chat.php:3545 chat.php:3621 chat.php:4099
 msgid "Back to the login page."
 msgstr "लॉगिन पेज पर वापस जाएँ।"
 
-#: index.php:1766 chat.php:1766
+#: chat.php:2413
 msgid "Bottom"
 msgstr "नीचे"
 
-#: index.php:1767 chat.php:1767
+#: chat.php:2414
 msgid "Manual refresh required"
 msgstr "मैन्युअल रिफ्रेश आवश्यक है"
 
-#: index.php:1783 chat.php:1783
+#: chat.php:2416 chat.php:3030 chat.php:6169
+msgid "Chatroom"
+msgstr "चैटरूम"
+
+#: chat.php:2420
+msgid "Open room"
+msgstr "खुला कमरा"
+
+#: chat.php:2424 chat.php:6261
+msgid "Staff inbox"
+msgstr "स्टाफ़ इनबॉक्स"
+
+#: chat.php:2427 chat.php:6323
+msgid "Staff log"
+msgstr "स्टाफ़ लॉग"
+
+#: chat.php:2430
+msgid "Manage rooms"
+msgstr "रूम प्रबंधित करें"
+
+#: chat.php:2436
+msgid "Manage roles"
+msgstr "भूमिकाएँ प्रबंधित करें"
+
+#: chat.php:2439 admin/dms/checkin.php:234
+msgid "Dead man's switch"
+msgstr "डेड मैन स्विच"
+
+#: chat.php:2458
 msgid "Top"
 msgstr "उपर"
 
-#: chat.php:1999
+#: chat.php:2466 chat.php:2970 chat.php:2972
 msgid "Delete selected messages"
 msgstr "चयनित संदेश हटाएँ"
 
-#: chat.php:1945 chat.php:2160 chat.php:2340
+#: chat.php:2493 chat.php:2918 chat.php:3192 chat.php:3418
 msgid "Back to the chat."
 msgstr "चैट पर वापस जाएँ।"
 
-#: index.php:1831 index.php:1848 chat.php:1831 chat.php:1848
+#: chat.php:2506 chat.php:2523
 msgid "Admin notes"
 msgstr "व्यवस्थापक नोट"
 
-#: index.php:1834 index.php:1845 chat.php:1834 chat.php:1845
+#: chat.php:2509 chat.php:2520
 msgid "Staff notes"
 msgstr "स्टाफ नोट्स"
 
-#: index.php:1868 chat.php:1868
+#: chat.php:2539
+msgid "Please enter a note password."
+msgstr "कृपया नोट का पासवर्ड दर्ज करें।"
+
+#: chat.php:2542 chat.php:4281 chat.php:4307 chat.php:4538 chat.php:5010
+#: chat.php:6730
+msgid "Password confirmation does not match!"
+msgstr "पासवर्ड पुष्टिकरण मेल नहीं खाता!"
+
+#: chat.php:2557
 msgid "Notes saved!"
 msgstr "नोट सहेजे गए!"
 
-#: index.php:1892 index.php:2181 chat.php:1892 chat.php:2181
+#: chat.php:2583 chat.php:3211
 #, php-format
 msgid "Last edited by %1$s at %2$s"
 msgstr "अंतिम बार %1$s द्वारा %2$s पर संपादित किया गया"
 
-#: index.php:1905 chat.php:1905
+#: chat.php:2599
+msgid "Wrong note password."
+msgstr "नोट का पासवर्ड गलत है।"
+
+#: chat.php:2605
+msgid "Enter your note password to view or edit encrypted personal notes."
+msgstr ""
+"एन्क्रिप्ट किए गए निजी नोट देखने या संपादित करने के लिए अपने नोट का पासवर्ड दर्ज करें।"
+
+#: chat.php:2613
+msgid "Note password"
+msgstr "नोट का पासवर्ड"
+
+#: chat.php:2614
+msgid "Confirm password"
+msgstr "पासवर्ड की पुष्टि करें"
+
+#: chat.php:2615
+msgid "View notes"
+msgstr "नोट देखें"
+
+#: chat.php:2617
 msgid "Save notes"
 msgstr "नोट्स सहेजें"
 
-#: index.php:1907 chat.php:1907
+#: chat.php:2619
 msgid "Revisions:"
 msgstr "रिव्हीजन:"
 
-#: index.php:1910 chat.php:1910
+#: chat.php:2622
 msgid "Older"
 msgstr "पुराने"
 
-#: index.php:1914 chat.php:1914
+#: chat.php:2626
 msgid "Newer"
 msgstr "नये"
 
-#: index.php:1925 index.php:1971 chat.php:1925 chat.php:1971
+#: chat.php:2657
+msgid "The sodium extension is required to encrypt database content."
+msgstr "डेटाबेस की सामग्री को एन्क्रिप्ट करने के लिए sodium एक्सटेंशन आवश्यक है।"
+
+#: chat.php:2668
+msgid "Argon2id support is required for account passwords."
+msgstr "खाते के पासवर्ड के लिए Argon2id समर्थन आवश्यक है।"
+
+#: chat.php:2688
+msgid "The sodium extension is required to decrypt database content."
+msgstr "डेटाबेस की सामग्री को डिक्रिप्ट करने के लिए sodium एक्सटेंशन आवश्यक है।"
+
+#: chat.php:2694 chat.php:2699 chat.php:2707
+msgid "Invalid encrypted database content."
+msgstr "एन्क्रिप्ट किए गए डेटाबेस की सामग्री अमान्य है।"
+
+#: chat.php:2716
+msgid "This PHP installation cannot decrypt legacy AES-GCM data."
+msgstr "यह PHP इंस्टॉलेशन पुराने AES-GCM डेटा को डिक्रिप्ट नहीं कर सकता।"
+
+#: chat.php:2720
+msgid "Could not authenticate encrypted database content."
+msgstr "एन्क्रिप्ट किए गए डेटाबेस की सामग्री को प्रमाणित नहीं किया जा सका।"
+
+#: chat.php:2749
+msgid "The sodium extension is required to encrypt staff logs."
+msgstr "स्टाफ़ लॉग को एन्क्रिप्ट करने के लिए sodium एक्सटेंशन आवश्यक है।"
+
+#: chat.php:2770
+#, php-format
+msgid "Could not encrypt staff logs: %s"
+msgstr "स्टाफ लॉग एन्क्रिप्ट नहीं किए जा सके: %s"
+
+#: chat.php:2779
+msgid "The sodium extension is required to encrypt stored notes."
+msgstr "सहेजे गए नोट्स को एन्क्रिप्ट करने के लिए sodium एक्सटेंशन आवश्यक है।"
+
+#: chat.php:2809
+#, php-format
+msgid "Could not migrate database encryption: %s"
+msgstr "डेटाबेस एन्क्रिप्शन माइग्रेट नहीं किया जा सका: %s"
+
+#: chat.php:2818
+msgid "The sodium extension is required for message encryption."
+msgstr "संदेशों को एन्क्रिप्ट करने के लिए sodium एक्सटेंशन आवश्यक है।"
+
+#: chat.php:2838
+#, php-format
+msgid "Could not migrate message encryption: %s"
+msgstr "संदेश एन्क्रिप्शन माइग्रेट नहीं किया जा सका: %s"
+
+#: chat.php:2846 chat.php:2870
+#, php-format
+msgid ""
+"The %s extension of PHP is required for encrypted personal notes. Please "
+"install it first."
+msgstr ""
+"एन्क्रिप्ट किए गए निजी नोट्स के लिए PHP का %s एक्सटेंशन आवश्यक है। कृपया इसे पहले इंस्टॉल "
+"करें।"
+
+#: chat.php:2898 chat.php:2944
 msgid "Waiting room"
 msgstr "प्रतीक्षालय"
 
-#: index.php:1937 chat.php:1937
+#: chat.php:2910
 msgid "Allow checked"
 msgstr "अनुमति की जाँच की गई"
 
-#: index.php:1938 chat.php:1938
+#: chat.php:2911
 msgid "Allow all"
 msgstr "सभी को अनुमति दें"
 
-#: index.php:1939 chat.php:1939
+#: chat.php:2912
 msgid "Deny checked"
 msgstr "चयनित को इनकार करे"
 
-#: index.php:1940 chat.php:1940
+#: chat.php:2913
 msgid "Deny all"
 msgstr "सभी को नकारें"
 
-#: index.php:1940 chat.php:1940
+#: chat.php:2913
 msgid "Send message to denied:"
 msgstr "अस्वीकृत को संदेश भेजें:"
 
-#: index.php:1941 chat.php:1941
+#: chat.php:2914
 msgid "Submit"
 msgstr "सबमिट"
 
-#: index.php:1943 chat.php:1943
+#: chat.php:2916
 msgid "No more entry requests to approve."
 msgstr "अनुमोदन के लिए कोई और प्रविष्टि अनुरोध नहीं।"
 
-#: index.php:1973 chat.php:1973
+#: chat.php:2946
 #, php-format
 msgid ""
 "Welcome %1$s, your login has been delayed, you can access the chat in %2$d "
@@ -895,7 +1258,7 @@ msgid ""
 msgstr ""
 "आपका स्वागत है %1$s, आपके लॉगिन में देरी हो गई है, आप %2$d सेकंड में चैट तक पहुंच सकते हैं।"
 
-#: index.php:1975 chat.php:1975
+#: chat.php:2948
 #, php-format
 msgid ""
 "Welcome %1$s, your login has been delayed, you can access the chat as soon, "
@@ -904,7 +1267,7 @@ msgstr ""
 "आपका स्वागत है %1$s, आपके लॉगिन में देरी हो गई है, जैसे ही मॉडरेटर आपको अंदर आने देगा आप "
 "चैट तक पहुंच सकते हैं।"
 
-#: index.php:1978 chat.php:1978
+#: chat.php:2951
 #, php-format
 msgid ""
 "If this page doesn't refresh every %d seconds, use the button below to "
@@ -913,68 +1276,93 @@ msgstr ""
 "यदि यह पृष्ठ प्रत्येक %d सेकंड में ताज़ा नहीं होता है, तो इसे मैन्युअल रूप से पुनः लोड करने के "
 "लिए नीचे दिए गए बटन का उपयोग करें!"
 
-#: index.php:1983 index.php:2398 chat.php:1983 chat.php:2398
+#: chat.php:2956 chat.php:3480
 msgid "Exit Chat"
 msgstr "चैट से बाहर निकलें"
 
-#: chat.php:2133 chat.php:2144 chat.php:2489
+#: chat.php:2959 chat.php:3165 chat.php:3176 chat.php:3591
 msgid "Rules"
 msgstr "नियम"
 
-#: index.php:2042 chat.php:2042
+#: chat.php:3019 chat.php:3135
+#, php-format
+msgid "Replying to message #%d"
+msgstr "संदेश #%d का जवाब दे रहे हैं"
+
+#: chat.php:3030
 msgid "Send to"
 msgstr "इनको भेजे"
 
-#: index.php:2047 chat.php:2047
+#: chat.php:3039
 msgid "All chatters"
 msgstr "सभी ज्यादा बाते करणे वाले"
 
-#: index.php:2053 chat.php:2053
+#: chat.php:3045
 msgid "Members only"
 msgstr "केवल सदस्य"
 
-#: index.php:2060 chat.php:2060
+#: chat.php:3052
 msgid "Staff only"
 msgstr "केवल स्टाफ"
 
-#: index.php:2067 chat.php:2067
+#: chat.php:3059
 msgid "Admin only"
 msgstr "केवल व्यवस्थापक"
 
-#: index.php:2076 chat.php:2076
+#: chat.php:3068 chat.php:3146
 msgid "(offline)"
 msgstr "(ऑफ़लाइन)"
 
-#: index.php:2078 chat.php:2078
+#: chat.php:3070 chat.php:3148
 msgid "(logging out)"
 msgstr "(लॉगआउट हो रहा है)"
 
-#: index.php:2102 chat.php:2102
+#: chat.php:3094
 msgid "Also purge messages"
 msgstr "संदेशों को भी निकाल दे"
 
-#: index.php:2109 chat.php:2109
+#: chat.php:3101
 msgid "Delete last message"
 msgstr "अंतिम संदेश हटाएँ"
 
-#: index.php:2114 chat.php:2114
+#: chat.php:3106
 msgid "Delete all messages"
 msgstr "सभी संदेश हटाएँ"
 
-#: index.php:2116 chat.php:2116
+#: chat.php:3108
 msgid "Switch to single-line"
 msgstr "सिंगल-लाईन पर स्विच करें"
 
-#: index.php:2118 chat.php:2118
+#: chat.php:3110
 msgid "Switch to multi-line"
 msgstr "मल्टी-लाइन पर स्विच करें"
 
-#: index.php:2129 chat.php:2129
+#: chat.php:3123
+msgid "Private messages are disabled for your account."
+msgstr "आपके खाते के लिए निजी संदेश अक्षम हैं।"
+
+#: chat.php:3137
+msgid "To"
+msgstr "को"
+
+#: chat.php:3137
+msgid "Choose a recipient"
+msgstr "प्राप्तकर्ता चुनें"
+
+#: chat.php:3152 chat.php:6270
+msgid "Message"
+msgstr "संदेश"
+
+#: chat.php:3153
+msgid "Send private message"
+msgstr "निजी संदेश भेजें"
+
+#: chat.php:3161
 #, php-format
 msgid "Welcome %s!"
 msgstr "%s आपका स्वागत हैं!"
 
-#: index.php:2130 chat.php:2130
+#: chat.php:3162
 #, php-format
 msgid ""
 "If this frame does not reload in %d seconds, you'll have to enable automatic "
@@ -991,11 +1379,11 @@ msgstr ""
 "प्रॉक्सी पुनः लोड त्रुटियों के मामले में) आप मैन्युअल रूप से रीफ्रेश करने के लिए हमेशा नीचे दिए "
 "गए बटन का उपयोग कर सकते हैं।"
 
-#: index.php:2146 chat.php:2146
+#: chat.php:3178
 msgid "Help"
 msgstr "मदद"
 
-#: index.php:2147 chat.php:2147
+#: chat.php:3179
 msgid ""
 "All functions should be pretty much self-explaining, just use the buttons. "
 "In your profile you can adjust the refresh rate and font colour, as well as "
@@ -1007,7 +1395,7 @@ msgstr ""
 "अनदेखा कर सकते हैं।<br><u>नोट:</u> यह एक चैट है, इसलिए यदि आप बात नहीं करते हैं, तो आप "
 "थोड़ी देर बाद अपनेआप लॉग आउट हो जाएंगे।"
 
-#: index.php:2149 chat.php:2149
+#: chat.php:3181
 msgid ""
 "If you want to embed an image in your post, simply put [img] in front of "
 "your image URL. Example: [img]http://example.com/images/file.jpg will embed "
@@ -1017,7 +1405,7 @@ msgstr ""
 "[img] लगाएं। उदाहरण: [img]http://example.com/images/file.jpg आपकी पोस्ट में फोटो "
 "एम्बेड करेगा।"
 
-#: index.php:2152 chat.php:2152
+#: chat.php:3184
 msgid ""
 "Members: You'll have some more options in your profile. You can adjust your "
 "font face, change your password anytime and of course you can delete your "
@@ -1026,7 +1414,7 @@ msgstr ""
 "सदस्य: आपकी प्रोफ़ाइल में कुछ और विकल्प होंगे। आप अपना फ़ॉन्ट फेस बदल सकते हैं, अपना पासवर्ड "
 "कभी भी बदल सकते हैं और निश्चित रूप से आप अपना खाता हटा सकते हैं।"
 
-#: index.php:2154 chat.php:2154
+#: chat.php:3186
 msgid ""
 "Moderators: Notice the Admin-button at the bottom. It'll bring up a page "
 "where you can clean the room, kick chatters, view all active sessions and "
@@ -1036,7 +1424,7 @@ msgstr ""
 "चैटर्स को रोक सकते हैं, सभी सक्रिय सत्र देख सकते हैं और यदि आवश्यक हो तो अतिथि पहुंच को "
 "पूरी तरह से अक्षम कर सकते हैं।"
 
-#: index.php:2156 chat.php:2156
+#: chat.php:3188
 msgid ""
 "Admins: You'll be furthermore able to register guests, edit members and "
 "register new nicknames."
@@ -1044,636 +1432,130 @@ msgstr ""
 "व्यवस्थापक: आप मेहमानों को पंजीकृत करने, सदस्यों को संपादित करने और नए उपनाम पंजीकृत करने "
 "में भी सक्षम होंगे।"
 
-#: index.php:2194 chat.php:2194
+#: chat.php:3224
 msgid "Your Profile"
 msgstr "आपकी प्रोफ़ाइल"
 
-#: index.php:2203 chat.php:2203
+#: chat.php:3254
 msgid "Don't ignore anymore"
 msgstr "और नजरअंदाज न करें"
 
-#: index.php:2211 chat.php:2211
+#: chat.php:3262
 msgid "Ignore"
 msgstr "अनदेखा करना"
 
-#: index.php:2222 chat.php:2222
+#: chat.php:3273
 #, php-format
 msgid "Refresh rate (%1$d-%2$d seconds)"
 msgstr "रिफ्रेश दर (%1$d-%2$d सेकंड)"
 
-#: index.php:2226 index.php:2229 chat.php:2226 chat.php:2229
+#: chat.php:3277 chat.php:3280
 msgid "View examples"
 msgstr "उदाहरण देखें"
 
-#: index.php:2233 chat.php:2233
+#: chat.php:3284
 msgid "Fontface"
 msgstr "फॉन्ट फ़ेस"
 
-#: index.php:2234 chat.php:2234
+#: chat.php:3285
 msgid "Room Default"
 msgstr "रूम डिफ़ॉल्ट"
 
-#: index.php:2247 chat.php:2247
+#: chat.php:3298
 msgid "Bold"
 msgstr "बोल्ड"
 
-#: index.php:2251 chat.php:2251
+#: chat.php:3302
 msgid "Italic"
 msgstr "तिरछा"
 
-#: index.php:2255 chat.php:2255
+#: chat.php:3306
 msgid "Small"
 msgstr "छोटा"
 
-#: index.php:2258 chat.php:2258
+#: chat.php:3309
 msgid "Example for your chosen font"
 msgstr "आपके चुने हुए फ़ॉन्ट के लिए उदाहरण"
 
-#: index.php:2262 chat.php:2262
+#: chat.php:3313
 msgid "Autoscroll (for old browsers or top-to-bottom sort)."
 msgstr "ऑटोस्क्रॉल (पुराने ब्राउज़र या ऊपर से नीचे क्रम के लिए)।"
 
-#: index.php:2293 chat.php:2293
+#: chat.php:3344
 msgid "For everyone"
 msgstr "सभी के लिए"
 
-#: index.php:2298 chat.php:2298
+#: chat.php:3349
 msgid "For members only"
 msgstr "केवल सदस्यों के लिए"
 
-#: index.php:2303 chat.php:2303
+#: chat.php:3354
 msgid "For staff only"
 msgstr "केवल स्टाफ के लिए"
 
-#: index.php:2307 chat.php:2307
+#: chat.php:3358
 msgid "Time zone"
 msgstr "समय क्षेत्र"
 
-#: index.php:2320 chat.php:2320
+#: chat.php:3371
 msgid "Change Password"
 msgstr "पासवर्ड बदलें"
 
-#: index.php:2322 chat.php:2322
+#: chat.php:3373
 msgid "Old password:"
 msgstr "पुराना पासवर्ड:"
 
-#: index.php:2323 chat.php:2323
+#: chat.php:3374
 msgid "New password:"
 msgstr "नया पासवर्ड:"
 
-#: index.php:2324 chat.php:2324
+#: chat.php:3375
 msgid "Confirm new password:"
 msgstr "नए पासवर्ड की पुष्टि करें:"
 
-#: index.php:2327 chat.php:2327
-msgid "Change Nickname"
-msgstr "उपनाम बदलें"
+#: chat.php:3378
+msgid "PGP two-factor authentication"
+msgstr "PGP दो-कारक प्रमाणीकरण"
 
-#: index.php:2328 chat.php:2328
-msgid "New nickname:"
-msgstr "नया उपनाम:"
+#: chat.php:3379
+msgid "Paste your PGP public key here to require PGP 2FA at login."
+msgstr "लॉगिन पर PGP 2FA आवश्यक करने के लिए अपनी PGP सार्वजनिक कुंजी यहाँ पेस्ट करें।"
 
-#: index.php:2332 chat.php:2332
-msgid "Save changes"
-msgstr "परिवर्तनों को सुरक्षित करें"
+#: chat.php:3380
+msgid "Remove PGP two-factor authentication"
+msgstr "PGP द्वि-कारक प्रमाणीकरण हटाएँ"
 
-#: index.php:2334 chat.php:2334
-msgid "Delete account"
-msgstr "खाता हटाये"
+#: chat.php:3383
+msgid "Email account options"
+msgstr "ईमेल खाते के विकल्प"
 
-#: index.php:2360 chat.php:2360
-msgid "Reload Post Box"
-msgstr "पोस्ट बॉक्स पुनः लोड करें"
+#: chat.php:3384
+msgid "Optional email address:"
+msgstr "वैकल्पिक ईमेल पता:"
 
-#: index.php:2363 chat.php:2363
-msgid "Reload Messages"
-msgstr "संदेश पुनः लोड करें"
+#: chat.php:3386
+msgid "Email address verified."
+msgstr "ईमेल पता सत्यापित है।"
 
-#: index.php:2366 chat.php:2366
-msgid "Profile"
-msgstr "प्रोफ़ाइल"
+#: chat.php:3386
+msgid "Email address not verified."
+msgstr "ईमेल पता सत्यापित नहीं है।"
 
-#: index.php:2370 index.php:2590 chat.php:2370 chat.php:2590
-msgid "Admin"
-msgstr "व्यवस्थापक"
+#: chat.php:3388
+msgid "Send verification code"
+msgstr "सत्यापन कोड भेजें"
 
-#: index.php:2377 chat.php:2377
-msgid "View public notes"
-msgstr "सार्वजनिक नोट देखें"
+#: chat.php:3390
+msgid "Enable email two-factor authentication when no PGP key is configured"
+msgstr "जब कोई PGP कुंजी कॉन्फ़िगर न हो, तब ईमेल के ज़रिए दो-कारक प्रमाणीकरण चालू करें"
 
-#: index.php:2384 chat.php:2384
-msgid "Clone"
-msgstr "क्लोन"
-
-#: index.php:2393 chat.php:2393
-msgid "Rearrange"
-msgstr "रिअर्रेंज"
-
-#: index.php:2396 chat.php:2396
-msgid "Rules & Help"
-msgstr "नियम एवं सहायता"
-
-#: index.php:2417 index.php:2421 chat.php:2417 chat.php:2421
-msgid "File not found!"
-msgstr "फ़ाइल प्राप्त नहीं हुई!"
-
-#: index.php:2429 chat.php:2429
-#, php-format
-msgid "Bye %s, visit again soon!"
-msgstr "अलविदा %s, जल्द वापस आएँ!"
-
-#: index.php:2436 chat.php:2436
-msgid "Colourtable"
-msgstr "रंग-बिरंगा"
-
-#: index.php:2447 chat.php:2447
-msgid "Back to your Profile"
-msgstr "अपनी प्रोफ़ाइल पर वापस जाएँ"
-
-#: index.php:2471 chat.php:2471
-msgid "Repeat password<br>to register"
-msgstr "रजिस्टर करने के लिए<br> पासवर्ड दोहराएं"
-
-#: index.php:2471 chat.php:2471
-msgid "(optional)"
-msgstr "(वैकल्पिक)"
-
-#: index.php:2476 chat.php:2476
-msgid "Guests, choose a colour:"
-msgstr "मेहमान, एक रंग चुनें:"
-
-#: index.php:2476 chat.php:2476
-msgid "Random Colour"
-msgstr "सांयोगिक रंग"
-
-#: chat.php:2631
-msgid "Sorry, currently members only!"
-msgstr "क्षमा करें, केवल सदस्य!"
-
-#: index.php:2482 index.php:2496 chat.php:2482 chat.php:2496
-msgid "Enter Chat"
-msgstr "चैट मे जाये"
-
-#: index.php:2516 chat.php:2516
-#, php-format
-msgid "Error: %s"
-msgstr "एरर: %s"
-
-#: index.php:2526 chat.php:2526
-msgid "Fatal error"
-msgstr "घातक एरर"
-
-#: index.php:2529 chat.php:2529
-#, php-format
-msgid "Fatal error: %s"
-msgstr "गंभीर एरर: %s"
-
-#: index.php:2541 index.php:2756 chat.php:2541 chat.php:2756
-msgid "Failed login attempt(s)"
-msgstr "विफल लॉगिन प्रयास"
-
-#: index.php:2548 chat.php:2548
-#, php-format
-msgid "Read %d messages in your inbox"
-msgstr "अपने इनबॉक्स में %d संदेश पढ़ें"
-
-#: index.php:2557 chat.php:2557
-#, php-format
-msgid "%d new guests to approve"
-msgstr "%d नए मेहमानों को मंजूरी देनी है"
-
-#: index.php:2577 chat.php:2577
-msgid "logging out"
-msgstr "लॉगआउट हो रहा है"
-
-#: index.php:2592 chat.php:2592
-msgid "Admin:"
-msgstr "व्यवस्थापक:"
-
-#: index.php:2595 chat.php:2595
-msgid "Staff"
-msgstr "कर्मचारी"
-
-#: index.php:2597 chat.php:2597
-msgid "Staff:"
-msgstr "कर्मचारी:"
-
-#: index.php:2602 chat.php:2602
-msgid "Members:"
-msgstr "सदस्य:"
-
-#: index.php:2604 chat.php:2604
-msgid "Guests"
-msgstr "अतिथियों"
-
-#: chat.php:3063 chat.php:3267 chat.php:3738 chat.php:4172 bots.php:54
-#, php-format
+#: chat.php:3392
 msgid ""
-"Invalid nickname (%1$d characters maximum and has to match the regular "
-"expression \"%2$s\")"
-msgstr "अमान्य उपनाम (%1$d वर्ण अधिकतम और रेगुलर एक्स्प्रेशन \"%2$s\" से मेल खाना चाहिए)"
-
-#: chat.php:3066 chat.php:3232 chat.php:4174
-#, php-format
-msgid ""
-"Invalid password (At least %1$d characters and has to match the regular "
-"expression \"%2$s\")"
+"PGP is always used for two-factor authentication when a PGP key is "
+"configured."
 msgstr ""
-"अमान्य पासवर्ड (कम से कम %1$d अक्षर औररेगुलर एक्स्प्रेशन \"%2$s\" से मेल खाना चाहिए)"
-
-#: index.php:2636 index.php:2806 chat.php:2636 chat.php:2806
-msgid "Wrong global Password!"
-msgstr "ग़लत ग्लोबल पासवर्ड!"
-
-#: index.php:2654 index.php:2675 chat.php:2654 chat.php:2675
-msgid "Wrong Captcha"
-msgstr "गलत कैप्चा"
-
-#: index.php:2659 index.php:2667 chat.php:2659 chat.php:2667
-msgid "Captcha already used or timed out."
-msgstr "कैप्चा पहले ही उपयोग किया जा चुका है या समय समाप्त हो चुका है।"
-
-#: index.php:2715 chat.php:2715
-msgid "A user with this nickname is already logged in."
-msgstr "इस उपनाम वाला उपयोगकर्ता पहले से ही लॉग इन है।"
-
-#: chat.php:3246
-msgid "Wrong Password!"
-msgstr "गलत पासवर्ड!"
-
-#: index.php:2759 chat.php:2759
-msgid "Dismiss"
-msgstr "दिसमीस"
-
-#: chat.php:4176
-msgid "Password confirmation does not match!"
-msgstr "पासवर्ड पुष्टिकरण मेल नहीं खाता!"
-
-#: index.php:2854 chat.php:2854
-msgid "no kick message"
-msgstr "किकमैसेज:"
-
-#: index.php:2929 chat.php:2929
-msgid "Invalid/expired session"
-msgstr "अमान्य/समाप्त सेशन"
-
-#: index.php:2945 index.php:3483 chat.php:2945 chat.php:3483
-msgid "You have been kicked!"
-msgstr "आपको निकाल गया है!"
-
-#: index.php:2955 chat.php:2955
-#, php-format
-msgid "Currently %d chatter(s) in room:"
-msgstr "वर्तमान कमरे में %d मेंबर है:"
-
-#: index.php:3003 chat.php:3003
-msgid "This nickname is a registered member."
-msgstr "यह उपनाम एक पंजीकृत सदस्य है."
-
-#: index.php:3030 index.php:3071 chat.php:3030 chat.php:3071
-#, php-format
-msgid "%s is already registered."
-msgstr "%s पहले से ही पंजीकृत है."
-
-#: index.php:3039 index.php:3060 chat.php:3039 chat.php:3060
-#, php-format
-msgid "Can't register %s"
-msgstr "%s पंजीकृत नहीं किया जा सकता"
-
-#: index.php:3048 index.php:3093 chat.php:3048 chat.php:3093
-#, php-format
-msgid "%s successfully registered."
-msgstr "%s सफलतापूर्वक पंजीकृत."
-
-#: index.php:3101 index.php:3106 chat.php:3101 chat.php:3106
-#, php-format
-msgid "Can't change status of %s"
-msgstr "%s की स्थिति नहीं बदल सकते"
-
-#: index.php:3117 chat.php:3117
-#, php-format
-msgid "%s successfully deleted from database."
-msgstr "%s को डेटाबेस से सफलतापूर्वक हटा दिया गया।"
-
-#: index.php:3126 chat.php:3126
-#, php-format
-msgid "Status of %s successfully changed."
-msgstr "%s की स्थिति सफलतापूर्वक बदल गई."
-
-#: index.php:3143 chat.php:3143
-#, php-format
-msgid "Successfully reset password for %s"
-msgstr "%s का पासवर्ड रीसेट किया"
-
-#: index.php:3145 chat.php:3145
-#, php-format
-msgid "Can't reset password for %s"
-msgstr "%s का लिए पासवर्ड रीसेट नहीं किया जा सकता"
-
-#: index.php:3260 chat.php:3260
-msgid "Your profile has successfully been saved."
-msgstr "आपकी प्रोफ़ाइल सफलतापूर्वक सहेज ली गई है."
-
-#: index.php:3272 chat.php:3272
-msgid "Nickname is already taken"
-msgstr "उपनाम पहले ही लिया जा चुका है"
-
-#: index.php:3785 chat.php:3785
-msgid "system message"
-msgstr "सिस्टम संदेश"
-
-#: index.php:4001 chat.php:4001
-msgid "Beige"
-msgstr "बेज"
-
-#: index.php:4002 chat.php:4002
-msgid "Black"
-msgstr "काला"
-
-#: index.php:4003 chat.php:4003
-msgid "Blue"
-msgstr "नीला"
-
-#: index.php:4004 chat.php:4004
-msgid "Blue violet"
-msgstr "नीला बैंगनी"
-
-#: index.php:4005 chat.php:4005
-msgid "Brown"
-msgstr "भूरा"
-
-#: index.php:4006 chat.php:4006
-msgid "Cyan"
-msgstr "सियान"
-
-#: index.php:4007 chat.php:4007
-msgid "Dark blue"
-msgstr "गहरा नीला"
-
-#: index.php:4008 chat.php:4008
-msgid "Dark green"
-msgstr "गहरा हरा"
-
-#: index.php:4009 chat.php:4009
-msgid "Dark red"
-msgstr "गहरा लाल"
-
-#: index.php:4010 chat.php:4010
-msgid "Dark violet"
-msgstr "गहरा बैंगनी"
-
-#: index.php:4011 chat.php:4011
-msgid "Sky blue"
-msgstr "आसमानी नीला"
-
-#: index.php:4012 chat.php:4012
-msgid "Gold"
-msgstr "गोल्डन"
-
-#: index.php:4013 chat.php:4013
-msgid "Grey"
-msgstr "ग्रे"
-
-#: index.php:4014 chat.php:4014
-msgid "Green"
-msgstr "हरा"
-
-#: index.php:4015 chat.php:4015
-msgid "Hot pink"
-msgstr "हॉट गुलाबी"
-
-#: index.php:4016 chat.php:4016
-msgid "Indigo"
-msgstr "नील"
-
-#: index.php:4017 chat.php:4017
-msgid "Light blue"
-msgstr "हल्का नीला रंग"
-
-#: index.php:4018 chat.php:4018
-msgid "Light green"
-msgstr "हल्का हरा"
-
-#: index.php:4019 chat.php:4019
-msgid "Lime green"
-msgstr "पीला हरा रंग"
-
-#: index.php:4020 chat.php:4020
-msgid "Magenta"
-msgstr "मैजेंटा"
-
-#: index.php:4021 chat.php:4021
-msgid "Olive"
-msgstr "जैतून"
-
-#: index.php:4022 chat.php:4022
-msgid "Orange"
-msgstr "नारंगी"
-
-#: index.php:4023 chat.php:4023
-msgid "Orange red"
-msgstr "नारंगी लाल"
-
-#: index.php:4024 chat.php:4024
-msgid "Purple"
-msgstr "बैंगनी"
-
-#: index.php:4025 chat.php:4025
-msgid "Red"
-msgstr "लाल"
-
-#: index.php:4026 chat.php:4026
-msgid "Royal blue"
-msgstr "शाही नीला"
-
-#: index.php:4027 chat.php:4027
-msgid "Sea green"
-msgstr "समुद्र हरा"
-
-#: index.php:4028 chat.php:4028
-msgid "Sienna"
-msgstr "सिएना"
-
-#: index.php:4029 chat.php:4029
-msgid "Silver"
-msgstr "सिल्वर"
-
-#: index.php:4030 chat.php:4030
-msgid "Tan"
-msgstr "टैन"
-
-#: index.php:4031 chat.php:4031
-msgid "Teal"
-msgstr "टील"
-
-#: index.php:4032 chat.php:4032
-msgid "Violet"
-msgstr "बैंगनी"
-
-#: index.php:4033 chat.php:4033
-msgid "White"
-msgstr "सफ़ेद"
-
-#: index.php:4034 chat.php:4034
-msgid "Yellow"
-msgstr "पीला"
-
-#: index.php:4035 chat.php:4035
-msgid "Yellow green"
-msgstr "पीले हरे"
-
-#: index.php:4157 chat.php:4157
-msgid "Successfully destroyed chat"
-msgstr "चैट को सफलतापूर्वक नष्ट कर दिया गया"
-
-#: index.php:4166 chat.php:4166
-msgid ""
-"Database tables already exist! To continue, you have to delete these tables "
-"manually first."
-msgstr ""
-"डेटाबेस टेबल पहले से मौजूद हैं! जारी रखने के लिए, आपको पहले इन टेबल को मैन्युअल रूप से हटाना "
-"होगा।"
-
-#: index.php:4169 chat.php:4169
-msgid "A Superadmin already exists!"
-msgstr "एक सुपरएडमिन पहले से मौजूद है!"
-
-#: index.php:4263 index.php:4451 chat.php:4263 chat.php:4451
-#, php-format
-msgid "%s - "
-msgstr "%s - "
-
-#: index.php:4264 index.php:4451 chat.php:4264 chat.php:4451
-#, php-format
-msgid "[M] %s - "
-msgstr "[M] %s - "
-
-#: index.php:4265 index.php:4451 chat.php:4265 chat.php:4451
-#, php-format
-msgid "[Staff] %s - "
-msgstr "[Staff] %s - "
-
-#: index.php:4266 index.php:4451 chat.php:4266 chat.php:4451
-#, php-format
-msgid "[Admin] %s - "
-msgstr "[Admin] %s - "
-
-#: index.php:4267 index.php:4451 chat.php:4267 chat.php:4451
-#, php-format
-msgid "[%1$s to %2$s] - "
-msgstr "[%1$s to %2$s] - "
-
-#: index.php:4268 chat.php:4268
-#, php-format
-msgid "%s entered the chat."
-msgstr "%s ने चैट में प्रवेश किया."
-
-#: index.php:4269 chat.php:4269
-#, php-format
-msgid "%s left the chat."
-msgstr "%s ने चैट छोड़ दी."
-
-#: index.php:4270 chat.php:4270
-#, php-format
-msgid "%s is now a registered member."
-msgstr "%s अब एक पंजीकृत सदस्य है."
-
-#: index.php:4271 chat.php:4271
-#, php-format
-msgid "%s is now a registered applicant."
-msgstr "%s अब एक पंजीकृत आवेदक है."
-
-#: index.php:4272 chat.php:4272
-#, php-format
-msgid "%1$s has been kicked: %2$s"
-msgstr "%s को निकाल दिया गया है."
-
-#: index.php:4273 chat.php:4273
-#, php-format
-msgid "%1$s have been kicked: %2$s"
-msgstr "%s को निकाल दिया गया है."
-
-#: index.php:4274 chat.php:4274
-#, php-format
-msgid "All guests have been kicked: %1$s"
-msgstr "सभी मेहमानों को बाहर निकाल दिया गया है."
-
-#: index.php:4275 chat.php:4275
-#, php-format
-msgid "%s has been cleaned."
-msgstr "%s साफ़ कर दिया गया है."
-
-#: index.php:4283 index.php:4478 chat.php:4283 chat.php:4478
-msgid "Temporarily disabled"
-msgstr "अस्थायी रूप से अक्षम"
-
-#: index.php:4299 index.php:4676 chat.php:4299 chat.php:4676
-msgid "A chat community"
-msgstr "चैट कम्युनिटी"
-
-#: index.php:4338 chat.php:4338
-msgid "Successfully registered!"
-msgstr "पंजीकरण सफलतापूर्वक हो गया है!"
-
-#: chat.php:4814
-msgid "No connection to database!"
-msgstr "डेटाबेस से कनेक्शन नहीं!"
-
-#: index.php:4613 chat.php:4613
-msgid ""
-"Note: Default CSS is now hardcoded and can be removed from the CSS setting"
-msgstr "नोट: डिफ़ॉल्ट सीएसएस अब हार्डकोडेड है और इसे सीएसएस सेटिंग से हटाया जा सकता है"
-
-#: index.php:4697 chat.php:4697
-#, php-format
-msgid ""
-"The %s extension of PHP is required for the encryption feature. Please "
-"install it first or set the encrypted setting back to false."
-msgstr ""
-"एन्क्रिप्शन सुविधा के लिए PHP का %s एक्सटेंशन आवश्यक है। कृपया पहले इसे इंस्टॉल करें या "
-"एन्क्रिप्टेड सेटिंग को वापस गलत पर सेट करें।"
-
-#: chat.php:4780
-#, php-format
-msgid ""
-"The %s extension of PHP is required for the selected database driver. Please "
-"install it first."
-msgstr ""
-"चयनित डेटाबेस ड्राइवर के लिए PHP का %s एक्सटेंशन आवश्यक है। कृपया पहले इसे इंस्टॉल करें."
-
-#: chat.php:4801 chat.php:4805 chat.php:4812
-msgid ""
-"No connection to database, please create a database and edit the script to "
-"use the correct database with given username and password!"
-msgstr ""
-"डेटाबेस से कोई संबंध नहीं, कृपया एक डेटाबेस बनाएं और दिए गए उपयोगकर्ता नाम और पासवर्ड के "
-"साथ सही डेटाबेस का उपयोग करने के लिए स्क्रिप्ट को संपादित करें!"
-
-#: index.php:4820 chat.php:4820
-msgid ""
-"The memcached extension of PHP is required for the caching feature. Please "
-"install it first or set the memcached setting back to false."
-msgstr ""
-"कैशिंग सुविधा के लिए PHP का memcached एक्सटेंशन आवश्यक है। कृपया पहले इसे इंस्टॉल करें या "
-"memcached सेटिंग को वापस false पर सेट करें।"
-
-#: chat.php:3582
-msgid "- OR -"
-msgstr "- या -"
-
-#: chat.php:445
-msgid "A role with that name already exists."
-msgstr "इस नाम की भूमिका पहले से मौजूद है।"
-
-#: chat.php:367
-msgid "A room with that name already exists."
-msgstr "इस नाम का कमरा पहले से मौजूद है।"
-
-#: chat.php:4144
-msgid ""
-"A two-factor authentication code has been sent to your verified email "
-"address."
-msgstr "दो-चरणीय प्रमाणीकरण कोड आपके सत्यापित ईमेल पते पर भेज दिया गया है।"
+"PGP कुंजी कॉन्फ़िगर होने पर, दो-कारक प्रमाणीकरण के लिए हमेशा PGP का उपयोग किया जाता "
+"है।"
 
 #: chat.php:3394
 msgid ""
@@ -1682,237 +1564,291 @@ msgstr ""
 "सत्यापित ईमेल का उपयोग पासवर्ड के बिना लॉगिन करने और पासवर्ड रीसेट करने के लिए भी "
 "किया जा सकता है।"
 
-#: chat.php:1369
-msgid "Accessible"
-msgstr "सुलभ"
-
-#: chat.php:6323
-msgid "Action"
-msgstr "कार्रवाई"
-
-#: chat.php:2668
-msgid "Argon2id support is required for account passwords."
-msgstr "खाते के पासवर्ड के लिए Argon2id समर्थन आवश्यक है।"
-
-#: chat.php:549
-msgid "Assign"
-msgstr "आवंटित करें"
-
-#: chat.php:538
-msgid "Assign a role"
-msgstr "भूमिका आवंटित करें"
-
-#: chat.php:4343
-msgid "Back to login"
-msgstr "लॉगिन पर वापस जाएँ"
-
-#: chat.php:6212
+#: chat.php:3397
 msgid ""
-"Bot tokens cannot be kicked. Revoke the bot token from the bot management "
-"page."
+"Verify an email address before using email login, password reset, or email "
+"two-factor authentication."
 msgstr ""
-"बॉट टोकन को हटाया नहीं जा सकता। बॉट प्रबंधन पृष्ठ से बॉट टोकन रद्द करें।"
+"ईमेल लॉगिन, पासवर्ड रीसेट या ईमेल दो-कारक प्रमाणीकरण का उपयोग करने से पहले ईमेल पते का "
+"सत्यापन करें।"
 
-#: chat.php:2416
-msgid "Chatroom"
-msgstr "चैटरूम"
+#: chat.php:3401
+msgid "Change Nickname"
+msgstr "उपनाम बदलें"
 
-#: chat.php:3137
-msgid "Choose a recipient"
-msgstr "प्राप्तकर्ता चुनें"
+#: chat.php:3402
+msgid "New nickname:"
+msgstr "नया उपनाम:"
 
-#: chat.php:479
-msgid "Choose an existing member and role."
-msgstr "मौजूदा सदस्य और भूमिका चुनें।"
+#: chat.php:3406
+msgid "Save changes"
+msgstr "परिवर्तनों को सुरक्षित करें"
 
-#: chat.php:4334
-msgid "Confirm new password"
-msgstr "नए पासवर्ड की पुष्टि करें"
+#: chat.php:3409 chat.php:4098
+msgid "Email verification code:"
+msgstr "ईमेल सत्यापन कोड:"
 
-#: chat.php:2614
-msgid "Confirm password"
-msgstr "पासवर्ड की पुष्टि करें"
+#: chat.php:3409
+msgid "Verify email address"
+msgstr "ईमेल पते का सत्यापन करें"
 
-#: chat.php:2720
-msgid "Could not authenticate encrypted database content."
-msgstr "एन्क्रिप्ट किए गए डेटाबेस की सामग्री को प्रमाणित नहीं किया जा सका।"
+#: chat.php:3412
+msgid "Delete account"
+msgstr "खाता हटाये"
+
+#: chat.php:3438
+msgid "Reload Post Box"
+msgstr "पोस्ट बॉक्स पुनः लोड करें"
+
+#: chat.php:3441
+msgid "Reload Messages"
+msgstr "संदेश पुनः लोड करें"
+
+#: chat.php:3444
+msgid "Profile"
+msgstr "प्रोफ़ाइल"
+
+#: chat.php:3455
+msgid "View public notes"
+msgstr "सार्वजनिक नोट देखें"
+
+#: chat.php:3462
+msgid "Clone"
+msgstr "क्लोन"
+
+#: chat.php:3467
+msgid "Private messages window"
+msgstr "निजी संदेश विंडो"
+
+#: chat.php:3475
+msgid "Rearrange"
+msgstr "रिअर्रेंज"
+
+#: chat.php:3478
+msgid "Rules & Help"
+msgstr "नियम एवं सहायता"
+
+#: chat.php:3499 chat.php:3503
+msgid "File not found!"
+msgstr "फ़ाइल प्राप्त नहीं हुई!"
+
+#: chat.php:3511
+#, php-format
+msgid "Bye %s, visit again soon!"
+msgstr "अलविदा %s, जल्द वापस आएँ!"
+
+#: chat.php:3518
+msgid "Colourtable"
+msgstr "रंग-बिरंगा"
+
+#: chat.php:3529
+msgid "Back to your Profile"
+msgstr "अपनी प्रोफ़ाइल पर वापस जाएँ"
+
+#: chat.php:3537
+msgid "PGP authentication"
+msgstr "PGP प्रमाणीकरण"
+
+#: chat.php:3538
+msgid ""
+"Decrypt this message with your PGP private key, then enter the verification "
+"code."
+msgstr "इस संदेश को अपनी PGP निजी कुंजी से डिक्रिप्ट करें, फिर सत्यापन कोड दर्ज करें।"
+
+#: chat.php:3543
+msgid "Verification code:"
+msgstr "सत्यापन कोड:"
+
+#: chat.php:3544 chat.php:3581 chat.php:3598 chat.php:4098
+msgid "Enter Chat"
+msgstr "चैट मे जाये"
+
+#: chat.php:3570
+msgid "Repeat password<br>to register"
+msgstr "रजिस्टर करने के लिए<br> पासवर्ड दोहराएं"
+
+#: chat.php:3570
+msgid "(optional)"
+msgstr "(वैकल्पिक)"
+
+#: chat.php:3575
+msgid "Guests, choose a colour:"
+msgstr "मेहमान, एक रंग चुनें:"
+
+#: chat.php:3575
+msgid "Random Colour"
+msgstr "सांयोगिक रंग"
+
+#: chat.php:3579 chat.php:3596 chat.php:3744
+msgid "Sorry, currently members only!"
+msgstr "क्षमा करें, केवल सदस्य!"
+
+#: chat.php:3582 chat.php:3583
+msgid "- OR -"
+msgstr "- या -"
+
+#: chat.php:3582
+msgid "Log in with PGP"
+msgstr "PGP से लॉग इन करें"
+
+#: chat.php:3583
+msgid "Log in with email"
+msgstr "ईमेल से लॉग इन करें"
+
+#: chat.php:3584
+msgid "Forgot password? Reset with PGP or email"
+msgstr "पासवर्ड भूल गए? PGP या ईमेल से रीसेट करें"
+
+#: chat.php:3621
+#, php-format
+msgid "Error: %s"
+msgstr "एरर: %s"
+
+#: chat.php:3634
+msgid "Fatal error"
+msgstr "घातक एरर"
+
+#: chat.php:3637
+#, php-format
+msgid "Fatal error: %s"
+msgstr "गंभीर एरर: %s"
+
+#: chat.php:3649 chat.php:4461
+msgid "Failed login attempt(s)"
+msgstr "विफल लॉगिन प्रयास"
+
+#: chat.php:3656
+#, php-format
+msgid "Read %d messages in your inbox"
+msgstr "अपने इनबॉक्स में %d संदेश पढ़ें"
+
+#: chat.php:3665
+#, php-format
+msgid "%d new guests to approve"
+msgstr "%d नए मेहमानों को मंजूरी देनी है"
+
+#: chat.php:3685
+msgid "logging out"
+msgstr "लॉगआउट हो रहा है"
+
+#: chat.php:3700
+msgid "Admin:"
+msgstr "व्यवस्थापक:"
+
+#: chat.php:3703
+msgid "Staff"
+msgstr "कर्मचारी"
+
+#: chat.php:3705
+msgid "Staff:"
+msgstr "कर्मचारी:"
+
+#: chat.php:3710
+msgid "Members:"
+msgstr "सदस्य:"
+
+#: chat.php:3712
+msgid "Guests"
+msgstr "अतिथियों"
+
+#: chat.php:3738 chat.php:4805 chat.php:5104 chat.php:6726 bots.php:54
+#, php-format
+msgid ""
+"Invalid nickname (%1$d characters maximum and has to match the regular "
+"expression \"%2$s\")"
+msgstr "अमान्य उपनाम (%1$d वर्ण अधिकतम और रेगुलर एक्स्प्रेशन \"%2$s\" से मेल खाना चाहिए)"
+
+#: chat.php:3741 chat.php:4283 chat.php:4309 chat.php:4808 chat.php:5001
+#: chat.php:6728
+#, php-format
+msgid ""
+"Invalid password (At least %1$d characters and has to match the regular "
+"expression \"%2$s\")"
+msgstr ""
+"अमान्य पासवर्ड (कम से कम %1$d अक्षर औररेगुलर एक्स्प्रेशन \"%2$s\" से मेल खाना चाहिए)"
+
+#: chat.php:3749 chat.php:3915 chat.php:4110 chat.php:4530
+msgid "Wrong global Password!"
+msgstr "ग़लत ग्लोबल पासवर्ड!"
+
+#: chat.php:3813
+msgid ""
+"The PHP exec function or the gnupg extension is required for PGP two-factor "
+"authentication."
+msgstr "PGP टू-फ़ैक्टर प्रमाणीकरण के लिए PHP exec फ़ंक्शन या gnupg एक्सटेंशन आवश्यक है।"
 
 #: chat.php:3818
 msgid ""
 "Could not create a temporary directory for PGP two-factor authentication."
 msgstr "PGP दो-चरणीय प्रमाणीकरण के लिए अस्थायी निर्देशिका नहीं बनाई जा सकी।"
 
-#: chat.php:2770
-msgid "Could not encrypt staff logs: %s"
-msgstr "स्टाफ लॉग एन्क्रिप्ट नहीं किए जा सके: %s"
+#: chat.php:3828 chat.php:3839
+msgid "Invalid PGP public key."
+msgstr "PGP सार्वजनिक कुंजी अमान्य है।"
 
 #: chat.php:3843
 msgid "Could not encrypt the PGP two-factor authentication challenge."
 msgstr "PGP द्वि-कारक प्रमाणीकरण चुनौती को एन्क्रिप्ट नहीं किया जा सका।"
 
-#: chat.php:5034
-msgid "Could not load your account email settings."
-msgstr "आपके खाते की ईमेल सेटिंग लोड नहीं की जा सकीं।"
-
-#: chat.php:2809
-msgid "Could not migrate database encryption: %s"
-msgstr "डेटाबेस एन्क्रिप्शन माइग्रेट नहीं किया जा सका: %s"
-
-#: chat.php:2838
-msgid "Could not migrate message encryption: %s"
-msgstr "संदेश एन्क्रिप्शन माइग्रेट नहीं किया जा सका: %s"
-
-#: chat.php:521
-msgid "Create a role"
-msgstr "भूमिका बनाएँ"
-
-#: chat.php:400
-msgid "Create a room"
-msgstr "कमरा बनाएँ"
-
-#: chat.php:513
-msgid "Create restricted chatrooms"
-msgstr "प्रतिबंधित चैटरूम बनाएँ"
-
-#: chat.php:526
-msgid "Create role"
-msgstr "भूमिका बनाएँ"
-
-#: chat.php:408
-msgid "Create room"
-msgstr "कमरा बनाएँ"
-
-#: chat.php:561
-msgid "Current role assignments"
-msgstr "वर्तमान भूमिका असाइनमेंट"
-
-#: chat.php:417
-msgid "Custom roles"
-msgstr "कस्टम भूमिकाएँ"
-
-#: chat.php:2439
-msgid "Dead man's switch"
-msgstr "डेड मैन स्विच"
-
-#: chat.php:4248
+#: chat.php:3862
 msgid ""
-"Decrypt the challenge with your PGP key, then enter the code and your new "
-"password below."
-msgstr ""
-"अपने PGP कुंजी से चुनौती को डिक्रिप्ट करें, फिर नीचे कोड और अपना नया पासवर्ड दर्ज करें।"
+"The gpg command or the gnupg extension is required for PGP two-factor "
+"authentication."
+msgstr "PGP टू-फ़ैक्टर प्रमाणीकरण के लिए gpg कमांड या gnupg एक्सटेंशन आवश्यक है।"
 
-#: chat.php:3538
-msgid ""
-"Decrypt this message with your PGP private key, then enter the verification "
-"code."
-msgstr ""
-"इस संदेश को अपनी PGP निजी कुंजी से डिक्रिप्ट करें, फिर सत्यापन कोड दर्ज करें।"
-
-#: chat.php:6323
-msgid "Details"
-msgstr "विवरण"
-
-#: chat.php:588
-msgid "Disable Guests private messages"
-msgstr "मेहमानों के निजी संदेश अक्षम करें"
-
-#: chat.php:6273
-msgid "Dismiss report"
-msgstr "रिपोर्ट खारिज करें"
-
-#: chat.php:3383
-msgid "Email account options"
-msgstr "ईमेल खाते के विकल्प"
-
-#: chat.php:3386
-msgid "Email address not verified."
-msgstr "ईमेल पता सत्यापित नहीं है।"
-
-#: chat.php:3386
-msgid "Email address verified."
-msgstr "ईमेल पता सत्यापित है।"
-
-#: chat.php:5097
-msgid ""
-"Email address verified. You can now enable email two-factor authentication "
-"in your profile."
-msgstr ""
-"ईमेल पता सत्यापित हो गया है। अब आप अपनी प्रोफ़ाइल में ईमेल के ज़रिए दो-कारक प्रमाणीकरण "
-"चालू कर सकते हैं।"
-
-#: chat.php:4096
-msgid "Email authentication"
-msgstr "ईमेल प्रमाणीकरण"
-
-#: chat.php:4135
-msgid "Email two-factor authentication requires a verified email address."
-msgstr ""
-"ईमेल के ज़रिए दो-कारक प्रमाणीकरण के लिए सत्यापित ईमेल पते की आवश्यकता होती है।"
-
-#: chat.php:4339
-msgid "Email verification code"
-msgstr "ईमेल सत्यापन कोड"
-
-#: chat.php:3409
-msgid "Email verification code:"
-msgstr "ईमेल सत्यापन कोड:"
-
-#: chat.php:3390
-msgid "Enable email two-factor authentication when no PGP key is configured"
-msgstr ""
-"जब कोई PGP कुंजी कॉन्फ़िगर न हो, तब ईमेल के ज़रिए दो-कारक प्रमाणीकरण चालू करें"
-
-#: chat.php:4330
-msgid "Encrypted PGP challenge"
-msgstr "एन्क्रिप्ट की गई PGP चुनौती"
+#: chat.php:3901
+#, php-format
+msgid "Your verification code for %s is: %s"
+msgstr "%s के लिए आपका सत्यापन कोड है: %s"
 
 #: chat.php:3923
 msgid "Enter a nickname to log in with PGP."
 msgstr "PGP से लॉग इन करने के लिए एक उपनाम दर्ज करें।"
 
-#: chat.php:2605
-msgid "Enter your note password to view or edit encrypted personal notes."
-msgstr ""
-"एन्क्रिप्ट किए गए निजी नोट देखने या संपादित करने के लिए अपने नोट का पासवर्ड दर्ज करें।"
+#: chat.php:3929
+msgid "This account does not have PGP authentication configured."
+msgstr "इस खाते के लिए PGP प्रमाणीकरण कॉन्फ़िगर नहीं किया गया है।"
 
-#: chat.php:527
-msgid "Existing roles"
-msgstr "मौजूदा भूमिकाएँ"
+#: chat.php:3936
+#, php-format
+msgid "Your PGP login code for %s is: %s"
+msgstr "%s के लिए आपका PGP लॉगिन कोड है: %s"
 
-#: chat.php:409
-msgid "Existing rooms"
-msgstr "मौजूदा कमरे"
-
-#: chat.php:655
-msgid "File name or path and file name for optional GD font for captcha"
-msgstr "कैप्चा के लिए वैकल्पिक GD फ़ॉन्ट का फ़ाइल नाम या पथ और फ़ाइल नाम"
-
-#: chat.php:656
-msgid "Font name or path and filename for TrueType font used in some captchas"
-msgstr ""
-"कुछ कैप्चा में उपयोग किए जाने वाले TrueType फ़ॉन्ट का नाम या पथ और फ़ाइल नाम"
-
-#: chat.php:3584
-msgid "Forgot password? Reset with PGP or email"
-msgstr "पासवर्ड भूल गए? PGP या ईमेल से रीसेट करें"
-
-#: chat.php:402
-msgid "Guest"
-msgstr "अतिथि"
+#: chat.php:4096
+msgid "Email authentication"
+msgstr "ईमेल प्रमाणीकरण"
 
 #: chat.php:4128
 msgid ""
 "If an account with a verified email address exists, a login code has been "
 "sent."
-msgstr ""
-"यदि सत्यापित ईमेल पते वाला कोई खाता मौजूद है, तो लॉगिन कोड भेज दिया गया है।"
+msgstr "यदि सत्यापित ईमेल पते वाला कोई खाता मौजूद है, तो लॉगिन कोड भेज दिया गया है।"
 
-#: chat.php:4263
+#: chat.php:4135
+msgid "Email two-factor authentication requires a verified email address."
+msgstr "ईमेल के ज़रिए दो-कारक प्रमाणीकरण के लिए सत्यापित ईमेल पते की आवश्यकता होती है।"
+
+#: chat.php:4142
+msgid "Unable to send the email authentication code. Please try again later."
+msgstr "ईमेल प्रमाणीकरण कोड भेजा नहीं जा सका। कृपया बाद में फिर से प्रयास करें।"
+
+#: chat.php:4144
 msgid ""
-"If an account with a verified email address exists, a password reset code "
-"has been sent."
-msgstr ""
-"यदि सत्यापित ईमेल पते वाला कोई खाता मौजूद है, तो पासवर्ड रीसेट कोड भेज दिया गया है।"
+"A two-factor authentication code has been sent to your verified email "
+"address."
+msgstr "दो-चरणीय प्रमाणीकरण कोड आपके सत्यापित ईमेल पते पर भेज दिया गया है।"
+
+#: chat.php:4169
+msgid "Invalid or expired email authentication code."
+msgstr "ईमेल प्रमाणीकरण कोड अमान्य है या इसकी समय-सीमा समाप्त हो गई है।"
+
+#: chat.php:4197
+msgid "Invalid PGP two-factor authentication challenge."
+msgstr "PGP दो-कारक प्रमाणीकरण चुनौती अमान्य है।"
+
+#: chat.php:4206
+msgid "Invalid or expired PGP two-factor authentication code."
+msgstr "PGP दो-कारक प्रमाणीकरण कोड अमान्य है या इसकी समय-सीमा समाप्त हो गई है।"
 
 #: chat.php:4237
 msgid ""
@@ -1922,340 +1858,163 @@ msgstr ""
 "यदि इस खाते के लिए PGP प्रमाणीकरण कॉन्फ़िगर किया गया है, तो रीसेट चुनौती का अनुरोध "
 "किया जा सकता है।"
 
-#: chat.php:4963
-msgid "Invalid email address."
-msgstr "अमान्य ईमेल पता।"
+#: chat.php:4245
+#, php-format
+msgid "Your password reset code for %s is: %s"
+msgstr "%s के लिए आपका पासवर्ड रीसेट कोड है: %s"
 
-#: chat.php:2694
-msgid "Invalid encrypted database content."
-msgstr "एन्क्रिप्ट किए गए डेटाबेस की सामग्री अमान्य है।"
+#: chat.php:4248
+msgid ""
+"Decrypt the challenge with your PGP key, then enter the code and your new "
+"password below."
+msgstr ""
+"अपने PGP कुंजी से चुनौती को डिक्रिप्ट करें, फिर नीचे कोड और अपना नया पासवर्ड दर्ज करें।"
 
-#: chat.php:4169
-msgid "Invalid or expired email authentication code."
-msgstr "ईमेल प्रमाणीकरण कोड अमान्य है या इसकी समय-सीमा समाप्त हो गई है।"
-
-#: chat.php:4305
-msgid "Invalid or expired email password reset code."
-msgstr "ईमेल पासवर्ड रीसेट कोड अमान्य है या इसकी समय-सीमा समाप्त हो गई है।"
-
-#: chat.php:5093
-msgid "Invalid or expired email verification code."
-msgstr "ईमेल सत्यापन कोड अमान्य है या इसकी समय-सीमा समाप्त हो गई है।"
+#: chat.php:4263
+msgid ""
+"If an account with a verified email address exists, a password reset code "
+"has been sent."
+msgstr ""
+"यदि सत्यापित ईमेल पते वाला कोई खाता मौजूद है, तो पासवर्ड रीसेट कोड भेज दिया गया है।"
 
 #: chat.php:4279
 msgid "Invalid or expired PGP password reset challenge."
 msgstr "PGP पासवर्ड रीसेट चुनौती अमान्य है या इसकी समय-सीमा समाप्त हो गई है।"
 
-#: chat.php:4206
-msgid "Invalid or expired PGP two-factor authentication code."
-msgstr "PGP दो-कारक प्रमाणीकरण कोड अमान्य है या इसकी समय-सीमा समाप्त हो गई है।"
-
-#: chat.php:3828
-msgid "Invalid PGP public key."
-msgstr "PGP सार्वजनिक कुंजी अमान्य है।"
-
-#: chat.php:4197
-msgid "Invalid PGP two-factor authentication challenge."
-msgstr "PGP दो-कारक प्रमाणीकरण चुनौती अमान्य है।"
-
-#: chat.php:438
-msgid "Invalid role name or permissions."
-msgstr "भूमिका का नाम या अनुमतियाँ अमान्य हैं।"
-
-#: chat.php:362
-msgid "Invalid room name or access level."
-msgstr "रूम का नाम या पहुँच स्तर अमान्य है।"
-
-#: chat.php:6276
-msgid "Kick/ban %s for %d minutes"
-msgstr "%s को %d मिनट के लिए निष्कासित/प्रतिबंधित करें"
-
-#: chat.php:6214
-msgid "Kicked %s for %d minutes."
-msgstr "%s को %d मिनट के लिए निष्कासित किया गया।"
-
-#: chat.php:6213
-msgid "Kicked from staff inbox after report #%d by %s"
-msgstr "रिपोर्ट #%d के बाद %s को स्टाफ़ इनबॉक्स से निष्कासित किया गया"
-
-#: chat.php:3583
-msgid "Log in with email"
-msgstr "ईमेल से लॉग इन करें"
-
-#: chat.php:3582
-msgid "Log in with PGP"
-msgstr "PGP से लॉग इन करें"
-
-#: chat.php:6279
-msgid "Manage bot tokens"
-msgstr "बॉट टोकन प्रबंधित करें"
-
-#: chat.php:514
-msgid "Manage bots"
-msgstr "बॉट प्रबंधित करें"
-
-#: chat.php:396
-msgid "Manage chatrooms"
-msgstr "चैटरूम प्रबंधित करें"
-
-#: chat.php:517
-msgid "Manage custom roles"
-msgstr "कस्टम भूमिकाएँ प्रबंधित करें"
-
-#: chat.php:2436
-msgid "Manage roles"
-msgstr "भूमिकाएँ प्रबंधित करें"
-
-#: chat.php:2430
-msgid "Manage rooms"
-msgstr "रूम प्रबंधित करें"
-
-#: chat.php:402
-msgid "Member"
-msgstr "सदस्य"
-
-#: chat.php:3152
-msgid "Message"
-msgstr "संदेश"
-
-#: chat.php:402
-msgid "Minimum built-in role"
-msgstr "न्यूनतम अंतर्निहित भूमिका"
-
-#: chat.php:402
-msgid "Moderator"
-msgstr "मॉडरेटर"
-
-#: chat.php:4333
-msgid "New password"
-msgstr "नया पासवर्ड"
-
-#: chat.php:403
-msgid "No additional restriction"
-msgstr "कोई अतिरिक्त प्रतिबंध नहीं"
-
-#: chat.php:2387
-msgid "No private messages yet."
-msgstr "अभी तक कोई निजी संदेश नहीं है।"
-
-#: chat.php:2613
-msgid "Note password"
-msgstr "नोट का पासवर्ड"
-
-#: chat.php:5085
-msgid "Only registered members can verify an email address."
-msgstr "केवल पंजीकृत सदस्य ही ईमेल पते की पुष्टि कर सकते हैं।"
-
-#: chat.php:2420
-msgid "Open room"
-msgstr "खुला कमरा"
-
-#: chat.php:3384
-msgid "Optional email address:"
-msgstr "वैकल्पिक ईमेल पता:"
-
-#: chat.php:4289
+#: chat.php:4289 chat.php:4315
 msgid ""
 "Password reset successfully. You can now sign in with your new password."
 msgstr ""
 "पासवर्ड सफलतापूर्वक रीसेट कर दिया गया है। अब आप अपने नए पासवर्ड से लॉग इन कर सकते हैं।"
 
-#: chat.php:3379
-msgid "Paste your PGP public key here to require PGP 2FA at login."
-msgstr ""
-"लॉगिन पर PGP 2FA आवश्यक करने के लिए अपनी PGP सार्वजनिक कुंजी यहाँ पेस्ट करें।"
-
-#: chat.php:522
-msgid "Permissions"
-msgstr "अनुमतियाँ"
-
-#: chat.php:3537
-msgid "PGP authentication"
-msgstr "PGP प्रमाणीकरण"
-
-#: chat.php:3392
-msgid ""
-"PGP is always used for two-factor authentication when a PGP key is "
-"configured."
-msgstr ""
-"PGP कुंजी कॉन्फ़िगर होने पर, दो-कारक प्रमाणीकरण के लिए हमेशा PGP का उपयोग किया जाता है"
-"।"
-
-#: chat.php:3378
-msgid "PGP two-factor authentication"
-msgstr "PGP दो-कारक प्रमाणीकरण"
-
-#: chat.php:4332
-msgid "PGP verification code"
-msgstr "PGP सत्यापन कोड"
-
-#: chat.php:2539
-msgid "Please enter a note password."
-msgstr "कृपया नोट का पासवर्ड दर्ज करें।"
-
-#: chat.php:2350
-msgid "Private messages"
-msgstr "निजी संदेश"
-
-#: chat.php:3123
-msgid "Private messages are disabled for your account."
-msgstr "आपके खाते के लिए निजी संदेश अक्षम हैं।"
-
-#: chat.php:3467
-msgid "Private messages window"
-msgstr "निजी संदेश विंडो"
-
-#: chat.php:6274
-msgid "Remove message"
-msgstr "संदेश हटाएँ"
-
-#: chat.php:3380
-msgid "Remove PGP two-factor authentication"
-msgstr "PGP द्वि-कारक प्रमाणीकरण हटाएँ"
-
-#: chat.php:560
-msgid "Remove role"
-msgstr "भूमिका हटाएँ"
-
-#: chat.php:5942
-msgid "Reply"
-msgstr "जवाब दें"
-
-#: chat.php:3019
-msgid "Replying to message #%d"
-msgstr "संदेश #%d का जवाब दे रहे हैं"
-
-#: chat.php:6270
-msgid "Report"
-msgstr "रिपोर्ट करें"
-
-#: chat.php:5934
-msgid "Report message"
-msgstr "संदेश की रिपोर्ट करें"
-
-#: chat.php:6271
-msgid "Reported by %1$s · Posted by %2$s · %3$s"
-msgstr "रिपोर्टकर्ता %1$s · पोस्टकर्ता %2$s · %3$s"
-
-#: chat.php:6262
-msgid ""
-"Reported messages are visible only to staff with report-review access. "
-"Kicking a user applies the configured kick penalty."
-msgstr ""
-"रिपोर्ट किए गए संदेश केवल उन स्टाफ सदस्यों को दिखाई देते हैं जिन्हें रिपोर्ट की समीक्षा करने "
-"की अनुमति है। किसी उपयोगकर्ता को किक करने पर कॉन्फ़िगर किया गया किक दंड लागू होता है।"
+#: chat.php:4305
+msgid "Invalid or expired email password reset code."
+msgstr "ईमेल पासवर्ड रीसेट कोड अमान्य है या इसकी समय-सीमा समाप्त हो गई है।"
 
 #: chat.php:4327
 msgid "Request PGP challenge"
 msgstr "PGP चुनौती का अनुरोध करें"
 
-#: chat.php:4337
-msgid "Reset password with email"
-msgstr "ईमेल से पासवर्ड रीसेट करें"
-
-#: chat.php:403
-msgid "Restrict to custom role"
-msgstr "कस्टम भूमिका तक सीमित करें"
-
-#: chat.php:421
-msgid "Return to chat"
-msgstr "चैट पर लौटें"
-
-#: chat.php:511
-msgid "Review reported messages"
-msgstr "रिपोर्ट किए गए संदेशों की समीक्षा करें"
-
-#: chat.php:544
-msgid "Role"
-msgstr "भूमिका"
-
-#: chat.php:499
-msgid "Role assigned."
-msgstr "भूमिका असाइन की गई।"
-
-#: chat.php:450
-msgid "Role created."
-msgstr "भूमिका बनाई गई।"
-
-#: chat.php:522
-msgid "Role name"
-msgstr "भूमिका का नाम"
-
-#: chat.php:499
-msgid "Role removed."
-msgstr "भूमिका हटाई गई।"
-
-#: chat.php:470
-msgid "Role updated."
-msgstr "भूमिका अपडेट की गई।"
-
-#: chat.php:386
-msgid "Room created."
-msgstr "रूम बनाया गया।"
-
-#: chat.php:401
-msgid "Room name"
-msgstr "रूम का नाम"
-
-#: chat.php:536
-msgid "Save role"
-msgstr "भूमिका सहेजें"
-
-#: chat.php:2352
-msgid "Send a private message"
-msgstr "निजी संदेश भेजें"
-
 #: chat.php:4328
 msgid "Send email reset code"
 msgstr "ईमेल रीसेट कोड भेजें"
 
-#: chat.php:3153
-msgid "Send private message"
-msgstr "निजी संदेश भेजें"
+#: chat.php:4330
+msgid "Encrypted PGP challenge"
+msgstr "एन्क्रिप्ट की गई PGP चुनौती"
 
-#: chat.php:3388
-msgid "Send verification code"
-msgstr "सत्यापन कोड भेजें"
+#: chat.php:4332
+msgid "PGP verification code"
+msgstr "PGP सत्यापन कोड"
 
-#: chat.php:2424
-msgid "Staff inbox"
-msgstr "स्टाफ़ इनबॉक्स"
+#: chat.php:4333 chat.php:4340
+msgid "New password"
+msgstr "नया पासवर्ड"
 
-#: chat.php:2427
-msgid "Staff log"
-msgstr "स्टाफ़ लॉग"
+#: chat.php:4334 chat.php:4341
+msgid "Confirm new password"
+msgstr "नए पासवर्ड की पुष्टि करें"
 
-#: chat.php:6323
-msgid "Staff member"
-msgstr "स्टाफ़ सदस्य"
+#: chat.php:4337
+msgid "Reset password with email"
+msgstr "ईमेल से पासवर्ड रीसेट करें"
 
-#: chat.php:6290
-msgid "System"
-msgstr "सिस्टम"
+#: chat.php:4339
+msgid "Email verification code"
+msgstr "ईमेल सत्यापन कोड"
 
-#: chat.php:6323
-msgid "Target"
-msgstr "लक्ष्य"
+#: chat.php:4343
+msgid "Back to login"
+msgstr "लॉगिन पर वापस जाएँ"
 
-#: chat.php:2846
-msgid ""
-"The %s extension of PHP is required for encrypted personal notes. Please "
-"install it first."
-msgstr ""
-"एन्क्रिप्ट किए गए निजी नोट्स के लिए PHP का %s एक्सटेंशन आवश्यक है। कृपया इसे पहले इंस्टॉल करें"
-"।"
+#: chat.php:4353 chat.php:4374
+msgid "Wrong Captcha"
+msgstr "गलत कैप्चा"
 
-#: chat.php:86
-msgid "The %s extension of PHP is required, please install it first."
-msgstr "PHP का %s एक्सटेंशन आवश्यक है, कृपया इसे पहले इंस्टॉल करें।"
+#: chat.php:4358 chat.php:4366
+msgid "Captcha already used or timed out."
+msgstr "कैप्चा पहले ही उपयोग किया जा चुका है या समय समाप्त हो चुका है।"
 
-#: chat.php:1497
-msgid "The backup is invalid or could not be decrypted."
-msgstr "बैकअप अमान्य है या उसे डिक्रिप्ट नहीं किया जा सका।"
+#: chat.php:4420
+msgid "A user with this nickname is already logged in."
+msgstr "इस उपनाम वाला उपयोगकर्ता पहले से ही लॉग इन है।"
 
-#: chat.php:5069
-msgid "The email address was removed."
-msgstr "ईमेल पता हटा दिया गया।"
+#: chat.php:4420 chat.php:4742 chat.php:5015
+msgid "Wrong Password!"
+msgstr "गलत पासवर्ड!"
+
+#: chat.php:4464
+msgid "Dismiss"
+msgstr "दिसमीस"
+
+#: chat.php:4579
+msgid "no kick message"
+msgstr "किकमैसेज:"
+
+#: chat.php:4663
+msgid "Invalid/expired session"
+msgstr "अमान्य/समाप्त सेशन"
+
+#: chat.php:4679 chat.php:5467
+msgid "You have been kicked!"
+msgstr "आपको निकाल गया है!"
+
+#: chat.php:4689
+#, php-format
+msgid "Currently %d chatter(s) in room:"
+msgstr "वर्तमान कमरे में %d मेंबर है:"
+
+#: chat.php:4742
+msgid "This nickname is a registered member."
+msgstr "यह उपनाम एक पंजीकृत सदस्य है."
+
+#: chat.php:4771 chat.php:4813
+#, php-format
+msgid "%s is already registered."
+msgstr "%s पहले से ही पंजीकृत है."
+
+#: chat.php:4780 chat.php:4802
+#, php-format
+msgid "Can't register %s"
+msgstr "%s पंजीकृत नहीं किया जा सकता"
+
+#: chat.php:4790 chat.php:4836
+#, php-format
+msgid "%s successfully registered."
+msgstr "%s सफलतापूर्वक पंजीकृत."
+
+#: chat.php:4844 chat.php:4849
+#, php-format
+msgid "Can't change status of %s"
+msgstr "%s की स्थिति नहीं बदल सकते"
+
+#: chat.php:4863
+#, php-format
+msgid "%s successfully deleted from database."
+msgstr "%s को डेटाबेस से सफलतापूर्वक हटा दिया गया।"
+
+#: chat.php:4873
+#, php-format
+msgid "Status of %s successfully changed."
+msgstr "%s की स्थिति सफलतापूर्वक बदल गई."
+
+#: chat.php:4891
+#, php-format
+msgid "Successfully reset password for %s"
+msgstr "%s का पासवर्ड रीसेट किया"
+
+#: chat.php:4893
+#, php-format
+msgid "Can't reset password for %s"
+msgstr "%s का लिए पासवर्ड रीसेट नहीं किया जा सकता"
+
+#: chat.php:4963 chat.php:4967
+msgid "Invalid email address."
+msgstr "अमान्य ईमेल पता।"
+
+#: chat.php:5034
+msgid "Could not load your account email settings."
+msgstr "आपके खाते की ईमेल सेटिंग लोड नहीं की जा सकीं।"
 
 #: chat.php:5064
 msgid ""
@@ -2269,62 +2028,75 @@ msgstr ""
 msgid "The email address was saved. A verification code has been sent."
 msgstr "ईमेल पता सहेज दिया गया। सत्यापन कोड भेज दिया गया है।"
 
+#: chat.php:5069
+msgid "The email address was removed."
+msgstr "ईमेल पता हटा दिया गया।"
+
+#: chat.php:5072
+msgid "This email address is already verified."
+msgstr "इस ईमेल पते की पहले ही पुष्टि हो चुकी है।"
+
 #: chat.php:5075
 msgid ""
 "The email address was saved. Verify it before using email account options."
 msgstr ""
 "ईमेल पता सहेज लिया गया है। ईमेल खाते के विकल्पों का उपयोग करने से पहले इसकी पुष्टि करें।"
 
-#: chat.php:3862
+#: chat.php:5078
+msgid "Your profile has successfully been saved."
+msgstr "आपकी प्रोफ़ाइल सफलतापूर्वक सहेज ली गई है."
+
+#: chat.php:5085
+msgid "Only registered members can verify an email address."
+msgstr "केवल पंजीकृत सदस्य ही ईमेल पते की पुष्टि कर सकते हैं।"
+
+#: chat.php:5093
+msgid "Invalid or expired email verification code."
+msgstr "ईमेल सत्यापन कोड अमान्य है या इसकी समय-सीमा समाप्त हो गई है।"
+
+#: chat.php:5097
 msgid ""
-"The gpg command or the gnupg extension is required for PGP two-factor "
-"authentication."
+"Email address verified. You can now enable email two-factor authentication "
+"in your profile."
 msgstr ""
-"PGP टू-फ़ैक्टर प्रमाणीकरण के लिए gpg कमांड या gnupg एक्सटेंशन आवश्यक है।"
+"ईमेल पता सत्यापित हो गया है। अब आप अपनी प्रोफ़ाइल में ईमेल के ज़रिए दो-कारक प्रमाणीकरण "
+"चालू कर सकते हैं।"
 
-#: chat.php:3813
+#: chat.php:5109
+msgid "Nickname is already taken"
+msgstr "उपनाम पहले ही लिया जा चुका है"
+
+#: chat.php:5902
+msgid "system message"
+msgstr "सिस्टम संदेश"
+
+#: chat.php:5934
+msgid "Report message"
+msgstr "संदेश की रिपोर्ट करें"
+
+#: chat.php:5942
+msgid "Reply"
+msgstr "जवाब दें"
+
+#: chat.php:5986
+msgid "Unknown bot"
+msgstr "अज्ञात बॉट"
+
+#: chat.php:6212
 msgid ""
-"The PHP exec function or the gnupg extension is required for PGP two-factor "
-"authentication."
-msgstr ""
-"PGP टू-फ़ैक्टर प्रमाणीकरण के लिए PHP exec फ़ंक्शन या gnupg एक्सटेंशन आवश्यक है।"
+"Bot tokens cannot be kicked. Revoke the bot token from the bot management "
+"page."
+msgstr "बॉट टोकन को हटाया नहीं जा सकता। बॉट प्रबंधन पृष्ठ से बॉट टोकन रद्द करें।"
 
-#: chat.php:373
-msgid "The selected role does not exist."
-msgstr "चयनित भूमिका मौजूद नहीं है।"
+#: chat.php:6213
+#, php-format
+msgid "Kicked from staff inbox after report #%d by %s"
+msgstr "रिपोर्ट #%d के बाद %s को स्टाफ़ इनबॉक्स से निष्कासित किया गया"
 
-#: chat.php:2818
-msgid "The sodium extension is required for message encryption."
-msgstr "संदेशों को एन्क्रिप्ट करने के लिए sodium एक्सटेंशन आवश्यक है।"
-
-#: chat.php:2688
-msgid "The sodium extension is required to decrypt database content."
-msgstr "डेटाबेस की सामग्री को डिक्रिप्ट करने के लिए sodium एक्सटेंशन आवश्यक है।"
-
-#: chat.php:2657
-msgid "The sodium extension is required to encrypt database content."
-msgstr ""
-"डेटाबेस की सामग्री को एन्क्रिप्ट करने के लिए sodium एक्सटेंशन आवश्यक है।"
-
-#: chat.php:2749
-msgid "The sodium extension is required to encrypt staff logs."
-msgstr "स्टाफ़ लॉग को एन्क्रिप्ट करने के लिए sodium एक्सटेंशन आवश्यक है।"
-
-#: chat.php:2779
-msgid "The sodium extension is required to encrypt stored notes."
-msgstr "सहेजे गए नोट्स को एन्क्रिप्ट करने के लिए sodium एक्सटेंशन आवश्यक है।"
-
-#: chat.php:3929
-msgid "This account does not have PGP authentication configured."
-msgstr "इस खाते के लिए PGP प्रमाणीकरण कॉन्फ़िगर नहीं किया गया है।"
-
-#: chat.php:5072
-msgid "This email address is already verified."
-msgstr "इस ईमेल पते की पहले ही पुष्टि हो चुकी है।"
-
-#: chat.php:2716
-msgid "This PHP installation cannot decrypt legacy AES-GCM data."
-msgstr "यह PHP इंस्टॉलेशन पुराने AES-GCM डेटा को डिक्रिप्ट नहीं कर सकता।"
+#: chat.php:6214
+#, php-format
+msgid "Kicked %s for %d minutes."
+msgstr "%s को %d मिनट के लिए निष्कासित किया गया।"
 
 #: chat.php:6216
 msgid ""
@@ -2334,137 +2106,401 @@ msgstr ""
 "इस उपयोगकर्ता को किक नहीं किया जा सका। हो सकता है कि वे ऑफ़लाइन हों या उनकी स्थिति "
 "समान अथवा उच्चतर हो।"
 
+#: chat.php:6262
+msgid ""
+"Reported messages are visible only to staff with report-review access. "
+"Kicking a user applies the configured kick penalty."
+msgstr ""
+"रिपोर्ट किए गए संदेश केवल उन स्टाफ सदस्यों को दिखाई देते हैं जिन्हें रिपोर्ट की समीक्षा करने "
+"की अनुमति है। किसी उपयोगकर्ता को किक करने पर कॉन्फ़िगर किया गया किक दंड लागू होता है।"
+
+#: chat.php:6270
+msgid "Report"
+msgstr "रिपोर्ट करें"
+
+#: chat.php:6271
+#, php-format
+msgid "Reported by %1$s · Posted by %2$s · %3$s"
+msgstr "रिपोर्टकर्ता %1$s · पोस्टकर्ता %2$s · %3$s"
+
+#: chat.php:6273
+msgid "Dismiss report"
+msgstr "रिपोर्ट खारिज करें"
+
+#: chat.php:6274
+msgid "Remove message"
+msgstr "संदेश हटाएँ"
+
+#: chat.php:6276
+#, php-format
+msgid "Kick/ban %s for %d minutes"
+msgstr "%s को %d मिनट के लिए निष्कासित/प्रतिबंधित करें"
+
+#: chat.php:6279
+msgid "Manage bot tokens"
+msgstr "बॉट टोकन प्रबंधित करें"
+
+#: chat.php:6290
+msgid "System"
+msgstr "सिस्टम"
+
 #: chat.php:6323
 msgid "Time"
 msgstr "समय"
 
-#: chat.php:3137
-msgid "To"
-msgstr "को"
+#: chat.php:6323
+msgid "Staff member"
+msgstr "स्टाफ़ सदस्य"
 
-#: chat.php:1414
-msgid "TrueType on plaid background"
-msgstr "चेकदार पृष्ठभूमि पर TrueType"
+#: chat.php:6323
+msgid "Action"
+msgstr "कार्रवाई"
 
-#: chat.php:1419
-msgid "TrueType on plaid background with spurious characters"
-msgstr "अवांछित अक्षरों सहित चेकदार पृष्ठभूमि पर TrueType"
+#: chat.php:6323
+msgid "Target"
+msgstr "लक्ष्य"
 
-#: chat.php:1399
-msgid "TrueType with hollow shapes"
-msgstr "खोखली आकृतियों वाला TrueType"
+#: chat.php:6323
+msgid "Details"
+msgstr "विवरण"
 
-#: chat.php:1394
-msgid "TrueType with solid shapes"
-msgstr "ठोस आकृतियों वाला TrueType"
+#: chat.php:6539
+msgid "Beige"
+msgstr "बेज"
 
-#: chat.php:1404
-msgid "TrueType with spurious characters"
-msgstr "अवांछित अक्षरों वाला TrueType"
+#: chat.php:6540
+msgid "Black"
+msgstr "काला"
 
-#: chat.php:1409
-msgid "TrueType with spurious characters, monochrome"
-msgstr "अनावश्यक वर्णों वाला TrueType, मोनोक्रोम"
+#: chat.php:6541
+msgid "Blue"
+msgstr "नीला"
 
-#: chat.php:957
-msgid "Type "
-msgstr "टाइप करें "
+#: chat.php:6542
+msgid "Blue violet"
+msgstr "नीला बैंगनी"
 
-#: chat.php:953
-msgid "Type the characters connected by dotted lines:"
-msgstr "बिंदीदार रेखाओं से जुड़े वर्ण टाइप करें:"
+#: chat.php:6543
+msgid "Brown"
+msgstr "भूरा"
 
-#: chat.php:958
-msgid "Type the characters in the image:"
-msgstr "चित्र में दिए गए वर्ण टाइप करें:"
+#: chat.php:6544
+msgid "Cyan"
+msgstr "सियान"
 
-#: chat.php:955
-msgid "Type the five largest characters:"
-msgstr "पाँच सबसे बड़े वर्ण टाइप करें:"
+#: chat.php:6545
+msgid "Dark blue"
+msgstr "गहरा नीला"
 
-#: chat.php:4142
-msgid "Unable to send the email authentication code. Please try again later."
-msgstr "ईमेल प्रमाणीकरण कोड भेजा नहीं जा सका। कृपया बाद में फिर से प्रयास करें।"
+#: chat.php:6546
+msgid "Dark green"
+msgstr "गहरा हरा"
 
-#: chat.php:5986
-msgid "Unknown bot"
-msgstr "अज्ञात बॉट"
+#: chat.php:6547
+msgid "Dark red"
+msgstr "गहरा लाल"
 
-#: chat.php:3543
-msgid "Verification code:"
-msgstr "सत्यापन कोड:"
+#: chat.php:6548
+msgid "Dark violet"
+msgstr "गहरा बैंगनी"
 
-#: chat.php:3397
+#: chat.php:6549
+msgid "Sky blue"
+msgstr "आसमानी नीला"
+
+#: chat.php:6550
+msgid "Gold"
+msgstr "गोल्डन"
+
+#: chat.php:6551
+msgid "Grey"
+msgstr "ग्रे"
+
+#: chat.php:6552
+msgid "Green"
+msgstr "हरा"
+
+#: chat.php:6553
+msgid "Hot pink"
+msgstr "हॉट गुलाबी"
+
+#: chat.php:6554
+msgid "Indigo"
+msgstr "नील"
+
+#: chat.php:6555
+msgid "Light blue"
+msgstr "हल्का नीला रंग"
+
+#: chat.php:6556
+msgid "Light green"
+msgstr "हल्का हरा"
+
+#: chat.php:6557
+msgid "Lime green"
+msgstr "पीला हरा रंग"
+
+#: chat.php:6558
+msgid "Magenta"
+msgstr "मैजेंटा"
+
+#: chat.php:6559
+msgid "Olive"
+msgstr "जैतून"
+
+#: chat.php:6560
+msgid "Orange"
+msgstr "नारंगी"
+
+#: chat.php:6561
+msgid "Orange red"
+msgstr "नारंगी लाल"
+
+#: chat.php:6562
+msgid "Purple"
+msgstr "बैंगनी"
+
+#: chat.php:6563
+msgid "Red"
+msgstr "लाल"
+
+#: chat.php:6564
+msgid "Royal blue"
+msgstr "शाही नीला"
+
+#: chat.php:6565
+msgid "Sea green"
+msgstr "समुद्र हरा"
+
+#: chat.php:6566
+msgid "Sienna"
+msgstr "सिएना"
+
+#: chat.php:6567
+msgid "Silver"
+msgstr "सिल्वर"
+
+#: chat.php:6568
+msgid "Tan"
+msgstr "टैन"
+
+#: chat.php:6569
+msgid "Teal"
+msgstr "टील"
+
+#: chat.php:6570
+msgid "Violet"
+msgstr "बैंगनी"
+
+#: chat.php:6571
+msgid "White"
+msgstr "सफ़ेद"
+
+#: chat.php:6572
+msgid "Yellow"
+msgstr "पीला"
+
+#: chat.php:6573
+msgid "Yellow green"
+msgstr "पीले हरे"
+
+#: chat.php:6711
+msgid "Successfully destroyed chat"
+msgstr "चैट को सफलतापूर्वक नष्ट कर दिया गया"
+
+#: chat.php:6720
 msgid ""
-"Verify an email address before using email login, password reset, or email "
-"two-factor authentication."
+"Database tables already exist! To continue, you have to delete these tables "
+"manually first."
 msgstr ""
-"ईमेल लॉगिन, पासवर्ड रीसेट या ईमेल दो-कारक प्रमाणीकरण का उपयोग करने से पहले ईमेल पते का "
-"सत्यापन करें।"
+"डेटाबेस टेबल पहले से मौजूद हैं! जारी रखने के लिए, आपको पहले इन टेबल को मैन्युअल रूप से हटाना "
+"होगा।"
 
-#: chat.php:3409
-msgid "Verify email address"
-msgstr "ईमेल पते का सत्यापन करें"
+#: chat.php:6723
+msgid "A Superadmin already exists!"
+msgstr "एक सुपरएडमिन पहले से मौजूद है!"
 
-#: chat.php:2615
-msgid "View notes"
-msgstr "नोट देखें"
+#: chat.php:6840 chat.php:7031
+#, php-format
+msgid "%s - "
+msgstr "%s - "
 
-#: chat.php:512
-msgid "View the staff log"
-msgstr "कर्मचारियों का लॉग देखें"
+#: chat.php:6841 chat.php:7031
+#, php-format
+msgid "[M] %s - "
+msgstr "[M] %s - "
+
+#: chat.php:6842 chat.php:7031
+#, php-format
+msgid "[Staff] %s - "
+msgstr "[Staff] %s - "
+
+#: chat.php:6843 chat.php:7031
+#, php-format
+msgid "[Admin] %s - "
+msgstr "[Admin] %s - "
+
+#: chat.php:6844 chat.php:7031
+#, php-format
+msgid "[%1$s to %2$s] - "
+msgstr "[%1$s to %2$s] - "
+
+#: chat.php:6845
+#, php-format
+msgid "%s entered the chat."
+msgstr "%s ने चैट में प्रवेश किया."
+
+#: chat.php:6846
+#, php-format
+msgid "%s left the chat."
+msgstr "%s ने चैट छोड़ दी."
+
+#: chat.php:6847
+#, php-format
+msgid "%s is now a registered member."
+msgstr "%s अब एक पंजीकृत सदस्य है."
+
+#: chat.php:6848
+#, php-format
+msgid "%s is now a registered applicant."
+msgstr "%s अब एक पंजीकृत आवेदक है."
+
+#: chat.php:6849
+#, php-format
+msgid "%1$s has been kicked: %2$s"
+msgstr "%s को निकाल दिया गया है."
+
+#: chat.php:6850
+#, php-format
+msgid "%1$s have been kicked: %2$s"
+msgstr "%s को निकाल दिया गया है."
+
+#: chat.php:6851
+#, php-format
+msgid "All guests have been kicked: %1$s"
+msgstr "सभी मेहमानों को बाहर निकाल दिया गया है."
+
+#: chat.php:6852
+#, php-format
+msgid "%s has been cleaned."
+msgstr "%s साफ़ कर दिया गया है."
+
+#: chat.php:6860 chat.php:7058
+msgid "Temporarily disabled"
+msgstr "अस्थायी रूप से अक्षम"
+
+#: chat.php:6876 chat.php:7256
+msgid "A chat community"
+msgstr "चैट कम्युनिटी"
+
+#: chat.php:6917
+msgid "Successfully registered!"
+msgstr "पंजीकरण सफलतापूर्वक हो गया है!"
+
+#: chat.php:7184 chat.php:7435 chat.php:7442
+msgid "No connection to database!"
+msgstr "डेटाबेस से कनेक्शन नहीं!"
+
+#: chat.php:7193
+msgid ""
+"Note: Default CSS is now hardcoded and can be removed from the CSS setting"
+msgstr "नोट: डिफ़ॉल्ट सीएसएस अब हार्डकोडेड है और इसे सीएसएस सेटिंग से हटाया जा सकता है"
+
+#: chat.php:7398 chat.php:7403 chat.php:7408
+#, php-format
+msgid ""
+"The %s extension of PHP is required for the selected database driver. Please "
+"install it first."
+msgstr ""
+"चयनित डेटाबेस ड्राइवर के लिए PHP का %s एक्सटेंशन आवश्यक है। कृपया पहले इसे इंस्टॉल करें."
+
+#: chat.php:7421 chat.php:7429 chat.php:7433 chat.php:7440
+msgid ""
+"No connection to database, please create a database and edit the script to "
+"use the correct database with given username and password!"
+msgstr ""
+"डेटाबेस से कोई संबंध नहीं, कृपया एक डेटाबेस बनाएं और दिए गए उपयोगकर्ता नाम और पासवर्ड के "
+"साथ सही डेटाबेस का उपयोग करने के लिए स्क्रिप्ट को संपादित करें!"
+
+#: chat.php:7448
+msgid ""
+"The memcached extension of PHP is required for the caching feature. Please "
+"install it first or set the memcached setting back to false."
+msgstr ""
+"कैशिंग सुविधा के लिए PHP का memcached एक्सटेंशन आवश्यक है। कृपया पहले इसे इंस्टॉल करें या "
+"memcached सेटिंग को वापस false पर सेट करें।"
 
 #: chat.php:7462
 msgid "Visit the Setup page to upgrade the database before continuing."
 msgstr "जारी रखने से पहले डेटाबेस को अपग्रेड करने के लिए सेटअप पृष्ठ पर जाएँ।"
 
-#: chat.php:2599
-msgid "Wrong note password."
-msgstr "नोट का पासवर्ड गलत है।"
+#: bots.php:7
+msgid "Chat database is not initialized. Visit the Setup page first."
+msgstr "चैट डेटाबेस शुरू नहीं किया गया है। पहले सेटअप पेज पर जाएँ।"
 
-#: chat.php:4245
-msgid "Your password reset code for %s is: %s"
-msgstr "%s के लिए आपका पासवर्ड रीसेट कोड है: %s"
+#: bots.php:10
+msgid "Visit the Setup page to apply database updates before managing bots."
+msgstr "बॉट प्रबंधित करने से पहले डेटाबेस अपडेट लागू करने के लिए सेटअप पेज पर जाएँ।"
 
-#: chat.php:3936
-msgid "Your PGP login code for %s is: %s"
-msgstr "%s के लिए आपका PGP लॉगिन कोड है: %s"
+#: bots.php:43 admin/dms/checkin.php:53
+msgid "Invalid form security token. Please reload the page and try again."
+msgstr "फ़ॉर्म सुरक्षा टोकन अमान्य है। कृपया पेज फिर से लोड करें और दोबारा कोशिश करें।"
 
-#: chat.php:3901
-msgid "Your verification code for %s is: %s"
-msgstr "%s के लिए आपका सत्यापन कोड है: %s"
-
-#: bots.php:67
-msgid "A bot with that name already exists."
-msgstr "इस नाम का एक बॉट पहले से मौजूद है।"
+#: bots.php:47 bots.php:129
+msgid "Invalid bot operation."
+msgstr "अमान्य बॉट कार्रवाई।"
 
 #: bots.php:61
 msgid "A user or bot already has that name."
 msgstr "इस नाम का एक उपयोगकर्ता या बॉट पहले से मौजूद है।"
 
-#: bots.php:188
-msgid "Active"
-msgstr "सक्रिय"
-
-#: bots.php:164
-msgid "Bot API guide"
-msgstr "बॉट API मार्गदर्शिका"
+#: bots.php:67
+msgid "A bot with that name already exists."
+msgstr "इस नाम का एक बॉट पहले से मौजूद है।"
 
 #: bots.php:80
 msgid "Bot created. Copy the token now; it will not be shown again."
 msgstr "बॉट बनाया गया। टोकन अभी कॉपी करें; यह दोबारा नहीं दिखाया जाएगा।"
 
-#: bots.php:175
-msgid "Bot name"
-msgstr "बॉट का नाम"
+#: bots.php:87 bots.php:111
+msgid "Invalid bot identifier."
+msgstr "अमान्य बॉट पहचानकर्ता।"
+
+#: bots.php:93
+msgid "The selected bot does not exist or has been revoked."
+msgstr "चुना गया बॉट मौजूद नहीं है या रद्द किया जा चुका है।"
+
+#: bots.php:101
+msgid "The bot token changed concurrently. Reload the page and try again."
+msgstr "बॉट टोकन इसी दौरान बदल गया है। पेज फिर से लोड करें और दोबारा कोशिश करें।"
+
+#: bots.php:104
+msgid "Token rotated. Copy the new token now; the old token no longer works."
+msgstr "टोकन बदल दिया गया है। नया टोकन अभी कॉपी करें; पुराना टोकन अब काम नहीं करेगा।"
+
+#: bots.php:117
+msgid "The selected bot does not exist or has already been revoked."
+msgstr "चुना गया बॉट मौजूद नहीं है या पहले ही रद्द किया जा चुका है।"
 
 #: bots.php:124
 msgid "Bot token revoked."
 msgstr "बॉट टोकन निरस्त कर दिया गया।"
 
-#: bots.php:7
-msgid "Chat database is not initialized. Visit the Setup page first."
-msgstr "चैट डेटाबेस शुरू नहीं किया गया है। पहले सेटअप पेज पर जाएँ।"
+#: bots.php:163
+msgid ""
+"Create bots for the API, or revoke and rotate their tokens. A token is only "
+"displayed once after creation or rotation."
+msgstr ""
+"API के लिए बॉट बनाएँ, या उनके टोकन निरस्त करके नए जारी करें। टोकन बनाने या नया जारी "
+"करने के बाद केवल एक बार दिखाया जाता है।"
+
+#: bots.php:164
+msgid "Bot API guide"
+msgstr "बॉट API मार्गदर्शिका"
+
+#: bots.php:169
+msgid "New bot token"
+msgstr "नया बॉट टोकन"
 
 #: bots.php:169
 msgid "Copy this token now. It cannot be recovered; rotate it if you lose it."
@@ -2476,58 +2512,41 @@ msgstr ""
 msgid "Create a bot"
 msgstr "एक बॉट बनाएँ"
 
+#: bots.php:175
+msgid "Bot name"
+msgstr "बॉट का नाम"
+
 #: bots.php:176
 msgid "Create bot"
 msgstr "बॉट बनाएँ"
 
-#: bots.php:163
-msgid ""
-"Create bots for the API, or revoke and rotate their tokens. A token is only "
-"displayed once after creation or rotation."
-msgstr ""
-"API के लिए बॉट बनाएँ, या उनके टोकन निरस्त करके नए जारी करें। टोकन बनाने या नया जारी "
-"करने के बाद केवल एक बार दिखाया जाता है।"
+#: bots.php:178
+msgid "Registered bots"
+msgstr "पंजीकृत बॉट"
+
+#: bots.php:180
+msgid "No bots have been created."
+msgstr "कोई बॉट नहीं बनाया गया है।"
+
+#: bots.php:182
+msgid "Name"
+msgstr "नाम"
+
+#: bots.php:182
+msgid "Created by"
+msgstr "द्वारा बनाया गया"
 
 #: bots.php:182
 msgid "Created"
 msgstr "बनाया गया"
 
 #: bots.php:182
-msgid "Created by"
-msgstr "द्वारा बनाया गया"
+msgid "Status"
+msgstr "स्थिति"
 
-#: bots.php:87
-msgid "Invalid bot identifier."
-msgstr "अमान्य बॉट पहचानकर्ता।"
-
-#: bots.php:47
-msgid "Invalid bot operation."
-msgstr "अमान्य बॉट कार्रवाई।"
-
-#: bots.php:43
-msgid "Invalid form security token. Please reload the page and try again."
-msgstr ""
-"फ़ॉर्म सुरक्षा टोकन अमान्य है। कृपया पेज फिर से लोड करें और दोबारा कोशिश करें।"
-
-#: bots.php:182
-msgid "Name"
-msgstr "नाम"
-
-#: bots.php:169
-msgid "New bot token"
-msgstr "नया बॉट टोकन"
-
-#: bots.php:180
-msgid "No bots have been created."
-msgstr "कोई बॉट नहीं बनाया गया है।"
-
-#: bots.php:178
-msgid "Registered bots"
-msgstr "पंजीकृत बॉट"
-
-#: bots.php:191
-msgid "Revoke"
-msgstr "निरस्त करें"
+#: bots.php:188
+msgid "Active"
+msgstr "सक्रिय"
 
 #: bots.php:188
 msgid "Revoked"
@@ -2537,29 +2556,259 @@ msgstr "निरस्त किया गया"
 msgid "Rotate token"
 msgstr "टोकन बदलें"
 
-#: bots.php:182
-msgid "Status"
-msgstr "स्थिति"
+#: bots.php:191
+msgid "Revoke"
+msgstr "निरस्त करें"
 
-#: bots.php:101
-msgid "The bot token changed concurrently. Reload the page and try again."
+#: admin/dms/checkin.php:42
+msgid ""
+"DMS settings could not be authenticated. Check ENCRYPTKEY_PASS and database "
+"integrity."
 msgstr ""
-"बॉट टोकन इसी दौरान बदल गया है। पेज फिर से लोड करें और दोबारा कोशिश करें।"
 
-#: bots.php:117
-msgid "The selected bot does not exist or has already been revoked."
-msgstr "चुना गया बॉट मौजूद नहीं है या पहले ही रद्द किया जा चुका है।"
+#: admin/dms/checkin.php:57
+#, fuzzy
+msgid "Invalid DMS operation."
+msgstr "अमान्य बॉट कार्रवाई।"
 
-#: bots.php:93
-msgid "The selected bot does not exist or has been revoked."
-msgstr "चुना गया बॉट मौजूद नहीं है या रद्द किया जा चुका है।"
-
-#: bots.php:104
-msgid "Token rotated. Copy the new token now; the old token no longer works."
+#: admin/dms/checkin.php:73
+msgid "Please provide valid DMS setup values."
 msgstr ""
-"टोकन बदल दिया गया है। नया टोकन अभी कॉपी करें; पुराना टोकन अब काम नहीं करेगा।"
 
-#: bots.php:10
-msgid "Visit the Setup page to apply database updates before managing bots."
+#: admin/dms/checkin.php:76
+msgid ""
+"The check-in password must be at least 12 characters and both password "
+"fields must match."
 msgstr ""
-"बॉट प्रबंधित करने से पहले डेटाबेस अपडेट लागू करने के लिए सेटअप पेज पर जाएँ।"
+
+#: admin/dms/checkin.php:79
+msgid ""
+"The separate DMS encryption password must be at least 16 characters and both "
+"password fields must match."
+msgstr ""
+
+#: admin/dms/checkin.php:82 admin/dms/checkin.php:179 admin/dms/checkin.php:182
+msgid "The check-in password and DMS encryption password must be different."
+msgstr ""
+
+#: admin/dms/checkin.php:85
+msgid "PHP must support Argon2id password hashing to set up the DMS."
+msgstr ""
+
+#: admin/dms/checkin.php:91
+msgid "The one-time DMS bootstrap password is incorrect."
+msgstr ""
+
+#: admin/dms/checkin.php:94
+msgid "The bootstrap password must be different from both new DMS passwords."
+msgstr ""
+
+#: admin/dms/checkin.php:113
+msgid ""
+"Dead man's switch configured. The first check-in is due after the selected "
+"interval."
+msgstr ""
+
+#: admin/dms/checkin.php:118
+msgid "DMS setup failed: "
+msgstr ""
+
+#: admin/dms/checkin.php:122
+msgid "The dead man's switch is not enabled."
+msgstr ""
+
+#: admin/dms/checkin.php:126
+#, php-format
+msgid "Too many incorrect attempts. Try again after %s."
+msgstr ""
+
+#: admin/dms/checkin.php:130
+#, fuzzy
+msgid "Invalid check-in password."
+msgstr "अमान्य ईमेल पता।"
+
+#: admin/dms/checkin.php:136
+msgid "Incorrect check-in password."
+msgstr ""
+
+#: admin/dms/checkin.php:148
+msgid "Check-in successful. The next deadline has been reset."
+msgstr ""
+
+#: admin/dms/checkin.php:153
+msgid "Check-in failed: "
+msgstr ""
+
+#: admin/dms/checkin.php:164
+msgid "Please provide valid DMS settings."
+msgstr ""
+
+#: admin/dms/checkin.php:167
+msgid ""
+"A new check-in password must be at least 12 characters and both password "
+"fields must match."
+msgstr ""
+
+#: admin/dms/checkin.php:170
+msgid ""
+"A new DMS encryption password must be at least 16 characters and both "
+"password fields must match."
+msgstr ""
+
+#: admin/dms/checkin.php:173
+msgid "Set a new check-in password when rotating the DMS encryption password."
+msgstr ""
+
+#: admin/dms/checkin.php:176
+msgid ""
+"PHP must support Argon2id password hashing to change the DMS check-in "
+"password."
+msgstr ""
+
+#: admin/dms/checkin.php:210
+msgid "DMS settings saved."
+msgstr ""
+
+#: admin/dms/checkin.php:215
+msgid "Saving DMS settings failed: "
+msgstr ""
+
+#: admin/dms/checkin.php:240
+msgid ""
+"Initial setup requires the one-time Argon2id bootstrap password from admin/"
+"auth.php. Choose separate passwords for check-in and DMS encryption."
+msgstr ""
+
+#: admin/dms/checkin.php:242
+#, fuzzy
+msgid "Bootstrap password"
+msgstr "नोट का पासवर्ड"
+
+#: admin/dms/checkin.php:243
+msgid "New check-in password (12+ characters)"
+msgstr ""
+
+#: admin/dms/checkin.php:244
+#, fuzzy
+msgid "Confirm check-in password"
+msgstr "नए पासवर्ड की पुष्टि करें"
+
+#: admin/dms/checkin.php:245
+msgid "Separate DMS encryption password (16+ characters)"
+msgstr ""
+
+#: admin/dms/checkin.php:246
+#, fuzzy
+msgid "Confirm DMS encryption password"
+msgstr "नए पासवर्ड की पुष्टि करें"
+
+#: admin/dms/checkin.php:247 admin/dms/checkin.php:275
+msgid "Check-in interval in hours"
+msgstr ""
+
+#: admin/dms/checkin.php:248 admin/dms/checkin.php:276
+#, fuzzy
+msgid "Enable the dead man's switch"
+msgstr "डेड मैन स्विच"
+
+#: admin/dms/checkin.php:249 admin/dms/checkin.php:277
+msgid "Destroy chat database tables after a missed check-in (irreversible)"
+msgstr ""
+
+#: admin/dms/checkin.php:250
+msgid "Complete PHP source to replace chat.php after a missed check-in"
+msgstr ""
+
+#: admin/dms/checkin.php:251
+msgid "Set up DMS"
+msgstr ""
+
+#: admin/dms/checkin.php:253
+msgid ""
+"The dead man's switch has not been configured. Only a Super-Admin can set it "
+"up."
+msgstr ""
+
+#: admin/dms/checkin.php:258
+#, fuzzy
+msgid "DMS is enabled."
+msgstr "अक्षम"
+
+#: admin/dms/checkin.php:260
+#, php-format
+msgid "Next check-in deadline: %s"
+msgstr ""
+
+#: admin/dms/checkin.php:263
+#, php-format
+msgid "Last missed deadline: %s"
+msgstr ""
+
+#: admin/dms/checkin.php:266
+#, fuzzy
+msgid "DMS check-in password"
+msgstr "नया पासवर्ड"
+
+#: admin/dms/checkin.php:267
+msgid "Check in"
+msgstr ""
+
+#: admin/dms/checkin.php:269
+#, fuzzy
+msgid "DMS is disabled."
+msgstr "अक्षम"
+
+#: admin/dms/checkin.php:272
+#, fuzzy
+msgid "DMS settings"
+msgstr "सेटिग्ज"
+
+#: admin/dms/checkin.php:273
+#, php-format
+msgid "Last successful check-in: %s"
+msgstr ""
+
+#: admin/dms/checkin.php:278
+msgid "Replacement PHP source"
+msgstr ""
+
+#: admin/dms/checkin.php:279
+msgid "New check-in password (leave blank to keep current)"
+msgstr ""
+
+#: admin/dms/checkin.php:280
+#, fuzzy
+msgid "Confirm new check-in password"
+msgstr "नए पासवर्ड की पुष्टि करें"
+
+#: admin/dms/checkin.php:281
+msgid "New DMS encryption password (leave blank to keep current)"
+msgstr ""
+
+#: admin/dms/checkin.php:282
+#, fuzzy
+msgid "Confirm new DMS encryption password"
+msgstr "नए पासवर्ड की पुष्टि करें"
+
+#: admin/dms/checkin.php:283
+#, fuzzy
+msgid "Save DMS settings"
+msgstr "सेटिग्ज"
+
+#: includes/identity.php:522
+msgid "Identity data migration failed. Check the server log before retrying."
+msgstr ""
+
+#~ msgid "Allow enhancing functionality with JavaScript"
+#~ msgstr "जावास्क्रिप्ट के साथ कार्यक्षमता बढ़ाने की अनुमति दें"
+
+#~ msgid "Copy:"
+#~ msgstr "कॉपी:"
+
+#, php-format
+#~ msgid ""
+#~ "The %s extension of PHP is required for the encryption feature. Please "
+#~ "install it first or set the encrypted setting back to false."
+#~ msgstr ""
+#~ "एन्क्रिप्शन सुविधा के लिए PHP का %s एक्सटेंशन आवश्यक है। कृपया पहले इसे इंस्टॉल करें या "
+#~ "एन्क्रिप्टेड सेटिंग को वापस गलत पर सेट करें।"
