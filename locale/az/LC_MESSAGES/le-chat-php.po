@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-18 03:57+0100\n"
-"PO-Revision-Date: 2026-11-30 16:37+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"PO-Revision-Date: 2026-12-01 00:47+0000\n"
+"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Azerbaijani <https://weblate.danwin1210.de/projects/DanWin/le-"
 "chat-php/az/>\n"
 "Language: az\n"
@@ -71,7 +71,7 @@ msgstr "Moderator"
 
 #: chat.php:402 chat.php:3448 chat.php:3698
 msgid "Admin"
-msgstr "İdarəçi"
+msgstr "İnzibatçı"
 
 #: chat.php:403
 msgid "Restrict to custom role"
@@ -632,7 +632,7 @@ msgstr "Çatı deaktiv et"
 
 #: chat.php:1287 chat.php:1309 chat.php:1364 chat.php:1458 chat.php:3339
 msgid "Disabled"
-msgstr "Deaktiv edilib"
+msgstr "Əlil"
 
 #: chat.php:1292 chat.php:1352 chat.php:1463 chat.php:3329
 msgid "Enabled"
@@ -721,7 +721,7 @@ msgstr "Ehtiyat nüsxə etibarsızdır və ya onun şifrəsini açmaq mümkün o
 
 #: chat.php:1700 chat.php:1709
 msgid "Settings"
-msgstr "Parametrlər"
+msgstr "Tənzimləmələr"
 
 #: chat.php:1701 chat.php:1710 chat.php:1855 chat.php:2181 chat.php:2218
 #: chat.php:2265
@@ -798,7 +798,7 @@ msgstr "Şifrə:"
 
 #: chat.php:1771
 msgid "Login"
-msgstr "Giriş"
+msgstr "Daxil ol"
 
 #: chat.php:1772
 msgid "Forgot login?"
@@ -1036,7 +1036,7 @@ msgstr "Şəxsi mesaj göndər"
 
 #: chat.php:2371
 msgid "Reload messages"
-msgstr "Mesajları yenidən yüklə"
+msgstr "Mesajları yenilə"
 
 #: chat.php:2387
 msgid "No private messages yet."
@@ -1979,7 +1979,7 @@ msgstr "Bu ləqəbli istifadəçi artıq daxil olub."
 
 #: chat.php:4420 chat.php:4742 chat.php:5015
 msgid "Wrong Password!"
-msgstr "Yanlış parol!"
+msgstr "Yanlış şifrə!"
 
 #: chat.php:4464
 msgid "Dismiss"
@@ -2048,7 +2048,7 @@ msgstr "%s üçün parolu sıfırlamaq mümkün deyil."
 
 #: chat.php:4963 chat.php:4967
 msgid "Invalid email address."
-msgstr "Yanlış e-poçt ünvanı."
+msgstr "Etibarsız e-poçt ünvanı."
 
 #: chat.php:5034
 msgid "Could not load your account email settings."

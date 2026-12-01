@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-18 03:57+0100\n"
-"PO-Revision-Date: 2026-11-30 16:37+0000\n"
-"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
+"PO-Revision-Date: 2026-12-01 00:47+0000\n"
+"Last-Translator: Nix Hartogh <nix@nixie.online>\n"
 "Language-Team: Arabic <https://weblate.danwin1210.de/projects/DanWin/le-chat-"
 "php/ar/>\n"
 "Language: ar\n"
@@ -39,7 +39,7 @@ msgstr "الدور المحدد غير موجود."
 
 #: chat.php:386
 msgid "Room created."
-msgstr "تم إنشاء الغرفة."
+msgstr "رسائل نظيفة"
 
 #: chat.php:396
 msgid "Manage chatrooms"
@@ -59,15 +59,15 @@ msgstr "أدنى دور مدمج"
 
 #: chat.php:402
 msgid "Guest"
-msgstr "ضيف"
+msgstr "ضيوف"
 
 #: chat.php:402 chat.php:539 chat.php:550 chat.php:561
 msgid "Member"
-msgstr "عضو"
+msgstr "أعضاء"
 
 #: chat.php:402
 msgid "Moderator"
-msgstr "مشرف"
+msgstr "معتدل"
 
 #: chat.php:402 chat.php:3448 chat.php:3698
 msgid "Admin"
@@ -1021,7 +1021,7 @@ msgstr "اضف"
 
 #: chat.php:2350 chat.php:2351 chat.php:2370
 msgid "Private messages"
-msgstr "الرسائل الخاصة"
+msgstr "رسالة خاصة"
 
 #: chat.php:2352 chat.php:3121
 msgid "Send a private message"
@@ -1129,11 +1129,11 @@ msgstr "أدخل كلمة مرور ملاحظاتك لعرض الملاحظات 
 
 #: chat.php:2613
 msgid "Note password"
-msgstr "كلمة مرور الملاحظة"
+msgstr "كلمة مرور جديدة:"
 
 #: chat.php:2614
 msgid "Confirm password"
-msgstr "تأكيد كلمة المرور"
+msgstr "أكد كلمة المرور:"
 
 #: chat.php:2615
 msgid "View notes"
@@ -1257,9 +1257,7 @@ msgstr "مرحبًا%1$s ، تم تعليق اتصالك ، وصولك إلى ا
 msgid ""
 "Welcome %1$s, your login has been delayed, you can access the chat as soon, "
 "as a moderator lets you in."
-msgstr ""
-"مرحبًا %1$s، تم تأخير تسجيل دخولك، ويمكنك الدخول إلى الدردشة بمجرد أن يسمح لك "
-"أحد المشرفين بذلك."
+msgstr "مرحبًا%1$s ، تم تعليق اتصالك ، وصولك إلى الدردشة في%2$d ثانية."
 
 #: chat.php:2951
 #, php-format
@@ -1336,7 +1334,7 @@ msgstr "الرسائل الخاصة معطّلة لحسابك."
 
 #: chat.php:3137
 msgid "To"
-msgstr "إلى"
+msgstr "فوق"
 
 #: chat.php:3137
 msgid "Choose a recipient"
@@ -1348,7 +1346,7 @@ msgstr "رسالة"
 
 #: chat.php:3153
 msgid "Send private message"
-msgstr "إرسال رسالة خاصة"
+msgstr "رسالة خاصة"
 
 #: chat.php:3161
 #, php-format
@@ -1913,11 +1911,11 @@ msgstr "رمز التحقق من PGP"
 
 #: chat.php:4333 chat.php:4340
 msgid "New password"
-msgstr "كلمة المرور الجديدة"
+msgstr "كلمة مرور جديدة:"
 
 #: chat.php:4334 chat.php:4341
 msgid "Confirm new password"
-msgstr "تأكيد كلمة المرور الجديدة"
+msgstr "قم بتأكيد كلمة المرور الجديدة الخاصة بك:"
 
 #: chat.php:4337
 msgid "Reset password with email"
@@ -1985,7 +1983,7 @@ msgstr "تعذر تسجيل %s"
 #: chat.php:4790 chat.php:4836
 #, php-format
 msgid "%s successfully registered."
-msgstr "%s تم تسجيله بنجاح."
+msgstr "سجلت بنجاح!"
 
 #: chat.php:4844 chat.php:4849
 #, php-format
@@ -2157,7 +2155,7 @@ msgstr "موظف"
 
 #: chat.php:6323
 msgid "Action"
-msgstr "إجراء"
+msgstr "أجراءات"
 
 #: chat.php:6323
 msgid "Target"
@@ -2767,7 +2765,7 @@ msgstr "تم تعطيل DMS."
 
 #: admin/dms/checkin.php:272
 msgid "DMS settings"
-msgstr "إعدادات DMS"
+msgstr "اعدادات"
 
 #: admin/dms/checkin.php:273
 #, php-format
@@ -2784,7 +2782,7 @@ msgstr "كلمة مرور تسجيل الوصول الجديدة (اتركها �
 
 #: admin/dms/checkin.php:280
 msgid "Confirm new check-in password"
-msgstr "تأكيد كلمة مرور تسجيل الوصول الجديدة"
+msgstr "قم بتأكيد كلمة المرور الجديدة الخاصة بك:"
 
 #: admin/dms/checkin.php:281
 msgid "New DMS encryption password (leave blank to keep current)"
