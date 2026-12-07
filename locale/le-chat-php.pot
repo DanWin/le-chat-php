@@ -287,6 +287,10 @@ msgstr ""
 msgid "Hide notes button"
 msgstr ""
 
+#: chat.php:606
+msgid "Prevent ignoring staff members"
+msgstr ""
+
 #: chat.php:603
 msgid "Hide clone button"
 msgstr ""
