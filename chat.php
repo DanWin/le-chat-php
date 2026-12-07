@@ -605,6 +605,7 @@ function route_setup(): void
 		'hide_admin' => _('Hide admin button'),
 		'hide_notes' => _('Hide notes button'),
 		'noignorestaff' => _('Prevent ignoring staff members'),
+		'disableignore' => _('Disable the ignore option'),
 		'msgreport' => _('Enable message reporting'),
 		'msgreply' => _('Enable message replies'),
 		'msgreactions' => _('Enable message reactions'),
@@ -1510,6 +1511,9 @@ function restore_backup(array $C): void
 			if(isset($code['settings'][$setting])){
 				update_setting($setting, $code['settings'][$setting]);
 			}
+		}
+		if(isset($code['settings']['disableignore']) && (string) $code['settings']['disableignore']==='1'){
+			$db->exec('DELETE FROM ' . PREFIX . 'ignored;');
 		}
 	}
 	if(isset($_POST['filter']) && (isset($code['filters']) || isset($code['linkfilters']))){
@@ -3212,11 +3216,14 @@ function send_profile(string $arg=''): void
 	print_start('profile');
 	echo form('profile', 'save').'<h2>'._('Your Profile')."</h2><i>$arg</i><table>";
 	thr();
+	$ignore_enabled=(int) get_setting('disableignore')!==1;
 	$ignored=[];
-	$stmt=$db->prepare('SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?;');
-	$stmt->execute([$U['nickname']]);
-	foreach(identity_sorted_rows($stmt, 'ign') as $tmp){
-		$ignored[]=htmlspecialchars($tmp['ign']);
+	if($ignore_enabled){
+		$stmt=$db->prepare('SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?;');
+		$stmt->execute([$U['nickname']]);
+		foreach(identity_sorted_rows($stmt, 'ign') as $tmp){
+			$ignored[]=htmlspecialchars($tmp['ign']);
+		}
 	}
 	$pgpkey='';
 	$email='';
@@ -3248,15 +3255,17 @@ function send_profile(string $arg=''): void
 		echo '</select></td></tr></table></td></tr>';
 		thr();
 	}
-	echo '<tr><td><table id="ignore"><tr><th>'._('Ignore').'</th><td>';
-	echo '<select name="ignore" size="1"><option value="">'._('(choose)').'</option>';
-	$stmt=$db->prepare('SELECT DISTINCT poster, style FROM ' . PREFIX . 'messages INNER JOIN (SELECT nickname, style FROM ' . PREFIX . 'sessions UNION SELECT nickname, style FROM ' . PREFIX . 'members) AS t ON (' . PREFIX . 'messages.poster=t.nickname) WHERE poster!=? AND poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?) AND (?=0 OR poster NOT IN (SELECT nickname FROM ' . PREFIX . 'sessions WHERE status>=5 UNION SELECT nickname FROM ' . PREFIX . 'members WHERE status>=5));');
-	$stmt->execute([$U['nickname'], $U['nickname'], (int) get_setting('noignorestaff')]);
-	foreach(identity_sorted_rows($stmt, 'poster') as $nick){
-		echo '<option value="'.htmlspecialchars($nick['poster'])."\" style=\"".$nick['style']."\">".htmlspecialchars($nick['poster']).'</option>';
+	if($ignore_enabled){
+		echo '<tr><td><table id="ignore"><tr><th>'._('Ignore').'</th><td>';
+		echo '<select name="ignore" size="1"><option value="">'._('(choose)').'</option>';
+		$stmt=$db->prepare('SELECT DISTINCT poster, style FROM ' . PREFIX . 'messages INNER JOIN (SELECT nickname, style FROM ' . PREFIX . 'sessions UNION SELECT nickname, style FROM ' . PREFIX . 'members) AS t ON (' . PREFIX . 'messages.poster=t.nickname) WHERE poster!=? AND poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?) AND (?=0 OR poster NOT IN (SELECT nickname FROM ' . PREFIX . 'sessions WHERE status>=5 UNION SELECT nickname FROM ' . PREFIX . 'members WHERE status>=5));');
+		$stmt->execute([$U['nickname'], $U['nickname'], (int) get_setting('noignorestaff')]);
+		foreach(identity_sorted_rows($stmt, 'poster') as $nick){
+			echo '<option value="'.htmlspecialchars($nick['poster'])."\" style=\"".$nick['style']."\">".htmlspecialchars($nick['poster']).'</option>';
+		}
+		echo '</select></td></tr></table></td></tr>';
+		thr();
 	}
-	echo '</select></td></tr></table></td></tr>';
-	thr();
 	$max_refresh_rate = get_setting('max_refresh_rate');
 	$min_refresh_rate = get_setting('min_refresh_rate');
 	echo '<tr><td><table id="refresh"><tr><th>'.sprintf(_('Refresh rate (%1$d-%2$d seconds)'), $min_refresh_rate, $max_refresh_rate).'</th><td>';
@@ -4991,10 +5000,12 @@ function save_profile() : string {
 		$stmt->execute([$U['refresh'], $U['bgcolour'], $U['timestamps'], $U['embed'], $U['incognito'], $U['style'], $U['nocache'], $U['tz'], $U['eninbox'], $U['sortupdown'], $U['hidechatters'], $pgpkey, '', 0, '', $U['nickname']]);
 	}
 	if(!empty($_POST['unignore'])){
-		$stmt=$db->prepare('DELETE FROM ' . PREFIX . 'ignored WHERE ign=? AND ignby=?;');
-		$stmt->execute([$_POST['unignore'], $U['nickname']]);
+		if((int) get_setting('disableignore')!==1){
+			$stmt=$db->prepare('DELETE FROM ' . PREFIX . 'ignored WHERE ign=? AND ignby=?;');
+			$stmt->execute([$_POST['unignore'], $U['nickname']]);
+		}
 	}
-	if(!empty($_POST['ignore'])){
+	if(!empty($_POST['ignore']) && (int) get_setting('disableignore')!==1){
 		$stmt=$db->prepare('SELECT null FROM ' . PREFIX . 'messages WHERE poster=? AND poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?) AND (?=0 OR poster NOT IN (SELECT nickname FROM ' . PREFIX . 'sessions WHERE status>=5 UNION SELECT nickname FROM ' . PREFIX . 'members WHERE status>=5));');
 		$stmt->execute([$_POST['ignore'], $U['nickname'], (int) get_setting('noignorestaff')]);
 		if($U['nickname']!==$_POST['ignore'] && $stmt->fetch(PDO::FETCH_NUM)){
@@ -6417,6 +6428,7 @@ function save_setup(array $C): void
 		change_guest_access(intval($_POST['guestaccess']));
 	}
 	$_POST['noignorestaff']=(isset($_POST['noignorestaff']) && $_POST['noignorestaff']==='1') ? '1' : '0';
+	$_POST['disableignore']=(isset($_POST['disableignore']) && $_POST['disableignore']==='1') ? '1' : '0';
 	settype($_POST['englobalpass'], 'int');
 	settype($_POST['captcha'], 'int');
 	settype($_POST['dismemcaptcha'], 'int');
@@ -6464,6 +6476,9 @@ function save_setup(array $C): void
 	}
 	if($_POST['noignorestaff']==='1'){
 		$db->exec('DELETE FROM ' . PREFIX . 'ignored WHERE ign IN (SELECT nickname FROM ' . PREFIX . 'sessions WHERE status>=5 UNION SELECT nickname FROM ' . PREFIX . 'members WHERE status>=5);');
+	}
+	if($_POST['disableignore']==='1'){
+		$db->exec('DELETE FROM ' . PREFIX . 'ignored;');
 	}
 	//save values
 	foreach($C['settings'] as $setting){
@@ -6866,6 +6881,7 @@ function init_chat(): void
 			['memkickalways', '0'],
 			['namedoers', '1'],
 			['noignorestaff', '0'],
+			['disableignore', '0'],
 			['msgreport', '1'],
 			['msgreply', '1'],
 			['msgreactions', '1'],
@@ -7386,6 +7402,9 @@ function update_db(): void
 	if($dbversion<62){
 		$db->exec('INSERT INTO ' . PREFIX . "settings (setting, value) VALUES ('msgreport', '1'), ('msgreply', '1'), ('msgreactions', '1');");
 	}
+	if($dbversion<63){
+		$db->exec('INSERT INTO ' . PREFIX . "settings (setting, value) VALUES ('disableignore', '0');");
+	}
 	update_setting('dbversion', DBVERSION);
 	if((int) get_setting('dataencryptionversion')<2 && !migrate_encryption_format($msgencrypted)){
 		return;
@@ -7581,7 +7600,7 @@ function load_lang(): void
 function load_config(): void
 {
 	define('VERSION', '2.0.6'); // Script version
-	define('DBVERSION', 62); // Database layout version
+	define('DBVERSION', 63); // Database layout version
 	define('MSGENCRYPTED', true); // (ENABLED BY DEFAULT) Store messages encrypted in the database to prevent other database users from reading them - true/false - visit the setup page after editing!
 	define('ENCRYPTKEY_PASS', 'MY_SECRET_KEY'); // Preserve this value to keep existing encrypted data readable
 	define('AES_IV_PASS', '012345678912'); // Legacy AES IV used only to decrypt existing data
