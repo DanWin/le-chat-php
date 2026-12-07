@@ -2,8 +2,6 @@ General Information:
 --------------------
 **WARNING: WE DO NOT RECOMMEND UPGRADING FROM v1.x.x TO v2.x.x AS IT HAS NOT BEEN TESTED. TRY AT YOUR OWN RISK. WE ARE NOT RESPONSIBLE FOR ANY DAMAGE CAUSED.**
 
-Don't have an email to use with SMTP? Get one at [DanMail](mail.danwin1210.me)!
-
 This is a PHP Chat based on LE CHAT v.1.14. An up-to-date copy of this script can be downloaded at https://github.com/DanWin/le-chat-php
 The original perl LE CHAT script by Lucky Eddie can be downloaded at [this github fork](https://github.com/virtualghetto/lechat).
 If you add your own cool features or have a feature request, please tell me and I will add them, if I like them.
@@ -77,7 +75,7 @@ Messages support safe inline BBCode (`[b]`, `[i]`, `[u]`, `[s]`, `[quote]`, `[co
 Releases:
 ---------
 
-Each push to the `master` branch creates a GitHub release named `v2 - Continuous Build <commit SHA>` and tagged `commit-<commit SHA>`. GitHub provides source code zip and tar.gz archives for the release.
+Pushing a version tag matching `v*` creates a published GitHub release with automatically generated release notes. GitHub provides source code zip and tar.gz archives for the release.
 
 Installation Instructions:
 --------------------------
