@@ -13,7 +13,7 @@ if(!defined('VERSION')){
 }
 $U=[];
 $db=null;
-$memcached=null;
+$cache=new CacheStore();
 $language=LANG;
 $locale=LANGUAGES[LANG]['locale'];
 $dir=LANGUAGES[LANG]['dir'];

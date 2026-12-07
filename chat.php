@@ -68,11 +68,12 @@ const LANGUAGES = [
 	'zh-Hant' => ['name' => '正體中文', 'locale' => 'zh_TW.UTF-8', 'dir' => 'ltr'],
 ];
 require_once __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'identity.php';
+require_once __DIR__ . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'cache.php';
 if(!defined('LE_CHAT_LIBRARY_ONLY')){
 	load_config();
 	$U=[];// This user data
 	$db = null;// Database connection
-	$memcached = null;// Memcached connection
+	$cache = new \CacheStore();
 	$language = LANG;// user selected language
 	$locale = LANGUAGES[LANG]['locale'];// user selected locale
 	$dir = LANGUAGES[LANG]['dir'];// user selected language direction
@@ -657,7 +658,7 @@ function route_setup(): void
 		'disabletext' => _('Chat disabled message (html)'),
 	];
 	$C['text_settings']=[
-		'dateformat' => _('<a target="_blank" href="https://php.net/manual/en/function.date.php#refsect1-function.date-parameters" rel="noopener noreferrer">Date formating</a>'),
+		'dateformat' => sprintf(_('<a target="_blank" href="%s" rel="noopener noreferrer">Date formating</a>'), 'https://www.php.net/manual/en/function.date.php#refsect1-function.date-parameters'),
 		'captchachars' => _('Characters used in Captcha'),
 		'captchagdfont' => _('File name or path and file name for optional GD font for captcha'),
 		'captchattfont' => _('Font name or path and filename for TrueType font used in some captchas'),
@@ -932,7 +933,7 @@ function send_access_denied(): void
 
 function send_captcha(): void
 {
-	global $db, $memcached;
+	global $db, $cache;
 	$difficulty=(int) get_setting('captcha');
 	if($difficulty===0 || !extension_loaded('gd')){
 		return;
@@ -950,8 +951,8 @@ function send_captcha(): void
 	}
 	$randid=mt_rand();
 	$time=time();
-	if(MEMCACHED){
-		$memcached->set(DBNAME . '-' . PREFIX . "captcha-$randid", $code, get_setting('captchatime'));
+	if($cache->isEnabled()){
+		$cache->set(DBNAME . '-' . PREFIX . "captcha-$randid", $code, (int) get_setting('captchatime'));
 	}else{
 		$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'captcha (id, time, code) VALUES (?, ?, ?);');
 		$stmt->execute([$randid, $time, $code]);
@@ -1488,7 +1489,7 @@ function send_setup(array $C): void
 
 function restore_backup(array $C): void
 {
-	global $db, $memcached;
+	global $db, $cache;
 	if(!extension_loaded('json')){
 		return;
 	}
@@ -1525,10 +1526,8 @@ function restore_backup(array $C): void
 		foreach($code['linkfilters'] as $filter){
 			$stmt->execute([$filter['match'], $filter['replace'], $filter['regex']]);
 		}
-		if(MEMCACHED){
-			$memcached->delete(DBNAME . '-' . PREFIX . 'filter');
-			$memcached->delete(DBNAME . '-' . PREFIX . 'linkfilter');
-		}
+		$cache->delete(DBNAME . '-' . PREFIX . 'filter');
+		$cache->delete(DBNAME . '-' . PREFIX . 'linkfilter');
 	}
 	if(isset($_POST['members']) && isset($code['members'])){
 		$db->exec('DELETE FROM ' . PREFIX . 'inbox;');
@@ -2078,7 +2077,7 @@ function check_filter_match(int &$reg) : string {
 }
 
 function manage_filter() : string {
-	global $db, $memcached;
+	global $db, $cache;
 	if(isset($_POST['id'])){
 		$reg=0;
 		if(($tmp=check_filter_match($reg)) !== ''){
@@ -2111,15 +2110,13 @@ function manage_filter() : string {
 			$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'filter (filtermatch, filterreplace, allowinpm, regex, kick, cs) VALUES (?, ?, ?, ?, ?, ?);');
 			$stmt->execute([$_POST['match'], $_POST['replace'], $pm, $reg, $kick, $cs]);
 		}
-		if(MEMCACHED){
-			$memcached->delete(DBNAME . '-' . PREFIX . 'filter');
-		}
+		$cache->delete(DBNAME . '-' . PREFIX . 'filter');
 	}
 	return '';
 }
 
 function manage_linkfilter() : string {
-	global $db, $memcached;
+	global $db, $cache;
 	if(isset($_POST['id'])){
 		$reg=0;
 		if(($tmp=check_filter_match($reg)) !== ''){
@@ -2137,47 +2134,35 @@ function manage_linkfilter() : string {
 			$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'linkfilter (filtermatch, filterreplace, regex) VALUES (?, ?, ?);');
 			$stmt->execute([$_POST['match'], $_POST['replace'], $reg]);
 		}
-		if(MEMCACHED){
-			$memcached->delete(DBNAME . '-' . PREFIX . 'linkfilter');
-		}
+		$cache->delete(DBNAME . '-' . PREFIX . 'linkfilter');
 	}
 	return '';
 }
 
 function get_filters() : array {
-	global $db, $memcached;
-	$filters=[];
-	if(MEMCACHED){
-		$filters=$memcached->get(DBNAME . '-' . PREFIX . 'filter');
-	}
-	if(!MEMCACHED || $memcached->getResultCode()!==Memcached::RES_SUCCESS){
+	global $db, $cache;
+	$filters=$cache->get(DBNAME . '-' . PREFIX . 'filter');
+	if($filters===null){
 		$filters=[];
 		$result=$db->query('SELECT id, filtermatch, filterreplace, allowinpm, regex, kick, cs FROM ' . PREFIX . 'filter;');
 		while($filter=$result->fetch(PDO::FETCH_ASSOC)){
 			$filters[]=['id'=>$filter['id'], 'match'=>$filter['filtermatch'], 'replace'=>$filter['filterreplace'], 'allowinpm'=>$filter['allowinpm'], 'regex'=>$filter['regex'], 'kick'=>$filter['kick'], 'cs'=>$filter['cs']];
 		}
-		if(MEMCACHED){
-			$memcached->set(DBNAME . '-' . PREFIX . 'filter', $filters);
-		}
+		$cache->set(DBNAME . '-' . PREFIX . 'filter', $filters);
 	}
 	return $filters;
 }
 
 function get_linkfilters() : array {
-	global $db, $memcached;
-	$filters=[];
-	if(MEMCACHED){
-		$filters=$memcached->get(DBNAME . '-' . PREFIX . 'linkfilter');
-	}
-	if(!MEMCACHED || $memcached->getResultCode()!==Memcached::RES_SUCCESS){
+	global $db, $cache;
+	$filters=$cache->get(DBNAME . '-' . PREFIX . 'linkfilter');
+	if($filters===null){
 		$filters=[];
 		$result=$db->query('SELECT id, filtermatch, filterreplace, regex FROM ' . PREFIX . 'linkfilter;');
 		while($filter=$result->fetch(PDO::FETCH_ASSOC)){
 			$filters[]=['id'=>$filter['id'], 'match'=>$filter['filtermatch'], 'replace'=>$filter['filterreplace'], 'regex'=>$filter['regex']];
 		}
-		if(MEMCACHED){
-			$memcached->set(DBNAME . '-' . PREFIX . 'linkfilter', $filters);
-		}
+		$cache->set(DBNAME . '-' . PREFIX . 'linkfilter', $filters);
 	}
 	return $filters;
 }
@@ -2782,7 +2767,7 @@ function migrate_staff_log_encryption(): bool
 
 function migrate_encryption_format(bool $stored_encrypted): bool
 {
-	global $db, $memcached;
+	global $db, $cache;
 	if(!extension_loaded('sodium')){
 		send_fatal_error(_('The sodium extension is required to encrypt stored notes.'));
 		return false;
@@ -2806,9 +2791,7 @@ function migrate_encryption_format(bool $stored_encrypted): bool
 		$setting=$db->prepare('UPDATE ' . PREFIX . 'settings SET value=? WHERE setting=?;');
 		$setting->execute(['2', 'dataencryptionversion']);
 		$db->commit();
-		if(MEMCACHED){
-			$memcached->set(DBNAME . '-' . PREFIX . 'settings-dataencryptionversion', '2');
-		}
+		$cache->set(DBNAME . '-' . PREFIX . 'settings-dataencryptionversion', '2');
 		return true;
 	} catch (Throwable $e){
 		if($db->inTransaction()){
@@ -2821,7 +2804,7 @@ function migrate_encryption_format(bool $stored_encrypted): bool
 
 function migrate_message_encryption(bool $target_encrypted): bool
 {
-	global $db, $memcached;
+	global $db, $cache;
 	if(!extension_loaded('sodium')){
 		send_fatal_error(_('The sodium extension is required for message encryption.'));
 		return false;
@@ -2835,9 +2818,7 @@ function migrate_message_encryption(bool $target_encrypted): bool
 		$setting=$db->prepare('UPDATE ' . PREFIX . 'settings SET value=? WHERE setting=?;');
 		$setting->execute([(int) $target_encrypted, 'msgencrypted']);
 		$db->commit();
-		if(MEMCACHED){
-			$memcached->set(DBNAME . '-' . PREFIX . 'settings-msgencrypted', (int) $target_encrypted);
-		}
+		$cache->set(DBNAME . '-' . PREFIX . 'settings-msgencrypted', (int) $target_encrypted);
 		return true;
 	} catch (Throwable $e){
 		if($db->inTransaction()){
@@ -2864,7 +2845,7 @@ function encrypt_personal_note(string $text, string $password): string
 			'nonce'=>base64_encode($nonce),
 			'cipher'=>base64_encode($cipher),
 		]));
-	} catch (SodiumException $e){
+	} catch (\SodiumException $e){
 		send_error($e->getMessage());
 	} catch (Exception $e){
 		send_error($e->getMessage());
@@ -2889,7 +2870,7 @@ function decrypt_personal_note(string $payload, string $password)
 		$plain=sodium_crypto_secretbox_open(base64_decode($data['cipher']), base64_decode($data['nonce']), $key);
 		sodium_memzero($key);
 		return $plain;
-	} catch (SodiumException $e){
+	} catch (\SodiumException $e){
 		return false;
 	}
 }
@@ -4354,18 +4335,19 @@ function send_password_reset(): void
 
 function check_captcha(string $challenge, string $captcha_code): void
 {
-	global $db, $memcached;
+	global $db, $cache;
 	$captcha=(int) get_setting('captcha');
 	if($captcha!==0){
 		if(empty($challenge)){
 			send_error(_('Wrong Captcha'));
 		}
 		$code = '';
-		if(MEMCACHED){
-			if(!$code=$memcached->get(DBNAME . '-' . PREFIX . "captcha-$_POST[challenge]")){
+		if($cache->isEnabled()){
+			$code=$cache->get(DBNAME . '-' . PREFIX . "captcha-$challenge");
+			if($code===null){
 				send_error(_('Captcha already used or timed out.'));
 			}
-			$memcached->delete(DBNAME . '-' . PREFIX . "captcha-$_POST[challenge]");
+			$cache->delete(DBNAME . '-' . PREFIX . "captcha-$challenge");
 		}else{
 			$stmt=$db->prepare('SELECT code FROM ' . PREFIX . 'captcha WHERE id=?;');
 			$stmt->execute([$challenge]);
@@ -6726,7 +6708,7 @@ function cron(): void
 
 function destroy_chat(array $C): void
 {
-	global $db, $memcached, $session;
+	global $db, $cache, $session;
 	setcookie(COOKIENAME, false);
 	$session = '';
 	print_start('destroy');
@@ -6751,16 +6733,14 @@ function destroy_chat(array $C): void
 	$db->exec('DROP TABLE ' . PREFIX . 'bots;');
 	$db->exec('DROP TABLE ' . PREFIX . 'dms;');
 	$db->exec('DROP TABLE ' . identity_table_name() . ';');
-	if(MEMCACHED){
-		$memcached->delete(DBNAME . '-' . PREFIX . 'filter');
-		$memcached->delete(DBNAME . '-' . PREFIX . 'linkfilter');
-		foreach($C['settings'] as $setting){
-			$memcached->delete(DBNAME . '-' . PREFIX . "settings-$setting");
-		}
-		$memcached->delete(DBNAME . '-' . PREFIX . 'settings-dbversion');
-		$memcached->delete(DBNAME . '-' . PREFIX . 'settings-msgencrypted');
-		$memcached->delete(DBNAME . '-' . PREFIX . 'settings-nextcron');
+	$cache->delete(DBNAME . '-' . PREFIX . 'filter');
+	$cache->delete(DBNAME . '-' . PREFIX . 'linkfilter');
+	foreach($C['settings'] as $setting){
+		$cache->delete(DBNAME . '-' . PREFIX . "settings-$setting");
 	}
+	$cache->delete(DBNAME . '-' . PREFIX . 'settings-dbversion');
+	$cache->delete(DBNAME . '-' . PREFIX . 'settings-msgencrypted');
+	$cache->delete(DBNAME . '-' . PREFIX . 'settings-nextcron');
 	echo '<h2>'._('Successfully destroyed chat').'</h2><br><br><br>';
 	echo form('setup').submit(_('Initial Setup')).'</form>'.credit();
 	print_end();
@@ -6981,7 +6961,7 @@ function init_chat(): void
 
 function update_db(): void
 {
-	global $db, $memcached;
+	global $db, $cache;
 	$dbversion=(int) get_setting('dbversion');
 	$msgencrypted=(bool) get_setting('msgencrypted');
 	$dataencryptionversion=(int) get_setting('dataencryptionversion');
@@ -7093,10 +7073,8 @@ function update_db(): void
 		$db->exec('ALTER TABLE ' . PREFIX . 'linkfilter CHANGE `match` filtermatch varchar(255) NOT NULL, CHANGE `replace` filterreplace varchar(255) NOT NULL;');
 	}
 	if($dbversion<14){
-		if(MEMCACHED){
-			$memcached->delete(DBNAME . '-' . PREFIX . 'members');
-			$memcached->delete(DBNAME . '-' . PREFIX . 'ignored');
-		}
+		$cache->delete(DBNAME . '-' . PREFIX . 'members');
+		$cache->delete(DBNAME . '-' . PREFIX . 'ignored');
 		if(DBDRIVER===0){//MySQL - previously had a wrong SQL syntax and the captcha table was not created.
 			$db->exec('CREATE TABLE IF NOT EXISTS ' . PREFIX . 'captcha (id integer unsigned NOT NULL PRIMARY KEY AUTO_INCREMENT, time integer unsigned NOT NULL, code char(5) NOT NULL) ENGINE=MEMORY DEFAULT CHARSET=utf8 COLLATE=utf8_bin;');
 		}
@@ -7151,9 +7129,7 @@ function update_db(): void
 	}
 	if($dbversion<30){
 		$db->exec('ALTER TABLE ' . PREFIX . 'filter ADD COLUMN cs smallint NOT NULL DEFAULT 0;');
-		if(MEMCACHED){
-			$memcached->delete(DBNAME . '-' . PREFIX . "filter");
-		}
+		$cache->delete(DBNAME . '-' . PREFIX . "filter");
 	}
 	if($dbversion<31){
 		$db->exec('INSERT INTO ' . PREFIX . "settings (setting, value) VALUES ('hidechatters', '0');");
@@ -7421,23 +7397,26 @@ function update_db(): void
 }
 
 function get_setting(string $setting) : string {
-	global $db, $memcached;
+	global $db, $cache;
 	static $settings = [];
 	if(isset($settings[$setting])){
 		return $settings[$setting];
 	}
 	$value = '';
-	if($db instanceof PDO && ( !MEMCACHED || ! ($value = $memcached->get(DBNAME . '-' . PREFIX . "settings-$setting") ) ) ){
-		try {
-			$stmt = $db->prepare( 'SELECT value FROM ' . PREFIX . 'settings WHERE setting=?;' );
-			$stmt->execute( [ $setting ] );
-			$stmt->bindColumn( 1, $value );
-			$stmt->fetch( PDO::FETCH_BOUND );
-			if ( MEMCACHED ) {
-				$memcached->set( DBNAME . '-' . PREFIX . "settings-$setting", $value );
+	if($db instanceof PDO){
+		$cached=$cache->get(DBNAME . '-' . PREFIX . "settings-$setting");
+		if($cached!==null){
+			$value=$cached;
+		}else{
+			try {
+				$stmt = $db->prepare( 'SELECT value FROM ' . PREFIX . 'settings WHERE setting=?;' );
+				$stmt->execute( [ $setting ] );
+				$stmt->bindColumn( 1, $value );
+				$stmt->fetch( PDO::FETCH_BOUND );
+				$cache->set(DBNAME . '-' . PREFIX . "settings-$setting", $value);
+			} catch (Exception $e){
+				return '';
 			}
-		} catch (Exception $e){
-			return '';
 		}
 	}
 	$settings[$setting] = $value;
@@ -7446,53 +7425,51 @@ function get_setting(string $setting) : string {
 
 function update_setting(string $setting, $value): void
 {
-	global $db, $memcached;
+	global $db, $cache;
 	$stmt=$db->prepare('UPDATE ' . PREFIX . 'settings SET value=? WHERE setting=?;');
 	$stmt->execute([$value, $setting]);
-	if(MEMCACHED){
-		$memcached->set(DBNAME . '-' . PREFIX . "settings-$setting", $value);
-	}
+	$cache->set(DBNAME . '-' . PREFIX . "settings-$setting", $value);
 }
 
 // configuration, defaults and internals
 
 function check_db(): void
 {
-	global $db, $memcached;
+	global $db, $cache;
 	$options=[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION, PDO::ATTR_PERSISTENT=>PERSISTENT];
 	try{
 		if(DBDRIVER===0){
 			if(!extension_loaded('pdo_mysql')){
 				send_fatal_error(sprintf(_('The %s extension of PHP is required for the selected database driver. Please install it first.'), 'pdo_mysql'));
 			}
-			$db=new IdentityPDO('mysql:host=' . DBHOST . ';dbname=' . DBNAME . ';charset=utf8mb4', DBUSER, DBPASS, $options);
+			$db=new \IdentityPDO('mysql:host=' . DBHOST . ';dbname=' . DBNAME . ';charset=utf8mb4', DBUSER, DBPASS, $options);
 		}elseif(DBDRIVER===1){
 			if(!extension_loaded('pdo_pgsql')){
 				send_fatal_error(sprintf(_('The %s extension of PHP is required for the selected database driver. Please install it first.'), 'pdo_pgsql'));
 			}
-			$db=new IdentityPDO('pgsql:host=' . DBHOST . ';dbname=' . DBNAME, DBUSER, DBPASS, $options);
+			$db=new \IdentityPDO('pgsql:host=' . DBHOST . ';dbname=' . DBNAME, DBUSER, DBPASS, $options);
 		}else{
 			if(!extension_loaded('pdo_sqlite')){
 				send_fatal_error(sprintf(_('The %s extension of PHP is required for the selected database driver. Please install it first.'), 'pdo_sqlite'));
 			}
-			$db=new IdentityPDO('sqlite:' . SQLITEDBFILE, NULL, NULL, $options);
+			$db=new \IdentityPDO('sqlite:' . SQLITEDBFILE, NULL, NULL, $options);
 			$db->exec('PRAGMA foreign_keys = ON;');
 		}
 	}catch(PDOException $e){
 		try{
 			//Attempt to create database
 			if(DBDRIVER===0){
-				$db=new IdentityPDO('mysql:host=' . DBHOST, DBUSER, DBPASS, $options);
+				$db=new \IdentityPDO('mysql:host=' . DBHOST, DBUSER, DBPASS, $options);
 				if(false!==$db->exec('CREATE DATABASE ' . DBNAME)){
-					$db=new IdentityPDO('mysql:host=' . DBHOST . ';dbname=' . DBNAME . ';charset=utf8mb4', DBUSER, DBPASS, $options);
+					$db=new \IdentityPDO('mysql:host=' . DBHOST . ';dbname=' . DBNAME . ';charset=utf8mb4', DBUSER, DBPASS, $options);
 				}else{
 					send_fatal_error(_('No connection to database, please create a database and edit the script to use the correct database with given username and password!'));
 				}
 
 			}elseif(DBDRIVER===1){
-				$db=new IdentityPDO('pgsql:host=' . DBHOST, DBUSER, DBPASS, $options);
+				$db=new \IdentityPDO('pgsql:host=' . DBHOST, DBUSER, DBPASS, $options);
 				if(false!==$db->exec('CREATE DATABASE ' . DBNAME)){
-					$db=new IdentityPDO('pgsql:host=' . DBHOST . ';dbname=' . DBNAME, DBUSER, DBPASS, $options);
+					$db=new \IdentityPDO('pgsql:host=' . DBHOST . ';dbname=' . DBNAME, DBUSER, DBPASS, $options);
 				}else{
 					send_fatal_error(_('No connection to database, please create a database and edit the script to use the correct database with given username and password!'));
 				}
@@ -7511,12 +7488,16 @@ function check_db(): void
 			}
 		}
 	}
-	if(MEMCACHED){
-		if(!extension_loaded('memcached')){
-			send_fatal_error(_('The memcached extension of PHP is required for the caching feature. Please install it first or set the memcached setting back to false.'));
-		}
-		$memcached=new Memcached();
-		$memcached->addServer(MEMCACHEDHOST, MEMCACHEDPORT);
+	try{
+		$cache->configure(CACHE_BACKEND, [
+			'memcached_host'=>MEMCACHEDHOST,
+			'memcached_port'=>MEMCACHEDPORT,
+			'redis_host'=>REDISHOST,
+			'redis_port'=>REDISPORT,
+		]);
+	}catch(RuntimeException $e){
+		send_fatal_error($e->getMessage());
+		return;
 	}
 	$dbversion=0;
 	try {
@@ -7618,11 +7599,11 @@ function load_config(): void
 	define('SMTP_TIMEOUT', 15); // SMTP connection and response timeout in seconds
 	define('PERSISTENT', true); // Use persistent database conection true/false
 	define('PREFIX', ''); // Prefix - Set this to a unique value for every chat, if you have more than 1 chats on the same database or domain - use only alpha-numeric values (A-Z, a-z, 0-9, or _) other symbols might break the queries
-	define('MEMCACHED', false); // Enable/disable memcached caching true/false - needs memcached extension and a memcached server.
-	if(MEMCACHED){
-		define('MEMCACHEDHOST', 'localhost'); // Memcached host
-		define('MEMCACHEDPORT', '11211'); // Memcached port
-	}
+	define('CACHE_BACKEND', 'none'); // Cache backend: none, memcached, apcu, or redis.
+	define('MEMCACHEDHOST', 'localhost'); // Memcached host
+	define('MEMCACHEDPORT', 11211); // Memcached port
+	define('REDISHOST', 'localhost'); // Redis host
+	define('REDISPORT', 6379); // Redis port
 	define('DBDRIVER', 0); // Selects the database driver to use - 0=MySQL, 1=PostgreSQL, 2=sqlite
 	if(DBDRIVER===2){
 		define('SQLITEDBFILE', 'public_chat.sqlite'); // Filepath of the sqlite database, if sqlite is used - make sure it is writable for the webserver user

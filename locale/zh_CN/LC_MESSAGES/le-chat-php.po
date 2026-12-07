@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 03:57+0100\n"
+"POT-Creation-Date: 2026-12-07 23:30+0100\n"
 "PO-Revision-Date: 2026-11-30 16:38+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://"
@@ -19,793 +19,812 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 2026.11.2\n"
 
-#: chat.php:86 api/auth.php:23
+#: chat.php:90 api/auth.php:23
 #, php-format
 msgid "The %s extension of PHP is required, please install it first."
 msgstr "需要 PHP 的 %s 扩展，请先安装。"
 
-#: chat.php:362
+#: chat.php:366
 msgid "Invalid room name or access level."
 msgstr "聊天室名称或访问级别无效。"
 
-#: chat.php:367
+#: chat.php:371
 msgid "A room with that name already exists."
 msgstr "已存在同名聊天室。"
 
-#: chat.php:373 chat.php:485
+#: chat.php:377 chat.php:489
 msgid "The selected role does not exist."
 msgstr "所选角色不存在。"
 
-#: chat.php:386
+#: chat.php:390
 msgid "Room created."
 msgstr "房间已创建。"
 
-#: chat.php:396
+#: chat.php:400
 msgid "Manage chatrooms"
 msgstr "管理聊天室"
 
-#: chat.php:400
+#: chat.php:404
 msgid "Create a room"
 msgstr "创建聊天室"
 
-#: chat.php:401
+#: chat.php:405
 msgid "Room name"
 msgstr "房间名称"
 
-#: chat.php:402 chat.php:415
+#: chat.php:406 chat.php:419
 msgid "Minimum built-in role"
 msgstr "最低内置角色"
 
-#: chat.php:402
+#: chat.php:406
 msgid "Guest"
 msgstr "访客"
 
-#: chat.php:402 chat.php:539 chat.php:550 chat.php:561
+#: chat.php:406 chat.php:543 chat.php:554 chat.php:565
 msgid "Member"
 msgstr "成员"
 
-#: chat.php:402
+#: chat.php:406
 msgid "Moderator"
 msgstr "版主"
 
-#: chat.php:402 chat.php:3448 chat.php:3698
+#: chat.php:406 chat.php:3437 chat.php:3687
 msgid "Admin"
 msgstr "管理"
 
-#: chat.php:403
+#: chat.php:407
 msgid "Restrict to custom role"
 msgstr "限制为自定义角色"
 
-#: chat.php:403
+#: chat.php:407
 msgid "No additional restriction"
 msgstr "无其他限制"
 
-#: chat.php:408
+#: chat.php:412
 msgid "Create room"
 msgstr "创建聊天室"
 
-#: chat.php:409
+#: chat.php:413
 msgid "Existing rooms"
 msgstr "现有聊天室"
 
-#: chat.php:417
+#: chat.php:421
 msgid "Custom roles"
 msgstr "自定义角色"
 
-#: chat.php:421 chat.php:567 chat.php:6283 chat.php:6332 bots.php:199
+#: chat.php:425 chat.php:571 chat.php:6314 chat.php:6363 bots.php:199
 #: admin/dms/checkin.php:287
 msgid "Return to chat"
 msgstr "返回聊天"
 
-#: chat.php:438 chat.php:458
+#: chat.php:442 chat.php:462
 msgid "Invalid role name or permissions."
 msgstr "角色名称或权限无效。"
 
-#: chat.php:445 chat.php:465
+#: chat.php:449 chat.php:469
 msgid "A role with that name already exists."
 msgstr "已存在同名角色。"
 
-#: chat.php:450
+#: chat.php:454
 msgid "Role created."
 msgstr "已创建角色。"
 
-#: chat.php:470
+#: chat.php:474
 msgid "Role updated."
 msgstr "角色已更新。"
 
-#: chat.php:479
+#: chat.php:483
 msgid "Choose an existing member and role."
 msgstr "选择现有成员和角色。"
 
-#: chat.php:499
+#: chat.php:503
 msgid "Role assigned."
 msgstr "已分配角色。"
 
-#: chat.php:499
+#: chat.php:503
 msgid "Role removed."
 msgstr "角色已移除。"
 
-#: chat.php:511
+#: chat.php:515
 msgid "Review reported messages"
 msgstr "审核被举报的消息"
 
-#: chat.php:512
+#: chat.php:516
 msgid "View the staff log"
 msgstr "查看工作人员日志"
 
-#: chat.php:513
+#: chat.php:517
 msgid "Create restricted chatrooms"
 msgstr "创建受限聊天室"
 
-#: chat.php:514 chat.php:2433 bots.php:162
+#: chat.php:518 chat.php:2426 bots.php:162
 msgid "Manage bots"
 msgstr "管理机器人"
 
-#: chat.php:517
+#: chat.php:521
 msgid "Manage custom roles"
 msgstr "管理自定义角色"
 
-#: chat.php:521
+#: chat.php:525
 msgid "Create a role"
 msgstr "创建角色"
 
-#: chat.php:522 chat.php:531
+#: chat.php:526 chat.php:535
 msgid "Role name"
 msgstr "角色名称"
 
-#: chat.php:522 chat.php:531
+#: chat.php:526 chat.php:535
 msgid "Permissions"
 msgstr "权限"
 
-#: chat.php:526
+#: chat.php:530
 msgid "Create role"
 msgstr "创建角色"
 
-#: chat.php:527
+#: chat.php:531
 msgid "Existing roles"
 msgstr "现有角色"
 
-#: chat.php:536
+#: chat.php:540
 msgid "Save role"
 msgstr "保存角色"
 
-#: chat.php:538
+#: chat.php:542
 msgid "Assign a role"
 msgstr "分配角色"
 
-#: chat.php:544 chat.php:555 chat.php:561
+#: chat.php:548 chat.php:559 chat.php:565
 msgid "Role"
 msgstr "角色"
 
-#: chat.php:549
+#: chat.php:553
 msgid "Assign"
 msgstr "分配"
 
-#: chat.php:560
+#: chat.php:564
 msgid "Remove role"
 msgstr "移除角色"
 
-#: chat.php:561
+#: chat.php:565
 msgid "Current role assignments"
 msgstr "当前角色分配"
 
-#: chat.php:578
+#: chat.php:582
 msgid "Enable applicants"
 msgstr "启用申请人"
 
-#: chat.php:579 chat.php:3318
+#: chat.php:583 chat.php:3307
 msgid "Embed images"
 msgstr "嵌入图像"
 
-#: chat.php:580 chat.php:3312
+#: chat.php:584 chat.php:3301
 msgid "Show Timestamps"
 msgstr "显示时间戳"
 
-#: chat.php:581
+#: chat.php:585
 msgid "Show session-IP"
 msgstr "显示会话-IP"
 
-#: chat.php:582
+#: chat.php:586
 msgid "Members can kick, if no moderator is present"
 msgstr "如果没有主持人，会员可以踢"
 
-#: chat.php:583
+#: chat.php:587
 msgid "Members can always kick"
 msgstr "会员总是可以驱逐客人"
 
-#: chat.php:584
+#: chat.php:588
 msgid "Force redirection"
 msgstr "强制重定向"
 
-#: chat.php:585 chat.php:3321
+#: chat.php:589 chat.php:3310
 msgid "Incognito mode"
 msgstr "隐身模式"
 
-#: chat.php:586
+#: chat.php:590
 msgid "Send mail on new public message"
 msgstr "发送新公共邮件的邮件"
 
-#: chat.php:587
+#: chat.php:591
 msgid "Fallback to waiting room, if no moderator is present to approve guests"
 msgstr "如果没有主持人来批准客人，请回到候诊室"
 
-#: chat.php:588
+#: chat.php:592
 msgid "Disable Guests private messages"
 msgstr "禁用访客的私信"
 
-#: chat.php:589
+#: chat.php:593
 msgid "Disable private messages"
 msgstr "禁用私人消息"
 
-#: chat.php:590 chat.php:3333
+#: chat.php:594 chat.php:3322
 msgid "Enable offline inbox"
 msgstr "启用离线收件箱"
 
-#: chat.php:591
+#: chat.php:595
 msgid "Show a greeting message before showing the messages"
 msgstr "在显示消息之前显示问候消息"
 
-#: chat.php:592 chat.php:3314
+#: chat.php:596 chat.php:3303
 msgid "Sort messages from top to bottom"
 msgstr "从上到下对消息进行排序"
 
-#: chat.php:593 chat.php:3315
+#: chat.php:597 chat.php:3304
 msgid "Hide list of chatters"
 msgstr "隐藏聊天列表"
 
-#: chat.php:594 chat.php:2512 chat.php:2526
+#: chat.php:598 chat.php:2505 chat.php:2519
 msgid "Personal notes"
 msgstr "个人备注"
 
-#: chat.php:595 chat.php:2515 chat.php:2529 chat.php:3201
+#: chat.php:599 chat.php:2508 chat.php:2522 chat.php:3190
 msgid "Public notes"
 msgstr "用户配置文件"
 
-#: chat.php:596
+#: chat.php:600
 msgid "Apply kick filter on moderators"
 msgstr "对版主应用踢出过滤器"
 
-#: chat.php:597
+#: chat.php:601
 msgid "Show who kicks people or purges all messages."
 msgstr "显示谁驱逐人或清除所有消息。"
 
-#: chat.php:598
+#: chat.php:602
 msgid "Hide reload post box button"
 msgstr "隐藏重新加载帖子框按钮"
 
-#: chat.php:599
+#: chat.php:603
 msgid "Hide reload messages button"
 msgstr "隐藏重新加载消息按钮"
 
-#: chat.php:600
+#: chat.php:604
 msgid "Hide profile button"
 msgstr "隐藏个人资料按钮"
 
-#: chat.php:601
+#: chat.php:605
 msgid "Hide admin button"
 msgstr "隐藏管理按钮"
 
-#: chat.php:602
+#: chat.php:606
 msgid "Hide notes button"
 msgstr "隐藏备注按钮"
 
-#: chat.php:603
+#: chat.php:607
+msgid "Prevent ignoring staff members"
+msgstr ""
+
+#: chat.php:608
+#, fuzzy
+msgid "Enable message reporting"
+msgstr "最大消息长度"
+
+#: chat.php:609
+#, fuzzy
+msgid "Enable message replies"
+msgstr "启用申请人"
+
+#: chat.php:610
+#, fuzzy
+msgid "Enable message reactions"
+msgstr "默认消息重新加载时间（秒）"
+
+#: chat.php:611
 msgid "Hide clone button"
 msgstr "隐藏克隆按钮"
 
-#: chat.php:604
+#: chat.php:612
 msgid "Hide rearrange button"
 msgstr "隐藏重新排列按钮"
 
-#: chat.php:605
+#: chat.php:613
 msgid "Hide help button"
 msgstr "隐藏帮助按钮"
 
-#: chat.php:606
+#: chat.php:614
 msgid "Apply postbox delete button globally"
 msgstr "全局应用帖子框删除按钮"
 
-#: chat.php:609 chat.php:3280
+#: chat.php:617 chat.php:3269
 msgid "Background colour"
 msgstr "背景色"
 
-#: chat.php:610 chat.php:3277
+#: chat.php:618 chat.php:3266
 msgid "Font colour"
 msgstr "字体颜色"
 
-#: chat.php:613
+#: chat.php:621
 msgid "Entrance"
 msgstr "入口"
 
-#: chat.php:614
+#: chat.php:622
 msgid "Leaving"
 msgstr "离开"
 
-#: chat.php:615
+#: chat.php:623
 msgid "Member registered"
 msgstr "成员注册"
 
-#: chat.php:616
+#: chat.php:624
 msgid "Applicant registered"
 msgstr "邀请人注册"
 
-#: chat.php:617
+#: chat.php:625
 msgid "Kicked"
 msgstr "踢出"
 
-#: chat.php:618
+#: chat.php:626
 msgid "Multiple kicked"
 msgstr "批量踢出"
 
-#: chat.php:619
+#: chat.php:627
 msgid "All kicked"
 msgstr "全部踢出"
 
-#: chat.php:620
+#: chat.php:628
 msgid "Room cleaned"
 msgstr "房间清理"
 
-#: chat.php:621
+#: chat.php:629
 msgid "Message to all"
 msgstr "给所有人的信息"
 
-#: chat.php:622
+#: chat.php:630
 msgid "Message to members only"
 msgstr "仅向会员发送消息"
 
-#: chat.php:623
+#: chat.php:631
 msgid "Message to staff only"
 msgstr "仅向员工发送消息"
 
-#: chat.php:624
+#: chat.php:632
 msgid "Message to admins only"
 msgstr "仅向管理员发送消息"
 
-#: chat.php:625
+#: chat.php:633
 msgid "Private message"
 msgstr "私人信息"
 
-#: chat.php:626
+#: chat.php:634
 msgid "Attachement"
 msgstr "附件"
 
-#: chat.php:629
+#: chat.php:637
 msgid "Member timeout (minutes)"
 msgstr "会员超时（分钟）"
 
-#: chat.php:630
+#: chat.php:638
 msgid "Guest timeout (minutes)"
 msgstr "访客超时（分钟）"
 
-#: chat.php:631
+#: chat.php:639
 msgid "Kick penalty (minutes)"
 msgstr "踢罚（分钟）"
 
-#: chat.php:632
+#: chat.php:640
 msgid "Waiting room time (seconds)"
 msgstr "等候室时间（秒）"
 
-#: chat.php:633
+#: chat.php:641
 msgid "Logout delay (seconds)"
 msgstr "注销延迟（秒）"
 
-#: chat.php:634
+#: chat.php:642
 msgid "Captcha timeout (seconds)"
 msgstr "验证码超时（秒）"
 
-#: chat.php:635
+#: chat.php:643
 msgid "Message timeout (minutes)"
 msgstr "消息超时（分钟）"
 
-#: chat.php:636
+#: chat.php:644
 msgid "Message limit (public)"
 msgstr "消息限制（公开）"
 
-#: chat.php:637
+#: chat.php:645
 msgid "Maximal message length"
 msgstr "最大消息长度"
 
-#: chat.php:638
+#: chat.php:646
 msgid "Maximal nickname length"
 msgstr "最大昵称长度"
 
-#: chat.php:639
+#: chat.php:647
 msgid "Minimal password length"
 msgstr "最小密码长度"
 
-#: chat.php:640
+#: chat.php:648
 msgid "Default message reload time (seconds)"
 msgstr "默认消息重新加载时间（秒）"
 
-#: chat.php:641
+#: chat.php:649
 msgid "Number of notes revisions to keep"
 msgstr "要保留的备注数量"
 
-#: chat.php:642
+#: chat.php:650
 msgid "Maximum upload size in KB"
 msgstr "最大上载大小（KB）"
 
-#: chat.php:643
+#: chat.php:651
 msgid "Enable file uploads"
 msgstr "启用文件上载"
 
-#: chat.php:644
+#: chat.php:652
 msgid "Lowest refresh rate"
 msgstr "最低刷新率"
 
-#: chat.php:645
+#: chat.php:653
 msgid "Highest refresh rate"
 msgstr "最高刷新率"
 
-#: chat.php:648
+#: chat.php:656
 msgid "Rules (html)"
 msgstr "规则（html）"
 
-#: chat.php:649
+#: chat.php:657
 msgid "CSS Style"
 msgstr "CSS风格"
 
-#: chat.php:650
+#: chat.php:658
 msgid "Chat disabled message (html)"
 msgstr "聊天禁用消息（html）"
 
-#: chat.php:653
+#: chat.php:661
+#, fuzzy, php-format
 msgid ""
-"<a target=\"_blank\" href=\"https://php.net/manual/en/"
-"function.date.php#refsect1-function.date-parameters\" rel=\"noopener "
-"noreferrer\">Date formating</a>"
+"<a target=\"_blank\" href=\"%s\" rel=\"noopener noreferrer\">Date formating</"
+"a>"
 msgstr ""
 "<a target=\"_blank\" href=\"https://php.net/manual/zh/"
 "function.date.php#refsect1-function.date-parameters\" rel=\"noopener "
 "noreferrer\">日期格式</a>"
 
-#: chat.php:654
+#: chat.php:662
 msgid "Characters used in Captcha"
 msgstr "验证码中使用的字符"
 
-#: chat.php:655
+#: chat.php:663
 msgid "File name or path and file name for optional GD font for captcha"
 msgstr "用于验证码的可选 GD 字体的文件名或路径及文件名"
 
-#: chat.php:656
+#: chat.php:664
 msgid "Font name or path and filename for TrueType font used in some captchas"
 msgstr "用于某些验证码的 TrueType 字体名称或路径及文件名"
 
-#: chat.php:657
+#: chat.php:665
 msgid "Custom redirection script"
 msgstr "自定义重定向脚本"
 
-#: chat.php:658
+#: chat.php:666
 msgid "Chat name"
 msgstr "聊天名称"
 
-#: chat.php:659
+#: chat.php:667
 msgid "Send mail using this address"
 msgstr "使用此地址发送邮件"
 
-#: chat.php:660
+#: chat.php:668
 msgid "Send mail to this address"
 msgstr "发送邮件到这个地址"
 
-#: chat.php:661
+#: chat.php:669
 msgid "Nickname regex"
 msgstr "昵称正则表达式"
 
-#: chat.php:662
+#: chat.php:670
 msgid "Password regex"
 msgstr "密码正则表达式"
 
-#: chat.php:663
+#: chat.php:671
 msgid "Link to external CSS file (on your own server)"
 msgstr "链接到外部CSS文件"
 
-#: chat.php:664
+#: chat.php:672
 msgid "Meta description (best 50 - 160 characters for SEO)"
 msgstr "Meta 描述（用于 SEO 的最佳长度为 50–160 个字符）"
 
-#: chat.php:665
+#: chat.php:673
 msgid "Show this text when a user's logout is delayed"
 msgstr "用户延迟退出时显示此文本"
 
-#: chat.php:666
+#: chat.php:674
 msgid "Prepend this text to system messages"
 msgstr "此文本先于来自系统的消息"
 
-#: chat.php:669 chat.php:1250 chat.php:1868
+#: chat.php:677 chat.php:1259 chat.php:1875
 msgid "Change Guestaccess"
 msgstr "修改游客访问"
 
-#: chat.php:670
+#: chat.php:678
 msgid "Enable global Password"
 msgstr "启用全局密码"
 
-#: chat.php:671 chat.php:1280 chat.php:3573 chat.php:3594
+#: chat.php:679 chat.php:1289 chat.php:3562 chat.php:3583
 msgid "Global Password:"
 msgstr "全局密码:"
 
-#: chat.php:672 chat.php:1341
+#: chat.php:680 chat.php:1350
 msgid "Captcha"
 msgstr "验证码"
 
-#: chat.php:673 chat.php:1297 chat.php:1357
+#: chat.php:681 chat.php:1306 chat.php:1366
 msgid "Only for guests"
 msgstr "只仅游客"
 
-#: chat.php:674 chat.php:1863
+#: chat.php:682 chat.php:1870
 msgid "Topic"
 msgstr "话题"
 
-#: chat.php:675 chat.php:1303
+#: chat.php:683 chat.php:1312
 msgid "Let guests register themselves"
 msgstr "让客人自己注册"
 
-#: chat.php:676 chat.php:1424
+#: chat.php:684 chat.php:1433
 msgid "Default time zone"
 msgstr "默认时区"
 
-#: chat.php:878 chat.php:1743 chat.php:6712 chat.php:6920
+#: chat.php:887 chat.php:1750 chat.php:6745 chat.php:6957
 msgid "Initial Setup"
 msgstr "初始化设置"
 
-#: chat.php:898
+#: chat.php:907
 #, php-format
 msgid "Redirecting to: %s"
 msgstr "重定向到: %s"
 
-#: chat.php:905
+#: chat.php:914
 #, php-format
 msgid ""
 "Dangerous non-http link requested, copy paste this link if you are really "
 "sure: %s"
 msgstr "请求了危险的非 HTTP 链接，如果你确定要继续，请复制并粘贴此链接：%s"
 
-#: chat.php:907
+#: chat.php:916
 #, php-format
 msgid "Non-http link requested: %s"
 msgstr "请求非http链接: %s"
 
-#: chat.php:909
+#: chat.php:918
 #, php-format
 msgid "If it's not working, try this one: %s"
 msgstr "如果它不起作用，试试这个: %s"
 
-#: chat.php:919
+#: chat.php:928
 msgid "Access denied"
 msgstr "拒绝访问"
 
-#: chat.php:919
+#: chat.php:928
 #, php-format
 msgid "You are logged in as %s and don't have access to this section."
 msgstr "您以%s身份登录，无法访问此部分。"
 
-#: chat.php:921 chat.php:1477 chat.php:1854 chat.php:2036
+#: chat.php:930 chat.php:1486 chat.php:1861 chat.php:2043
 msgid "Logout"
 msgstr "登出"
 
-#: chat.php:953
+#: chat.php:962
 msgid "Type the characters connected by dotted lines:"
 msgstr "输入由虚线连接的字符："
 
-#: chat.php:955
+#: chat.php:964
 msgid "Type the five largest characters:"
 msgstr "输入最大的五个字符："
 
-#: chat.php:957
+#: chat.php:966
 msgid "Type "
 msgstr "输入 "
 
-#: chat.php:958
+#: chat.php:967
 msgid "Type the characters in the image:"
 msgstr "输入图像中的字符："
 
-#: chat.php:1246
+#: chat.php:1255
 msgid "Chat Setup"
 msgstr "安装程序"
 
-#: chat.php:1256 chat.php:1876
+#: chat.php:1265 chat.php:1883
 msgid "Allow"
 msgstr "允许"
 
-#: chat.php:1261 chat.php:1881
+#: chat.php:1270 chat.php:1888
 msgid "Allow with waitingroom"
 msgstr "等候室允许"
 
-#: chat.php:1266 chat.php:1886
+#: chat.php:1275 chat.php:1893
 msgid "Require moderator approval"
 msgstr "请求审核人批准"
 
-#: chat.php:1271 chat.php:1891
+#: chat.php:1280 chat.php:1898
 msgid "Only members"
 msgstr "只仅正式成员"
 
-#: chat.php:1276 chat.php:1894
+#: chat.php:1285 chat.php:1901
 msgid "Disable chat"
 msgstr "禁用聊天"
 
-#: chat.php:1287 chat.php:1309 chat.php:1364 chat.php:1458 chat.php:3339
+#: chat.php:1296 chat.php:1318 chat.php:1373 chat.php:1467 chat.php:3328
 msgid "Disabled"
 msgstr "禁用"
 
-#: chat.php:1292 chat.php:1352 chat.php:1463 chat.php:3329
+#: chat.php:1301 chat.php:1361 chat.php:1472 chat.php:3318
 msgid "Enabled"
 msgstr "启用"
 
-#: chat.php:1314
+#: chat.php:1323
 msgid "As applicant"
 msgstr "作为申请人"
 
-#: chat.php:1319
+#: chat.php:1328
 msgid "As member"
 msgstr "作为会员"
 
-#: chat.php:1322
+#: chat.php:1331
 msgid "System messages"
 msgstr "系统信息"
 
-#: chat.php:1344 chat.php:1696
+#: chat.php:1353 chat.php:1703
 #, php-format
 msgid ""
 "The %s extension of PHP is required for this feature. Please install it "
 "first."
 msgstr "此功能需要PHP的%s扩展名。 请先安装它。"
 
-#: chat.php:1369
+#: chat.php:1378
 msgid "Accessible"
 msgstr "可访问"
 
-#: chat.php:1374
+#: chat.php:1383
 msgid "Simple"
 msgstr "简单"
 
-#: chat.php:1379
+#: chat.php:1388
 msgid "Moderate"
 msgstr "中等"
 
-#: chat.php:1384
+#: chat.php:1393
 msgid "Hard"
 msgstr "困难"
 
-#: chat.php:1389
+#: chat.php:1398
 msgid "Extreme"
 msgstr "超级"
 
-#: chat.php:1394
+#: chat.php:1403
 msgid "TrueType with solid shapes"
 msgstr "带实心图形的 TrueType 字体"
 
-#: chat.php:1399
+#: chat.php:1408
 msgid "TrueType with hollow shapes"
 msgstr "带空心图形的 TrueType 字体"
 
-#: chat.php:1404
+#: chat.php:1413
 msgid "TrueType with spurious characters"
 msgstr "带有干扰字符的 TrueType 字体"
 
-#: chat.php:1409
+#: chat.php:1418
 msgid "TrueType with spurious characters, monochrome"
 msgstr "带有杂乱字符的单色 TrueType"
 
-#: chat.php:1414
+#: chat.php:1423
 msgid "TrueType on plaid background"
 msgstr "格纹背景上的 TrueType 字体"
 
-#: chat.php:1419
+#: chat.php:1428
 msgid "TrueType on plaid background with spurious characters"
 msgstr "带有干扰字符的格纹背景 TrueType 字体"
 
-#: chat.php:1468 chat.php:2191 chat.php:2253
+#: chat.php:1477 chat.php:2184 chat.php:2246
 msgid "Apply"
 msgstr "应用"
 
-#: chat.php:1472 chat.php:1693
+#: chat.php:1481 chat.php:1700
 msgid "Backup and restore"
 msgstr "备份还原"
 
-#: chat.php:1474
+#: chat.php:1483
 msgid "Destroy chat"
 msgstr "摧毁聊天"
 
-#: chat.php:1497
+#: chat.php:1506
 msgid "The backup is invalid or could not be decrypted."
 msgstr "备份无效或无法解密。"
 
-#: chat.php:1700 chat.php:1709
+#: chat.php:1707 chat.php:1716
 msgid "Settings"
 msgstr "设置"
 
-#: chat.php:1701 chat.php:1710 chat.php:1855 chat.php:2181 chat.php:2218
-#: chat.php:2265
+#: chat.php:1708 chat.php:1717 chat.php:1862 chat.php:2174 chat.php:2211
+#: chat.php:2258
 msgid "Filter"
 msgstr "过滤"
 
-#: chat.php:1702 chat.php:1711 chat.php:1911 chat.php:3708
+#: chat.php:1709 chat.php:1718 chat.php:1918 chat.php:3697
 msgid "Members"
 msgstr "正式成员"
 
-#: chat.php:1703 chat.php:1712 chat.php:3451 chat.php:3459
+#: chat.php:1710 chat.php:1719 chat.php:3440 chat.php:3448
 msgid "Notes"
 msgstr "公告"
 
-#: chat.php:1704
+#: chat.php:1711
 msgid "Backup"
 msgstr "备用"
 
-#: chat.php:1713
+#: chat.php:1720
 msgid "Restore"
 msgstr "恢复"
 
-#: chat.php:1717 chat.php:1760 chat.php:1798 chat.php:1828 chat.php:6921
+#: chat.php:1724 chat.php:1767 chat.php:1805 chat.php:1835 chat.php:6958
 msgid "Go to the Setup-Page"
 msgstr "去设置界面"
 
-#: chat.php:1725 chat.php:1734 chat.php:2979
+#: chat.php:1732 chat.php:1741 chat.php:2968
 msgid "Are you sure?"
 msgstr "你确定吗?"
 
-#: chat.php:1726 chat.php:1735 chat.php:2986
+#: chat.php:1733 chat.php:1742 chat.php:2975
 msgid "Yes"
 msgstr "是"
 
-#: chat.php:1727 chat.php:1736 chat.php:2993
+#: chat.php:1734 chat.php:1743 chat.php:2982
 msgid "No"
 msgstr "否"
 
-#: chat.php:1744 chat.php:6920
+#: chat.php:1751 chat.php:6957
 msgid "Superadmin Login"
 msgstr "超级管理员登录"
 
-#: chat.php:1745
+#: chat.php:1752
 msgid "Superadmin Nickname:"
 msgstr "超级管理员用户名:"
 
-#: chat.php:1746
+#: chat.php:1753
 msgid "Superadmin Password:"
 msgstr "超级管理员密码:"
 
-#: chat.php:1747
+#: chat.php:1754
 msgid "Confirm Password:"
 msgstr "重复密码:"
 
-#: chat.php:1748
+#: chat.php:1755
 msgid "Initialise Chat"
 msgstr "初始化聊天室"
 
-#: chat.php:1749 chat.php:1773 chat.php:1799 chat.php:3414 chat.php:3600
+#: chat.php:1756 chat.php:1780 chat.php:1806 chat.php:3403 chat.php:3589
 msgid "Change language:"
 msgstr "修改语言:"
 
-#: chat.php:1760
+#: chat.php:1767
 msgid "Database successfully updated!"
 msgstr "数据库更新成功！"
 
-#: chat.php:1768 chat.php:1969 chat.php:3565
+#: chat.php:1775 chat.php:1976 chat.php:3554
 msgid "Nickname:"
 msgstr "用户名:"
 
-#: chat.php:1769 chat.php:1970 chat.php:3566
+#: chat.php:1776 chat.php:1977 chat.php:3555
 msgid "Password:"
 msgstr "密码:"
 
-#: chat.php:1771
+#: chat.php:1778
 msgid "Login"
 msgstr "登录"
 
-#: chat.php:1772
+#: chat.php:1779
 msgid "Forgot login?"
 msgstr "忘记登录信息？"
 
-#: chat.php:1785 chat.php:1949 chat.php:4323 chat.php:4334 chat.php:4341
+#: chat.php:1792 chat.php:1956 chat.php:4312 chat.php:4323 chat.php:4330
 msgid "Reset password"
 msgstr "重设密码"
 
-#: chat.php:1793
+#: chat.php:1800
 #, php-format
 msgid ""
 "Successfully reset password for username %s. Please remove the password "
 "reset define from the script again."
 msgstr "已成功重置用户名 %s 的密码。请再次从脚本中移除密码重置定义。"
 
-#: chat.php:1796
+#: chat.php:1803
 msgid ""
 "Please modify the script and put the following at the bottom of it (change "
 "the password). Then refresh this page: define('RESET_SUPERADMIN_PASSWORD', "
@@ -814,220 +833,220 @@ msgstr ""
 "请修改脚本，并将以下内容放在脚本末尾（更改密码）。然后刷新此页面："
 "define('RESET_SUPERADMIN_PASSWORD', 'changeme');"
 
-#: chat.php:1812 chat.php:1836 chat.php:1901 chat.php:1913 chat.php:1937
-#: chat.php:1951 chat.php:1959 chat.php:3255 chat.php:3263
+#: chat.php:1819 chat.php:1843 chat.php:1908 chat.php:1920 chat.php:1944
+#: chat.php:1958 chat.php:1966 chat.php:3244 chat.php:3252
 msgid "(choose)"
 msgstr "(选择)"
 
-#: chat.php:1813
+#: chat.php:1820
 msgid "All guests"
 msgstr "全部游客"
 
-#: chat.php:1825
+#: chat.php:1832
 msgid "Administrative functions"
 msgstr "管理员功能"
 
-#: chat.php:1831
+#: chat.php:1838
 msgid "Clean messages"
 msgstr "清理消息"
 
-#: chat.php:1834
+#: chat.php:1841
 msgid "Whole room"
 msgstr "整个房间"
 
-#: chat.php:1835
+#: chat.php:1842
 msgid "Selection"
 msgstr "选择"
 
-#: chat.php:1836
+#: chat.php:1843
 msgid "Following nickname:"
 msgstr "下面的名称:"
 
-#: chat.php:1843
+#: chat.php:1850
 msgid "Clean"
 msgstr "清理"
 
-#: chat.php:1845
+#: chat.php:1852
 #, php-format
 msgid "Kick Chatter (%d minutes)"
 msgstr "踢出聊天用户（%d 分钟）"
 
-#: chat.php:1847
+#: chat.php:1854
 msgid "Kickmessage:"
 msgstr "踢出信息:"
 
-#: chat.php:1848
+#: chat.php:1855
 msgid "Purge messages"
 msgstr "清除信息"
 
-#: chat.php:1849 chat.php:2031 chat.php:2189 chat.php:2223 chat.php:2234
-#: chat.php:3093
+#: chat.php:1856 chat.php:2038 chat.php:2182 chat.php:2216 chat.php:2227
+#: chat.php:3082
 msgid "Kick"
 msgstr "踢出"
 
-#: chat.php:1851
+#: chat.php:1858
 msgid "Logout inactive Chatter"
 msgstr "注销非活动聊天者"
 
-#: chat.php:1855
+#: chat.php:1862
 msgid "View active sessions"
 msgstr "查看活动聊天"
 
-#: chat.php:1855 chat.php:2246
+#: chat.php:1862 chat.php:2239
 msgid "Linkfilter"
 msgstr "链接过滤器"
 
-#: chat.php:1860
+#: chat.php:1867
 msgid "View"
 msgstr "显示"
 
-#: chat.php:1866 chat.php:1896 chat.php:1947 chat.php:1955 chat.php:2225
-#: chat.php:2269
+#: chat.php:1873 chat.php:1903 chat.php:1954 chat.php:1962 chat.php:2218
+#: chat.php:2262
 msgid "Change"
 msgstr "修改"
 
-#: chat.php:1899
+#: chat.php:1906
 msgid "Register applicant"
 msgstr "注册申请员"
 
-#: chat.php:1907 chat.php:1965 chat.php:1971
+#: chat.php:1914 chat.php:1972 chat.php:1978
 msgid "Register"
 msgstr "注册"
 
-#: chat.php:1937
+#: chat.php:1944
 msgid "Delete from database"
 msgstr "从数据库删除"
 
-#: chat.php:1937
+#: chat.php:1944
 msgid "Deny access (!)"
 msgstr "拒绝访问 (!)"
 
-#: chat.php:1939
+#: chat.php:1946
 msgid "Set to applicant (SG)"
 msgstr "申请为申请人 (SG)"
 
-#: chat.php:1941
+#: chat.php:1948
 msgid "Set to regular member"
 msgstr "设置为正式成员"
 
-#: chat.php:1942
+#: chat.php:1949
 msgid "Set to moderator (M)"
 msgstr "设置为主持人 (M)"
 
-#: chat.php:1943
+#: chat.php:1950
 msgid "Set to supermod (SM)"
 msgstr "设置为0.5 (SM)"
 
-#: chat.php:1945
+#: chat.php:1952
 msgid "Set to admin (A)"
 msgstr "设置为管理员 (A)"
 
-#: chat.php:1957
+#: chat.php:1964
 msgid "Register Guest"
 msgstr "注册游客"
 
-#: chat.php:1967
+#: chat.php:1974
 msgid "Register new Member"
 msgstr "注册新成员"
 
-#: chat.php:1975 chat.php:2051 chat.php:2238 chat.php:2279 chat.php:2414
-#: chat.php:2954
+#: chat.php:1982 chat.php:2058 chat.php:2231 chat.php:2272 chat.php:2407
+#: chat.php:2943
 msgid "Reload"
 msgstr "刷新"
 
-#: chat.php:1988
+#: chat.php:1995
 msgid "Active Sessions"
 msgstr "活动会话"
 
-#: chat.php:1989 chat.php:2903 chat.php:4327 chat.php:4328
+#: chat.php:1996 chat.php:2892 chat.php:4316 chat.php:4317
 msgid "Nickname"
 msgstr "用户名"
 
-#: chat.php:1989
+#: chat.php:1996
 msgid "Timeout in"
 msgstr "超时"
 
-#: chat.php:1989 chat.php:2903
+#: chat.php:1996 chat.php:2892
 msgid "User-Agent"
 msgstr "用户代理"
 
-#: chat.php:1993
+#: chat.php:2000
 msgid "IP-Address"
 msgstr "IP地址"
 
-#: chat.php:1994 bots.php:182
+#: chat.php:2001 bots.php:182
 msgid "Actions"
 msgstr "操作"
 
-#: chat.php:2036
+#: chat.php:2043
 msgid "Unban"
 msgstr "取消禁止"
 
-#: chat.php:2059
+#: chat.php:2066
 msgid "Incorrect regular expression!"
 msgstr "正则表达式错误!"
 
-#: chat.php:2059 chat.php:2067
+#: chat.php:2066 chat.php:2074
 #, php-format
 msgid "Your match was as follows: %s"
 msgstr "你的申请如下: %s"
 
-#: chat.php:2067
+#: chat.php:2074
 msgid ""
 "Your match was too long. You can use max. 255 characters. Try splitting it "
 "up."
 msgstr "你的申请太长了。 你可以用max。 255个字符。 尝试拆分它."
 
-#: chat.php:2184 chat.php:2249
+#: chat.php:2177 chat.php:2242
 msgid "Filter ID:"
 msgstr "过滤器ID:"
 
-#: chat.php:2185 chat.php:2250
+#: chat.php:2178 chat.php:2243
 msgid "Match"
 msgstr "匹配"
 
-#: chat.php:2186 chat.php:2251
+#: chat.php:2179 chat.php:2244
 msgid "Replace"
 msgstr "替换"
 
-#: chat.php:2187 chat.php:2221 chat.php:2232
+#: chat.php:2180 chat.php:2214 chat.php:2225
 msgid "Allow in PM"
 msgstr "允许在PM"
 
-#: chat.php:2188 chat.php:2222 chat.php:2233 chat.php:2252 chat.php:2268
-#: chat.php:2276
+#: chat.php:2181 chat.php:2215 chat.php:2226 chat.php:2245 chat.php:2261
+#: chat.php:2269
 msgid "Regex"
 msgstr "正则表达式"
 
-#: chat.php:2190 chat.php:2224 chat.php:2235
+#: chat.php:2183 chat.php:2217 chat.php:2228
 msgid "Case sensitive"
 msgstr "大小写"
 
-#: chat.php:2229 chat.php:2273
+#: chat.php:2222 chat.php:2266
 msgid "New filter:"
 msgstr "新过滤器:"
 
-#: chat.php:2236 chat.php:2277
+#: chat.php:2229 chat.php:2270
 msgid "Add"
 msgstr "添加"
 
-#: chat.php:2350 chat.php:2351 chat.php:2370
+#: chat.php:2343 chat.php:2344 chat.php:2363
 msgid "Private messages"
 msgstr "私信"
 
-#: chat.php:2352 chat.php:3121
+#: chat.php:2345 chat.php:3110
 msgid "Send a private message"
 msgstr "发送私人消息"
 
-#: chat.php:2371
+#: chat.php:2364
 msgid "Reload messages"
 msgstr "重新加载消息"
 
-#: chat.php:2387
+#: chat.php:2380
 msgid "No private messages yet."
 msgstr "尚无私信。"
 
-#: chat.php:2394
+#: chat.php:2387
 msgid ""
 "This chat uses <b>frames</b>. Please enable frames in your browser or use a "
 "suitable one!"
@@ -1035,218 +1054,218 @@ msgstr ""
 "这个聊天室使用 <b>frames</b>. 请在浏览器中启用<b>frames</b>或使用合适的"
 "<b>frames</b>!"
 
-#: chat.php:2394 chat.php:3511 chat.php:3545 chat.php:3621 chat.php:4099
+#: chat.php:2387 chat.php:3500 chat.php:3534 chat.php:3610 chat.php:4088
 msgid "Back to the login page."
 msgstr "返回登录页面."
 
-#: chat.php:2413
+#: chat.php:2406
 msgid "Bottom"
 msgstr "底部"
 
-#: chat.php:2414
+#: chat.php:2407
 msgid "Manual refresh required"
 msgstr "需要手动刷新"
 
-#: chat.php:2416 chat.php:3030 chat.php:6169
+#: chat.php:2409 chat.php:3019 chat.php:6197
 msgid "Chatroom"
 msgstr "聊天室"
 
-#: chat.php:2420
+#: chat.php:2413
 msgid "Open room"
 msgstr "开放房间"
 
-#: chat.php:2424 chat.php:6261
+#: chat.php:2417 chat.php:6292
 msgid "Staff inbox"
 msgstr "员工收件箱"
 
-#: chat.php:2427 chat.php:6323
+#: chat.php:2420 chat.php:6354
 msgid "Staff log"
 msgstr "员工日志"
 
-#: chat.php:2430
+#: chat.php:2423
 msgid "Manage rooms"
 msgstr "管理房间"
 
-#: chat.php:2436
+#: chat.php:2429
 msgid "Manage roles"
 msgstr "管理角色"
 
-#: chat.php:2439 admin/dms/checkin.php:234
+#: chat.php:2432 admin/dms/checkin.php:234
 msgid "Dead man's switch"
 msgstr "死亡开关"
 
-#: chat.php:2458
+#: chat.php:2451
 msgid "Top"
 msgstr "顶部"
 
-#: chat.php:2466 chat.php:2970 chat.php:2972
+#: chat.php:2459 chat.php:2959 chat.php:2961
 msgid "Delete selected messages"
 msgstr "删除所选信息"
 
-#: chat.php:2493 chat.php:2918 chat.php:3192 chat.php:3418
+#: chat.php:2486 chat.php:2907 chat.php:3181 chat.php:3407
 msgid "Back to the chat."
 msgstr "回到聊天室."
 
-#: chat.php:2506 chat.php:2523
+#: chat.php:2499 chat.php:2516
 msgid "Admin notes"
 msgstr "管理员说明"
 
-#: chat.php:2509 chat.php:2520
+#: chat.php:2502 chat.php:2513
 msgid "Staff notes"
 msgstr "工作人员说明"
 
-#: chat.php:2539
+#: chat.php:2532
 msgid "Please enter a note password."
 msgstr "请输入便笺密码。"
 
-#: chat.php:2542 chat.php:4281 chat.php:4307 chat.php:4538 chat.php:5010
-#: chat.php:6730
+#: chat.php:2535 chat.php:4270 chat.php:4296 chat.php:4530 chat.php:5016
+#: chat.php:6763
 msgid "Password confirmation does not match!"
 msgstr "重复密码不匹配!"
 
-#: chat.php:2557
+#: chat.php:2550
 msgid "Notes saved!"
 msgstr "说明已保存!"
 
-#: chat.php:2583 chat.php:3211
+#: chat.php:2576 chat.php:3200
 #, php-format
 msgid "Last edited by %1$s at %2$s"
 msgstr "上次由%1$s编辑 时间为%2$s"
 
-#: chat.php:2599
+#: chat.php:2592
 msgid "Wrong note password."
 msgstr "备注密码错误。"
 
-#: chat.php:2605
+#: chat.php:2598
 msgid "Enter your note password to view or edit encrypted personal notes."
 msgstr "输入笔记密码以查看或编辑加密的个人笔记。"
 
-#: chat.php:2613
+#: chat.php:2606
 msgid "Note password"
 msgstr "便笺密码"
 
-#: chat.php:2614
+#: chat.php:2607
 msgid "Confirm password"
 msgstr "确认密码"
 
-#: chat.php:2615
+#: chat.php:2608
 msgid "View notes"
 msgstr "查看备注"
 
-#: chat.php:2617
+#: chat.php:2610
 msgid "Save notes"
 msgstr "保存说明"
 
-#: chat.php:2619
+#: chat.php:2612
 msgid "Revisions:"
 msgstr "修订:"
 
-#: chat.php:2622
+#: chat.php:2615
 msgid "Older"
 msgstr "旧的"
 
-#: chat.php:2626
+#: chat.php:2619
 msgid "Newer"
 msgstr "较新"
 
-#: chat.php:2657
+#: chat.php:2650
 msgid "The sodium extension is required to encrypt database content."
 msgstr "加密数据库内容需要 sodium 扩展。"
 
-#: chat.php:2668
+#: chat.php:2661
 msgid "Argon2id support is required for account passwords."
 msgstr "账户密码需要支持 Argon2id。"
 
-#: chat.php:2688
+#: chat.php:2681
 msgid "The sodium extension is required to decrypt database content."
 msgstr "解密数据库内容需要 sodium 扩展。"
 
-#: chat.php:2694 chat.php:2699 chat.php:2707
+#: chat.php:2687 chat.php:2692 chat.php:2700
 msgid "Invalid encrypted database content."
 msgstr "加密数据库内容无效。"
 
-#: chat.php:2716
+#: chat.php:2709
 msgid "This PHP installation cannot decrypt legacy AES-GCM data."
 msgstr "此 PHP 安装无法解密旧版 AES-GCM 数据。"
 
-#: chat.php:2720
+#: chat.php:2713
 msgid "Could not authenticate encrypted database content."
 msgstr "无法验证已加密的数据库内容。"
 
-#: chat.php:2749
+#: chat.php:2742
 msgid "The sodium extension is required to encrypt staff logs."
 msgstr "加密工作人员日志需要 sodium 扩展。"
 
-#: chat.php:2770
+#: chat.php:2763
 #, php-format
 msgid "Could not encrypt staff logs: %s"
 msgstr "无法加密工作人员日志：%s"
 
-#: chat.php:2779
+#: chat.php:2772
 msgid "The sodium extension is required to encrypt stored notes."
 msgstr "加密存储的备注需要 sodium 扩展。"
 
-#: chat.php:2809
+#: chat.php:2800
 #, php-format
 msgid "Could not migrate database encryption: %s"
 msgstr "无法迁移数据库加密：%s"
 
-#: chat.php:2818
+#: chat.php:2809
 msgid "The sodium extension is required for message encryption."
 msgstr "加密消息需要 sodium 扩展。"
 
-#: chat.php:2838
+#: chat.php:2827
 #, php-format
 msgid "Could not migrate message encryption: %s"
 msgstr "无法迁移消息加密：%s"
 
-#: chat.php:2846 chat.php:2870
+#: chat.php:2835 chat.php:2859
 #, php-format
 msgid ""
 "The %s extension of PHP is required for encrypted personal notes. Please "
 "install it first."
 msgstr "加密个人备注需要 PHP 的 %s 扩展。请先安装该扩展。"
 
-#: chat.php:2898 chat.php:2944
+#: chat.php:2887 chat.php:2933
 msgid "Waiting room"
 msgstr "等候室"
 
-#: chat.php:2910
+#: chat.php:2899
 msgid "Allow checked"
 msgstr "允许检查"
 
-#: chat.php:2911
+#: chat.php:2900
 msgid "Allow all"
 msgstr "允许全部"
 
-#: chat.php:2912
+#: chat.php:2901
 msgid "Deny checked"
 msgstr "拒绝检查"
 
-#: chat.php:2913
+#: chat.php:2902
 msgid "Deny all"
 msgstr "全部拒绝"
 
-#: chat.php:2913
+#: chat.php:2902
 msgid "Send message to denied:"
 msgstr "发送消息给拒绝:"
 
-#: chat.php:2914
+#: chat.php:2903
 msgid "Submit"
 msgstr "提交"
 
-#: chat.php:2916
+#: chat.php:2905
 msgid "No more entry requests to approve."
 msgstr "不再需要批准入场申请."
 
-#: chat.php:2946
+#: chat.php:2935
 #, php-format
 msgid ""
 "Welcome %1$s, your login has been delayed, you can access the chat in %2$d "
 "seconds."
 msgstr "欢迎%1$s, 您的登录信息已被延迟，您可以访问聊天记录%2$d秒."
 
-#: chat.php:2948
+#: chat.php:2937
 #, php-format
 msgid ""
 "Welcome %1$s, your login has been delayed, you can access the chat as soon, "
@@ -1254,100 +1273,100 @@ msgid ""
 msgstr ""
 "欢迎%1$s, 您的登录信息已被延迟，您可以尽快访问聊天内容，因为主持人会让您进入."
 
-#: chat.php:2951
+#: chat.php:2940
 #, php-format
 msgid ""
 "If this page doesn't refresh every %d seconds, use the button below to "
 "reload it manually!"
 msgstr "如果这个页面没有刷新%d秒, 使用下面的按钮手动重新加载!"
 
-#: chat.php:2956 chat.php:3480
+#: chat.php:2945 chat.php:3469
 msgid "Exit Chat"
 msgstr "退出聊天室"
 
-#: chat.php:2959 chat.php:3165 chat.php:3176 chat.php:3591
+#: chat.php:2948 chat.php:3154 chat.php:3165 chat.php:3580
 msgid "Rules"
 msgstr "规则"
 
-#: chat.php:3019 chat.php:3135
+#: chat.php:3008 chat.php:3124
 #, php-format
 msgid "Replying to message #%d"
 msgstr "正在回复消息 #%d"
 
-#: chat.php:3030
+#: chat.php:3019
 msgid "Send to"
 msgstr "发送至"
 
-#: chat.php:3039
+#: chat.php:3028
 msgid "All chatters"
 msgstr "所有的聊天者"
 
-#: chat.php:3045
+#: chat.php:3034
 msgid "Members only"
 msgstr "内部使用"
 
-#: chat.php:3052
+#: chat.php:3041
 msgid "Staff only"
 msgstr "只供职员使用"
 
-#: chat.php:3059
+#: chat.php:3048
 msgid "Admin only"
 msgstr "仅限管理员"
 
-#: chat.php:3068 chat.php:3146
+#: chat.php:3057 chat.php:3135
 msgid "(offline)"
 msgstr "(离线)"
 
-#: chat.php:3070 chat.php:3148
+#: chat.php:3059 chat.php:3137
 msgid "(logging out)"
 msgstr "（正在退出）"
 
-#: chat.php:3094
+#: chat.php:3083
 msgid "Also purge messages"
 msgstr "同时清除消息"
 
-#: chat.php:3101
+#: chat.php:3090
 msgid "Delete last message"
 msgstr "删除上一条消息"
 
-#: chat.php:3106
+#: chat.php:3095
 msgid "Delete all messages"
 msgstr "删除所有信息"
 
-#: chat.php:3108
+#: chat.php:3097
 msgid "Switch to single-line"
 msgstr "切换到单行"
 
-#: chat.php:3110
+#: chat.php:3099
 msgid "Switch to multi-line"
 msgstr "切换到多行"
 
-#: chat.php:3123
+#: chat.php:3112
 msgid "Private messages are disabled for your account."
 msgstr "你的账户已停用私信功能。"
 
-#: chat.php:3137
+#: chat.php:3126
 msgid "To"
 msgstr "收件人"
 
-#: chat.php:3137
+#: chat.php:3126
 msgid "Choose a recipient"
 msgstr "选择接收者"
 
-#: chat.php:3152 chat.php:6270
+#: chat.php:3141 chat.php:6301
 msgid "Message"
 msgstr "消息"
 
-#: chat.php:3153
+#: chat.php:3142
 msgid "Send private message"
 msgstr "发送私人消息"
 
-#: chat.php:3161
+#: chat.php:3150
 #, php-format
 msgid "Welcome %s!"
 msgstr "欢迎%s!"
 
-#: chat.php:3162
+#: chat.php:3151
 #, php-format
 msgid ""
 "If this frame does not reload in %d seconds, you'll have to enable automatic "
@@ -1362,11 +1381,11 @@ msgstr ""
 "如，“Polipo”、“NoScript”等都可能造成这种情况。<br>作为临时解决方法（或遇到服"
 "务器/代理重新加载错误时），你可以随时使用底部的按钮手动刷新。"
 
-#: chat.php:3178
+#: chat.php:3167
 msgid "Help"
 msgstr "帮助"
 
-#: chat.php:3179
+#: chat.php:3168
 msgid ""
 "All functions should be pretty much self-explaining, just use the buttons. "
 "In your profile you can adjust the refresh rate and font colour, as well as "
@@ -1377,7 +1396,7 @@ msgstr ""
 "体颜色和首选输入框大小.<br><u>注意:</u> 这是一个聊天室，所以如果你不再说话，"
 "你会在一段时间后自动退出."
 
-#: chat.php:3181
+#: chat.php:3170
 msgid ""
 "If you want to embed an image in your post, simply put [img] in front of "
 "your image URL. Example: [img]http://example.com/images/file.jpg will embed "
@@ -1386,7 +1405,7 @@ msgstr ""
 "如果您想在帖子中嵌入图片，只需将[img]放在图片网址前面即可。示例:[img]http://"
 "example.com/images/file.jpg会将图片嵌入到您的帖子中."
 
-#: chat.php:3184
+#: chat.php:3173
 msgid ""
 "Members: You'll have some more options in your profile. You can adjust your "
 "font face, change your password anytime and of course you can delete your "
@@ -1395,7 +1414,7 @@ msgstr ""
 "成员：您的个人资料中还有更多选项。 您可以随时调整字体，更改密码，当然也可以删"
 "除您的帐户."
 
-#: chat.php:3186
+#: chat.php:3175
 msgid ""
 "Moderators: Notice the Admin-button at the bottom. It'll bring up a page "
 "where you can clean the room, kick chatters, view all active sessions and "
@@ -1404,141 +1423,141 @@ msgstr ""
 "版主：请注意底部。 它将打开一个页面，您可以在其中清理房间，踢聊天，查看所有活"
 "动会话并在需要时完全禁用访客访问权限."
 
-#: chat.php:3188
+#: chat.php:3177
 msgid ""
 "Admins: You'll be furthermore able to register guests, edit members and "
 "register new nicknames."
 msgstr "管理员：您还可以注册客人，编辑成员并注册新的昵称。"
 
-#: chat.php:3224
+#: chat.php:3213
 msgid "Your Profile"
 msgstr "你的个人资料"
 
-#: chat.php:3254
+#: chat.php:3243
 msgid "Don't ignore anymore"
 msgstr "取消忽略"
 
-#: chat.php:3262
+#: chat.php:3251
 msgid "Ignore"
 msgstr "忽略"
 
-#: chat.php:3273
+#: chat.php:3262
 #, php-format
 msgid "Refresh rate (%1$d-%2$d seconds)"
 msgstr "刷新时间(%1$d秒-%2$d秒)"
 
-#: chat.php:3277 chat.php:3280
+#: chat.php:3266 chat.php:3269
 msgid "View examples"
 msgstr "查看示例"
 
-#: chat.php:3284
+#: chat.php:3273
 msgid "Fontface"
 msgstr "字体"
 
-#: chat.php:3285
+#: chat.php:3274
 msgid "Room Default"
 msgstr "默认房间"
 
-#: chat.php:3298
+#: chat.php:3287
 msgid "Bold"
 msgstr "大胆"
 
-#: chat.php:3302
+#: chat.php:3291
 msgid "Italic"
 msgstr "斜体"
 
-#: chat.php:3306
+#: chat.php:3295
 msgid "Small"
 msgstr "小"
 
-#: chat.php:3309
+#: chat.php:3298
 msgid "Example for your chosen font"
 msgstr "您选择的字体的示例"
 
-#: chat.php:3313
+#: chat.php:3302
 msgid "Autoscroll (for old browsers or top-to-bottom sort)."
 msgstr "自动滚动（适用于旧浏览器或从上到下排序）."
 
-#: chat.php:3344
+#: chat.php:3333
 msgid "For everyone"
 msgstr "所以人"
 
-#: chat.php:3349
+#: chat.php:3338
 msgid "For members only"
 msgstr "仅限会员"
 
-#: chat.php:3354
+#: chat.php:3343
 msgid "For staff only"
 msgstr "仅限员工"
 
-#: chat.php:3358
+#: chat.php:3347
 msgid "Time zone"
 msgstr "时区"
 
-#: chat.php:3371
+#: chat.php:3360
 msgid "Change Password"
 msgstr "更改密码"
 
-#: chat.php:3373
+#: chat.php:3362
 msgid "Old password:"
 msgstr "旧密码:"
 
-#: chat.php:3374
+#: chat.php:3363
 msgid "New password:"
 msgstr "新密码:"
 
-#: chat.php:3375
+#: chat.php:3364
 msgid "Confirm new password:"
 msgstr "在重复一次新密码:"
 
-#: chat.php:3378
+#: chat.php:3367
 msgid "PGP two-factor authentication"
 msgstr "PGP 双重身份验证"
 
-#: chat.php:3379
+#: chat.php:3368
 msgid "Paste your PGP public key here to require PGP 2FA at login."
 msgstr "在此粘贴你的 PGP 公钥，以便在登录时启用 PGP 双重身份验证。"
 
-#: chat.php:3380
+#: chat.php:3369
 msgid "Remove PGP two-factor authentication"
 msgstr "移除 PGP 双重身份验证"
 
-#: chat.php:3383
+#: chat.php:3372
 msgid "Email account options"
 msgstr "邮箱账户选项"
 
-#: chat.php:3384
+#: chat.php:3373
 msgid "Optional email address:"
 msgstr "可选电子邮件地址："
 
-#: chat.php:3386
+#: chat.php:3375
 msgid "Email address verified."
 msgstr "邮箱地址已验证。"
 
-#: chat.php:3386
+#: chat.php:3375
 msgid "Email address not verified."
 msgstr "邮箱地址尚未验证。"
 
-#: chat.php:3388
+#: chat.php:3377
 msgid "Send verification code"
 msgstr "发送验证码"
 
-#: chat.php:3390
+#: chat.php:3379
 msgid "Enable email two-factor authentication when no PGP key is configured"
 msgstr "未配置 PGP 密钥时启用电子邮件双重身份验证"
 
-#: chat.php:3392
+#: chat.php:3381
 msgid ""
 "PGP is always used for two-factor authentication when a PGP key is "
 "configured."
 msgstr "配置 PGP 密钥后，始终会使用 PGP 进行双重身份验证。"
 
-#: chat.php:3394
+#: chat.php:3383
 msgid ""
 "A verified email can also be used for passwordless login and password reset."
 msgstr "已验证的电子邮件地址也可用于无密码登录和重置密码。"
 
-#: chat.php:3397
+#: chat.php:3386
 msgid ""
 "Verify an email address before using email login, password reset, or email "
 "two-factor authentication."
@@ -1546,528 +1565,533 @@ msgstr ""
 "使用电子邮件登录、重置密码或启用电子邮件双重身份验证前，请先验证电子邮件地"
 "址。"
 
-#: chat.php:3401
+#: chat.php:3390
 msgid "Change Nickname"
 msgstr "更改昵称"
 
-#: chat.php:3402
+#: chat.php:3391
 msgid "New nickname:"
 msgstr "新昵称:"
 
-#: chat.php:3406
+#: chat.php:3395
 msgid "Save changes"
 msgstr "保存更改"
 
-#: chat.php:3409 chat.php:4098
+#: chat.php:3398 chat.php:4087
 msgid "Email verification code:"
 msgstr "电子邮件验证码："
 
-#: chat.php:3409
+#: chat.php:3398
 msgid "Verify email address"
 msgstr "验证电子邮件地址"
 
-#: chat.php:3412
+#: chat.php:3401
 msgid "Delete account"
 msgstr "删除帐户"
 
-#: chat.php:3438
+#: chat.php:3427
 msgid "Reload Post Box"
 msgstr "刷新缓存"
 
-#: chat.php:3441
+#: chat.php:3430
 msgid "Reload Messages"
 msgstr "刷新一下消息"
 
-#: chat.php:3444
+#: chat.php:3433
 msgid "Profile"
 msgstr "个人资料"
 
-#: chat.php:3455
+#: chat.php:3444
 msgid "View public notes"
 msgstr "阅读用户配置文件"
 
-#: chat.php:3462
+#: chat.php:3451
 msgid "Clone"
 msgstr "打开新标签"
 
-#: chat.php:3467
+#: chat.php:3456
 msgid "Private messages window"
 msgstr "私信窗口"
 
-#: chat.php:3475
+#: chat.php:3464
 msgid "Rearrange"
 msgstr "改变方向"
 
-#: chat.php:3478
+#: chat.php:3467
 msgid "Rules & Help"
 msgstr "条款 & 帮助"
 
-#: chat.php:3499 chat.php:3503
+#: chat.php:3488 chat.php:3492
 msgid "File not found!"
 msgstr "找不到文件!"
 
-#: chat.php:3511
+#: chat.php:3500
 #, php-format
 msgid "Bye %s, visit again soon!"
 msgstr "再见%s, 欢迎你再此访问!"
 
-#: chat.php:3518
+#: chat.php:3507
 msgid "Colourtable"
 msgstr "颜色表"
 
-#: chat.php:3529
+#: chat.php:3518
 msgid "Back to your Profile"
 msgstr "回到你的个人资料"
 
-#: chat.php:3537
+#: chat.php:3526
 msgid "PGP authentication"
 msgstr "PGP 身份验证"
 
-#: chat.php:3538
+#: chat.php:3527
 msgid ""
 "Decrypt this message with your PGP private key, then enter the verification "
 "code."
 msgstr "使用您的 PGP 私钥解密此消息，然后输入验证码。"
 
-#: chat.php:3543
+#: chat.php:3532
 msgid "Verification code:"
 msgstr "验证码："
 
-#: chat.php:3544 chat.php:3581 chat.php:3598 chat.php:4098
+#: chat.php:3533 chat.php:3570 chat.php:3587 chat.php:4087
 msgid "Enter Chat"
 msgstr "回车"
 
-#: chat.php:3570
+#: chat.php:3559
 msgid "Repeat password<br>to register"
 msgstr "重复密码<br>注册"
 
-#: chat.php:3570
+#: chat.php:3559
 msgid "(optional)"
 msgstr "(可选的)"
 
-#: chat.php:3575
+#: chat.php:3564
 msgid "Guests, choose a colour:"
 msgstr "客人，选择一种颜色:"
 
-#: chat.php:3575
+#: chat.php:3564
 msgid "Random Colour"
 msgstr "随机颜色"
 
-#: chat.php:3579 chat.php:3596 chat.php:3744
+#: chat.php:3564 chat.php:3566
+#, fuzzy
+msgid "Custom colour"
+msgstr "自定义角色"
+
+#: chat.php:3568 chat.php:3585 chat.php:3733
 msgid "Sorry, currently members only!"
 msgstr "对不起，目前仅限会员!"
 
-#: chat.php:3582 chat.php:3583
+#: chat.php:3571 chat.php:3572
 msgid "- OR -"
 msgstr "- 或 -"
 
-#: chat.php:3582
+#: chat.php:3571
 msgid "Log in with PGP"
 msgstr "使用 PGP 登录"
 
-#: chat.php:3583
+#: chat.php:3572
 msgid "Log in with email"
 msgstr "使用电子邮件登录"
 
-#: chat.php:3584
+#: chat.php:3573
 msgid "Forgot password? Reset with PGP or email"
 msgstr "忘记密码？使用 PGP 或电子邮件重置"
 
-#: chat.php:3621
+#: chat.php:3610
 #, php-format
 msgid "Error: %s"
 msgstr "错误: %s"
 
-#: chat.php:3634
+#: chat.php:3623
 msgid "Fatal error"
 msgstr "致命错误"
 
-#: chat.php:3637
+#: chat.php:3626
 #, php-format
 msgid "Fatal error: %s"
 msgstr "致命错误: %s"
 
-#: chat.php:3649 chat.php:4461
+#: chat.php:3638 chat.php:4451
 msgid "Failed login attempt(s)"
 msgstr "登录尝试失败"
 
-#: chat.php:3656
+#: chat.php:3645
 #, php-format
 msgid "Read %d messages in your inbox"
 msgstr "阅读收件箱中的%d条消息"
 
-#: chat.php:3665
+#: chat.php:3654
 #, php-format
 msgid "%d new guests to approve"
 msgstr "%d新客人批准"
 
-#: chat.php:3685
+#: chat.php:3674
 msgid "logging out"
 msgstr "正在退出"
 
-#: chat.php:3700
+#: chat.php:3689
 msgid "Admin:"
 msgstr "管理:"
 
-#: chat.php:3703
+#: chat.php:3692
 msgid "Staff"
 msgstr "工作人员"
 
-#: chat.php:3705
+#: chat.php:3694
 msgid "Staff:"
 msgstr "工作人员:"
 
-#: chat.php:3710
+#: chat.php:3699
 msgid "Members:"
 msgstr "正式成员:"
 
-#: chat.php:3712
+#: chat.php:3701
 msgid "Guests"
 msgstr "游客"
 
-#: chat.php:3738 chat.php:4805 chat.php:5104 chat.php:6726 bots.php:54
+#: chat.php:3727 chat.php:4807 chat.php:5110 chat.php:6759 bots.php:54
 #, php-format
 msgid ""
 "Invalid nickname (%1$d characters maximum and has to match the regular "
 "expression \"%2$s\")"
 msgstr "无效的用户名 (最多%1$d个字符，必须与正则表达式\"%2$s\"匹配)"
 
-#: chat.php:3741 chat.php:4283 chat.php:4309 chat.php:4808 chat.php:5001
-#: chat.php:6728
+#: chat.php:3730 chat.php:4272 chat.php:4298 chat.php:4810 chat.php:5007
+#: chat.php:6761
 #, php-format
 msgid ""
 "Invalid password (At least %1$d characters and has to match the regular "
 "expression \"%2$s\")"
 msgstr "无效的密码 (至少包含%1$d个字符，并且必须与正则表达式\"%2$s\"匹配)"
 
-#: chat.php:3749 chat.php:3915 chat.php:4110 chat.php:4530
+#: chat.php:3738 chat.php:3904 chat.php:4099 chat.php:4522
 msgid "Wrong global Password!"
 msgstr "错误的全球密码!"
 
-#: chat.php:3813
+#: chat.php:3802
 msgid ""
 "The PHP exec function or the gnupg extension is required for PGP two-factor "
 "authentication."
 msgstr "PGP 双重身份验证需要 PHP exec 函数或 gnupg 扩展。"
 
-#: chat.php:3818
+#: chat.php:3807
 msgid ""
 "Could not create a temporary directory for PGP two-factor authentication."
 msgstr "无法为 PGP 两步验证创建临时目录。"
 
-#: chat.php:3828 chat.php:3839
+#: chat.php:3817 chat.php:3828
 msgid "Invalid PGP public key."
 msgstr "PGP 公钥无效。"
 
-#: chat.php:3843
+#: chat.php:3832
 msgid "Could not encrypt the PGP two-factor authentication challenge."
 msgstr "无法加密 PGP 双重身份验证质询。"
 
-#: chat.php:3862
+#: chat.php:3851
 msgid ""
 "The gpg command or the gnupg extension is required for PGP two-factor "
 "authentication."
 msgstr "PGP 双重身份验证需要 gpg 命令或 gnupg 扩展。"
 
-#: chat.php:3901
+#: chat.php:3890
 #, php-format
 msgid "Your verification code for %s is: %s"
 msgstr "%s 的验证码是：%s"
 
-#: chat.php:3923
+#: chat.php:3912
 msgid "Enter a nickname to log in with PGP."
 msgstr "输入昵称以使用 PGP 登录。"
 
-#: chat.php:3929
+#: chat.php:3918
 msgid "This account does not have PGP authentication configured."
 msgstr "此账户尚未配置 PGP 身份验证。"
 
-#: chat.php:3936
+#: chat.php:3925
 #, php-format
 msgid "Your PGP login code for %s is: %s"
 msgstr "%s 的 PGP 登录验证码是：%s"
 
-#: chat.php:4096
+#: chat.php:4085
 msgid "Email authentication"
 msgstr "电子邮件身份验证"
 
-#: chat.php:4128
+#: chat.php:4117
 msgid ""
 "If an account with a verified email address exists, a login code has been "
 "sent."
 msgstr "如果存在已验证邮箱地址的账户，登录验证码已发送。"
 
-#: chat.php:4135
+#: chat.php:4124
 msgid "Email two-factor authentication requires a verified email address."
 msgstr "电子邮件双重身份验证需要已验证的邮箱地址。"
 
-#: chat.php:4142
+#: chat.php:4131
 msgid "Unable to send the email authentication code. Please try again later."
 msgstr "无法发送电子邮件验证码。请稍后重试。"
 
-#: chat.php:4144
+#: chat.php:4133
 msgid ""
 "A two-factor authentication code has been sent to your verified email "
 "address."
 msgstr "两步验证代码已发送到您已验证的电子邮件地址。"
 
-#: chat.php:4169
+#: chat.php:4158
 msgid "Invalid or expired email authentication code."
 msgstr "电子邮件身份验证代码无效或已过期。"
 
-#: chat.php:4197
+#: chat.php:4186
 msgid "Invalid PGP two-factor authentication challenge."
 msgstr "PGP 双重身份验证质询无效。"
 
-#: chat.php:4206
+#: chat.php:4195
 msgid "Invalid or expired PGP two-factor authentication code."
 msgstr "PGP 双重身份验证代码无效或已过期。"
 
-#: chat.php:4237
+#: chat.php:4226
 msgid ""
 "If this account has PGP authentication configured, a reset challenge can be "
 "requested."
 msgstr "如果此账户已配置 PGP 身份验证，可以请求重置挑战。"
 
-#: chat.php:4245
+#: chat.php:4234
 #, php-format
 msgid "Your password reset code for %s is: %s"
 msgstr "%s 的密码重置验证码是：%s"
 
-#: chat.php:4248
+#: chat.php:4237
 msgid ""
 "Decrypt the challenge with your PGP key, then enter the code and your new "
 "password below."
 msgstr "使用您的 PGP 密钥解密质询，然后在下方输入验证码和新密码。"
 
-#: chat.php:4263
+#: chat.php:4252
 msgid ""
 "If an account with a verified email address exists, a password reset code "
 "has been sent."
 msgstr "如果存在已验证邮箱地址的账户，密码重置验证码已发送。"
 
-#: chat.php:4279
+#: chat.php:4268
 msgid "Invalid or expired PGP password reset challenge."
 msgstr "PGP 密码重置质询无效或已过期。"
 
-#: chat.php:4289 chat.php:4315
+#: chat.php:4278 chat.php:4304
 msgid ""
 "Password reset successfully. You can now sign in with your new password."
 msgstr "密码已成功重置。现在可以使用新密码登录。"
 
-#: chat.php:4305
+#: chat.php:4294
 msgid "Invalid or expired email password reset code."
 msgstr "电子邮件密码重置代码无效或已过期。"
 
-#: chat.php:4327
+#: chat.php:4316
 msgid "Request PGP challenge"
 msgstr "请求 PGP 挑战"
 
-#: chat.php:4328
+#: chat.php:4317
 msgid "Send email reset code"
 msgstr "发送电子邮件重置码"
 
-#: chat.php:4330
+#: chat.php:4319
 msgid "Encrypted PGP challenge"
 msgstr "加密的 PGP 挑战"
 
-#: chat.php:4332
+#: chat.php:4321
 msgid "PGP verification code"
 msgstr "PGP 验证码"
 
-#: chat.php:4333 chat.php:4340
+#: chat.php:4322 chat.php:4329
 msgid "New password"
 msgstr "新密码"
 
-#: chat.php:4334 chat.php:4341
+#: chat.php:4323 chat.php:4330
 msgid "Confirm new password"
 msgstr "确认新密码"
 
-#: chat.php:4337
+#: chat.php:4326
 msgid "Reset password with email"
 msgstr "通过电子邮件重置密码"
 
-#: chat.php:4339
+#: chat.php:4328
 msgid "Email verification code"
 msgstr "电子邮件验证码"
 
-#: chat.php:4343
+#: chat.php:4332
 msgid "Back to login"
 msgstr "返回登录页面"
 
-#: chat.php:4353 chat.php:4374
+#: chat.php:4342 chat.php:4364
 msgid "Wrong Captcha"
 msgstr "错误验证码"
 
-#: chat.php:4358 chat.php:4366
+#: chat.php:4348 chat.php:4356
 msgid "Captcha already used or timed out."
 msgstr "验证码已经使用或超时."
 
-#: chat.php:4420
+#: chat.php:4410
 msgid "A user with this nickname is already logged in."
 msgstr "具有此昵称的用户已登录。"
 
-#: chat.php:4420 chat.php:4742 chat.php:5015
+#: chat.php:4410 chat.php:4744 chat.php:5021
 msgid "Wrong Password!"
 msgstr "密码错误!"
 
-#: chat.php:4464
+#: chat.php:4454
 msgid "Dismiss"
 msgstr "承认"
 
-#: chat.php:4579
+#: chat.php:4580
 msgid "no kick message"
 msgstr "踢出信息:"
 
-#: chat.php:4663
+#: chat.php:4665
 msgid "Invalid/expired session"
 msgstr "无效/已过期的会话"
 
-#: chat.php:4679 chat.php:5467
+#: chat.php:4681 chat.php:5477
 msgid "You have been kicked!"
 msgstr "你被踢出该聊天室!"
 
-#: chat.php:4689
+#: chat.php:4691
 #, php-format
 msgid "Currently %d chatter(s) in room:"
 msgstr "目前%d人在房间里聊天:"
 
-#: chat.php:4742
+#: chat.php:4744
 msgid "This nickname is a registered member."
 msgstr "这个昵称是注册会员."
 
-#: chat.php:4771 chat.php:4813
+#: chat.php:4773 chat.php:4815
 #, php-format
 msgid "%s is already registered."
 msgstr "%s已经注册。"
 
-#: chat.php:4780 chat.php:4802
+#: chat.php:4782 chat.php:4804
 #, php-format
 msgid "Can't register %s"
 msgstr "无法注册%s"
 
-#: chat.php:4790 chat.php:4836
+#: chat.php:4792 chat.php:4838
 #, php-format
 msgid "%s successfully registered."
 msgstr "%s成功注册."
 
-#: chat.php:4844 chat.php:4849
+#: chat.php:4846 chat.php:4851
 #, php-format
 msgid "Can't change status of %s"
 msgstr "无法改变状态%s"
 
-#: chat.php:4863
+#: chat.php:4865
 #, php-format
 msgid "%s successfully deleted from database."
 msgstr "%s已成功从数据库中删除."
 
-#: chat.php:4873
+#: chat.php:4879
 #, php-format
 msgid "Status of %s successfully changed."
 msgstr "%s的状态已更改."
 
-#: chat.php:4891
+#: chat.php:4897
 #, php-format
 msgid "Successfully reset password for %s"
 msgstr "已成功重置 %s 的密码"
 
-#: chat.php:4893
+#: chat.php:4899
 #, php-format
 msgid "Can't reset password for %s"
 msgstr "无法重置 %s 的密码"
 
-#: chat.php:4963 chat.php:4967
+#: chat.php:4969 chat.php:4973
 msgid "Invalid email address."
 msgstr "邮箱地址无效。"
 
-#: chat.php:5034
+#: chat.php:5040
 msgid "Could not load your account email settings."
 msgstr "无法加载您的账户邮箱设置。"
 
-#: chat.php:5064
+#: chat.php:5070
 msgid ""
 "The email address was saved, but the verification code could not be sent. "
 "Check the SMTP configuration and try again."
 msgstr "电子邮件地址已保存，但无法发送验证码。请检查 SMTP 配置并重试。"
 
-#: chat.php:5066
+#: chat.php:5072
 msgid "The email address was saved. A verification code has been sent."
 msgstr "电子邮件地址已保存。验证码已发送。"
 
-#: chat.php:5069
+#: chat.php:5075
 msgid "The email address was removed."
 msgstr "电子邮件地址已移除。"
 
-#: chat.php:5072
+#: chat.php:5078
 msgid "This email address is already verified."
 msgstr "此电子邮件地址已验证。"
 
-#: chat.php:5075
+#: chat.php:5081
 msgid ""
 "The email address was saved. Verify it before using email account options."
 msgstr "电子邮件地址已保存。请先验证，然后再使用电子邮件账户选项。"
 
-#: chat.php:5078
+#: chat.php:5084
 msgid "Your profile has successfully been saved."
 msgstr "您的个人资料已成功保存."
 
-#: chat.php:5085
+#: chat.php:5091
 msgid "Only registered members can verify an email address."
 msgstr "只有注册成员才能验证电子邮件地址。"
 
-#: chat.php:5093
+#: chat.php:5099
 msgid "Invalid or expired email verification code."
 msgstr "电子邮件验证代码无效或已过期。"
 
-#: chat.php:5097
+#: chat.php:5103
 msgid ""
 "Email address verified. You can now enable email two-factor authentication "
 "in your profile."
 msgstr "邮箱地址已验证。现在可以在个人资料中启用电子邮件双重身份验证。"
 
-#: chat.php:5109
+#: chat.php:5115
 msgid "Nickname is already taken"
 msgstr "昵称已被取消"
 
-#: chat.php:5902
+#: chat.php:5912
 msgid "system message"
 msgstr "系统信息"
 
-#: chat.php:5934
+#: chat.php:5953
 msgid "Report message"
 msgstr "举报消息"
 
-#: chat.php:5942
+#: chat.php:5963
 msgid "Reply"
 msgstr "回复"
 
-#: chat.php:5986
+#: chat.php:6008
 msgid "Unknown bot"
 msgstr "未知机器人"
 
-#: chat.php:6212
+#: chat.php:6243
 msgid ""
 "Bot tokens cannot be kicked. Revoke the bot token from the bot management "
 "page."
 msgstr "无法踢出机器人令牌。请在机器人管理页面撤销该机器人令牌。"
 
-#: chat.php:6213
+#: chat.php:6244
 #, php-format
 msgid "Kicked from staff inbox after report #%d by %s"
 msgstr "举报 #%d 后，%s被移出工作人员收件箱"
 
-#: chat.php:6214
+#: chat.php:6245
 #, php-format
 msgid "Kicked %s for %d minutes."
 msgstr "已将 %s 踢出/封禁 %d 分钟。"
 
-#: chat.php:6216
+#: chat.php:6247
 msgid ""
 "This user could not be kicked. They may be offline or have equal or higher "
 "status."
 msgstr "无法将此用户踢出。他们可能已离线，或权限等级相同或更高。"
 
-#: chat.php:6262
+#: chat.php:6293
 msgid ""
 "Reported messages are visible only to staff with report-review access. "
 "Kicking a user applies the configured kick penalty."
@@ -2075,318 +2099,311 @@ msgstr ""
 "被举报的消息仅对拥有举报审核权限的工作人员可见。踢出用户时将应用已配置的踢出"
 "惩罚。"
 
-#: chat.php:6270
+#: chat.php:6301
 msgid "Report"
 msgstr "举报"
 
-#: chat.php:6271
+#: chat.php:6302
 #, php-format
 msgid "Reported by %1$s · Posted by %2$s · %3$s"
 msgstr "举报人：%1$s · 发布者：%2$s · %3$s"
 
-#: chat.php:6273
+#: chat.php:6304
 msgid "Dismiss report"
 msgstr "驳回举报"
 
-#: chat.php:6274
+#: chat.php:6305
 msgid "Remove message"
 msgstr "删除消息"
 
-#: chat.php:6276
+#: chat.php:6307
 #, php-format
 msgid "Kick/ban %s for %d minutes"
 msgstr "将 %s 踢出/封禁 %d 分钟"
 
-#: chat.php:6279
+#: chat.php:6310
 msgid "Manage bot tokens"
 msgstr "管理机器人令牌"
 
-#: chat.php:6290
+#: chat.php:6321
 msgid "System"
 msgstr "系统"
 
-#: chat.php:6323
+#: chat.php:6354
 msgid "Time"
 msgstr "时间"
 
-#: chat.php:6323
+#: chat.php:6354
 msgid "Staff member"
 msgstr "员工"
 
-#: chat.php:6323
+#: chat.php:6354
 msgid "Action"
 msgstr "操作"
 
-#: chat.php:6323
+#: chat.php:6354
 msgid "Target"
 msgstr "目标"
 
-#: chat.php:6323
+#: chat.php:6354
 msgid "Details"
 msgstr "详情"
 
-#: chat.php:6539
+#: chat.php:6574
 msgid "Beige"
 msgstr "米色"
 
-#: chat.php:6540
+#: chat.php:6575
 msgid "Black"
 msgstr "黑色"
 
-#: chat.php:6541
+#: chat.php:6576
 msgid "Blue"
 msgstr "蓝色"
 
-#: chat.php:6542
+#: chat.php:6577
 msgid "Blue violet"
 msgstr "紫罗兰色"
 
-#: chat.php:6543
+#: chat.php:6578
 msgid "Brown"
 msgstr "棕色"
 
-#: chat.php:6544
+#: chat.php:6579
 msgid "Cyan"
 msgstr "青色"
 
-#: chat.php:6545
+#: chat.php:6580
 msgid "Dark blue"
 msgstr "深蓝"
 
-#: chat.php:6546
+#: chat.php:6581
 msgid "Dark green"
 msgstr "深绿色"
 
-#: chat.php:6547
+#: chat.php:6582
 msgid "Dark red"
 msgstr "深红"
 
-#: chat.php:6548
+#: chat.php:6583
 msgid "Dark violet"
 msgstr "深紫罗兰"
 
-#: chat.php:6549
+#: chat.php:6584
 msgid "Sky blue"
 msgstr "天蓝色"
 
-#: chat.php:6550
+#: chat.php:6585
 msgid "Gold"
 msgstr "金"
 
-#: chat.php:6551
+#: chat.php:6586
 msgid "Grey"
 msgstr "灰色"
 
-#: chat.php:6552
+#: chat.php:6587
 msgid "Green"
 msgstr "绿色"
 
-#: chat.php:6553
+#: chat.php:6588
 msgid "Hot pink"
 msgstr "亮粉色"
 
-#: chat.php:6554
+#: chat.php:6589
 msgid "Indigo"
 msgstr "靛青"
 
-#: chat.php:6555
+#: chat.php:6590
 msgid "Light blue"
 msgstr "浅蓝"
 
-#: chat.php:6556
+#: chat.php:6591
 msgid "Light green"
 msgstr "浅绿色"
 
-#: chat.php:6557
+#: chat.php:6592
 msgid "Lime green"
 msgstr "柠檬绿"
 
-#: chat.php:6558
+#: chat.php:6593
 msgid "Magenta"
 msgstr "品红"
 
-#: chat.php:6559
+#: chat.php:6594
 msgid "Olive"
 msgstr "橄榄"
 
-#: chat.php:6560
+#: chat.php:6595
 msgid "Orange"
 msgstr "橙子"
 
-#: chat.php:6561
+#: chat.php:6596
 msgid "Orange red"
 msgstr "橙红色"
 
-#: chat.php:6562
+#: chat.php:6597
 msgid "Purple"
 msgstr "紫色"
 
-#: chat.php:6563
+#: chat.php:6598
 msgid "Red"
 msgstr "红色"
 
-#: chat.php:6564
+#: chat.php:6599
 msgid "Royal blue"
 msgstr "宝蓝色"
 
-#: chat.php:6565
+#: chat.php:6600
 msgid "Sea green"
 msgstr "海绿色"
 
-#: chat.php:6566
+#: chat.php:6601
 msgid "Sienna"
 msgstr "黄土"
 
-#: chat.php:6567
+#: chat.php:6602
 msgid "Silver"
 msgstr "银色"
 
-#: chat.php:6568
+#: chat.php:6603
 msgid "Tan"
 msgstr "黄褐色"
 
-#: chat.php:6569
+#: chat.php:6604
 msgid "Teal"
 msgstr "蓝绿色"
 
-#: chat.php:6570
+#: chat.php:6605
 msgid "Violet"
 msgstr "紫色"
 
-#: chat.php:6571
+#: chat.php:6606
 msgid "White"
 msgstr "白色"
 
-#: chat.php:6572
+#: chat.php:6607
 msgid "Yellow"
 msgstr "黄色"
 
-#: chat.php:6573
+#: chat.php:6608
 msgid "Yellow green"
 msgstr "黄绿色"
 
-#: chat.php:6711
+#: chat.php:6744
 msgid "Successfully destroyed chat"
 msgstr "成功破坏了聊天"
 
-#: chat.php:6720
+#: chat.php:6753
 msgid ""
 "Database tables already exist! To continue, you have to delete these tables "
 "manually first."
 msgstr "数据库表已经存在！，要继续，您必须先手动删除这些表。"
 
-#: chat.php:6723
+#: chat.php:6756
 msgid "A Superadmin already exists!"
 msgstr "超级管理员已经存在！"
 
-#: chat.php:6840 chat.php:7031
+#: chat.php:6877 chat.php:7068
 #, php-format
 msgid "%s - "
 msgstr "%s - "
 
-#: chat.php:6841 chat.php:7031
+#: chat.php:6878 chat.php:7068
 #, php-format
 msgid "[M] %s - "
 msgstr "[M] %s - "
 
-#: chat.php:6842 chat.php:7031
+#: chat.php:6879 chat.php:7068
 #, php-format
 msgid "[Staff] %s - "
 msgstr "[员工] %s - "
 
-#: chat.php:6843 chat.php:7031
+#: chat.php:6880 chat.php:7068
 #, php-format
 msgid "[Admin] %s - "
 msgstr "[管理员] %s - "
 
-#: chat.php:6844 chat.php:7031
+#: chat.php:6881 chat.php:7068
 #, php-format
 msgid "[%1$s to %2$s] - "
 msgstr "[%1$s 至 %2$s] - "
 
-#: chat.php:6845
+#: chat.php:6882
 #, php-format
 msgid "%s entered the chat."
 msgstr "%s进入聊天室."
 
-#: chat.php:6846
+#: chat.php:6883
 #, php-format
 msgid "%s left the chat."
 msgstr "%s离开了聊天室。"
 
-#: chat.php:6847
+#: chat.php:6884
 #, php-format
 msgid "%s is now a registered member."
 msgstr "%s现在是注册会员."
 
-#: chat.php:6848
+#: chat.php:6885
 #, php-format
 msgid "%s is now a registered applicant."
 msgstr "%s现在是注册申请人."
 
-#: chat.php:6849
+#: chat.php:6886
 #, php-format
 msgid "%1$s has been kicked: %2$s"
 msgstr "%s被踢了."
 
-#: chat.php:6850
+#: chat.php:6887
 #, php-format
 msgid "%1$s have been kicked: %2$s"
 msgstr "%s被踢了."
 
-#: chat.php:6851
+#: chat.php:6888
 #, php-format
 msgid "All guests have been kicked: %1$s"
 msgstr "所有客人都被踢了."
 
-#: chat.php:6852
+#: chat.php:6889
 #, php-format
 msgid "%s has been cleaned."
 msgstr "%s已经清理干净了."
 
-#: chat.php:6860 chat.php:7058
+#: chat.php:6897 chat.php:7093
 msgid "Temporarily disabled"
 msgstr "暂时禁用"
 
-#: chat.php:6876 chat.php:7256
+#: chat.php:6913 chat.php:7289
 msgid "A chat community"
 msgstr "一个聊天社区"
 
-#: chat.php:6917
+#: chat.php:6954
 msgid "Successfully registered!"
 msgstr "成功注册!"
 
-#: chat.php:7184 chat.php:7435 chat.php:7442
+#: chat.php:7217 chat.php:7480 chat.php:7487
 msgid "No connection to database!"
 msgstr "没有连接到数据库!"
 
-#: chat.php:7193
+#: chat.php:7226
 msgid ""
 "Note: Default CSS is now hardcoded and can be removed from the CSS setting"
 msgstr "注意：默认的CSS现在是硬编码的，可以从CSS设置中删除"
 
-#: chat.php:7398 chat.php:7403 chat.php:7408
+#: chat.php:7443 chat.php:7448 chat.php:7453
 #, php-format
 msgid ""
 "The %s extension of PHP is required for the selected database driver. Please "
 "install it first."
 msgstr "所选数据库驱动程序需要PHP的%s扩展名。 请先安装它."
 
-#: chat.php:7421 chat.php:7429 chat.php:7433 chat.php:7440
+#: chat.php:7466 chat.php:7474 chat.php:7478 chat.php:7485
 msgid ""
 "No connection to database, please create a database and edit the script to "
 "use the correct database with given username and password!"
 msgstr ""
 "没有连接到数据库，请创建一个数据库并编辑脚本并修改为用户名密码正确的数据库!"
 
-#: chat.php:7448
-msgid ""
-"The memcached extension of PHP is required for the caching feature. Please "
-"install it first or set the memcached setting back to false."
-msgstr ""
-"缓存功能需要PHP的memcached扩展。 请先安装它或将memcached设置恢复为false."
-
-#: chat.php:7462
+#: chat.php:7511
 msgid "Visit the Setup page to upgrade the database before continuing."
 msgstr "继续之前，请访问设置页面升级数据库。"
 
@@ -2736,9 +2753,45 @@ msgstr "确认新的 DMS 加密密码"
 msgid "Save DMS settings"
 msgstr "保存 DMS 设置"
 
+#: includes/cache.php:31
+#, fuzzy
+msgid ""
+"The PHP memcached extension is required for the selected cache backend. "
+"Install it or set CACHE_BACKEND to \"none\"."
+msgstr "所选数据库驱动程序需要PHP的%s扩展名。 请先安装它."
+
+#: includes/cache.php:35
+msgid "Could not configure the memcached cache backend."
+msgstr ""
+
+#: includes/cache.php:41
+msgid ""
+"The APCu extension must be installed and enabled for the APCu cache backend."
+msgstr ""
+
+#: includes/cache.php:47
+#, fuzzy
+msgid "The PHP Redis extension is required for the Redis cache backend."
+msgstr "加密消息需要 sodium 扩展。"
+
+#: includes/cache.php:54
+msgid "Could not configure serialization for the Redis cache backend."
+msgstr ""
+
+#: includes/cache.php:58
+#, php-format
+msgid "Unknown cache backend: %s"
+msgstr ""
+
 #: includes/identity.php:522
 msgid "Identity data migration failed. Check the server log before retrying."
 msgstr "身份数据迁移失败。重试前请检查服务器日志。"
+
+#~ msgid ""
+#~ "The memcached extension of PHP is required for the caching feature. "
+#~ "Please install it first or set the memcached setting back to false."
+#~ msgstr ""
+#~ "缓存功能需要PHP的memcached扩展。 请先安装它或将memcached设置恢复为false."
 
 #~ msgid "Allow enhancing functionality with JavaScript"
 #~ msgstr "允许使用 JavaScript 增强功能"

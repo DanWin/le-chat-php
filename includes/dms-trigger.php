@@ -9,7 +9,7 @@ if(!defined('VERSION')){
 }
 $U=[];
 $db=null;
-$memcached=null;
+$cache=new CacheStore();
 $language=LANG;
 $locale=LANGUAGES[LANG]['locale'];
 $dir=LANGUAGES[LANG]['dir'];
@@ -248,15 +248,13 @@ function dms_replace_chat_file(string $code): void
 
 function dms_destroy_tables(): void
 {
-	global $db, $memcached;
-	if(MEMCACHED && is_object($memcached) && method_exists($memcached, 'delete')){
-		$settings=$db->query('SELECT setting FROM ' . PREFIX . 'settings;');
-		while($setting=$settings->fetchColumn()){
-			$memcached->delete(DBNAME . '-' . PREFIX . 'settings-'.$setting);
-		}
-		$memcached->delete(DBNAME . '-' . PREFIX . 'filter');
-		$memcached->delete(DBNAME . '-' . PREFIX . 'linkfilter');
+	global $db, $cache;
+	$settings=$db->query('SELECT setting FROM ' . PREFIX . 'settings;');
+	while($setting=$settings->fetchColumn()){
+		$cache->delete(DBNAME . '-' . PREFIX . 'settings-'.$setting);
 	}
+	$cache->delete(DBNAME . '-' . PREFIX . 'filter');
+	$cache->delete(DBNAME . '-' . PREFIX . 'linkfilter');
 	$tables=[
 		'captcha', 'files', 'filter', 'ignored', 'inbox', 'linkfilter', 'likes',
 		'member_roles', 'messages', 'notes', 'reports', 'room_roles', 'sessions',

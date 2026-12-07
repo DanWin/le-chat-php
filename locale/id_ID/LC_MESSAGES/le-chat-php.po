@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 03:57+0100\n"
+"POT-Creation-Date: 2026-12-07 23:30+0100\n"
 "PO-Revision-Date: 2026-11-30 16:38+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Indonesian <https://weblate.danwin1210.de/projects/DanWin/le-"
@@ -19,546 +19,565 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 2026.11.2\n"
 
-#: chat.php:86 api/auth.php:23
+#: chat.php:90 api/auth.php:23
 #, php-format
 msgid "The %s extension of PHP is required, please install it first."
 msgstr "Ekstensi %s PHP diperlukan, silakan instal terlebih dahulu."
 
-#: chat.php:362
+#: chat.php:366
 msgid "Invalid room name or access level."
 msgstr "Nama ruang atau tingkat akses tidak valid."
 
-#: chat.php:367
+#: chat.php:371
 msgid "A room with that name already exists."
 msgstr "Ruang dengan nama tersebut sudah ada."
 
-#: chat.php:373 chat.php:485
+#: chat.php:377 chat.php:489
 msgid "The selected role does not exist."
 msgstr "Peran yang dipilih tidak ada."
 
-#: chat.php:386
+#: chat.php:390
 msgid "Room created."
 msgstr "Ruangan dibuat."
 
-#: chat.php:396
+#: chat.php:400
 msgid "Manage chatrooms"
 msgstr "Kelola ruang obrolan"
 
-#: chat.php:400
+#: chat.php:404
 msgid "Create a room"
 msgstr "Buat ruang"
 
-#: chat.php:401
+#: chat.php:405
 msgid "Room name"
 msgstr "Nama ruangan"
 
-#: chat.php:402 chat.php:415
+#: chat.php:406 chat.php:419
 msgid "Minimum built-in role"
 msgstr "Peran bawaan minimum"
 
-#: chat.php:402
+#: chat.php:406
 msgid "Guest"
 msgstr "Tamu"
 
-#: chat.php:402 chat.php:539 chat.php:550 chat.php:561
+#: chat.php:406 chat.php:543 chat.php:554 chat.php:565
 msgid "Member"
 msgstr "Anggota"
 
-#: chat.php:402
+#: chat.php:406
 msgid "Moderator"
 msgstr "Moderator"
 
-#: chat.php:402 chat.php:3448 chat.php:3698
+#: chat.php:406 chat.php:3437 chat.php:3687
 msgid "Admin"
 msgstr "Admin"
 
-#: chat.php:403
+#: chat.php:407
 msgid "Restrict to custom role"
 msgstr "Batasi ke peran khusus"
 
-#: chat.php:403
+#: chat.php:407
 msgid "No additional restriction"
 msgstr "Tidak ada pembatasan tambahan"
 
-#: chat.php:408
+#: chat.php:412
 msgid "Create room"
 msgstr "Buat ruang"
 
-#: chat.php:409
+#: chat.php:413
 msgid "Existing rooms"
 msgstr "Ruang yang ada"
 
-#: chat.php:417
+#: chat.php:421
 msgid "Custom roles"
 msgstr "Peran khusus"
 
-#: chat.php:421 chat.php:567 chat.php:6283 chat.php:6332 bots.php:199
+#: chat.php:425 chat.php:571 chat.php:6314 chat.php:6363 bots.php:199
 #: admin/dms/checkin.php:287
 msgid "Return to chat"
 msgstr "Kembali ke obrolan"
 
-#: chat.php:438 chat.php:458
+#: chat.php:442 chat.php:462
 msgid "Invalid role name or permissions."
 msgstr "Nama peran atau izin tidak valid."
 
-#: chat.php:445 chat.php:465
+#: chat.php:449 chat.php:469
 msgid "A role with that name already exists."
 msgstr "Peran dengan nama tersebut sudah ada."
 
-#: chat.php:450
+#: chat.php:454
 msgid "Role created."
 msgstr "Peran dibuat."
 
-#: chat.php:470
+#: chat.php:474
 msgid "Role updated."
 msgstr "Peran diperbarui."
 
-#: chat.php:479
+#: chat.php:483
 msgid "Choose an existing member and role."
 msgstr "Pilih anggota dan peran yang sudah ada."
 
-#: chat.php:499
+#: chat.php:503
 msgid "Role assigned."
 msgstr "Peran ditetapkan."
 
-#: chat.php:499
+#: chat.php:503
 msgid "Role removed."
 msgstr "Peran dihapus."
 
-#: chat.php:511
+#: chat.php:515
 msgid "Review reported messages"
 msgstr "Tinjau pesan yang dilaporkan"
 
-#: chat.php:512
+#: chat.php:516
 msgid "View the staff log"
 msgstr "Lihat log staf"
 
-#: chat.php:513
+#: chat.php:517
 msgid "Create restricted chatrooms"
 msgstr "Buat ruang obrolan terbatas"
 
-#: chat.php:514 chat.php:2433 bots.php:162
+#: chat.php:518 chat.php:2426 bots.php:162
 msgid "Manage bots"
 msgstr "Kelola bot"
 
-#: chat.php:517
+#: chat.php:521
 msgid "Manage custom roles"
 msgstr "Kelola peran khusus"
 
-#: chat.php:521
+#: chat.php:525
 msgid "Create a role"
 msgstr "Buat peran"
 
-#: chat.php:522 chat.php:531
+#: chat.php:526 chat.php:535
 msgid "Role name"
 msgstr "Nama peran"
 
-#: chat.php:522 chat.php:531
+#: chat.php:526 chat.php:535
 msgid "Permissions"
 msgstr "Izin"
 
-#: chat.php:526
+#: chat.php:530
 msgid "Create role"
 msgstr "Buat peran"
 
-#: chat.php:527
+#: chat.php:531
 msgid "Existing roles"
 msgstr "Peran yang ada"
 
-#: chat.php:536
+#: chat.php:540
 msgid "Save role"
 msgstr "Simpan peran"
 
-#: chat.php:538
+#: chat.php:542
 msgid "Assign a role"
 msgstr "Tetapkan peran"
 
-#: chat.php:544 chat.php:555 chat.php:561
+#: chat.php:548 chat.php:559 chat.php:565
 msgid "Role"
 msgstr "Peran"
 
-#: chat.php:549
+#: chat.php:553
 msgid "Assign"
 msgstr "Tetapkan"
 
-#: chat.php:560
+#: chat.php:564
 msgid "Remove role"
 msgstr "Hapus peran"
 
-#: chat.php:561
+#: chat.php:565
 msgid "Current role assignments"
 msgstr "Penetapan peran saat ini"
 
-#: chat.php:578
+#: chat.php:582
 msgid "Enable applicants"
 msgstr "Memungkinkan pemohon"
 
-#: chat.php:579 chat.php:3318
+#: chat.php:583 chat.php:3307
 msgid "Embed images"
 msgstr "Tanamkan gambar"
 
-#: chat.php:580 chat.php:3312
+#: chat.php:584 chat.php:3301
 msgid "Show Timestamps"
 msgstr "Tunjukkan penanda waktu"
 
-#: chat.php:581
+#: chat.php:585
 msgid "Show session-IP"
 msgstr "Tunjukkan sesi-IP"
 
-#: chat.php:582
+#: chat.php:586
 msgid "Members can kick, if no moderator is present"
 msgstr "Anggota dapat mengusir, jika tak ada moderator"
 
-#: chat.php:583
+#: chat.php:587
 msgid "Members can always kick"
 msgstr "Anggota selalu dapat mengusir"
 
-#: chat.php:584
+#: chat.php:588
 msgid "Force redirection"
 msgstr "Paksa pengalihan"
 
-#: chat.php:585 chat.php:3321
+#: chat.php:589 chat.php:3310
 msgid "Incognito mode"
 msgstr "Mode penyamaran"
 
-#: chat.php:586
+#: chat.php:590
 msgid "Send mail on new public message"
 msgstr "Kirim email saat ada pesan publik baru"
 
-#: chat.php:587
+#: chat.php:591
 msgid "Fallback to waiting room, if no moderator is present to approve guests"
 msgstr ""
 "Alihkan ke ruang tunggu jika tidak ada moderator yang hadir untuk menyetujui "
 "tamu"
 
-#: chat.php:588
+#: chat.php:592
 msgid "Disable Guests private messages"
 msgstr "Nonaktifkan pesan pribadi untuk Tamu"
 
-#: chat.php:589
+#: chat.php:593
 msgid "Disable private messages"
 msgstr "Nonaktifkan pesan pribadi"
 
-#: chat.php:590 chat.php:3333
+#: chat.php:594 chat.php:3322
 msgid "Enable offline inbox"
 msgstr "Aktifkan kotak masuk offline"
 
-#: chat.php:591
+#: chat.php:595
 msgid "Show a greeting message before showing the messages"
 msgstr "Tampilkan pesan sapaan sebelum menampilkan pesan"
 
-#: chat.php:592 chat.php:3314
+#: chat.php:596 chat.php:3303
 msgid "Sort messages from top to bottom"
 msgstr "Urutkan pesan dari atas ke bawah"
 
-#: chat.php:593 chat.php:3315
+#: chat.php:597 chat.php:3304
 msgid "Hide list of chatters"
 msgstr "Sembunyikan daftar peserta chat"
 
-#: chat.php:594 chat.php:2512 chat.php:2526
+#: chat.php:598 chat.php:2505 chat.php:2519
 msgid "Personal notes"
 msgstr "Catatan pribadi"
 
-#: chat.php:595 chat.php:2515 chat.php:2529 chat.php:3201
+#: chat.php:599 chat.php:2508 chat.php:2522 chat.php:3190
 msgid "Public notes"
 msgstr "Catatan terbuka"
 
-#: chat.php:596
+#: chat.php:600
 msgid "Apply kick filter on moderators"
 msgstr "Terapkan filter kick pada moderator"
 
-#: chat.php:597
+#: chat.php:601
 msgid "Show who kicks people or purges all messages."
 msgstr ""
 "Memperlihatkan siapa yang mengusir orang atau membersihkan semua pesan."
 
-#: chat.php:598
+#: chat.php:602
 msgid "Hide reload post box button"
 msgstr "Sembunyikan tombol muat ulang kotak posting"
 
-#: chat.php:599
+#: chat.php:603
 msgid "Hide reload messages button"
 msgstr "Sembunyikan tombol muat ulang pesan"
 
-#: chat.php:600
+#: chat.php:604
 msgid "Hide profile button"
 msgstr "Sembunyikan tombol profil"
 
-#: chat.php:601
+#: chat.php:605
 msgid "Hide admin button"
 msgstr "Sembunyikan tombol admin"
 
-#: chat.php:602
+#: chat.php:606
 msgid "Hide notes button"
 msgstr "Sembunyikan tombol catatan"
 
-#: chat.php:603
+#: chat.php:607
+msgid "Prevent ignoring staff members"
+msgstr ""
+
+#: chat.php:608
+#, fuzzy
+msgid "Enable message reporting"
+msgstr "Panjang pesan maksimal"
+
+#: chat.php:609
+#, fuzzy
+msgid "Enable message replies"
+msgstr "Memungkinkan pemohon"
+
+#: chat.php:610
+#, fuzzy
+msgid "Enable message reactions"
+msgstr "Waktu muat-ulang pesan bawaan (detik)"
+
+#: chat.php:611
 msgid "Hide clone button"
 msgstr "Sembunyikan tombol klona"
 
-#: chat.php:604
+#: chat.php:612
 msgid "Hide rearrange button"
 msgstr "Sembunyikan tombol atur ulang"
 
-#: chat.php:605
+#: chat.php:613
 msgid "Hide help button"
 msgstr "Sembunyikan tombol bantuan"
 
-#: chat.php:606
+#: chat.php:614
 msgid "Apply postbox delete button globally"
 msgstr "Terapkan tombol hapus kotak posting secara global"
 
-#: chat.php:609 chat.php:3280
+#: chat.php:617 chat.php:3269
 msgid "Background colour"
 msgstr "Warna latar belakang"
 
-#: chat.php:610 chat.php:3277
+#: chat.php:618 chat.php:3266
 msgid "Font colour"
 msgstr "Warna tulisan"
 
-#: chat.php:613
+#: chat.php:621
 msgid "Entrance"
 msgstr "Memasuki"
 
-#: chat.php:614
+#: chat.php:622
 msgid "Leaving"
 msgstr "Meninggalkan"
 
-#: chat.php:615
+#: chat.php:623
 msgid "Member registered"
 msgstr "Anggota terdaftar"
 
-#: chat.php:616
+#: chat.php:624
 msgid "Applicant registered"
 msgstr "Pemohon terdaftar"
 
-#: chat.php:617
+#: chat.php:625
 msgid "Kicked"
 msgstr "Diusir"
 
-#: chat.php:618
+#: chat.php:626
 msgid "Multiple kicked"
 msgstr "Pemohon diusir"
 
-#: chat.php:619
+#: chat.php:627
 msgid "All kicked"
 msgstr "Semuanya diusir"
 
-#: chat.php:620
+#: chat.php:628
 msgid "Room cleaned"
 msgstr "Ruang dibersihkan"
 
-#: chat.php:621
+#: chat.php:629
 msgid "Message to all"
 msgstr "Pesan ke semuany"
 
-#: chat.php:622
+#: chat.php:630
 msgid "Message to members only"
 msgstr "Pesan hanya kepada member"
 
-#: chat.php:623
+#: chat.php:631
 msgid "Message to staff only"
 msgstr "Pesan hanya kepada staf"
 
-#: chat.php:624
+#: chat.php:632
 msgid "Message to admins only"
 msgstr "Pesan hanya kepada admin"
 
-#: chat.php:625
+#: chat.php:633
 msgid "Private message"
 msgstr "Pesan pribadi"
 
-#: chat.php:626
+#: chat.php:634
 msgid "Attachement"
 msgstr "Lampiran"
 
-#: chat.php:629
+#: chat.php:637
 msgid "Member timeout (minutes)"
 msgstr "Batas waktu anggota (menit)"
 
-#: chat.php:630
+#: chat.php:638
 msgid "Guest timeout (minutes)"
 msgstr "Batas waktu tamu (menit)"
 
-#: chat.php:631
+#: chat.php:639
 msgid "Kick penalty (minutes)"
 msgstr "Sanksi pengusiran (menit)"
 
-#: chat.php:632
+#: chat.php:640
 msgid "Waiting room time (seconds)"
 msgstr "Waktu ruang tunggu (detik)"
 
-#: chat.php:633
+#: chat.php:641
 msgid "Logout delay (seconds)"
 msgstr "Jeda sebelum logout (detik)"
 
-#: chat.php:634
+#: chat.php:642
 msgid "Captcha timeout (seconds)"
 msgstr "Batas waktu captcha (detik)"
 
-#: chat.php:635
+#: chat.php:643
 msgid "Message timeout (minutes)"
 msgstr "Batas waktu pesan (menit)"
 
-#: chat.php:636
+#: chat.php:644
 msgid "Message limit (public)"
 msgstr "Batas pesan (publik)"
 
-#: chat.php:637
+#: chat.php:645
 msgid "Maximal message length"
 msgstr "Panjang pesan maksimal"
 
-#: chat.php:638
+#: chat.php:646
 msgid "Maximal nickname length"
 msgstr "Panjang maksimal nama"
 
-#: chat.php:639
+#: chat.php:647
 msgid "Minimal password length"
 msgstr "Panjang minimal kata sandi"
 
-#: chat.php:640
+#: chat.php:648
 msgid "Default message reload time (seconds)"
 msgstr "Waktu muat-ulang pesan bawaan (detik)"
 
-#: chat.php:641
+#: chat.php:649
 msgid "Number of notes revisions to keep"
 msgstr "Jumlah catatan Revisi yang disimpan"
 
-#: chat.php:642
+#: chat.php:650
 msgid "Maximum upload size in KB"
 msgstr "Ukuran unggahan maksimum dalam KB"
 
-#: chat.php:643
+#: chat.php:651
 msgid "Enable file uploads"
 msgstr "Aktifkan unggahan file"
 
-#: chat.php:644
+#: chat.php:652
 msgid "Lowest refresh rate"
 msgstr "Laju penyegaran terendah"
 
-#: chat.php:645
+#: chat.php:653
 msgid "Highest refresh rate"
 msgstr "Laju penyegaran tertinggi"
 
-#: chat.php:648
+#: chat.php:656
 msgid "Rules (html)"
 msgstr "Peraturan (html)"
 
-#: chat.php:649
+#: chat.php:657
 msgid "CSS Style"
 msgstr "CSS Style"
 
-#: chat.php:650
+#: chat.php:658
 msgid "Chat disabled message (html)"
 msgstr "Pesan saat chat dinonaktifkan (html)"
 
-#: chat.php:653
+#: chat.php:661
+#, fuzzy, php-format
 msgid ""
-"<a target=\"_blank\" href=\"https://php.net/manual/en/"
-"function.date.php#refsect1-function.date-parameters\" rel=\"noopener "
-"noreferrer\">Date formating</a>"
+"<a target=\"_blank\" href=\"%s\" rel=\"noopener noreferrer\">Date formating</"
+"a>"
 msgstr ""
 "<a target=\"_blank\" href=\"https://php.net/manual/en/"
 "function.date.php#refsect1-function.date-parameters\" rel=\"noopener "
 "noreferrer\">Date formating</a>"
 
-#: chat.php:654
+#: chat.php:662
 msgid "Characters used in Captcha"
 msgstr "Karakter yang digunakan dalam Captcha"
 
-#: chat.php:655
+#: chat.php:663
 msgid "File name or path and file name for optional GD font for captcha"
 msgstr ""
 "Nama file atau jalur dan nama file untuk font GD opsional untuk captcha"
 
-#: chat.php:656
+#: chat.php:664
 msgid "Font name or path and filename for TrueType font used in some captchas"
 msgstr ""
 "Nama atau jalur font dan nama file untuk font TrueType yang digunakan di "
 "beberapa captcha"
 
-#: chat.php:657
+#: chat.php:665
 msgid "Custom redirection script"
 msgstr "Skrip pengalihan kustom"
 
-#: chat.php:658
+#: chat.php:666
 msgid "Chat name"
 msgstr "Nama obrolan"
 
-#: chat.php:659
+#: chat.php:667
 msgid "Send mail using this address"
 msgstr "Kirim email menggunakan alamat ini"
 
-#: chat.php:660
+#: chat.php:668
 msgid "Send mail to this address"
 msgstr "Kirim email ke alamat ini"
 
-#: chat.php:661
+#: chat.php:669
 msgid "Nickname regex"
 msgstr "Regex nama panggilan"
 
-#: chat.php:662
+#: chat.php:670
 msgid "Password regex"
 msgstr "Regex kata sandi"
 
-#: chat.php:663
+#: chat.php:671
 msgid "Link to external CSS file (on your own server)"
 msgstr "Tautan ke file CSS eksternal (di server Anda sendiri)"
 
-#: chat.php:664
+#: chat.php:672
 msgid "Meta description (best 50 - 160 characters for SEO)"
 msgstr "Deskripsi meta (idealnya 50–160 karakter untuk SEO)"
 
-#: chat.php:665
+#: chat.php:673
 msgid "Show this text when a user's logout is delayed"
 msgstr "Tampilkan teks ini saat proses logout pengguna tertunda"
 
-#: chat.php:666
+#: chat.php:674
 msgid "Prepend this text to system messages"
 msgstr "Teks ini mendahului pesan dari sistem"
 
-#: chat.php:669 chat.php:1250 chat.php:1868
+#: chat.php:677 chat.php:1259 chat.php:1875
 msgid "Change Guestaccess"
 msgstr "Ubah akses tamu"
 
-#: chat.php:670
+#: chat.php:678
 msgid "Enable global Password"
 msgstr "Aktifkan kata sandi global"
 
-#: chat.php:671 chat.php:1280 chat.php:3573 chat.php:3594
+#: chat.php:679 chat.php:1289 chat.php:3562 chat.php:3583
 msgid "Global Password:"
 msgstr "Sandi global:"
 
-#: chat.php:672 chat.php:1341
+#: chat.php:680 chat.php:1350
 msgid "Captcha"
 msgstr "Captcha"
 
-#: chat.php:673 chat.php:1297 chat.php:1357
+#: chat.php:681 chat.php:1306 chat.php:1366
 msgid "Only for guests"
 msgstr "Hanya untuk tamu"
 
-#: chat.php:674 chat.php:1863
+#: chat.php:682 chat.php:1870
 msgid "Topic"
 msgstr "Topik"
 
-#: chat.php:675 chat.php:1303
+#: chat.php:683 chat.php:1312
 msgid "Let guests register themselves"
 msgstr "Izinkan tamu mendaftar sendiri"
 
-#: chat.php:676 chat.php:1424
+#: chat.php:684 chat.php:1433
 msgid "Default time zone"
 msgstr "Zona waktu default"
 
-#: chat.php:878 chat.php:1743 chat.php:6712 chat.php:6920
+#: chat.php:887 chat.php:1750 chat.php:6745 chat.php:6957
 msgid "Initial Setup"
 msgstr "Pengaturan awal"
 
-#: chat.php:898
+#: chat.php:907
 #, php-format
 msgid "Redirecting to: %s"
 msgstr "Mengarahkan ke: %s"
 
-#: chat.php:905
+#: chat.php:914
 #, php-format
 msgid ""
 "Dangerous non-http link requested, copy paste this link if you are really "
@@ -567,90 +586,90 @@ msgstr ""
 "Tautan non-HTTP berbahaya diminta. Salin dan tempel tautan ini jika Anda "
 "benar-benar yakin: %s"
 
-#: chat.php:907
+#: chat.php:916
 #, php-format
 msgid "Non-http link requested: %s"
 msgstr "Meminta tautan non-http: %s"
 
-#: chat.php:909
+#: chat.php:918
 #, php-format
 msgid "If it's not working, try this one: %s"
 msgstr "Jika tak bekerja, pilih salah satu: %s"
 
-#: chat.php:919
+#: chat.php:928
 msgid "Access denied"
 msgstr "Akses ditolak"
 
-#: chat.php:919
+#: chat.php:928
 #, php-format
 msgid "You are logged in as %s and don't have access to this section."
 msgstr "Anda masuk sebagai %s dan tak dapat mengakses bagian ini."
 
-#: chat.php:921 chat.php:1477 chat.php:1854 chat.php:2036
+#: chat.php:930 chat.php:1486 chat.php:1861 chat.php:2043
 msgid "Logout"
 msgstr "Keluar"
 
-#: chat.php:953
+#: chat.php:962
 msgid "Type the characters connected by dotted lines:"
 msgstr "Ketik karakter yang dihubungkan oleh garis putus-putus:"
 
-#: chat.php:955
+#: chat.php:964
 msgid "Type the five largest characters:"
 msgstr "Ketik lima karakter terbesar:"
 
-#: chat.php:957
+#: chat.php:966
 msgid "Type "
 msgstr "Ketik "
 
-#: chat.php:958
+#: chat.php:967
 msgid "Type the characters in the image:"
 msgstr "Ketik karakter dalam gambar:"
 
-#: chat.php:1246
+#: chat.php:1255
 msgid "Chat Setup"
 msgstr "Pengaturan obrolan"
 
-#: chat.php:1256 chat.php:1876
+#: chat.php:1265 chat.php:1883
 msgid "Allow"
 msgstr "Izinkan"
 
-#: chat.php:1261 chat.php:1881
+#: chat.php:1270 chat.php:1888
 msgid "Allow with waitingroom"
 msgstr "Memungkinkan dengan ruang tunggu"
 
-#: chat.php:1266 chat.php:1886
+#: chat.php:1275 chat.php:1893
 msgid "Require moderator approval"
 msgstr "Memerlukan persetujuan moderator"
 
-#: chat.php:1271 chat.php:1891
+#: chat.php:1280 chat.php:1898
 msgid "Only members"
 msgstr "Hanya anggota"
 
-#: chat.php:1276 chat.php:1894
+#: chat.php:1285 chat.php:1901
 msgid "Disable chat"
 msgstr "Nonaktifkan chat"
 
-#: chat.php:1287 chat.php:1309 chat.php:1364 chat.php:1458 chat.php:3339
+#: chat.php:1296 chat.php:1318 chat.php:1373 chat.php:1467 chat.php:3328
 msgid "Disabled"
 msgstr "Dimatikan"
 
-#: chat.php:1292 chat.php:1352 chat.php:1463 chat.php:3329
+#: chat.php:1301 chat.php:1361 chat.php:1472 chat.php:3318
 msgid "Enabled"
 msgstr "Diaktifkan"
 
-#: chat.php:1314
+#: chat.php:1323
 msgid "As applicant"
 msgstr "Sebagai pemohon"
 
-#: chat.php:1319
+#: chat.php:1328
 msgid "As member"
 msgstr "Sebagai anggota"
 
-#: chat.php:1322
+#: chat.php:1331
 msgid "System messages"
 msgstr "Sistem perpesanan"
 
-#: chat.php:1344 chat.php:1696
+#: chat.php:1353 chat.php:1703
 #, php-format
 msgid ""
 "The %s extension of PHP is required for this feature. Please install it "
@@ -658,157 +677,157 @@ msgid ""
 msgstr ""
 "Ekstensi %s PHP diperlukan untuk fitur ini. Silakan instal terlebih dahulu."
 
-#: chat.php:1369
+#: chat.php:1378
 msgid "Accessible"
 msgstr "Dapat diakses"
 
-#: chat.php:1374
+#: chat.php:1383
 msgid "Simple"
 msgstr "Sederhana"
 
-#: chat.php:1379
+#: chat.php:1388
 msgid "Moderate"
 msgstr "Moderat"
 
-#: chat.php:1384
+#: chat.php:1393
 msgid "Hard"
 msgstr "Keras"
 
-#: chat.php:1389
+#: chat.php:1398
 msgid "Extreme"
 msgstr "Ekstrim"
 
-#: chat.php:1394
+#: chat.php:1403
 msgid "TrueType with solid shapes"
 msgstr "TrueType dengan bentuk padat"
 
-#: chat.php:1399
+#: chat.php:1408
 msgid "TrueType with hollow shapes"
 msgstr "TrueType dengan bentuk berongga"
 
-#: chat.php:1404
+#: chat.php:1413
 msgid "TrueType with spurious characters"
 msgstr "TrueType dengan karakter yang tidak semestinya"
 
-#: chat.php:1409
+#: chat.php:1418
 msgid "TrueType with spurious characters, monochrome"
 msgstr "TrueType dengan karakter palsu, monokrom"
 
-#: chat.php:1414
+#: chat.php:1423
 msgid "TrueType on plaid background"
 msgstr "TrueType dengan latar belakang kotak-kotak"
 
-#: chat.php:1419
+#: chat.php:1428
 msgid "TrueType on plaid background with spurious characters"
 msgstr ""
 "TrueType dengan latar belakang kotak-kotak dan karakter yang tidak semestinya"
 
-#: chat.php:1468 chat.php:2191 chat.php:2253
+#: chat.php:1477 chat.php:2184 chat.php:2246
 msgid "Apply"
 msgstr "Terapkan"
 
-#: chat.php:1472 chat.php:1693
+#: chat.php:1481 chat.php:1700
 msgid "Backup and restore"
 msgstr "Cadang dan pulihkan"
 
-#: chat.php:1474
+#: chat.php:1483
 msgid "Destroy chat"
 msgstr "Musnahkan obrolan"
 
-#: chat.php:1497
+#: chat.php:1506
 msgid "The backup is invalid or could not be decrypted."
 msgstr "Cadangan tidak valid atau tidak dapat didekripsi."
 
-#: chat.php:1700 chat.php:1709
+#: chat.php:1707 chat.php:1716
 msgid "Settings"
 msgstr "Pengaturan"
 
-#: chat.php:1701 chat.php:1710 chat.php:1855 chat.php:2181 chat.php:2218
-#: chat.php:2265
+#: chat.php:1708 chat.php:1717 chat.php:1862 chat.php:2174 chat.php:2211
+#: chat.php:2258
 msgid "Filter"
 msgstr "Saring"
 
-#: chat.php:1702 chat.php:1711 chat.php:1911 chat.php:3708
+#: chat.php:1709 chat.php:1718 chat.php:1918 chat.php:3697
 msgid "Members"
 msgstr "Anggota"
 
-#: chat.php:1703 chat.php:1712 chat.php:3451 chat.php:3459
+#: chat.php:1710 chat.php:1719 chat.php:3440 chat.php:3448
 msgid "Notes"
 msgstr "Catatan"
 
-#: chat.php:1704
+#: chat.php:1711
 msgid "Backup"
 msgstr "Cadangkan"
 
-#: chat.php:1713
+#: chat.php:1720
 msgid "Restore"
 msgstr "Pulihkan"
 
-#: chat.php:1717 chat.php:1760 chat.php:1798 chat.php:1828 chat.php:6921
+#: chat.php:1724 chat.php:1767 chat.php:1805 chat.php:1835 chat.php:6958
 msgid "Go to the Setup-Page"
 msgstr "Ke halaman-pengaturan"
 
-#: chat.php:1725 chat.php:1734 chat.php:2979
+#: chat.php:1732 chat.php:1741 chat.php:2968
 msgid "Are you sure?"
 msgstr "Apakah Anda yakin?"
 
-#: chat.php:1726 chat.php:1735 chat.php:2986
+#: chat.php:1733 chat.php:1742 chat.php:2975
 msgid "Yes"
 msgstr "Ya"
 
-#: chat.php:1727 chat.php:1736 chat.php:2993
+#: chat.php:1734 chat.php:1743 chat.php:2982
 msgid "No"
 msgstr "Tidak"
 
-#: chat.php:1744 chat.php:6920
+#: chat.php:1751 chat.php:6957
 msgid "Superadmin Login"
 msgstr "Masuk Superadmin"
 
-#: chat.php:1745
+#: chat.php:1752
 msgid "Superadmin Nickname:"
 msgstr "Nama Superadmin:"
 
-#: chat.php:1746
+#: chat.php:1753
 msgid "Superadmin Password:"
 msgstr "Kata sandi Superadmin:"
 
-#: chat.php:1747
+#: chat.php:1754
 msgid "Confirm Password:"
 msgstr "Konfirmasi kata sandi:"
 
-#: chat.php:1748
+#: chat.php:1755
 msgid "Initialise Chat"
 msgstr "Memulai obrolan"
 
-#: chat.php:1749 chat.php:1773 chat.php:1799 chat.php:3414 chat.php:3600
+#: chat.php:1756 chat.php:1780 chat.php:1806 chat.php:3403 chat.php:3589
 msgid "Change language:"
 msgstr "Ubah bahasa:"
 
-#: chat.php:1760
+#: chat.php:1767
 msgid "Database successfully updated!"
 msgstr "Basisdata berhasil diperbarui!"
 
-#: chat.php:1768 chat.php:1969 chat.php:3565
+#: chat.php:1775 chat.php:1976 chat.php:3554
 msgid "Nickname:"
 msgstr "Nama:"
 
-#: chat.php:1769 chat.php:1970 chat.php:3566
+#: chat.php:1776 chat.php:1977 chat.php:3555
 msgid "Password:"
 msgstr "Kata sandi:"
 
-#: chat.php:1771
+#: chat.php:1778
 msgid "Login"
 msgstr "Masuk"
 
-#: chat.php:1772
+#: chat.php:1779
 msgid "Forgot login?"
 msgstr "Lupa login?"
 
-#: chat.php:1785 chat.php:1949 chat.php:4323 chat.php:4334 chat.php:4341
+#: chat.php:1792 chat.php:1956 chat.php:4312 chat.php:4323 chat.php:4330
 msgid "Reset password"
 msgstr "Atur-ulang kata sandi"
 
-#: chat.php:1793
+#: chat.php:1800
 #, php-format
 msgid ""
 "Successfully reset password for username %s. Please remove the password "
@@ -817,7 +836,7 @@ msgstr ""
 "Berhasil mengatur ulang kata sandi untuk nama pengguna %s. Hapus kembali "
 "definisi pengaturan ulang kata sandi dari skrip."
 
-#: chat.php:1796
+#: chat.php:1803
 msgid ""
 "Please modify the script and put the following at the bottom of it (change "
 "the password). Then refresh this page: define('RESET_SUPERADMIN_PASSWORD', "
@@ -827,165 +846,165 @@ msgstr ""
 "kata sandinya). Lalu muat ulang halaman ini: "
 "define('RESET_SUPERADMIN_PASSWORD', 'changeme');"
 
-#: chat.php:1812 chat.php:1836 chat.php:1901 chat.php:1913 chat.php:1937
-#: chat.php:1951 chat.php:1959 chat.php:3255 chat.php:3263
+#: chat.php:1819 chat.php:1843 chat.php:1908 chat.php:1920 chat.php:1944
+#: chat.php:1958 chat.php:1966 chat.php:3244 chat.php:3252
 msgid "(choose)"
 msgstr "(pilih)"
 
-#: chat.php:1813
+#: chat.php:1820
 msgid "All guests"
 msgstr "Semua tamu"
 
-#: chat.php:1825
+#: chat.php:1832
 msgid "Administrative functions"
 msgstr "Fungsi administrasi"
 
-#: chat.php:1831
+#: chat.php:1838
 msgid "Clean messages"
 msgstr "Bersihkan pesan"
 
-#: chat.php:1834
+#: chat.php:1841
 msgid "Whole room"
 msgstr "Seluruh ruangan"
 
-#: chat.php:1835
+#: chat.php:1842
 msgid "Selection"
 msgstr "Pilihan"
 
-#: chat.php:1836
+#: chat.php:1843
 msgid "Following nickname:"
 msgstr "Nama berikut:"
 
-#: chat.php:1843
+#: chat.php:1850
 msgid "Clean"
 msgstr "Bersih"
 
-#: chat.php:1845
+#: chat.php:1852
 #, php-format
 msgid "Kick Chatter (%d minutes)"
 msgstr "Usir pengobrol (%d menit)"
 
-#: chat.php:1847
+#: chat.php:1854
 msgid "Kickmessage:"
 msgstr "Pesan pengusiran:"
 
-#: chat.php:1848
+#: chat.php:1855
 msgid "Purge messages"
 msgstr "Bersihkan pesan"
 
-#: chat.php:1849 chat.php:2031 chat.php:2189 chat.php:2223 chat.php:2234
-#: chat.php:3093
+#: chat.php:1856 chat.php:2038 chat.php:2182 chat.php:2216 chat.php:2227
+#: chat.php:3082
 msgid "Kick"
 msgstr "Usir"
 
-#: chat.php:1851
+#: chat.php:1858
 msgid "Logout inactive Chatter"
 msgstr "Keluar pengobrol aktif"
 
-#: chat.php:1855
+#: chat.php:1862
 msgid "View active sessions"
 msgstr "Lihat sesi yang aktif"
 
-#: chat.php:1855 chat.php:2246
+#: chat.php:1862 chat.php:2239
 msgid "Linkfilter"
 msgstr "Penyaring-tautan"
 
-#: chat.php:1860
+#: chat.php:1867
 msgid "View"
 msgstr "Lihat"
 
-#: chat.php:1866 chat.php:1896 chat.php:1947 chat.php:1955 chat.php:2225
-#: chat.php:2269
+#: chat.php:1873 chat.php:1903 chat.php:1954 chat.php:1962 chat.php:2218
+#: chat.php:2262
 msgid "Change"
 msgstr "Ubah"
 
-#: chat.php:1899
+#: chat.php:1906
 msgid "Register applicant"
 msgstr "Tambah pemohon"
 
-#: chat.php:1907 chat.php:1965 chat.php:1971
+#: chat.php:1914 chat.php:1972 chat.php:1978
 msgid "Register"
 msgstr "Daftar"
 
-#: chat.php:1937
+#: chat.php:1944
 msgid "Delete from database"
 msgstr "Hapus dari basisdata"
 
-#: chat.php:1937
+#: chat.php:1944
 msgid "Deny access (!)"
 msgstr "Akses ditolak (!)"
 
-#: chat.php:1939
+#: chat.php:1946
 msgid "Set to applicant (SG)"
 msgstr "Tetapkan menjadi pemohon (SG)"
 
-#: chat.php:1941
+#: chat.php:1948
 msgid "Set to regular member"
 msgstr "Tetapkan menjadi anggota biasa"
 
-#: chat.php:1942
+#: chat.php:1949
 msgid "Set to moderator (M)"
 msgstr "Tetapkan menjadi moderator (M)"
 
-#: chat.php:1943
+#: chat.php:1950
 msgid "Set to supermod (SM)"
 msgstr "Tetapkan menjadi supermod (SM)"
 
-#: chat.php:1945
+#: chat.php:1952
 msgid "Set to admin (A)"
 msgstr "Tetapkan menjadi admin (A)"
 
-#: chat.php:1957
+#: chat.php:1964
 msgid "Register Guest"
 msgstr "Mendaftar tamu"
 
-#: chat.php:1967
+#: chat.php:1974
 msgid "Register new Member"
 msgstr "Daftar anggota baru"
 
-#: chat.php:1975 chat.php:2051 chat.php:2238 chat.php:2279 chat.php:2414
-#: chat.php:2954
+#: chat.php:1982 chat.php:2058 chat.php:2231 chat.php:2272 chat.php:2407
+#: chat.php:2943
 msgid "Reload"
 msgstr "Muat-ulang"
 
-#: chat.php:1988
+#: chat.php:1995
 msgid "Active Sessions"
 msgstr "Sesi aktif"
 
-#: chat.php:1989 chat.php:2903 chat.php:4327 chat.php:4328
+#: chat.php:1996 chat.php:2892 chat.php:4316 chat.php:4317
 msgid "Nickname"
 msgstr "Nama"
 
-#: chat.php:1989
+#: chat.php:1996
 msgid "Timeout in"
 msgstr "Waktu habis dalam"
 
-#: chat.php:1989 chat.php:2903
+#: chat.php:1996 chat.php:2892
 msgid "User-Agent"
 msgstr "User-Agent"
 
-#: chat.php:1993
+#: chat.php:2000
 msgid "IP-Address"
 msgstr "Alamat-IP"
 
-#: chat.php:1994 bots.php:182
+#: chat.php:2001 bots.php:182
 msgid "Actions"
 msgstr "Tindakan"
 
-#: chat.php:2036
+#: chat.php:2043
 msgid "Unban"
 msgstr "Batalkan pemblokiran"
 
-#: chat.php:2059
+#: chat.php:2066
 msgid "Incorrect regular expression!"
 msgstr "Regular expression salah!"
 
-#: chat.php:2059 chat.php:2067
+#: chat.php:2066 chat.php:2074
 #, php-format
 msgid "Your match was as follows: %s"
 msgstr "Kecocokan Anda adalah sebagai berikut: %s"
 
-#: chat.php:2067
+#: chat.php:2074
 msgid ""
 "Your match was too long. You can use max. 255 characters. Try splitting it "
 "up."
@@ -993,56 +1012,56 @@ msgstr ""
 "Kecocokan Anda terlalu panjang. Anda dapat menggunakan maksimal 255 "
 "karakter. Coba bagi menjadi beberapa bagian."
 
-#: chat.php:2184 chat.php:2249
+#: chat.php:2177 chat.php:2242
 msgid "Filter ID:"
 msgstr "ID penyaring:"
 
-#: chat.php:2185 chat.php:2250
+#: chat.php:2178 chat.php:2243
 msgid "Match"
 msgstr "Cocok"
 
-#: chat.php:2186 chat.php:2251
+#: chat.php:2179 chat.php:2244
 msgid "Replace"
 msgstr "Ganti"
 
-#: chat.php:2187 chat.php:2221 chat.php:2232
+#: chat.php:2180 chat.php:2214 chat.php:2225
 msgid "Allow in PM"
 msgstr "Izinkan pada PM"
 
-#: chat.php:2188 chat.php:2222 chat.php:2233 chat.php:2252 chat.php:2268
-#: chat.php:2276
+#: chat.php:2181 chat.php:2215 chat.php:2226 chat.php:2245 chat.php:2261
+#: chat.php:2269
 msgid "Regex"
 msgstr "Regex"
 
-#: chat.php:2190 chat.php:2224 chat.php:2235
+#: chat.php:2183 chat.php:2217 chat.php:2228
 msgid "Case sensitive"
 msgstr "Peka huruf besar-kecil"
 
-#: chat.php:2229 chat.php:2273
+#: chat.php:2222 chat.php:2266
 msgid "New filter:"
 msgstr "Penyaring baru:"
 
-#: chat.php:2236 chat.php:2277
+#: chat.php:2229 chat.php:2270
 msgid "Add"
 msgstr "Tambah"
 
-#: chat.php:2350 chat.php:2351 chat.php:2370
+#: chat.php:2343 chat.php:2344 chat.php:2363
 msgid "Private messages"
 msgstr "Pesan pribadi"
 
-#: chat.php:2352 chat.php:3121
+#: chat.php:2345 chat.php:3110
 msgid "Send a private message"
 msgstr "Kirim pesan pribadi"
 
-#: chat.php:2371
+#: chat.php:2364
 msgid "Reload messages"
 msgstr "Muat ulang pesan"
 
-#: chat.php:2387
+#: chat.php:2380
 msgid "No private messages yet."
 msgstr "Belum ada pesan pribadi."
 
-#: chat.php:2394
+#: chat.php:2387
 msgid ""
 "This chat uses <b>frames</b>. Please enable frames in your browser or use a "
 "suitable one!"
@@ -1050,174 +1069,174 @@ msgstr ""
 "Obrolan ini menggunakan <b>frames</b>. Mohon aktifkan frame pada penjelajah "
 "anda atau gunakan penjelajah yang cocok!"
 
-#: chat.php:2394 chat.php:3511 chat.php:3545 chat.php:3621 chat.php:4099
+#: chat.php:2387 chat.php:3500 chat.php:3534 chat.php:3610 chat.php:4088
 msgid "Back to the login page."
 msgstr "Kembali ke halaman masuk."
 
-#: chat.php:2413
+#: chat.php:2406
 msgid "Bottom"
 msgstr "Bawah"
 
-#: chat.php:2414
+#: chat.php:2407
 msgid "Manual refresh required"
 msgstr "Penyegaran manual diperlukan"
 
-#: chat.php:2416 chat.php:3030 chat.php:6169
+#: chat.php:2409 chat.php:3019 chat.php:6197
 msgid "Chatroom"
 msgstr "Ruang obrolan"
 
-#: chat.php:2420
+#: chat.php:2413
 msgid "Open room"
 msgstr "Ruang terbuka"
 
-#: chat.php:2424 chat.php:6261
+#: chat.php:2417 chat.php:6292
 msgid "Staff inbox"
 msgstr "Kotak masuk staf"
 
-#: chat.php:2427 chat.php:6323
+#: chat.php:2420 chat.php:6354
 msgid "Staff log"
 msgstr "Log staf"
 
-#: chat.php:2430
+#: chat.php:2423
 msgid "Manage rooms"
 msgstr "Kelola ruang"
 
-#: chat.php:2436
+#: chat.php:2429
 msgid "Manage roles"
 msgstr "Kelola peran"
 
-#: chat.php:2439 admin/dms/checkin.php:234
+#: chat.php:2432 admin/dms/checkin.php:234
 msgid "Dead man's switch"
 msgstr "Sakelar orang mati"
 
-#: chat.php:2458
+#: chat.php:2451
 msgid "Top"
 msgstr "Atas"
 
-#: chat.php:2466 chat.php:2970 chat.php:2972
+#: chat.php:2459 chat.php:2959 chat.php:2961
 msgid "Delete selected messages"
 msgstr "Hapus pesan terpilih"
 
-#: chat.php:2493 chat.php:2918 chat.php:3192 chat.php:3418
+#: chat.php:2486 chat.php:2907 chat.php:3181 chat.php:3407
 msgid "Back to the chat."
 msgstr "Kembali ke obrolan."
 
-#: chat.php:2506 chat.php:2523
+#: chat.php:2499 chat.php:2516
 msgid "Admin notes"
 msgstr "Catatan admin"
 
-#: chat.php:2509 chat.php:2520
+#: chat.php:2502 chat.php:2513
 msgid "Staff notes"
 msgstr "Catatan Staf"
 
-#: chat.php:2539
+#: chat.php:2532
 msgid "Please enter a note password."
 msgstr "Silakan masukkan kata sandi catatan."
 
-#: chat.php:2542 chat.php:4281 chat.php:4307 chat.php:4538 chat.php:5010
-#: chat.php:6730
+#: chat.php:2535 chat.php:4270 chat.php:4296 chat.php:4530 chat.php:5016
+#: chat.php:6763
 msgid "Password confirmation does not match!"
 msgstr "Konfirmasi kata sandi tidak cocok!"
 
-#: chat.php:2557
+#: chat.php:2550
 msgid "Notes saved!"
 msgstr "Catatan tersimpan!"
 
-#: chat.php:2583 chat.php:3211
+#: chat.php:2576 chat.php:3200
 #, php-format
 msgid "Last edited by %1$s at %2$s"
 msgstr "Terakhir disunting oleh %1$s pada %2$s"
 
-#: chat.php:2599
+#: chat.php:2592
 msgid "Wrong note password."
 msgstr "Kata sandi catatan salah."
 
-#: chat.php:2605
+#: chat.php:2598
 msgid "Enter your note password to view or edit encrypted personal notes."
 msgstr ""
 "Masukkan kata sandi catatan Anda untuk melihat atau mengedit catatan pribadi "
 "yang terenkripsi."
 
-#: chat.php:2613
+#: chat.php:2606
 msgid "Note password"
 msgstr "Kata sandi catatan"
 
-#: chat.php:2614
+#: chat.php:2607
 msgid "Confirm password"
 msgstr "Konfirmasi kata sandi"
 
-#: chat.php:2615
+#: chat.php:2608
 msgid "View notes"
 msgstr "Lihat catatan"
 
-#: chat.php:2617
+#: chat.php:2610
 msgid "Save notes"
 msgstr "Simpan catatan"
 
-#: chat.php:2619
+#: chat.php:2612
 msgid "Revisions:"
 msgstr "Revisi:"
 
-#: chat.php:2622
+#: chat.php:2615
 msgid "Older"
 msgstr "Lama"
 
-#: chat.php:2626
+#: chat.php:2619
 msgid "Newer"
 msgstr "Baru"
 
-#: chat.php:2657
+#: chat.php:2650
 msgid "The sodium extension is required to encrypt database content."
 msgstr "Ekstensi sodium diperlukan untuk mengenkripsi konten basis data."
 
-#: chat.php:2668
+#: chat.php:2661
 msgid "Argon2id support is required for account passwords."
 msgstr "Dukungan Argon2id diperlukan untuk kata sandi akun."
 
-#: chat.php:2688
+#: chat.php:2681
 msgid "The sodium extension is required to decrypt database content."
 msgstr "Ekstensi sodium diperlukan untuk mendekripsi konten basis data."
 
-#: chat.php:2694 chat.php:2699 chat.php:2707
+#: chat.php:2687 chat.php:2692 chat.php:2700
 msgid "Invalid encrypted database content."
 msgstr "Konten basis data terenkripsi tidak valid."
 
-#: chat.php:2716
+#: chat.php:2709
 msgid "This PHP installation cannot decrypt legacy AES-GCM data."
 msgstr "Instalasi PHP ini tidak dapat mendekripsi data AES-GCM lama."
 
-#: chat.php:2720
+#: chat.php:2713
 msgid "Could not authenticate encrypted database content."
 msgstr "Tidak dapat mengautentikasi konten basis data terenkripsi."
 
-#: chat.php:2749
+#: chat.php:2742
 msgid "The sodium extension is required to encrypt staff logs."
 msgstr "Ekstensi sodium diperlukan untuk mengenkripsi log staf."
 
-#: chat.php:2770
+#: chat.php:2763
 #, php-format
 msgid "Could not encrypt staff logs: %s"
 msgstr "Tidak dapat mengenkripsi log staf: %s"
 
-#: chat.php:2779
+#: chat.php:2772
 msgid "The sodium extension is required to encrypt stored notes."
 msgstr "Ekstensi sodium diperlukan untuk mengenkripsi catatan yang tersimpan."
 
-#: chat.php:2809
+#: chat.php:2800
 #, php-format
 msgid "Could not migrate database encryption: %s"
 msgstr "Tidak dapat memigrasikan enkripsi basis data: %s"
 
-#: chat.php:2818
+#: chat.php:2809
 msgid "The sodium extension is required for message encryption."
 msgstr "Ekstensi sodium diperlukan untuk enkripsi pesan."
 
-#: chat.php:2838
+#: chat.php:2827
 #, php-format
 msgid "Could not migrate message encryption: %s"
 msgstr "Tidak dapat memigrasikan enkripsi pesan: %s"
 
-#: chat.php:2846 chat.php:2870
+#: chat.php:2835 chat.php:2859
 #, php-format
 msgid ""
 "The %s extension of PHP is required for encrypted personal notes. Please "
@@ -1226,39 +1245,39 @@ msgstr ""
 "Ekstensi %s PHP diperlukan untuk mengenkripsi catatan pribadi. Silakan "
 "instal terlebih dahulu."
 
-#: chat.php:2898 chat.php:2944
+#: chat.php:2887 chat.php:2933
 msgid "Waiting room"
 msgstr "Ruang tunggu"
 
-#: chat.php:2910
+#: chat.php:2899
 msgid "Allow checked"
 msgstr "Izinkan terpilih"
 
-#: chat.php:2911
+#: chat.php:2900
 msgid "Allow all"
 msgstr "Izinkan semuanya"
 
-#: chat.php:2912
+#: chat.php:2901
 msgid "Deny checked"
 msgstr "Tolak terpilih"
 
-#: chat.php:2913
+#: chat.php:2902
 msgid "Deny all"
 msgstr "Tolak semuanya"
 
-#: chat.php:2913
+#: chat.php:2902
 msgid "Send message to denied:"
 msgstr "Kirim pesan untuk menolak:"
 
-#: chat.php:2914
+#: chat.php:2903
 msgid "Submit"
 msgstr "Kirim"
 
-#: chat.php:2916
+#: chat.php:2905
 msgid "No more entry requests to approve."
 msgstr "Tak ada lagi permintaan masuk untuk disetujui."
 
-#: chat.php:2946
+#: chat.php:2935
 #, php-format
 msgid ""
 "Welcome %1$s, your login has been delayed, you can access the chat in %2$d "
@@ -1267,7 +1286,7 @@ msgstr ""
 "Selamat datang %1$s, info masuk anda telah tertunda, Anda dapat mengakses "
 "obrolan dalam %2$d detik."
 
-#: chat.php:2948
+#: chat.php:2937
 #, php-format
 msgid ""
 "Welcome %1$s, your login has been delayed, you can access the chat as soon, "
@@ -1276,7 +1295,7 @@ msgstr ""
 "Selamat datang %1$s, info masuk anda telah tertunda, Anda dapat mengakses "
 "obrolan segera, Sebagai moderator memungkinkan anda untuk masuk."
 
-#: chat.php:2951
+#: chat.php:2940
 #, php-format
 msgid ""
 "If this page doesn't refresh every %d seconds, use the button below to "
@@ -1285,93 +1304,93 @@ msgstr ""
 "Jika halaman tidak memuat-ulang dalam %d detik, Gunakan tombol dibawah ini "
 "untuk memuat-ulang secara manual!"
 
-#: chat.php:2956 chat.php:3480
+#: chat.php:2945 chat.php:3469
 msgid "Exit Chat"
 msgstr "Keluar dari obrolan"
 
-#: chat.php:2959 chat.php:3165 chat.php:3176 chat.php:3591
+#: chat.php:2948 chat.php:3154 chat.php:3165 chat.php:3580
 msgid "Rules"
 msgstr "Peraturan"
 
-#: chat.php:3019 chat.php:3135
+#: chat.php:3008 chat.php:3124
 #, php-format
 msgid "Replying to message #%d"
 msgstr "Membalas pesan #%d"
 
-#: chat.php:3030
+#: chat.php:3019
 msgid "Send to"
 msgstr "Kirim ke"
 
-#: chat.php:3039
+#: chat.php:3028
 msgid "All chatters"
 msgstr "Semua pengobrol"
 
-#: chat.php:3045
+#: chat.php:3034
 msgid "Members only"
 msgstr "Hanya member"
 
-#: chat.php:3052
+#: chat.php:3041
 msgid "Staff only"
 msgstr "Hanya staf"
 
-#: chat.php:3059
+#: chat.php:3048
 msgid "Admin only"
 msgstr "Hanya Admin"
 
-#: chat.php:3068 chat.php:3146
+#: chat.php:3057 chat.php:3135
 msgid "(offline)"
 msgstr "(luring)"
 
-#: chat.php:3070 chat.php:3148
+#: chat.php:3059 chat.php:3137
 msgid "(logging out)"
 msgstr "(sedang keluar)"
 
-#: chat.php:3094
+#: chat.php:3083
 msgid "Also purge messages"
 msgstr "Juga hapus bersih pesan"
 
-#: chat.php:3101
+#: chat.php:3090
 msgid "Delete last message"
 msgstr "Hapus pesan terakhir"
 
-#: chat.php:3106
+#: chat.php:3095
 msgid "Delete all messages"
 msgstr "Hapus semua pesan"
 
-#: chat.php:3108
+#: chat.php:3097
 msgid "Switch to single-line"
 msgstr "Beralih ke baris-tunggal"
 
-#: chat.php:3110
+#: chat.php:3099
 msgid "Switch to multi-line"
 msgstr "Beralih ke multi-baris"
 
-#: chat.php:3123
+#: chat.php:3112
 msgid "Private messages are disabled for your account."
 msgstr "Pesan pribadi dinonaktifkan untuk akun Anda."
 
-#: chat.php:3137
+#: chat.php:3126
 msgid "To"
 msgstr "Kepada"
 
-#: chat.php:3137
+#: chat.php:3126
 msgid "Choose a recipient"
 msgstr "Pilih penerima"
 
-#: chat.php:3152 chat.php:6270
+#: chat.php:3141 chat.php:6301
 msgid "Message"
 msgstr "Pesan"
 
-#: chat.php:3153
+#: chat.php:3142
 msgid "Send private message"
 msgstr "Kirim pesan pribadi"
 
-#: chat.php:3161
+#: chat.php:3150
 #, php-format
 msgid "Welcome %s!"
 msgstr "Selamat datang %s!"
 
-#: chat.php:3162
+#: chat.php:3151
 #, php-format
 msgid ""
 "If this frame does not reload in %d seconds, you'll have to enable automatic "
@@ -1389,11 +1408,11 @@ msgstr ""
 "selalu dapat menggunakan tombol di bagian bawah untuk menyegarkan secara "
 "manual."
 
-#: chat.php:3178
+#: chat.php:3167
 msgid "Help"
 msgstr "Bantuan"
 
-#: chat.php:3179
+#: chat.php:3168
 msgid ""
 "All functions should be pretty much self-explaining, just use the buttons. "
 "In your profile you can adjust the refresh rate and font colour, as well as "
@@ -1406,7 +1425,7 @@ msgstr ""
 "jadi jika Anda tidak ikut dalam obrolan, Anda akan otomatis dikeluarkan dari "
 "obrolan dalam jangka waktu yang sudah ditentukan."
 
-#: chat.php:3181
+#: chat.php:3170
 msgid ""
 "If you want to embed an image in your post, simply put [img] in front of "
 "your image URL. Example: [img]http://example.com/images/file.jpg will embed "
@@ -1416,7 +1435,7 @@ msgstr ""
 "url gambar. Contoh: [img]http://example.com/images/file.jpg akan menyisipkan "
 "gambar pada pos anda."
 
-#: chat.php:3184
+#: chat.php:3173
 msgid ""
 "Members: You'll have some more options in your profile. You can adjust your "
 "font face, change your password anytime and of course you can delete your "
@@ -1425,7 +1444,7 @@ msgstr ""
 "Anggota: Anda akan memiliki beberapa pilihan di profil Anda. Anda dapat "
 "menyesuaikan font dan dapat mengubah kata sandi kapan saja."
 
-#: chat.php:3186
+#: chat.php:3175
 msgid ""
 "Moderators: Notice the Admin-button at the bottom. It'll bring up a page "
 "where you can clean the room, kick chatters, view all active sessions and "
@@ -1435,7 +1454,7 @@ msgstr ""
 "halaman dimana Anda dapat membersihkan ruangan, mengusir pengobrol, melihat "
 "semua sesi aktif dan mematikan semua hak akses tamu jika diperlukan."
 
-#: chat.php:3188
+#: chat.php:3177
 msgid ""
 "Admins: You'll be furthermore able to register guests, edit members and "
 "register new nicknames."
@@ -1443,129 +1462,129 @@ msgstr ""
 "Admin: Anda dapat lebih jauh lagi bisa mendaftarkan tamu, menyunting anggota "
 "dan mendaftarkan nama baru tanpa mereka berada di ruangan."
 
-#: chat.php:3224
+#: chat.php:3213
 msgid "Your Profile"
 msgstr "Profil Anda"
 
-#: chat.php:3254
+#: chat.php:3243
 msgid "Don't ignore anymore"
 msgstr "Tak setuju apapun"
 
-#: chat.php:3262
+#: chat.php:3251
 msgid "Ignore"
 msgstr "Setuju"
 
-#: chat.php:3273
+#: chat.php:3262
 #, php-format
 msgid "Refresh rate (%1$d-%2$d seconds)"
 msgstr "Kecepatan penyegaran (%1$d-%2$d detik)"
 
-#: chat.php:3277 chat.php:3280
+#: chat.php:3266 chat.php:3269
 msgid "View examples"
 msgstr "Lihat contoh"
 
-#: chat.php:3284
+#: chat.php:3273
 msgid "Fontface"
 msgstr "Jenis font"
 
-#: chat.php:3285
+#: chat.php:3274
 msgid "Room Default"
 msgstr "Ruang bawaan"
 
-#: chat.php:3298
+#: chat.php:3287
 msgid "Bold"
 msgstr "Tebal"
 
-#: chat.php:3302
+#: chat.php:3291
 msgid "Italic"
 msgstr "Miring"
 
-#: chat.php:3306
+#: chat.php:3295
 msgid "Small"
 msgstr "Kecil"
 
-#: chat.php:3309
+#: chat.php:3298
 msgid "Example for your chosen font"
 msgstr "Contoh untuk font yang anda pilih"
 
-#: chat.php:3313
+#: chat.php:3302
 msgid "Autoscroll (for old browsers or top-to-bottom sort)."
 msgstr ""
 "Gulir otomatis (untuk browser lama atau pengurutan dari atas ke bawah)."
 
-#: chat.php:3344
+#: chat.php:3333
 msgid "For everyone"
 msgstr "Untuk semua orang"
 
-#: chat.php:3349
+#: chat.php:3338
 msgid "For members only"
 msgstr "Khusus anggota"
 
-#: chat.php:3354
+#: chat.php:3343
 msgid "For staff only"
 msgstr "Khusus staf"
 
-#: chat.php:3358
+#: chat.php:3347
 msgid "Time zone"
 msgstr "Zona waktu"
 
-#: chat.php:3371
+#: chat.php:3360
 msgid "Change Password"
 msgstr "Ubah kata sandi"
 
-#: chat.php:3373
+#: chat.php:3362
 msgid "Old password:"
 msgstr "Kata sandi lama:"
 
-#: chat.php:3374
+#: chat.php:3363
 msgid "New password:"
 msgstr "Kata sandi baru:"
 
-#: chat.php:3375
+#: chat.php:3364
 msgid "Confirm new password:"
 msgstr "Konfirmasi kata sandi baru:"
 
-#: chat.php:3378
+#: chat.php:3367
 msgid "PGP two-factor authentication"
 msgstr "Autentikasi dua faktor PGP"
 
-#: chat.php:3379
+#: chat.php:3368
 msgid "Paste your PGP public key here to require PGP 2FA at login."
 msgstr ""
 "Tempelkan kunci publik PGP Anda di sini untuk mewajibkan autentikasi dua "
 "faktor PGP saat login."
 
-#: chat.php:3380
+#: chat.php:3369
 msgid "Remove PGP two-factor authentication"
 msgstr "Hapus autentikasi dua faktor PGP"
 
-#: chat.php:3383
+#: chat.php:3372
 msgid "Email account options"
 msgstr "Opsi akun email"
 
-#: chat.php:3384
+#: chat.php:3373
 msgid "Optional email address:"
 msgstr "Alamat email opsional:"
 
-#: chat.php:3386
+#: chat.php:3375
 msgid "Email address verified."
 msgstr "Alamat email telah diverifikasi."
 
-#: chat.php:3386
+#: chat.php:3375
 msgid "Email address not verified."
 msgstr "Alamat email belum diverifikasi."
 
-#: chat.php:3388
+#: chat.php:3377
 msgid "Send verification code"
 msgstr "Kirim kode verifikasi"
 
-#: chat.php:3390
+#: chat.php:3379
 msgid "Enable email two-factor authentication when no PGP key is configured"
 msgstr ""
 "Aktifkan autentikasi dua faktor melalui email jika tidak ada kunci PGP yang "
 "dikonfigurasi"
 
-#: chat.php:3392
+#: chat.php:3381
 msgid ""
 "PGP is always used for two-factor authentication when a PGP key is "
 "configured."
@@ -1573,14 +1592,14 @@ msgstr ""
 "PGP selalu digunakan untuk autentikasi dua faktor saat kunci PGP "
 "dikonfigurasi."
 
-#: chat.php:3394
+#: chat.php:3383
 msgid ""
 "A verified email can also be used for passwordless login and password reset."
 msgstr ""
 "Email terverifikasi juga dapat digunakan untuk masuk tanpa kata sandi dan "
 "mengatur ulang kata sandi."
 
-#: chat.php:3397
+#: chat.php:3386
 msgid ""
 "Verify an email address before using email login, password reset, or email "
 "two-factor authentication."
@@ -1588,84 +1607,84 @@ msgstr ""
 "Verifikasi alamat email sebelum menggunakan login email, mengatur ulang kata "
 "sandi, atau autentikasi dua faktor melalui email."
 
-#: chat.php:3401
+#: chat.php:3390
 msgid "Change Nickname"
 msgstr "Ubah nama panggilan"
 
-#: chat.php:3402
+#: chat.php:3391
 msgid "New nickname:"
 msgstr "Nama baru:"
 
-#: chat.php:3406
+#: chat.php:3395
 msgid "Save changes"
 msgstr "Simpan perubahan"
 
-#: chat.php:3409 chat.php:4098
+#: chat.php:3398 chat.php:4087
 msgid "Email verification code:"
 msgstr "Kode verifikasi email:"
 
-#: chat.php:3409
+#: chat.php:3398
 msgid "Verify email address"
 msgstr "Verifikasi alamat email"
 
-#: chat.php:3412
+#: chat.php:3401
 msgid "Delete account"
 msgstr "Hapus akun"
 
-#: chat.php:3438
+#: chat.php:3427
 msgid "Reload Post Box"
 msgstr "Muat-ulang kotak pos"
 
-#: chat.php:3441
+#: chat.php:3430
 msgid "Reload Messages"
 msgstr "Muat-ulang pesan"
 
-#: chat.php:3444
+#: chat.php:3433
 msgid "Profile"
 msgstr "Profil"
 
-#: chat.php:3455
+#: chat.php:3444
 msgid "View public notes"
 msgstr "Baca catatan terbuka"
 
-#: chat.php:3462
+#: chat.php:3451
 msgid "Clone"
 msgstr "Klon"
 
-#: chat.php:3467
+#: chat.php:3456
 msgid "Private messages window"
 msgstr "Jendela pesan pribadi"
 
-#: chat.php:3475
+#: chat.php:3464
 msgid "Rearrange"
 msgstr "Atur ulang"
 
-#: chat.php:3478
+#: chat.php:3467
 msgid "Rules & Help"
 msgstr "Peraturan & Bantuan"
 
-#: chat.php:3499 chat.php:3503
+#: chat.php:3488 chat.php:3492
 msgid "File not found!"
 msgstr "Berkas tidak ditemukan!"
 
-#: chat.php:3511
+#: chat.php:3500
 #, php-format
 msgid "Bye %s, visit again soon!"
 msgstr "Dah %s, Kunjungi lagi nanti!"
 
-#: chat.php:3518
+#: chat.php:3507
 msgid "Colourtable"
 msgstr "Tabel warna"
 
-#: chat.php:3529
+#: chat.php:3518
 msgid "Back to your Profile"
 msgstr "Kembali ke profil anda"
 
-#: chat.php:3537
+#: chat.php:3526
 msgid "PGP authentication"
 msgstr "Autentikasi PGP"
 
-#: chat.php:3538
+#: chat.php:3527
 msgid ""
 "Decrypt this message with your PGP private key, then enter the verification "
 "code."
@@ -1673,103 +1692,108 @@ msgstr ""
 "Dekripsi pesan ini dengan kunci privat PGP Anda, lalu masukkan kode "
 "verifikasi."
 
-#: chat.php:3543
+#: chat.php:3532
 msgid "Verification code:"
 msgstr "Kode verifikasi:"
 
-#: chat.php:3544 chat.php:3581 chat.php:3598 chat.php:4098
+#: chat.php:3533 chat.php:3570 chat.php:3587 chat.php:4087
 msgid "Enter Chat"
 msgstr "Masuk obrolan"
 
-#: chat.php:3570
+#: chat.php:3559
 msgid "Repeat password<br>to register"
 msgstr "Ulangi kata sandi<br>untuk mendaftar"
 
-#: chat.php:3570
+#: chat.php:3559
 msgid "(optional)"
 msgstr "(opsional)"
 
-#: chat.php:3575
+#: chat.php:3564
 msgid "Guests, choose a colour:"
 msgstr "Silahkan pilih warna:"
 
-#: chat.php:3575
+#: chat.php:3564
 msgid "Random Colour"
 msgstr "Warna acak"
 
-#: chat.php:3579 chat.php:3596 chat.php:3744
+#: chat.php:3564 chat.php:3566
+#, fuzzy
+msgid "Custom colour"
+msgstr "Peran khusus"
+
+#: chat.php:3568 chat.php:3585 chat.php:3733
 msgid "Sorry, currently members only!"
 msgstr "Maaf, saat ini hanya anggota!"
 
-#: chat.php:3582 chat.php:3583
+#: chat.php:3571 chat.php:3572
 msgid "- OR -"
 msgstr "- ATAU -"
 
-#: chat.php:3582
+#: chat.php:3571
 msgid "Log in with PGP"
 msgstr "Masuk dengan PGP"
 
-#: chat.php:3583
+#: chat.php:3572
 msgid "Log in with email"
 msgstr "Masuk dengan email"
 
-#: chat.php:3584
+#: chat.php:3573
 msgid "Forgot password? Reset with PGP or email"
 msgstr "Lupa kata sandi? Atur ulang dengan PGP atau email"
 
-#: chat.php:3621
+#: chat.php:3610
 #, php-format
 msgid "Error: %s"
 msgstr "Kesalahan: %s"
 
-#: chat.php:3634
+#: chat.php:3623
 msgid "Fatal error"
 msgstr "Kesalahan fatal"
 
-#: chat.php:3637
+#: chat.php:3626
 #, php-format
 msgid "Fatal error: %s"
 msgstr "Kesalahan fatal: %s"
 
-#: chat.php:3649 chat.php:4461
+#: chat.php:3638 chat.php:4451
 msgid "Failed login attempt(s)"
 msgstr "Upaya log masuk gagal"
 
-#: chat.php:3656
+#: chat.php:3645
 #, php-format
 msgid "Read %d messages in your inbox"
 msgstr "Baca %d pesan di kotak masuk"
 
-#: chat.php:3665
+#: chat.php:3654
 #, php-format
 msgid "%d new guests to approve"
 msgstr "%d tamu baru untuk disetujui"
 
-#: chat.php:3685
+#: chat.php:3674
 msgid "logging out"
 msgstr "sedang keluar"
 
-#: chat.php:3700
+#: chat.php:3689
 msgid "Admin:"
 msgstr "Admin:"
 
-#: chat.php:3703
+#: chat.php:3692
 msgid "Staff"
 msgstr "Staf"
 
-#: chat.php:3705
+#: chat.php:3694
 msgid "Staff:"
 msgstr "Staf:"
 
-#: chat.php:3710
+#: chat.php:3699
 msgid "Members:"
 msgstr "Anggota:"
 
-#: chat.php:3712
+#: chat.php:3701
 msgid "Guests"
 msgstr "Tamu"
 
-#: chat.php:3738 chat.php:4805 chat.php:5104 chat.php:6726 bots.php:54
+#: chat.php:3727 chat.php:4807 chat.php:5110 chat.php:6759 bots.php:54
 #, php-format
 msgid ""
 "Invalid nickname (%1$d characters maximum and has to match the regular "
@@ -1778,8 +1802,8 @@ msgstr ""
 "Nama panggilan tidak valid (maksimal %1$d karakter dan harus sesuai dengan "
 "ekspresi reguler \"%2$s\")"
 
-#: chat.php:3741 chat.php:4283 chat.php:4309 chat.php:4808 chat.php:5001
-#: chat.php:6728
+#: chat.php:3730 chat.php:4272 chat.php:4298 chat.php:4810 chat.php:5007
+#: chat.php:6761
 #, php-format
 msgid ""
 "Invalid password (At least %1$d characters and has to match the regular "
@@ -1788,11 +1812,11 @@ msgstr ""
 "Kata sandi tidak valid (Minimal %1$d karakter dan harus sesuai dengan "
 "ekspresi reguler \"%2$s\")"
 
-#: chat.php:3749 chat.php:3915 chat.php:4110 chat.php:4530
+#: chat.php:3738 chat.php:3904 chat.php:4099 chat.php:4522
 msgid "Wrong global Password!"
 msgstr "Kata sani global salah!"
 
-#: chat.php:3813
+#: chat.php:3802
 msgid ""
 "The PHP exec function or the gnupg extension is required for PGP two-factor "
 "authentication."
@@ -1800,50 +1824,50 @@ msgstr ""
 "Fungsi exec PHP atau ekstensi gnupg diperlukan untuk autentikasi dua faktor "
 "PGP."
 
-#: chat.php:3818
+#: chat.php:3807
 msgid ""
 "Could not create a temporary directory for PGP two-factor authentication."
 msgstr ""
 "Tidak dapat membuat direktori sementara untuk autentikasi dua faktor PGP."
 
-#: chat.php:3828 chat.php:3839
+#: chat.php:3817 chat.php:3828
 msgid "Invalid PGP public key."
 msgstr "Kunci publik PGP tidak valid."
 
-#: chat.php:3843
+#: chat.php:3832
 msgid "Could not encrypt the PGP two-factor authentication challenge."
 msgstr "Tidak dapat mengenkripsi tantangan autentikasi dua faktor PGP."
 
-#: chat.php:3862
+#: chat.php:3851
 msgid ""
 "The gpg command or the gnupg extension is required for PGP two-factor "
 "authentication."
 msgstr ""
 "Perintah gpg atau ekstensi gnupg diperlukan untuk autentikasi dua faktor PGP."
 
-#: chat.php:3901
+#: chat.php:3890
 #, php-format
 msgid "Your verification code for %s is: %s"
 msgstr "Kode verifikasi Anda untuk %s adalah: %s"
 
-#: chat.php:3923
+#: chat.php:3912
 msgid "Enter a nickname to log in with PGP."
 msgstr "Masukkan nama panggilan untuk masuk dengan PGP."
 
-#: chat.php:3929
+#: chat.php:3918
 msgid "This account does not have PGP authentication configured."
 msgstr "Akun ini belum dikonfigurasi untuk autentikasi PGP."
 
-#: chat.php:3936
+#: chat.php:3925
 #, php-format
 msgid "Your PGP login code for %s is: %s"
 msgstr "Kode login PGP Anda untuk %s adalah: %s"
 
-#: chat.php:4096
+#: chat.php:4085
 msgid "Email authentication"
 msgstr "Autentikasi email"
 
-#: chat.php:4128
+#: chat.php:4117
 msgid ""
 "If an account with a verified email address exists, a login code has been "
 "sent."
@@ -1851,36 +1875,36 @@ msgstr ""
 "Jika ada akun dengan alamat email yang telah diverifikasi, kode masuk telah "
 "dikirim."
 
-#: chat.php:4135
+#: chat.php:4124
 msgid "Email two-factor authentication requires a verified email address."
 msgstr ""
 "Autentikasi dua faktor melalui email memerlukan alamat email yang telah "
 "diverifikasi."
 
-#: chat.php:4142
+#: chat.php:4131
 msgid "Unable to send the email authentication code. Please try again later."
 msgstr "Tidak dapat mengirim kode autentikasi email. Silakan coba lagi nanti."
 
-#: chat.php:4144
+#: chat.php:4133
 msgid ""
 "A two-factor authentication code has been sent to your verified email "
 "address."
 msgstr ""
 "Kode autentikasi dua faktor telah dikirim ke alamat email terverifikasi Anda."
 
-#: chat.php:4169
+#: chat.php:4158
 msgid "Invalid or expired email authentication code."
 msgstr "Kode autentikasi email tidak valid atau sudah kedaluwarsa."
 
-#: chat.php:4197
+#: chat.php:4186
 msgid "Invalid PGP two-factor authentication challenge."
 msgstr "Tantangan autentikasi dua faktor PGP tidak valid."
 
-#: chat.php:4206
+#: chat.php:4195
 msgid "Invalid or expired PGP two-factor authentication code."
 msgstr "Kode autentikasi dua faktor PGP tidak valid atau sudah kedaluwarsa."
 
-#: chat.php:4237
+#: chat.php:4226
 msgid ""
 "If this account has PGP authentication configured, a reset challenge can be "
 "requested."
@@ -1888,12 +1912,12 @@ msgstr ""
 "Jika akun ini dikonfigurasi untuk autentikasi PGP, permintaan tantangan "
 "pengaturan ulang dapat diajukan."
 
-#: chat.php:4245
+#: chat.php:4234
 #, php-format
 msgid "Your password reset code for %s is: %s"
 msgstr "Kode pengaturan ulang kata sandi Anda untuk %s adalah: %s"
 
-#: chat.php:4248
+#: chat.php:4237
 msgid ""
 "Decrypt the challenge with your PGP key, then enter the code and your new "
 "password below."
@@ -1901,7 +1925,7 @@ msgstr ""
 "Dekripsi tantangan dengan kunci PGP Anda, lalu masukkan kode dan kata sandi "
 "baru Anda di bawah ini."
 
-#: chat.php:4263
+#: chat.php:4252
 msgid ""
 "If an account with a verified email address exists, a password reset code "
 "has been sent."
@@ -1909,149 +1933,149 @@ msgstr ""
 "Jika ada akun dengan alamat email yang telah diverifikasi, kode pengaturan "
 "ulang kata sandi telah dikirim."
 
-#: chat.php:4279
+#: chat.php:4268
 msgid "Invalid or expired PGP password reset challenge."
 msgstr ""
 "Tantangan pengaturan ulang kata sandi PGP tidak valid atau sudah kedaluwarsa."
 
-#: chat.php:4289 chat.php:4315
+#: chat.php:4278 chat.php:4304
 msgid ""
 "Password reset successfully. You can now sign in with your new password."
 msgstr ""
 "Kata sandi berhasil diatur ulang. Anda sekarang dapat masuk dengan kata "
 "sandi baru."
 
-#: chat.php:4305
+#: chat.php:4294
 msgid "Invalid or expired email password reset code."
 msgstr ""
 "Kode pengaturan ulang kata sandi email tidak valid atau sudah kedaluwarsa."
 
-#: chat.php:4327
+#: chat.php:4316
 msgid "Request PGP challenge"
 msgstr "Minta tantangan PGP"
 
-#: chat.php:4328
+#: chat.php:4317
 msgid "Send email reset code"
 msgstr "Kirim kode reset melalui email"
 
-#: chat.php:4330
+#: chat.php:4319
 msgid "Encrypted PGP challenge"
 msgstr "Tantangan PGP terenkripsi"
 
-#: chat.php:4332
+#: chat.php:4321
 msgid "PGP verification code"
 msgstr "Kode verifikasi PGP"
 
-#: chat.php:4333 chat.php:4340
+#: chat.php:4322 chat.php:4329
 msgid "New password"
 msgstr "Kata sandi baru"
 
-#: chat.php:4334 chat.php:4341
+#: chat.php:4323 chat.php:4330
 msgid "Confirm new password"
 msgstr "Konfirmasi kata sandi baru"
 
-#: chat.php:4337
+#: chat.php:4326
 msgid "Reset password with email"
 msgstr "Atur ulang kata sandi melalui email"
 
-#: chat.php:4339
+#: chat.php:4328
 msgid "Email verification code"
 msgstr "Kode verifikasi email"
 
-#: chat.php:4343
+#: chat.php:4332
 msgid "Back to login"
 msgstr "Kembali ke halaman masuk"
 
-#: chat.php:4353 chat.php:4374
+#: chat.php:4342 chat.php:4364
 msgid "Wrong Captcha"
 msgstr "Captcha salah"
 
-#: chat.php:4358 chat.php:4366
+#: chat.php:4348 chat.php:4356
 msgid "Captcha already used or timed out."
 msgstr "Captcha sudah digunakan atau kadaluarsa."
 
-#: chat.php:4420
+#: chat.php:4410
 msgid "A user with this nickname is already logged in."
 msgstr "Pengguna dengan nama panggilan ini sudah masuk."
 
-#: chat.php:4420 chat.php:4742 chat.php:5015
+#: chat.php:4410 chat.php:4744 chat.php:5021
 msgid "Wrong Password!"
 msgstr "Kata sandi salah!"
 
-#: chat.php:4464
+#: chat.php:4454
 msgid "Dismiss"
 msgstr "Mengakui"
 
-#: chat.php:4579
+#: chat.php:4580
 msgid "no kick message"
 msgstr "Pesan pengusiran:"
 
-#: chat.php:4663
+#: chat.php:4665
 msgid "Invalid/expired session"
 msgstr "Sesi salah/kadaluarsa"
 
-#: chat.php:4679 chat.php:5467
+#: chat.php:4681 chat.php:5477
 msgid "You have been kicked!"
 msgstr "Diusir!"
 
-#: chat.php:4689
+#: chat.php:4691
 #, php-format
 msgid "Currently %d chatter(s) in room:"
 msgstr "Sekarang terdapat %d pengobrol di ruangan:"
 
-#: chat.php:4742
+#: chat.php:4744
 msgid "This nickname is a registered member."
 msgstr "Nama panggilan ini terdaftar sebagai anggota."
 
-#: chat.php:4771 chat.php:4813
+#: chat.php:4773 chat.php:4815
 #, php-format
 msgid "%s is already registered."
 msgstr "%s sudah terdaftar."
 
-#: chat.php:4780 chat.php:4802
+#: chat.php:4782 chat.php:4804
 #, php-format
 msgid "Can't register %s"
 msgstr "Tak bisa mendaftarkan %s"
 
-#: chat.php:4790 chat.php:4836
+#: chat.php:4792 chat.php:4838
 #, php-format
 msgid "%s successfully registered."
 msgstr "%s berhasil terdaftar."
 
-#: chat.php:4844 chat.php:4849
+#: chat.php:4846 chat.php:4851
 #, php-format
 msgid "Can't change status of %s"
 msgstr "Tak dapat mengganti status dari %s"
 
-#: chat.php:4863
+#: chat.php:4865
 #, php-format
 msgid "%s successfully deleted from database."
 msgstr "%s berhasil dihapus dari basisdata."
 
-#: chat.php:4873
+#: chat.php:4879
 #, php-format
 msgid "Status of %s successfully changed."
 msgstr "Status dari %s berhasil dirubah."
 
-#: chat.php:4891
+#: chat.php:4897
 #, php-format
 msgid "Successfully reset password for %s"
 msgstr "Berhasil mengatur ulang kata sandi untuk %s"
 
-#: chat.php:4893
+#: chat.php:4899
 #, php-format
 msgid "Can't reset password for %s"
 msgstr "Tidak dapat mengatur ulang kata sandi untuk %s"
 
-#: chat.php:4963 chat.php:4967
+#: chat.php:4969 chat.php:4973
 msgid "Invalid email address."
 msgstr "Alamat email tidak valid."
 
-#: chat.php:5034
+#: chat.php:5040
 msgid "Could not load your account email settings."
 msgstr "Tidak dapat memuat pengaturan email akun Anda."
 
-#: chat.php:5064
+#: chat.php:5070
 msgid ""
 "The email address was saved, but the verification code could not be sent. "
 "Check the SMTP configuration and try again."
@@ -2059,38 +2083,38 @@ msgstr ""
 "Alamat email telah disimpan, tetapi kode verifikasi tidak dapat dikirim. "
 "Periksa konfigurasi SMTP dan coba lagi."
 
-#: chat.php:5066
+#: chat.php:5072
 msgid "The email address was saved. A verification code has been sent."
 msgstr "Alamat email telah disimpan. Kode verifikasi telah dikirim."
 
-#: chat.php:5069
+#: chat.php:5075
 msgid "The email address was removed."
 msgstr "Alamat email telah dihapus."
 
-#: chat.php:5072
+#: chat.php:5078
 msgid "This email address is already verified."
 msgstr "Alamat email ini sudah diverifikasi."
 
-#: chat.php:5075
+#: chat.php:5081
 msgid ""
 "The email address was saved. Verify it before using email account options."
 msgstr ""
 "Alamat email berhasil disimpan. Verifikasi alamat tersebut sebelum "
 "menggunakan opsi akun email."
 
-#: chat.php:5078
+#: chat.php:5084
 msgid "Your profile has successfully been saved."
 msgstr "Profil anda sudah berhasil disimpan."
 
-#: chat.php:5085
+#: chat.php:5091
 msgid "Only registered members can verify an email address."
 msgstr "Hanya anggota terdaftar yang dapat memverifikasi alamat email."
 
-#: chat.php:5093
+#: chat.php:5099
 msgid "Invalid or expired email verification code."
 msgstr "Kode verifikasi email tidak valid atau sudah kedaluwarsa."
 
-#: chat.php:5097
+#: chat.php:5103
 msgid ""
 "Email address verified. You can now enable email two-factor authentication "
 "in your profile."
@@ -2098,27 +2122,27 @@ msgstr ""
 "Alamat email telah diverifikasi. Kini Anda dapat mengaktifkan autentikasi "
 "dua faktor melalui email di profil Anda."
 
-#: chat.php:5109
+#: chat.php:5115
 msgid "Nickname is already taken"
 msgstr "Nama sudah ada"
 
-#: chat.php:5902
+#: chat.php:5912
 msgid "system message"
 msgstr "pesan dari sistem"
 
-#: chat.php:5934
+#: chat.php:5953
 msgid "Report message"
 msgstr "Laporkan pesan"
 
-#: chat.php:5942
+#: chat.php:5963
 msgid "Reply"
 msgstr "Balas"
 
-#: chat.php:5986
+#: chat.php:6008
 msgid "Unknown bot"
 msgstr "Bot tidak dikenal"
 
-#: chat.php:6212
+#: chat.php:6243
 msgid ""
 "Bot tokens cannot be kicked. Revoke the bot token from the bot management "
 "page."
@@ -2126,17 +2150,17 @@ msgstr ""
 "Token bot tidak dapat dikeluarkan. Cabut token bot dari halaman pengelolaan "
 "bot."
 
-#: chat.php:6213
+#: chat.php:6244
 #, php-format
 msgid "Kicked from staff inbox after report #%d by %s"
 msgstr "Dikeluarkan dari kotak masuk staf setelah laporan #%d oleh %s"
 
-#: chat.php:6214
+#: chat.php:6245
 #, php-format
 msgid "Kicked %s for %d minutes."
 msgstr "%s dikeluarkan selama %d menit."
 
-#: chat.php:6216
+#: chat.php:6247
 msgid ""
 "This user could not be kicked. They may be offline or have equal or higher "
 "status."
@@ -2144,7 +2168,7 @@ msgstr ""
 "Pengguna ini tidak dapat dikeluarkan. Mereka mungkin sedang luring atau "
 "memiliki status yang setara atau lebih tinggi."
 
-#: chat.php:6262
+#: chat.php:6293
 msgid ""
 "Reported messages are visible only to staff with report-review access. "
 "Kicking a user applies the configured kick penalty."
@@ -2153,201 +2177,201 @@ msgstr ""
 "untuk meninjau laporan. Menendang pengguna akan menerapkan hukuman tendangan "
 "yang telah dikonfigurasi."
 
-#: chat.php:6270
+#: chat.php:6301
 msgid "Report"
 msgstr "Laporkan"
 
-#: chat.php:6271
+#: chat.php:6302
 #, php-format
 msgid "Reported by %1$s · Posted by %2$s · %3$s"
 msgstr "Dilaporkan oleh %1$s · Diposting oleh %2$s · %3$s"
 
-#: chat.php:6273
+#: chat.php:6304
 msgid "Dismiss report"
 msgstr "Abaikan laporan"
 
-#: chat.php:6274
+#: chat.php:6305
 msgid "Remove message"
 msgstr "Hapus pesan"
 
-#: chat.php:6276
+#: chat.php:6307
 #, php-format
 msgid "Kick/ban %s for %d minutes"
 msgstr "Keluarkan/larang %s selama %d menit"
 
-#: chat.php:6279
+#: chat.php:6310
 msgid "Manage bot tokens"
 msgstr "Kelola token bot"
 
-#: chat.php:6290
+#: chat.php:6321
 msgid "System"
 msgstr "Sistem"
 
-#: chat.php:6323
+#: chat.php:6354
 msgid "Time"
 msgstr "Waktu"
 
-#: chat.php:6323
+#: chat.php:6354
 msgid "Staff member"
 msgstr "Anggota staf"
 
-#: chat.php:6323
+#: chat.php:6354
 msgid "Action"
 msgstr "Tindakan"
 
-#: chat.php:6323
+#: chat.php:6354
 msgid "Target"
 msgstr "Sasaran"
 
-#: chat.php:6323
+#: chat.php:6354
 msgid "Details"
 msgstr "Detail"
 
-#: chat.php:6539
+#: chat.php:6574
 msgid "Beige"
 msgstr "Krem"
 
-#: chat.php:6540
+#: chat.php:6575
 msgid "Black"
 msgstr "Hitam"
 
-#: chat.php:6541
+#: chat.php:6576
 msgid "Blue"
 msgstr "Biru"
 
-#: chat.php:6542
+#: chat.php:6577
 msgid "Blue violet"
 msgstr "Lembayung biru"
 
-#: chat.php:6543
+#: chat.php:6578
 msgid "Brown"
 msgstr "Coklat"
 
-#: chat.php:6544
+#: chat.php:6579
 msgid "Cyan"
 msgstr "Sian"
 
-#: chat.php:6545
+#: chat.php:6580
 msgid "Dark blue"
 msgstr "Biru tua"
 
-#: chat.php:6546
+#: chat.php:6581
 msgid "Dark green"
 msgstr "Hihau tua"
 
-#: chat.php:6547
+#: chat.php:6582
 msgid "Dark red"
 msgstr "Merah tua"
 
-#: chat.php:6548
+#: chat.php:6583
 msgid "Dark violet"
 msgstr "Lembayung tua"
 
-#: chat.php:6549
+#: chat.php:6584
 msgid "Sky blue"
 msgstr "Biru langit"
 
-#: chat.php:6550
+#: chat.php:6585
 msgid "Gold"
 msgstr "Emas"
 
-#: chat.php:6551
+#: chat.php:6586
 msgid "Grey"
 msgstr "Abu-abu"
 
-#: chat.php:6552
+#: chat.php:6587
 msgid "Green"
 msgstr "Hijau"
 
-#: chat.php:6553
+#: chat.php:6588
 msgid "Hot pink"
 msgstr "Merah jambu"
 
-#: chat.php:6554
+#: chat.php:6589
 msgid "Indigo"
 msgstr "Nila"
 
-#: chat.php:6555
+#: chat.php:6590
 msgid "Light blue"
 msgstr "Biru muda"
 
-#: chat.php:6556
+#: chat.php:6591
 msgid "Light green"
 msgstr "Hijau muda"
 
-#: chat.php:6557
+#: chat.php:6592
 msgid "Lime green"
 msgstr "Hijau limu"
 
-#: chat.php:6558
+#: chat.php:6593
 msgid "Magenta"
 msgstr "Magenta"
 
-#: chat.php:6559
+#: chat.php:6594
 msgid "Olive"
 msgstr "Zaitun"
 
-#: chat.php:6560
+#: chat.php:6595
 msgid "Orange"
 msgstr "Jingga"
 
-#: chat.php:6561
+#: chat.php:6596
 msgid "Orange red"
 msgstr "Merah jingga"
 
-#: chat.php:6562
+#: chat.php:6597
 msgid "Purple"
 msgstr "Ungu"
 
-#: chat.php:6563
+#: chat.php:6598
 msgid "Red"
 msgstr "Merah"
 
-#: chat.php:6564
+#: chat.php:6599
 msgid "Royal blue"
 msgstr "Biru royal"
 
-#: chat.php:6565
+#: chat.php:6600
 msgid "Sea green"
 msgstr "Hijau laut"
 
-#: chat.php:6566
+#: chat.php:6601
 msgid "Sienna"
 msgstr "Sienna"
 
-#: chat.php:6567
+#: chat.php:6602
 msgid "Silver"
 msgstr "Perak"
 
-#: chat.php:6568
+#: chat.php:6603
 msgid "Tan"
 msgstr "Kecoklatan"
 
-#: chat.php:6569
+#: chat.php:6604
 msgid "Teal"
 msgstr "Teal"
 
-#: chat.php:6570
+#: chat.php:6605
 msgid "Violet"
 msgstr "Lembayung"
 
-#: chat.php:6571
+#: chat.php:6606
 msgid "White"
 msgstr "Putih"
 
-#: chat.php:6572
+#: chat.php:6607
 msgid "Yellow"
 msgstr "Kuning"
 
-#: chat.php:6573
+#: chat.php:6608
 msgid "Yellow green"
 msgstr "Hjau kuning"
 
-#: chat.php:6711
+#: chat.php:6744
 msgid "Successfully destroyed chat"
 msgstr "Berhasil memusnahkan obrolan"
 
-#: chat.php:6720
+#: chat.php:6753
 msgid ""
 "Database tables already exist! To continue, you have to delete these tables "
 "manually first."
@@ -2355,99 +2379,99 @@ msgstr ""
 "Tabel basisdata sudah ada! Untuk melanjutkan, Anda harus menghapus tabel ini "
 "secara manual terlebih dahulu."
 
-#: chat.php:6723
+#: chat.php:6756
 msgid "A Superadmin already exists!"
 msgstr "Superadmin sudah ada!"
 
-#: chat.php:6840 chat.php:7031
+#: chat.php:6877 chat.php:7068
 #, php-format
 msgid "%s - "
 msgstr "%s - "
 
-#: chat.php:6841 chat.php:7031
+#: chat.php:6878 chat.php:7068
 #, php-format
 msgid "[M] %s - "
 msgstr "[M] %s - "
 
-#: chat.php:6842 chat.php:7031
+#: chat.php:6879 chat.php:7068
 #, php-format
 msgid "[Staff] %s - "
 msgstr "[Staf] %s - "
 
-#: chat.php:6843 chat.php:7031
+#: chat.php:6880 chat.php:7068
 #, php-format
 msgid "[Admin] %s - "
 msgstr "[Admin] %s - "
 
-#: chat.php:6844 chat.php:7031
+#: chat.php:6881 chat.php:7068
 #, php-format
 msgid "[%1$s to %2$s] - "
 msgstr "[%1$s ke %2$s] - "
 
-#: chat.php:6845
+#: chat.php:6882
 #, php-format
 msgid "%s entered the chat."
 msgstr "%s memasuki obrolan."
 
-#: chat.php:6846
+#: chat.php:6883
 #, php-format
 msgid "%s left the chat."
 msgstr "%s keluar dari obrolan."
 
-#: chat.php:6847
+#: chat.php:6884
 #, php-format
 msgid "%s is now a registered member."
 msgstr "%s sekarang adalah anggota terdaftar."
 
-#: chat.php:6848
+#: chat.php:6885
 #, php-format
 msgid "%s is now a registered applicant."
 msgstr "%s sekarang adalah pemohon terdaftar."
 
-#: chat.php:6849
+#: chat.php:6886
 #, php-format
 msgid "%1$s has been kicked: %2$s"
 msgstr "%s sudah diusir."
 
-#: chat.php:6850
+#: chat.php:6887
 #, php-format
 msgid "%1$s have been kicked: %2$s"
 msgstr "%s telah diusir."
 
-#: chat.php:6851
+#: chat.php:6888
 #, php-format
 msgid "All guests have been kicked: %1$s"
 msgstr "Semua pengobrol sudah diusir."
 
-#: chat.php:6852
+#: chat.php:6889
 #, php-format
 msgid "%s has been cleaned."
 msgstr "%s sudah dibersihkan."
 
-#: chat.php:6860 chat.php:7058
+#: chat.php:6897 chat.php:7093
 msgid "Temporarily disabled"
 msgstr "Dinonaktifkan sementara"
 
-#: chat.php:6876 chat.php:7256
+#: chat.php:6913 chat.php:7289
 msgid "A chat community"
 msgstr "Komunitas obrolan"
 
-#: chat.php:6917
+#: chat.php:6954
 msgid "Successfully registered!"
 msgstr "Berhasil terdaftar!"
 
-#: chat.php:7184 chat.php:7435 chat.php:7442
+#: chat.php:7217 chat.php:7480 chat.php:7487
 msgid "No connection to database!"
 msgstr "Tak ada sambungan ke basisdata!"
 
-#: chat.php:7193
+#: chat.php:7226
 msgid ""
 "Note: Default CSS is now hardcoded and can be removed from the CSS setting"
 msgstr ""
 "Catatan: CSS default kini ditetapkan langsung dalam kode dan dapat dihapus "
 "dari pengaturan CSS"
 
-#: chat.php:7398 chat.php:7403 chat.php:7408
+#: chat.php:7443 chat.php:7448 chat.php:7453
 #, php-format
 msgid ""
 "The %s extension of PHP is required for the selected database driver. Please "
@@ -2456,7 +2480,7 @@ msgstr ""
 "Ekstensi PHP %s diperlukan untuk driver basis data yang dipilih. Silakan "
 "instal terlebih dahulu."
 
-#: chat.php:7421 chat.php:7429 chat.php:7433 chat.php:7440
+#: chat.php:7466 chat.php:7474 chat.php:7478 chat.php:7485
 msgid ""
 "No connection to database, please create a database and edit the script to "
 "use the correct database with given username and password!"
@@ -2465,15 +2489,7 @@ msgstr ""
 "ini agar menggunakan basisdata yang benar dengan nama pengguna dan kata "
 "sandi yang telah diberikan!"
 
-#: chat.php:7448
-msgid ""
-"The memcached extension of PHP is required for the caching feature. Please "
-"install it first or set the memcached setting back to false."
-msgstr ""
-"Ekstensi memcached PHP diperlukan untuk fitur caching. Silakan instal "
-"terlebih dahulu atau ubah kembali pengaturan memcached menjadi false."
-
-#: chat.php:7462
+#: chat.php:7511
 msgid "Visit the Setup page to upgrade the database before continuing."
 msgstr ""
 "Kunjungi halaman Penyiapan untuk memutakhirkan basis data sebelum "
@@ -2659,7 +2675,8 @@ msgstr "Kata sandi bootstrap DMS sekali pakai salah."
 
 #: admin/dms/checkin.php:94
 msgid "The bootstrap password must be different from both new DMS passwords."
-msgstr "Kata sandi bootstrap harus berbeda dari kedua kata sandi DMS yang baru."
+msgstr ""
+"Kata sandi bootstrap harus berbeda dari kedua kata sandi DMS yang baru."
 
 #: admin/dms/checkin.php:113
 msgid ""
@@ -2839,7 +2856,8 @@ msgstr "Sumber PHP pengganti"
 
 #: admin/dms/checkin.php:279
 msgid "New check-in password (leave blank to keep current)"
-msgstr "Kata sandi check-in baru (kosongkan untuk mempertahankan yang saat ini)"
+msgstr ""
+"Kata sandi check-in baru (kosongkan untuk mempertahankan yang saat ini)"
 
 #: admin/dms/checkin.php:280
 msgid "Confirm new check-in password"
@@ -2858,9 +2876,48 @@ msgstr "Konfirmasi kata sandi enkripsi DMS baru"
 msgid "Save DMS settings"
 msgstr "Simpan pengaturan DMS"
 
+#: includes/cache.php:31
+#, fuzzy
+msgid ""
+"The PHP memcached extension is required for the selected cache backend. "
+"Install it or set CACHE_BACKEND to \"none\"."
+msgstr ""
+"Ekstensi PHP %s diperlukan untuk driver basis data yang dipilih. Silakan "
+"instal terlebih dahulu."
+
+#: includes/cache.php:35
+msgid "Could not configure the memcached cache backend."
+msgstr ""
+
+#: includes/cache.php:41
+msgid ""
+"The APCu extension must be installed and enabled for the APCu cache backend."
+msgstr ""
+
+#: includes/cache.php:47
+#, fuzzy
+msgid "The PHP Redis extension is required for the Redis cache backend."
+msgstr "Ekstensi sodium diperlukan untuk enkripsi pesan."
+
+#: includes/cache.php:54
+msgid "Could not configure serialization for the Redis cache backend."
+msgstr ""
+
+#: includes/cache.php:58
+#, php-format
+msgid "Unknown cache backend: %s"
+msgstr ""
+
 #: includes/identity.php:522
 msgid "Identity data migration failed. Check the server log before retrying."
 msgstr "Migrasi data identitas gagal. Periksa log server sebelum mencoba lagi."
+
+#~ msgid ""
+#~ "The memcached extension of PHP is required for the caching feature. "
+#~ "Please install it first or set the memcached setting back to false."
+#~ msgstr ""
+#~ "Ekstensi memcached PHP diperlukan untuk fitur caching. Silakan instal "
+#~ "terlebih dahulu atau ubah kembali pengaturan memcached menjadi false."
 
 #~ msgid "Allow enhancing functionality with JavaScript"
 #~ msgstr "Izinkan peningkatan fungsi dengan JavaScript"

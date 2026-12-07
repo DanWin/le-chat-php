@@ -86,7 +86,7 @@ Optionally, you can install:
 - the `gd` extension for the captcha feature
 - the `json` extension for save/restore
 - the `intl` extension for browser language detection
-- a memcached server and the memcached extension and change the configuration to use memcached. This will lessen the database load a bit.
+- APCu, Memcached, or Redis caching to lessen database load. Set `CACHE_BACKEND` in the script configuration to `apcu` (requires the APCu extension), `memcached` (requires the Memcached extension and server), `redis` (requires the PHP Redis extension and a Redis server), or `none` to disable caching.
 - a MySQL or PostgreSQL server to use as an external database instead of SQLite
 When you have everything installed and use MySQL or PostgreSQL, you'll have to create a database and a user for the chat.
 Edit the database credentials and encryption secrets in the configuration section at the bottom of the script. Protect the script file because it contains these settings.

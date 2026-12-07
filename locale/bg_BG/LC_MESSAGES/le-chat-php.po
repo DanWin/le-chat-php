@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 03:57+0100\n"
+"POT-Creation-Date: 2026-12-07 23:30+0100\n"
 "PO-Revision-Date: 2026-11-30 16:37+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Bulgarian <https://weblate.danwin1210.de/projects/DanWin/le-"
@@ -19,543 +19,562 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.11.2\n"
 
-#: chat.php:86 api/auth.php:23
+#: chat.php:90 api/auth.php:23
 #, php-format
 msgid "The %s extension of PHP is required, please install it first."
 msgstr "Разширението %s на PHP е необходимо. Моля, инсталирайте го първо."
 
-#: chat.php:362
+#: chat.php:366
 msgid "Invalid room name or access level."
 msgstr "Невалидно име на стая или невалидно ниво на достъп."
 
-#: chat.php:367
+#: chat.php:371
 msgid "A room with that name already exists."
 msgstr "Вече съществува стая с това име."
 
-#: chat.php:373 chat.php:485
+#: chat.php:377 chat.php:489
 msgid "The selected role does not exist."
 msgstr "Избраната роля не съществува."
 
-#: chat.php:386
+#: chat.php:390
 msgid "Room created."
 msgstr "Стаята е създадена."
 
-#: chat.php:396
+#: chat.php:400
 msgid "Manage chatrooms"
 msgstr "Управление на чат стаи"
 
-#: chat.php:400
+#: chat.php:404
 msgid "Create a room"
 msgstr "Създаване на стая"
 
-#: chat.php:401
+#: chat.php:405
 msgid "Room name"
 msgstr "Име на стаята"
 
-#: chat.php:402 chat.php:415
+#: chat.php:406 chat.php:419
 msgid "Minimum built-in role"
 msgstr "Минимална вградена роля"
 
-#: chat.php:402
+#: chat.php:406
 msgid "Guest"
 msgstr "Гост"
 
-#: chat.php:402 chat.php:539 chat.php:550 chat.php:561
+#: chat.php:406 chat.php:543 chat.php:554 chat.php:565
 msgid "Member"
 msgstr "Член"
 
-#: chat.php:402
+#: chat.php:406
 msgid "Moderator"
 msgstr "Модератор"
 
-#: chat.php:402 chat.php:3448 chat.php:3698
+#: chat.php:406 chat.php:3437 chat.php:3687
 msgid "Admin"
 msgstr "Администрация"
 
-#: chat.php:403
+#: chat.php:407
 msgid "Restrict to custom role"
 msgstr "Ограничаване до персонализирана роля"
 
-#: chat.php:403
+#: chat.php:407
 msgid "No additional restriction"
 msgstr "Няма допълнителни ограничения"
 
-#: chat.php:408
+#: chat.php:412
 msgid "Create room"
 msgstr "Създаване на стая"
 
-#: chat.php:409
+#: chat.php:413
 msgid "Existing rooms"
 msgstr "Съществуващи стаи"
 
-#: chat.php:417
+#: chat.php:421
 msgid "Custom roles"
 msgstr "Персонализирани роли"
 
-#: chat.php:421 chat.php:567 chat.php:6283 chat.php:6332 bots.php:199
+#: chat.php:425 chat.php:571 chat.php:6314 chat.php:6363 bots.php:199
 #: admin/dms/checkin.php:287
 msgid "Return to chat"
 msgstr "Обратно към чата"
 
-#: chat.php:438 chat.php:458
+#: chat.php:442 chat.php:462
 msgid "Invalid role name or permissions."
 msgstr "Невалидно име на роля или невалидни разрешения."
 
-#: chat.php:445 chat.php:465
+#: chat.php:449 chat.php:469
 msgid "A role with that name already exists."
 msgstr "Вече съществува роля с това име."
 
-#: chat.php:450
+#: chat.php:454
 msgid "Role created."
 msgstr "Ролята е създадена."
 
-#: chat.php:470
+#: chat.php:474
 msgid "Role updated."
 msgstr "Ролята е актуализирана."
 
-#: chat.php:479
+#: chat.php:483
 msgid "Choose an existing member and role."
 msgstr "Изберете съществуващ член и роля."
 
-#: chat.php:499
+#: chat.php:503
 msgid "Role assigned."
 msgstr "Ролята е зададена."
 
-#: chat.php:499
+#: chat.php:503
 msgid "Role removed."
 msgstr "Ролята е премахната."
 
-#: chat.php:511
+#: chat.php:515
 msgid "Review reported messages"
 msgstr "Преглед на докладваните съобщения"
 
-#: chat.php:512
+#: chat.php:516
 msgid "View the staff log"
 msgstr "Преглед на журнала на персонала"
 
-#: chat.php:513
+#: chat.php:517
 msgid "Create restricted chatrooms"
 msgstr "Създаване на чат стаи с ограничен достъп"
 
-#: chat.php:514 chat.php:2433 bots.php:162
+#: chat.php:518 chat.php:2426 bots.php:162
 msgid "Manage bots"
 msgstr "Управление на ботове"
 
-#: chat.php:517
+#: chat.php:521
 msgid "Manage custom roles"
 msgstr "Управление на персонализирани роли"
 
-#: chat.php:521
+#: chat.php:525
 msgid "Create a role"
 msgstr "Създаване на роля"
 
-#: chat.php:522 chat.php:531
+#: chat.php:526 chat.php:535
 msgid "Role name"
 msgstr "Име на ролята"
 
-#: chat.php:522 chat.php:531
+#: chat.php:526 chat.php:535
 msgid "Permissions"
 msgstr "Разрешения"
 
-#: chat.php:526
+#: chat.php:530
 msgid "Create role"
 msgstr "Създаване на роля"
 
-#: chat.php:527
+#: chat.php:531
 msgid "Existing roles"
 msgstr "Съществуващи роли"
 
-#: chat.php:536
+#: chat.php:540
 msgid "Save role"
 msgstr "Запазване на ролята"
 
-#: chat.php:538
+#: chat.php:542
 msgid "Assign a role"
 msgstr "Присвои роля"
 
-#: chat.php:544 chat.php:555 chat.php:561
+#: chat.php:548 chat.php:559 chat.php:565
 msgid "Role"
 msgstr "Роля"
 
-#: chat.php:549
+#: chat.php:553
 msgid "Assign"
 msgstr "Присвои"
 
-#: chat.php:560
+#: chat.php:564
 msgid "Remove role"
 msgstr "Премахване на роля"
 
-#: chat.php:561
+#: chat.php:565
 msgid "Current role assignments"
 msgstr "Текущи назначения на роли"
 
-#: chat.php:578
+#: chat.php:582
 msgid "Enable applicants"
 msgstr "Позволи кандидати"
 
-#: chat.php:579 chat.php:3318
+#: chat.php:583 chat.php:3307
 msgid "Embed images"
 msgstr "Вграждане на изображения"
 
-#: chat.php:580 chat.php:3312
+#: chat.php:584 chat.php:3301
 msgid "Show Timestamps"
 msgstr "Покажи времеви маркери"
 
-#: chat.php:581
+#: chat.php:585
 msgid "Show session-IP"
 msgstr "Покажи IP-то на сесията"
 
-#: chat.php:582
+#: chat.php:586
 msgid "Members can kick, if no moderator is present"
 msgstr "Членовете могат да гонят, ако няма модератор в стаята"
 
-#: chat.php:583
+#: chat.php:587
 msgid "Members can always kick"
 msgstr "Членовете могат вся́кога да гонят"
 
-#: chat.php:584
+#: chat.php:588
 msgid "Force redirection"
 msgstr "Пренасочване"
 
-#: chat.php:585 chat.php:3321
+#: chat.php:589 chat.php:3310
 msgid "Incognito mode"
 msgstr "Режим Инкогнито"
 
-#: chat.php:586
+#: chat.php:590
 msgid "Send mail on new public message"
 msgstr "Изпрати мейл при ново публично съобщение"
 
-#: chat.php:587
+#: chat.php:591
 msgid "Fallback to waiting room, if no moderator is present to approve guests"
 msgstr "Използвай чакалня, ако няма модератор да одобрява гостите"
 
-#: chat.php:588
+#: chat.php:592
 msgid "Disable Guests private messages"
 msgstr "Забраняване на личните съобщения за гости"
 
-#: chat.php:589
+#: chat.php:593
 msgid "Disable private messages"
 msgstr "Забрани личните съобщения"
 
-#: chat.php:590 chat.php:3333
+#: chat.php:594 chat.php:3322
 msgid "Enable offline inbox"
 msgstr "Позволи офлайн пощенска кутия"
 
-#: chat.php:591
+#: chat.php:595
 msgid "Show a greeting message before showing the messages"
 msgstr "Покажи приветствено съобщение преди да покажеш самото съобщение"
 
-#: chat.php:592 chat.php:3314
+#: chat.php:596 chat.php:3303
 msgid "Sort messages from top to bottom"
 msgstr "Подреди съобщенията от горе надолу"
 
-#: chat.php:593 chat.php:3315
+#: chat.php:597 chat.php:3304
 msgid "Hide list of chatters"
 msgstr "Скрий списъка с потребители"
 
-#: chat.php:594 chat.php:2512 chat.php:2526
+#: chat.php:598 chat.php:2505 chat.php:2519
 msgid "Personal notes"
 msgstr "Лични бележки"
 
-#: chat.php:595 chat.php:2515 chat.php:2529 chat.php:3201
+#: chat.php:599 chat.php:2508 chat.php:2522 chat.php:3190
 msgid "Public notes"
 msgstr "Обще́ствен Бележки"
 
-#: chat.php:596
+#: chat.php:600
 msgid "Apply kick filter on moderators"
 msgstr "Прилагай филтъра за изгонване и за модераторите"
 
-#: chat.php:597
+#: chat.php:601
 msgid "Show who kicks people or purges all messages."
 msgstr "Показване кой изхвърля хора или пречиства всички съобщения."
 
-#: chat.php:598
+#: chat.php:602
 msgid "Hide reload post box button"
 msgstr "Скриване на бутона за презареждане на полето за публикация"
 
-#: chat.php:599
+#: chat.php:603
 msgid "Hide reload messages button"
 msgstr "Скриване на бутона за презареждане на съобщенията"
 
-#: chat.php:600
+#: chat.php:604
 msgid "Hide profile button"
 msgstr "Скриване на бутона за профила"
 
-#: chat.php:601
+#: chat.php:605
 msgid "Hide admin button"
 msgstr "Скриване на бутона за администриране"
 
-#: chat.php:602
+#: chat.php:606
 msgid "Hide notes button"
 msgstr "Скриване на бутона за бележките"
 
-#: chat.php:603
+#: chat.php:607
+msgid "Prevent ignoring staff members"
+msgstr ""
+
+#: chat.php:608
+#, fuzzy
+msgid "Enable message reporting"
+msgstr "Максимална дължина на съобщението"
+
+#: chat.php:609
+#, fuzzy
+msgid "Enable message replies"
+msgstr "Позволи кандидати"
+
+#: chat.php:610
+#, fuzzy
+msgid "Enable message reactions"
+msgstr "Интервал на опресняване на съобщенията по подразбиране  (секунди)"
+
+#: chat.php:611
 msgid "Hide clone button"
 msgstr "Скриване на бутона за клониране"
 
-#: chat.php:604
+#: chat.php:612
 msgid "Hide rearrange button"
 msgstr "Скриване на бутона за пренареждане"
 
-#: chat.php:605
+#: chat.php:613
 msgid "Hide help button"
 msgstr "Скриване на бутона за помощ"
 
-#: chat.php:606
+#: chat.php:614
 msgid "Apply postbox delete button globally"
 msgstr "Прилагане на бутона за изтриване на полето за публикация глобално"
 
-#: chat.php:609 chat.php:3280
+#: chat.php:617 chat.php:3269
 msgid "Background colour"
 msgstr "Цвят на фона"
 
-#: chat.php:610 chat.php:3277
+#: chat.php:618 chat.php:3266
 msgid "Font colour"
 msgstr "Цвят на шрифта"
 
-#: chat.php:613
+#: chat.php:621
 msgid "Entrance"
 msgstr "Влизане"
 
-#: chat.php:614
+#: chat.php:622
 msgid "Leaving"
 msgstr "Напускане"
 
-#: chat.php:615
+#: chat.php:623
 msgid "Member registered"
 msgstr "Членът е регистриран"
 
-#: chat.php:616
+#: chat.php:624
 msgid "Applicant registered"
 msgstr "Кандидатът е регистриран"
 
-#: chat.php:617
+#: chat.php:625
 msgid "Kicked"
 msgstr "Изгонен"
 
-#: chat.php:618
+#: chat.php:626
 msgid "Multiple kicked"
 msgstr "Множество изгонени"
 
-#: chat.php:619
+#: chat.php:627
 msgid "All kicked"
 msgstr "Всички са изгонени"
 
-#: chat.php:620
+#: chat.php:628
 msgid "Room cleaned"
 msgstr "Стаята беше почистена"
 
-#: chat.php:621
+#: chat.php:629
 msgid "Message to all"
 msgstr "Съобщение до всички"
 
-#: chat.php:622
+#: chat.php:630
 msgid "Message to members only"
 msgstr "Съобщение само до членовете"
 
-#: chat.php:623
+#: chat.php:631
 msgid "Message to staff only"
 msgstr "Съобщение само до екипа"
 
-#: chat.php:624
+#: chat.php:632
 msgid "Message to admins only"
 msgstr "Съобщение само до администраторите"
 
-#: chat.php:625
+#: chat.php:633
 msgid "Private message"
 msgstr "Лично съобщение"
 
-#: chat.php:626
+#: chat.php:634
 msgid "Attachement"
 msgstr "Прикачен файл"
 
-#: chat.php:629
+#: chat.php:637
 msgid "Member timeout (minutes)"
 msgstr "Изтичане на сесията на членове (минути)"
 
-#: chat.php:630
+#: chat.php:638
 msgid "Guest timeout (minutes)"
 msgstr "Изтичане на сесията за гости (минути)"
 
-#: chat.php:631
+#: chat.php:639
 msgid "Kick penalty (minutes)"
 msgstr "Наказание с изгонване (минути)"
 
-#: chat.php:632
+#: chat.php:640
 msgid "Waiting room time (seconds)"
 msgstr "Време за изчакване в чакалнята (секунди)"
 
-#: chat.php:633
+#: chat.php:641
 msgid "Logout delay (seconds)"
 msgstr "Забавяне при излизане (секунди)"
 
-#: chat.php:634
+#: chat.php:642
 msgid "Captcha timeout (seconds)"
 msgstr "Валидност на Captcha-та (секунди)"
 
-#: chat.php:635
+#: chat.php:643
 msgid "Message timeout (minutes)"
 msgstr "Съобщенията изтичат след (минути)"
 
-#: chat.php:636
+#: chat.php:644
 msgid "Message limit (public)"
 msgstr "Лимит на съобщенията (публичен)"
 
-#: chat.php:637
+#: chat.php:645
 msgid "Maximal message length"
 msgstr "Максимална дължина на съобщението"
 
-#: chat.php:638
+#: chat.php:646
 msgid "Maximal nickname length"
 msgstr "Максимална дължина на ник"
 
-#: chat.php:639
+#: chat.php:647
 msgid "Minimal password length"
 msgstr "Минимална дължина на паролата"
 
-#: chat.php:640
+#: chat.php:648
 msgid "Default message reload time (seconds)"
 msgstr "Интервал на опресняване на съобщенията по подразбиране  (секунди)"
 
-#: chat.php:641
+#: chat.php:649
 msgid "Number of notes revisions to keep"
 msgstr "Брой версии на бележки, които да се пазят"
 
-#: chat.php:642
+#: chat.php:650
 msgid "Maximum upload size in KB"
 msgstr "Максимален размер на файл в KB"
 
-#: chat.php:643
+#: chat.php:651
 msgid "Enable file uploads"
 msgstr "Позволи качването на файлове"
 
-#: chat.php:644
+#: chat.php:652
 msgid "Lowest refresh rate"
 msgstr "Най-ниска честота на опресняване"
 
-#: chat.php:645
+#: chat.php:653
 msgid "Highest refresh rate"
 msgstr "Най-висока честота на опресняване"
 
-#: chat.php:648
+#: chat.php:656
 msgid "Rules (html)"
 msgstr "Правила (html)"
 
-#: chat.php:649
+#: chat.php:657
 msgid "CSS Style"
 msgstr "CSS стил"
 
-#: chat.php:650
+#: chat.php:658
 msgid "Chat disabled message (html)"
 msgstr "Съобщение относно забранения чат (html)"
 
-#: chat.php:653
+#: chat.php:661
+#, fuzzy, php-format
 msgid ""
-"<a target=\"_blank\" href=\"https://php.net/manual/en/"
-"function.date.php#refsect1-function.date-parameters\" rel=\"noopener "
-"noreferrer\">Date formating</a>"
+"<a target=\"_blank\" href=\"%s\" rel=\"noopener noreferrer\">Date formating</"
+"a>"
 msgstr ""
 "<a target=\"_blank\" href=\"https://php.net/manual/en/"
 "function.date.php#refsect1-function.date-parameters\" rel=\"noopener "
 "noreferrer\">Формат на дата</a>"
 
-#: chat.php:654
+#: chat.php:662
 msgid "Characters used in Captcha"
 msgstr "Символи, използвани за Captcha-та"
 
-#: chat.php:655
+#: chat.php:663
 msgid "File name or path and file name for optional GD font for captcha"
 msgstr ""
 "Име на файл или път и име на файл за незадължителен GD шрифт за CAPTCHA"
 
-#: chat.php:656
+#: chat.php:664
 msgid "Font name or path and filename for TrueType font used in some captchas"
 msgstr ""
 "Име на шрифта или път и име на файл за TrueType шрифт, използван в някои "
 "CAPTCHA"
 
-#: chat.php:657
+#: chat.php:665
 msgid "Custom redirection script"
 msgstr "Мой скрипт за пренасочване"
 
-#: chat.php:658
+#: chat.php:666
 msgid "Chat name"
 msgstr "Име на чата"
 
-#: chat.php:659
+#: chat.php:667
 msgid "Send mail using this address"
 msgstr "Изпрати мейл, използвайки този адрес"
 
-#: chat.php:660
+#: chat.php:668
 msgid "Send mail to this address"
 msgstr "Изпрати мейл до този адрес"
 
-#: chat.php:661
+#: chat.php:669
 msgid "Nickname regex"
 msgstr "Регулярен израз за никове"
 
-#: chat.php:662
+#: chat.php:670
 msgid "Password regex"
 msgstr "Регулярен израз за пароли"
 
-#: chat.php:663
+#: chat.php:671
 msgid "Link to external CSS file (on your own server)"
 msgstr "Линк към външен CSS файл"
 
-#: chat.php:664
+#: chat.php:672
 msgid "Meta description (best 50 - 160 characters for SEO)"
 msgstr "Метаописание (най-добре 50 – 160 знака за SEO)"
 
-#: chat.php:665
+#: chat.php:673
 msgid "Show this text when a user's logout is delayed"
 msgstr "Покажете този текст, когато излизането на потребител се забави"
 
-#: chat.php:666
+#: chat.php:674
 msgid "Prepend this text to system messages"
 msgstr "Този текст предшества съобщенията от системата"
 
-#: chat.php:669 chat.php:1250 chat.php:1868
+#: chat.php:677 chat.php:1259 chat.php:1875
 msgid "Change Guestaccess"
 msgstr "Промени достъпа за гост"
 
-#: chat.php:670
+#: chat.php:678
 msgid "Enable global Password"
 msgstr "Активиране на глобална парола"
 
-#: chat.php:671 chat.php:1280 chat.php:3573 chat.php:3594
+#: chat.php:679 chat.php:1289 chat.php:3562 chat.php:3583
 msgid "Global Password:"
 msgstr "Глобална парола:"
 
-#: chat.php:672 chat.php:1341
+#: chat.php:680 chat.php:1350
 msgid "Captcha"
 msgstr "Captcha"
 
-#: chat.php:673 chat.php:1297 chat.php:1357
+#: chat.php:681 chat.php:1306 chat.php:1366
 msgid "Only for guests"
 msgstr "Само за гости"
 
-#: chat.php:674 chat.php:1863
+#: chat.php:682 chat.php:1870
 msgid "Topic"
 msgstr "Тема"
 
-#: chat.php:675 chat.php:1303
+#: chat.php:683 chat.php:1312
 msgid "Let guests register themselves"
 msgstr "Разреши на гостите да се регистрират сами"
 
-#: chat.php:676 chat.php:1424
+#: chat.php:684 chat.php:1433
 msgid "Default time zone"
 msgstr "Часова зона по подрзбиране"
 
-#: chat.php:878 chat.php:1743 chat.php:6712 chat.php:6920
+#: chat.php:887 chat.php:1750 chat.php:6745 chat.php:6957
 msgid "Initial Setup"
 msgstr "Първоначална инсталация"
 
-#: chat.php:898
+#: chat.php:907
 #, php-format
 msgid "Redirecting to: %s"
 msgstr "Пренасочване към: %s"
 
-#: chat.php:905
+#: chat.php:914
 #, php-format
 msgid ""
 "Dangerous non-http link requested, copy paste this link if you are really "
@@ -564,90 +583,90 @@ msgstr ""
 "Заявена е опасна връзка, която не използва HTTP. Копирайте и поставете тази "
 "връзка, ако сте напълно сигурни: %s"
 
-#: chat.php:907
+#: chat.php:916
 #, php-format
 msgid "Non-http link requested: %s"
 msgstr "Заявен е не-http линк: %s"
 
-#: chat.php:909
+#: chat.php:918
 #, php-format
 msgid "If it's not working, try this one: %s"
 msgstr "Ако не работи, опитай това: %s"
 
-#: chat.php:919
+#: chat.php:928
 msgid "Access denied"
 msgstr "Достъпът е забранен"
 
-#: chat.php:919
+#: chat.php:928
 #, php-format
 msgid "You are logged in as %s and don't have access to this section."
 msgstr "В момента си логнат като %s и нямаш достъп до тази част."
 
-#: chat.php:921 chat.php:1477 chat.php:1854 chat.php:2036
+#: chat.php:930 chat.php:1486 chat.php:1861 chat.php:2043
 msgid "Logout"
 msgstr "Изкарай"
 
-#: chat.php:953
+#: chat.php:962
 msgid "Type the characters connected by dotted lines:"
 msgstr "Въведете символите, свързани с пунктирани линии:"
 
-#: chat.php:955
+#: chat.php:964
 msgid "Type the five largest characters:"
 msgstr "Въведете петте най-големи символа:"
 
-#: chat.php:957
+#: chat.php:966
 msgid "Type "
 msgstr "Въведете "
 
-#: chat.php:958
+#: chat.php:967
 msgid "Type the characters in the image:"
 msgstr "Въведете символите от изображението:"
 
-#: chat.php:1246
+#: chat.php:1255
 msgid "Chat Setup"
 msgstr "Инсталация на чата"
 
-#: chat.php:1256 chat.php:1876
+#: chat.php:1265 chat.php:1883
 msgid "Allow"
 msgstr "Позволи"
 
-#: chat.php:1261 chat.php:1881
+#: chat.php:1270 chat.php:1888
 msgid "Allow with waitingroom"
 msgstr "Позволи с чакалня"
 
-#: chat.php:1266 chat.php:1886
+#: chat.php:1275 chat.php:1893
 msgid "Require moderator approval"
 msgstr "Изисквай одобрение от модератор"
 
-#: chat.php:1271 chat.php:1891
+#: chat.php:1280 chat.php:1898
 msgid "Only members"
 msgstr "Само членове"
 
-#: chat.php:1276 chat.php:1894
+#: chat.php:1285 chat.php:1901
 msgid "Disable chat"
 msgstr "Забрани чата"
 
-#: chat.php:1287 chat.php:1309 chat.php:1364 chat.php:1458 chat.php:3339
+#: chat.php:1296 chat.php:1318 chat.php:1373 chat.php:1467 chat.php:3328
 msgid "Disabled"
 msgstr "Забранено"
 
-#: chat.php:1292 chat.php:1352 chat.php:1463 chat.php:3329
+#: chat.php:1301 chat.php:1361 chat.php:1472 chat.php:3318
 msgid "Enabled"
 msgstr "Разрешено"
 
-#: chat.php:1314
+#: chat.php:1323
 msgid "As applicant"
 msgstr "Като кандидат"
 
-#: chat.php:1319
+#: chat.php:1328
 msgid "As member"
 msgstr "Като член"
 
-#: chat.php:1322
+#: chat.php:1331
 msgid "System messages"
 msgstr "Системни съобщения"
 
-#: chat.php:1344 chat.php:1696
+#: chat.php:1353 chat.php:1703
 #, php-format
 msgid ""
 "The %s extension of PHP is required for this feature. Please install it "
@@ -656,156 +675,156 @@ msgstr ""
 "Добавката %s за PHP е необходима за тази функционалност. Моля, първо я "
 "инсталирайте."
 
-#: chat.php:1369
+#: chat.php:1378
 msgid "Accessible"
 msgstr "Достъпен"
 
-#: chat.php:1374
+#: chat.php:1383
 msgid "Simple"
 msgstr "Просто"
 
-#: chat.php:1379
+#: chat.php:1388
 msgid "Moderate"
 msgstr "Умерено"
 
-#: chat.php:1384
+#: chat.php:1393
 msgid "Hard"
 msgstr "Трудно"
 
-#: chat.php:1389
+#: chat.php:1398
 msgid "Extreme"
 msgstr "Екстремно"
 
-#: chat.php:1394
+#: chat.php:1403
 msgid "TrueType with solid shapes"
 msgstr "TrueType с плътни форми"
 
-#: chat.php:1399
+#: chat.php:1408
 msgid "TrueType with hollow shapes"
 msgstr "TrueType с кухи форми"
 
-#: chat.php:1404
+#: chat.php:1413
 msgid "TrueType with spurious characters"
 msgstr "TrueType с допълнителни символи"
 
-#: chat.php:1409
+#: chat.php:1418
 msgid "TrueType with spurious characters, monochrome"
 msgstr "TrueType с паразитни символи, монохромен"
 
-#: chat.php:1414
+#: chat.php:1423
 msgid "TrueType on plaid background"
 msgstr "TrueType на кариран фон"
 
-#: chat.php:1419
+#: chat.php:1428
 msgid "TrueType on plaid background with spurious characters"
 msgstr "TrueType на кариран фон с допълнителни символи"
 
-#: chat.php:1468 chat.php:2191 chat.php:2253
+#: chat.php:1477 chat.php:2184 chat.php:2246
 msgid "Apply"
 msgstr "Приложи"
 
-#: chat.php:1472 chat.php:1693
+#: chat.php:1481 chat.php:1700
 msgid "Backup and restore"
 msgstr "Бекъп и възстановяване"
 
-#: chat.php:1474
+#: chat.php:1483
 msgid "Destroy chat"
 msgstr "Унищожи чата"
 
-#: chat.php:1497
+#: chat.php:1506
 msgid "The backup is invalid or could not be decrypted."
 msgstr "Архивното копие е невалидно или не може да бъде декриптирано."
 
-#: chat.php:1700 chat.php:1709
+#: chat.php:1707 chat.php:1716
 msgid "Settings"
 msgstr "Настройки"
 
-#: chat.php:1701 chat.php:1710 chat.php:1855 chat.php:2181 chat.php:2218
-#: chat.php:2265
+#: chat.php:1708 chat.php:1717 chat.php:1862 chat.php:2174 chat.php:2211
+#: chat.php:2258
 msgid "Filter"
 msgstr "Филтър"
 
-#: chat.php:1702 chat.php:1711 chat.php:1911 chat.php:3708
+#: chat.php:1709 chat.php:1718 chat.php:1918 chat.php:3697
 msgid "Members"
 msgstr "Членове"
 
-#: chat.php:1703 chat.php:1712 chat.php:3451 chat.php:3459
+#: chat.php:1710 chat.php:1719 chat.php:3440 chat.php:3448
 msgid "Notes"
 msgstr "Бележки"
 
-#: chat.php:1704
+#: chat.php:1711
 msgid "Backup"
 msgstr "Направи бекъп"
 
-#: chat.php:1713
+#: chat.php:1720
 msgid "Restore"
 msgstr "Възстанови"
 
-#: chat.php:1717 chat.php:1760 chat.php:1798 chat.php:1828 chat.php:6921
+#: chat.php:1724 chat.php:1767 chat.php:1805 chat.php:1835 chat.php:6958
 msgid "Go to the Setup-Page"
 msgstr "Отиди към страницата за инсталация"
 
-#: chat.php:1725 chat.php:1734 chat.php:2979
+#: chat.php:1732 chat.php:1741 chat.php:2968
 msgid "Are you sure?"
 msgstr "Сигурен ли си?"
 
-#: chat.php:1726 chat.php:1735 chat.php:2986
+#: chat.php:1733 chat.php:1742 chat.php:2975
 msgid "Yes"
 msgstr "Да"
 
-#: chat.php:1727 chat.php:1736 chat.php:2993
+#: chat.php:1734 chat.php:1743 chat.php:2982
 msgid "No"
 msgstr "Не"
 
-#: chat.php:1744 chat.php:6920
+#: chat.php:1751 chat.php:6957
 msgid "Superadmin Login"
 msgstr "Вход за суперадминистратор"
 
-#: chat.php:1745
+#: chat.php:1752
 msgid "Superadmin Nickname:"
 msgstr "Потребителско име на супер-администратора:"
 
-#: chat.php:1746
+#: chat.php:1753
 msgid "Superadmin Password:"
 msgstr "Парола на супер-администратора:"
 
-#: chat.php:1747
+#: chat.php:1754
 msgid "Confirm Password:"
 msgstr "Потвърди паролата:"
 
-#: chat.php:1748
+#: chat.php:1755
 msgid "Initialise Chat"
 msgstr "Инициализация на чата"
 
-#: chat.php:1749 chat.php:1773 chat.php:1799 chat.php:3414 chat.php:3600
+#: chat.php:1756 chat.php:1780 chat.php:1806 chat.php:3403 chat.php:3589
 msgid "Change language:"
 msgstr "Смени езика:"
 
-#: chat.php:1760
+#: chat.php:1767
 msgid "Database successfully updated!"
 msgstr "Базата данни бе успешно обновена!"
 
-#: chat.php:1768 chat.php:1969 chat.php:3565
+#: chat.php:1775 chat.php:1976 chat.php:3554
 msgid "Nickname:"
 msgstr "Ник:"
 
-#: chat.php:1769 chat.php:1970 chat.php:3566
+#: chat.php:1776 chat.php:1977 chat.php:3555
 msgid "Password:"
 msgstr "Парола:"
 
-#: chat.php:1771
+#: chat.php:1778
 msgid "Login"
 msgstr "Вход"
 
-#: chat.php:1772
+#: chat.php:1779
 msgid "Forgot login?"
 msgstr "Забравили сте данните си за вход?"
 
-#: chat.php:1785 chat.php:1949 chat.php:4323 chat.php:4334 chat.php:4341
+#: chat.php:1792 chat.php:1956 chat.php:4312 chat.php:4323 chat.php:4330
 msgid "Reset password"
 msgstr "Нулирай парола"
 
-#: chat.php:1793
+#: chat.php:1800
 #, php-format
 msgid ""
 "Successfully reset password for username %s. Please remove the password "
@@ -814,7 +833,7 @@ msgstr ""
 "Паролата за потребителско име %s беше нулирана успешно. Моля, премахнете "
 "отново дефиницията за нулиране на паролата от скрипта."
 
-#: chat.php:1796
+#: chat.php:1803
 msgid ""
 "Please modify the script and put the following at the bottom of it (change "
 "the password). Then refresh this page: define('RESET_SUPERADMIN_PASSWORD', "
@@ -824,165 +843,165 @@ msgstr ""
 "След това опреснете тази страница: define('RESET_SUPERADMIN_PASSWORD', "
 "'changeme');"
 
-#: chat.php:1812 chat.php:1836 chat.php:1901 chat.php:1913 chat.php:1937
-#: chat.php:1951 chat.php:1959 chat.php:3255 chat.php:3263
+#: chat.php:1819 chat.php:1843 chat.php:1908 chat.php:1920 chat.php:1944
+#: chat.php:1958 chat.php:1966 chat.php:3244 chat.php:3252
 msgid "(choose)"
 msgstr "(избери)"
 
-#: chat.php:1813
+#: chat.php:1820
 msgid "All guests"
 msgstr "Всички гости"
 
-#: chat.php:1825
+#: chat.php:1832
 msgid "Administrative functions"
 msgstr "Административни функции"
 
-#: chat.php:1831
+#: chat.php:1838
 msgid "Clean messages"
 msgstr "Изчисти съобщенията"
 
-#: chat.php:1834
+#: chat.php:1841
 msgid "Whole room"
 msgstr "Цялата стая"
 
-#: chat.php:1835
+#: chat.php:1842
 msgid "Selection"
 msgstr "Избор"
 
-#: chat.php:1836
+#: chat.php:1843
 msgid "Following nickname:"
 msgstr "Следния ник:"
 
-#: chat.php:1843
+#: chat.php:1850
 msgid "Clean"
 msgstr "Изчисти"
 
-#: chat.php:1845
+#: chat.php:1852
 #, php-format
 msgid "Kick Chatter (%d minutes)"
 msgstr "Изгони потребител (%d минути)"
 
-#: chat.php:1847
+#: chat.php:1854
 msgid "Kickmessage:"
 msgstr "Причина:"
 
-#: chat.php:1848
+#: chat.php:1855
 msgid "Purge messages"
 msgstr "Заличи съобщенията"
 
-#: chat.php:1849 chat.php:2031 chat.php:2189 chat.php:2223 chat.php:2234
-#: chat.php:3093
+#: chat.php:1856 chat.php:2038 chat.php:2182 chat.php:2216 chat.php:2227
+#: chat.php:3082
 msgid "Kick"
 msgstr "Изгони"
 
-#: chat.php:1851
+#: chat.php:1858
 msgid "Logout inactive Chatter"
 msgstr "Изкарай неактивен потребител от чата"
 
-#: chat.php:1855
+#: chat.php:1862
 msgid "View active sessions"
 msgstr "Виж активните сесии"
 
-#: chat.php:1855 chat.php:2246
+#: chat.php:1862 chat.php:2239
 msgid "Linkfilter"
 msgstr "Филтър за линкове"
 
-#: chat.php:1860
+#: chat.php:1867
 msgid "View"
 msgstr "Виж"
 
-#: chat.php:1866 chat.php:1896 chat.php:1947 chat.php:1955 chat.php:2225
-#: chat.php:2269
+#: chat.php:1873 chat.php:1903 chat.php:1954 chat.php:1962 chat.php:2218
+#: chat.php:2262
 msgid "Change"
 msgstr "Промени"
 
-#: chat.php:1899
+#: chat.php:1906
 msgid "Register applicant"
 msgstr "Регистрирай кандидат"
 
-#: chat.php:1907 chat.php:1965 chat.php:1971
+#: chat.php:1914 chat.php:1972 chat.php:1978
 msgid "Register"
 msgstr "Регистрирай"
 
-#: chat.php:1937
+#: chat.php:1944
 msgid "Delete from database"
 msgstr "Изтрий от базата данни"
 
-#: chat.php:1937
+#: chat.php:1944
 msgid "Deny access (!)"
 msgstr "Забрани достъп (!)"
 
-#: chat.php:1939
+#: chat.php:1946
 msgid "Set to applicant (SG)"
 msgstr "Направи кандидат (SG)"
 
-#: chat.php:1941
+#: chat.php:1948
 msgid "Set to regular member"
 msgstr "Направи обикновен член"
 
-#: chat.php:1942
+#: chat.php:1949
 msgid "Set to moderator (M)"
 msgstr "Направи модератор (M)"
 
-#: chat.php:1943
+#: chat.php:1950
 msgid "Set to supermod (SM)"
 msgstr "Направи супер-модератор (SM)"
 
-#: chat.php:1945
+#: chat.php:1952
 msgid "Set to admin (A)"
 msgstr "Направи администратор (A)"
 
-#: chat.php:1957
+#: chat.php:1964
 msgid "Register Guest"
 msgstr "Регистрирай гост"
 
-#: chat.php:1967
+#: chat.php:1974
 msgid "Register new Member"
 msgstr "Регистрирай нов член"
 
-#: chat.php:1975 chat.php:2051 chat.php:2238 chat.php:2279 chat.php:2414
-#: chat.php:2954
+#: chat.php:1982 chat.php:2058 chat.php:2231 chat.php:2272 chat.php:2407
+#: chat.php:2943
 msgid "Reload"
 msgstr "Презареди"
 
-#: chat.php:1988
+#: chat.php:1995
 msgid "Active Sessions"
 msgstr "Активни сесии"
 
-#: chat.php:1989 chat.php:2903 chat.php:4327 chat.php:4328
+#: chat.php:1996 chat.php:2892 chat.php:4316 chat.php:4317
 msgid "Nickname"
 msgstr "Ник"
 
-#: chat.php:1989
+#: chat.php:1996
 msgid "Timeout in"
 msgstr "Изтичане след"
 
-#: chat.php:1989 chat.php:2903
+#: chat.php:1996 chat.php:2892
 msgid "User-Agent"
 msgstr "User-Agent"
 
-#: chat.php:1993
+#: chat.php:2000
 msgid "IP-Address"
 msgstr "IP-адрес"
 
-#: chat.php:1994 bots.php:182
+#: chat.php:2001 bots.php:182
 msgid "Actions"
 msgstr "Действия"
 
-#: chat.php:2036
+#: chat.php:2043
 msgid "Unban"
 msgstr "Премахни бан"
 
-#: chat.php:2059
+#: chat.php:2066
 msgid "Incorrect regular expression!"
 msgstr "Невалиден регулярен израз!"
 
-#: chat.php:2059 chat.php:2067
+#: chat.php:2066 chat.php:2074
 #, php-format
 msgid "Your match was as follows: %s"
 msgstr "Съвпадението ти беше както следва: %s"
 
-#: chat.php:2067
+#: chat.php:2074
 msgid ""
 "Your match was too long. You can use max. 255 characters. Try splitting it "
 "up."
@@ -990,56 +1009,56 @@ msgstr ""
 "Съвпадението ти беше прекалено дълго. Може да използваш най-много 255 "
 "символа. Опитай се да го разделиш."
 
-#: chat.php:2184 chat.php:2249
+#: chat.php:2177 chat.php:2242
 msgid "Filter ID:"
 msgstr "Филтър ID:"
 
-#: chat.php:2185 chat.php:2250
+#: chat.php:2178 chat.php:2243
 msgid "Match"
 msgstr "Съвпадение"
 
-#: chat.php:2186 chat.php:2251
+#: chat.php:2179 chat.php:2244
 msgid "Replace"
 msgstr "Замени"
 
-#: chat.php:2187 chat.php:2221 chat.php:2232
+#: chat.php:2180 chat.php:2214 chat.php:2225
 msgid "Allow in PM"
 msgstr "Разреши в ЛС"
 
-#: chat.php:2188 chat.php:2222 chat.php:2233 chat.php:2252 chat.php:2268
-#: chat.php:2276
+#: chat.php:2181 chat.php:2215 chat.php:2226 chat.php:2245 chat.php:2261
+#: chat.php:2269
 msgid "Regex"
 msgstr "Регулярен израз"
 
-#: chat.php:2190 chat.php:2224 chat.php:2235
+#: chat.php:2183 chat.php:2217 chat.php:2228
 msgid "Case sensitive"
 msgstr "Чувствително към малки и големи букви"
 
-#: chat.php:2229 chat.php:2273
+#: chat.php:2222 chat.php:2266
 msgid "New filter:"
 msgstr "Нов филтър:"
 
-#: chat.php:2236 chat.php:2277
+#: chat.php:2229 chat.php:2270
 msgid "Add"
 msgstr "Добави"
 
-#: chat.php:2350 chat.php:2351 chat.php:2370
+#: chat.php:2343 chat.php:2344 chat.php:2363
 msgid "Private messages"
 msgstr "Лични съобщения"
 
-#: chat.php:2352 chat.php:3121
+#: chat.php:2345 chat.php:3110
 msgid "Send a private message"
 msgstr "Изпрати лично съобщение"
 
-#: chat.php:2371
+#: chat.php:2364
 msgid "Reload messages"
 msgstr "Презареди съобщенията"
 
-#: chat.php:2387
+#: chat.php:2380
 msgid "No private messages yet."
 msgstr "Все още няма лични съобщения."
 
-#: chat.php:2394
+#: chat.php:2387
 msgid ""
 "This chat uses <b>frames</b>. Please enable frames in your browser or use a "
 "suitable one!"
@@ -1047,180 +1066,180 @@ msgstr ""
 "Този чат използва <b>фреймове</b>. Моля позволете фреймовете във вашия "
 "браузър или използвайте друг, подходящ!"
 
-#: chat.php:2394 chat.php:3511 chat.php:3545 chat.php:3621 chat.php:4099
+#: chat.php:2387 chat.php:3500 chat.php:3534 chat.php:3610 chat.php:4088
 msgid "Back to the login page."
 msgstr "Обратно към страницата за вход."
 
-#: chat.php:2413
+#: chat.php:2406
 msgid "Bottom"
 msgstr "Най-долу"
 
-#: chat.php:2414
+#: chat.php:2407
 msgid "Manual refresh required"
 msgstr "Необходимо ръчно опресняване"
 
-#: chat.php:2416 chat.php:3030 chat.php:6169
+#: chat.php:2409 chat.php:3019 chat.php:6197
 msgid "Chatroom"
 msgstr "Чат стая"
 
-#: chat.php:2420
+#: chat.php:2413
 msgid "Open room"
 msgstr "Отворена стая"
 
-#: chat.php:2424 chat.php:6261
+#: chat.php:2417 chat.php:6292
 msgid "Staff inbox"
 msgstr "Входяща кутия на персонала"
 
-#: chat.php:2427 chat.php:6323
+#: chat.php:2420 chat.php:6354
 msgid "Staff log"
 msgstr "Дневник на персонала"
 
-#: chat.php:2430
+#: chat.php:2423
 msgid "Manage rooms"
 msgstr "Управление на стаи"
 
-#: chat.php:2436
+#: chat.php:2429
 msgid "Manage roles"
 msgstr "Управление на роли"
 
-#: chat.php:2439 admin/dms/checkin.php:234
+#: chat.php:2432 admin/dms/checkin.php:234
 msgid "Dead man's switch"
 msgstr "Превключвател на мъртвеца"
 
-#: chat.php:2458
+#: chat.php:2451
 msgid "Top"
 msgstr "Горе"
 
-#: chat.php:2466 chat.php:2970 chat.php:2972
+#: chat.php:2459 chat.php:2959 chat.php:2961
 msgid "Delete selected messages"
 msgstr "Изтрий избраните съобщения"
 
-#: chat.php:2493 chat.php:2918 chat.php:3192 chat.php:3418
+#: chat.php:2486 chat.php:2907 chat.php:3181 chat.php:3407
 msgid "Back to the chat."
 msgstr "Обратно към чата."
 
-#: chat.php:2506 chat.php:2523
+#: chat.php:2499 chat.php:2516
 msgid "Admin notes"
 msgstr "Администраторски бележкиАдминистраторски бележки"
 
-#: chat.php:2509 chat.php:2520
+#: chat.php:2502 chat.php:2513
 msgid "Staff notes"
 msgstr "Бележки на екипа"
 
-#: chat.php:2539
+#: chat.php:2532
 msgid "Please enter a note password."
 msgstr "Моля, въведете парола за бележка."
 
-#: chat.php:2542 chat.php:4281 chat.php:4307 chat.php:4538 chat.php:5010
-#: chat.php:6730
+#: chat.php:2535 chat.php:4270 chat.php:4296 chat.php:4530 chat.php:5016
+#: chat.php:6763
 msgid "Password confirmation does not match!"
 msgstr "Полето за потвърждение на паролата не съвпада!"
 
-#: chat.php:2557
+#: chat.php:2550
 msgid "Notes saved!"
 msgstr "Бележките са запазени!"
 
-#: chat.php:2583 chat.php:3211
+#: chat.php:2576 chat.php:3200
 #, php-format
 msgid "Last edited by %1$s at %2$s"
 msgstr "Последна редакция от %1$s на %2$s"
 
-#: chat.php:2599
+#: chat.php:2592
 msgid "Wrong note password."
 msgstr "Грешна парола за бележките."
 
-#: chat.php:2605
+#: chat.php:2598
 msgid "Enter your note password to view or edit encrypted personal notes."
 msgstr ""
 "Въведете паролата за бележките си, за да прегледате или редактирате "
 "криптираните си лични бележки."
 
-#: chat.php:2613
+#: chat.php:2606
 msgid "Note password"
 msgstr "Парола за бележка"
 
-#: chat.php:2614
+#: chat.php:2607
 msgid "Confirm password"
 msgstr "Потвърдете паролата"
 
-#: chat.php:2615
+#: chat.php:2608
 msgid "View notes"
 msgstr "Преглед на бележките"
 
-#: chat.php:2617
+#: chat.php:2610
 msgid "Save notes"
 msgstr "Запази бележките"
 
-#: chat.php:2619
+#: chat.php:2612
 msgid "Revisions:"
 msgstr "Версии:"
 
-#: chat.php:2622
+#: chat.php:2615
 msgid "Older"
 msgstr "По-стари"
 
-#: chat.php:2626
+#: chat.php:2619
 msgid "Newer"
 msgstr "По-нови"
 
-#: chat.php:2657
+#: chat.php:2650
 msgid "The sodium extension is required to encrypt database content."
 msgstr ""
 "За шифроване на съдържанието на базата данни е необходимо разширението "
 "sodium."
 
-#: chat.php:2668
+#: chat.php:2661
 msgid "Argon2id support is required for account passwords."
 msgstr "За паролите на акаунтите е необходима поддръжка на Argon2id."
 
-#: chat.php:2688
+#: chat.php:2681
 msgid "The sodium extension is required to decrypt database content."
 msgstr ""
 "За дешифриране на съдържанието на базата данни е необходимо разширението "
 "sodium."
 
-#: chat.php:2694 chat.php:2699 chat.php:2707
+#: chat.php:2687 chat.php:2692 chat.php:2700
 msgid "Invalid encrypted database content."
 msgstr "Невалидно съдържание на криптираната база данни."
 
-#: chat.php:2716
+#: chat.php:2709
 msgid "This PHP installation cannot decrypt legacy AES-GCM data."
 msgstr ""
 "Тази инсталация на PHP не може да дешифрира данни в стария формат AES-GCM."
 
-#: chat.php:2720
+#: chat.php:2713
 msgid "Could not authenticate encrypted database content."
 msgstr "Неуспешно удостоверяване на криптираното съдържание на базата данни."
 
-#: chat.php:2749
+#: chat.php:2742
 msgid "The sodium extension is required to encrypt staff logs."
 msgstr ""
 "За шифроване на журналите на персонала е необходимо разширението sodium."
 
-#: chat.php:2770
+#: chat.php:2763
 #, php-format
 msgid "Could not encrypt staff logs: %s"
 msgstr "Неуспешно криптиране на журналите на персонала: %s"
 
-#: chat.php:2779
+#: chat.php:2772
 msgid "The sodium extension is required to encrypt stored notes."
 msgstr "За шифроване на съхранените бележки е необходимо разширението sodium."
 
-#: chat.php:2809
+#: chat.php:2800
 #, php-format
 msgid "Could not migrate database encryption: %s"
 msgstr "Неуспешна миграция на шифроването на базата данни: %s"
 
-#: chat.php:2818
+#: chat.php:2809
 msgid "The sodium extension is required for message encryption."
 msgstr "За шифроване на съобщения е необходимо разширението sodium."
 
-#: chat.php:2838
+#: chat.php:2827
 #, php-format
 msgid "Could not migrate message encryption: %s"
 msgstr "Неуспешна миграция на шифроването на съобщенията: %s"
 
-#: chat.php:2846 chat.php:2870
+#: chat.php:2835 chat.php:2859
 #, php-format
 msgid ""
 "The %s extension of PHP is required for encrypted personal notes. Please "
@@ -1229,39 +1248,39 @@ msgstr ""
 "Разширението %s на PHP е необходимо за криптирането на лични бележки. Моля, "
 "инсталирайте го първо."
 
-#: chat.php:2898 chat.php:2944
+#: chat.php:2887 chat.php:2933
 msgid "Waiting room"
 msgstr "Чакалня"
 
-#: chat.php:2910
+#: chat.php:2899
 msgid "Allow checked"
 msgstr "Допусни избраните"
 
-#: chat.php:2911
+#: chat.php:2900
 msgid "Allow all"
 msgstr "Допусни всички"
 
-#: chat.php:2912
+#: chat.php:2901
 msgid "Deny checked"
 msgstr "Не допускай избраните"
 
-#: chat.php:2913
+#: chat.php:2902
 msgid "Deny all"
 msgstr "Не допускай никого"
 
-#: chat.php:2913
+#: chat.php:2902
 msgid "Send message to denied:"
 msgstr "Изпрати съобщение до недопуснатите:"
 
-#: chat.php:2914
+#: chat.php:2903
 msgid "Submit"
 msgstr "Изпрати"
 
-#: chat.php:2916
+#: chat.php:2905
 msgid "No more entry requests to approve."
 msgstr "Няма повече заявки за присъединяване, чакащи одобрение."
 
-#: chat.php:2946
+#: chat.php:2935
 #, php-format
 msgid ""
 "Welcome %1$s, your login has been delayed, you can access the chat in %2$d "
@@ -1270,7 +1289,7 @@ msgstr ""
 "Добре дошъл, %1$s, влизането ти беше отложено, ще можеш да влезеш в чата "
 "след %2$d секунди."
 
-#: chat.php:2948
+#: chat.php:2937
 #, php-format
 msgid ""
 "Welcome %1$s, your login has been delayed, you can access the chat as soon, "
@@ -1279,7 +1298,7 @@ msgstr ""
 "Добре дошъл, %1$s, влизането ти беше отложено, ще можеш да влезеш в чата "
 "след като бъдеш одобрен от модератор."
 
-#: chat.php:2951
+#: chat.php:2940
 #, php-format
 msgid ""
 "If this page doesn't refresh every %d seconds, use the button below to "
@@ -1288,93 +1307,93 @@ msgstr ""
 "Ако тази страница не се презарежда сама на всеки %d секунди, моля "
 "използвайте бутона за презареждане по-долу за да я презаредите ръчно!"
 
-#: chat.php:2956 chat.php:3480
+#: chat.php:2945 chat.php:3469
 msgid "Exit Chat"
 msgstr "Изход от чата"
 
-#: chat.php:2959 chat.php:3165 chat.php:3176 chat.php:3591
+#: chat.php:2948 chat.php:3154 chat.php:3165 chat.php:3580
 msgid "Rules"
 msgstr "Правила"
 
-#: chat.php:3019 chat.php:3135
+#: chat.php:3008 chat.php:3124
 #, php-format
 msgid "Replying to message #%d"
 msgstr "Отговор на съобщение #%d"
 
-#: chat.php:3030
+#: chat.php:3019
 msgid "Send to"
 msgstr "Изпрати до"
 
-#: chat.php:3039
+#: chat.php:3028
 msgid "All chatters"
 msgstr "Всички в чата"
 
-#: chat.php:3045
+#: chat.php:3034
 msgid "Members only"
 msgstr "Само до членовете"
 
-#: chat.php:3052
+#: chat.php:3041
 msgid "Staff only"
 msgstr "Само до екипа"
 
-#: chat.php:3059
+#: chat.php:3048
 msgid "Admin only"
 msgstr "Само до админ"
 
-#: chat.php:3068 chat.php:3146
+#: chat.php:3057 chat.php:3135
 msgid "(offline)"
 msgstr "(офлайн)"
 
-#: chat.php:3070 chat.php:3148
+#: chat.php:3059 chat.php:3137
 msgid "(logging out)"
 msgstr "(излизане)"
 
-#: chat.php:3094
+#: chat.php:3083
 msgid "Also purge messages"
 msgstr "Също заличи съобщенията"
 
-#: chat.php:3101
+#: chat.php:3090
 msgid "Delete last message"
 msgstr "Изтрий последното съобщение"
 
-#: chat.php:3106
+#: chat.php:3095
 msgid "Delete all messages"
 msgstr "Изтрий всички съобщения"
 
-#: chat.php:3108
+#: chat.php:3097
 msgid "Switch to single-line"
 msgstr "Превключи на многоредово поле"
 
-#: chat.php:3110
+#: chat.php:3099
 msgid "Switch to multi-line"
 msgstr "Превключи на едноредово поле"
 
-#: chat.php:3123
+#: chat.php:3112
 msgid "Private messages are disabled for your account."
 msgstr "Личните съобщения са деактивирани за профила ви."
 
-#: chat.php:3137
+#: chat.php:3126
 msgid "To"
 msgstr "До"
 
-#: chat.php:3137
+#: chat.php:3126
 msgid "Choose a recipient"
 msgstr "Изберете получател"
 
-#: chat.php:3152 chat.php:6270
+#: chat.php:3141 chat.php:6301
 msgid "Message"
 msgstr "Съобщение"
 
-#: chat.php:3153
+#: chat.php:3142
 msgid "Send private message"
 msgstr "Изпрати лично съобщение"
 
-#: chat.php:3161
+#: chat.php:3150
 #, php-format
 msgid "Welcome %s!"
 msgstr "Добре дошъл, %s!"
 
-#: chat.php:3162
+#: chat.php:3151
 #, php-format
 msgid ""
 "If this frame does not reload in %d seconds, you'll have to enable automatic "
@@ -1392,11 +1411,11 @@ msgstr ""
 "презареждане на ниво сървър/прокси) да използвате бутона за ръчно "
 "презареждане на вашия браузър."
 
-#: chat.php:3178
+#: chat.php:3167
 msgid "Help"
 msgstr "Помощ"
 
-#: chat.php:3179
+#: chat.php:3168
 msgid ""
 "All functions should be pretty much self-explaining, just use the buttons. "
 "In your profile you can adjust the refresh rate and font colour, as well as "
@@ -1409,7 +1428,7 @@ msgstr ""
 "u> Това е чат, така че ако спреш да чатиш, след известно време ще бъдеш "
 "амтоматично изкаран от чата."
 
-#: chat.php:3181
+#: chat.php:3170
 msgid ""
 "If you want to embed an image in your post, simply put [img] in front of "
 "your image URL. Example: [img]http://example.com/images/file.jpg will embed "
@@ -1419,7 +1438,7 @@ msgstr ""
 "пред линка с изображението. Пример: [img]http://example.com/images/file.jpg "
 "ще вгради изображението в поста ти."
 
-#: chat.php:3184
+#: chat.php:3173
 msgid ""
 "Members: You'll have some more options in your profile. You can adjust your "
 "font face, change your password anytime and of course you can delete your "
@@ -1429,7 +1448,7 @@ msgstr ""
 "фона, да променяте паролата си по всяко време, и разбира се, да изтриете "
 "акаунта си."
 
-#: chat.php:3186
+#: chat.php:3175
 msgid ""
 "Moderators: Notice the Admin-button at the bottom. It'll bring up a page "
 "where you can clean the room, kick chatters, view all active sessions and "
@@ -1440,7 +1459,7 @@ msgstr ""
 "да преглеждате всички активни сесии и да забраните напълно достъпа на гости, "
 "ако е необходимо."
 
-#: chat.php:3188
+#: chat.php:3177
 msgid ""
 "Admins: You'll be furthermore able to register guests, edit members and "
 "register new nicknames."
@@ -1448,129 +1467,129 @@ msgstr ""
 "Администратори: Вие ще можете допълнително да регистрирате гости, да "
 "редактирате профили на членове и да регистрирате нови никове."
 
-#: chat.php:3224
+#: chat.php:3213
 msgid "Your Profile"
 msgstr "Твоят профил"
 
-#: chat.php:3254
+#: chat.php:3243
 msgid "Don't ignore anymore"
 msgstr "Спри да игнорираш"
 
-#: chat.php:3262
+#: chat.php:3251
 msgid "Ignore"
 msgstr "Игнорирай"
 
-#: chat.php:3273
+#: chat.php:3262
 #, php-format
 msgid "Refresh rate (%1$d-%2$d seconds)"
 msgstr "Честота на опресняване (%1$d-%2$d секунди)"
 
-#: chat.php:3277 chat.php:3280
+#: chat.php:3266 chat.php:3269
 msgid "View examples"
 msgstr "Виж примери"
 
-#: chat.php:3284
+#: chat.php:3273
 msgid "Fontface"
 msgstr "Облик на шрифта"
 
-#: chat.php:3285
+#: chat.php:3274
 msgid "Room Default"
 msgstr "По подразбиране за стаята"
 
-#: chat.php:3298
+#: chat.php:3287
 msgid "Bold"
 msgstr "Получер"
 
-#: chat.php:3302
+#: chat.php:3291
 msgid "Italic"
 msgstr "Курсив"
 
-#: chat.php:3306
+#: chat.php:3295
 msgid "Small"
 msgstr "Малък"
 
-#: chat.php:3309
+#: chat.php:3298
 msgid "Example for your chosen font"
 msgstr "Пример за избрания шрифт"
 
-#: chat.php:3313
+#: chat.php:3302
 msgid "Autoscroll (for old browsers or top-to-bottom sort)."
 msgstr ""
 "Автоматично скролиране (за старите браузъри или сортиране от горе надолу)."
 
-#: chat.php:3344
+#: chat.php:3333
 msgid "For everyone"
 msgstr "За всички"
 
-#: chat.php:3349
+#: chat.php:3338
 msgid "For members only"
 msgstr "Само за членове"
 
-#: chat.php:3354
+#: chat.php:3343
 msgid "For staff only"
 msgstr "Само за екипа"
 
-#: chat.php:3358
+#: chat.php:3347
 msgid "Time zone"
 msgstr "Часова зона"
 
-#: chat.php:3371
+#: chat.php:3360
 msgid "Change Password"
 msgstr "Промени парола"
 
-#: chat.php:3373
+#: chat.php:3362
 msgid "Old password:"
 msgstr "Стара парола:"
 
-#: chat.php:3374
+#: chat.php:3363
 msgid "New password:"
 msgstr "Нова парола:"
 
-#: chat.php:3375
+#: chat.php:3364
 msgid "Confirm new password:"
 msgstr "Потвърди новата парола:"
 
-#: chat.php:3378
+#: chat.php:3367
 msgid "PGP two-factor authentication"
 msgstr "PGP двуфакторно удостоверяване"
 
-#: chat.php:3379
+#: chat.php:3368
 msgid "Paste your PGP public key here to require PGP 2FA at login."
 msgstr ""
 "Поставете публичния си PGP ключ тук, за да изисквате PGP двуфакторно "
 "удостоверяване при влизане."
 
-#: chat.php:3380
+#: chat.php:3369
 msgid "Remove PGP two-factor authentication"
 msgstr "Премахване на двуфакторното удостоверяване с PGP"
 
-#: chat.php:3383
+#: chat.php:3372
 msgid "Email account options"
 msgstr "Опции за имейл акаунта"
 
-#: chat.php:3384
+#: chat.php:3373
 msgid "Optional email address:"
 msgstr "Незадължителен имейл адрес:"
 
-#: chat.php:3386
+#: chat.php:3375
 msgid "Email address verified."
 msgstr "Имейл адресът е потвърден."
 
-#: chat.php:3386
+#: chat.php:3375
 msgid "Email address not verified."
 msgstr "Имейл адресът не е потвърден."
 
-#: chat.php:3388
+#: chat.php:3377
 msgid "Send verification code"
 msgstr "Изпрати код за потвърждение"
 
-#: chat.php:3390
+#: chat.php:3379
 msgid "Enable email two-factor authentication when no PGP key is configured"
 msgstr ""
 "Включване на двуфакторно удостоверяване по имейл, когато не е конфигуриран "
 "PGP ключ"
 
-#: chat.php:3392
+#: chat.php:3381
 msgid ""
 "PGP is always used for two-factor authentication when a PGP key is "
 "configured."
@@ -1578,14 +1597,14 @@ msgstr ""
 "PGP винаги се използва за двуфакторно удостоверяване, когато е конфигуриран "
 "PGP ключ."
 
-#: chat.php:3394
+#: chat.php:3383
 msgid ""
 "A verified email can also be used for passwordless login and password reset."
 msgstr ""
 "Потвърденият имейл адрес може да се използва и за вход без парола и за "
 "нулиране на паролата."
 
-#: chat.php:3397
+#: chat.php:3386
 msgid ""
 "Verify an email address before using email login, password reset, or email "
 "two-factor authentication."
@@ -1593,84 +1612,84 @@ msgstr ""
 "Потвърдете имейл адреса, преди да използвате вход с имейл, нулиране на "
 "паролата или двуфакторно удостоверяване по имейл."
 
-#: chat.php:3401
+#: chat.php:3390
 msgid "Change Nickname"
 msgstr "Промени ник"
 
-#: chat.php:3402
+#: chat.php:3391
 msgid "New nickname:"
 msgstr "Нов ник:"
 
-#: chat.php:3406
+#: chat.php:3395
 msgid "Save changes"
 msgstr "Запази промените"
 
-#: chat.php:3409 chat.php:4098
+#: chat.php:3398 chat.php:4087
 msgid "Email verification code:"
 msgstr "Код за потвърждение по имейл:"
 
-#: chat.php:3409
+#: chat.php:3398
 msgid "Verify email address"
 msgstr "Потвърдете имейл адреса"
 
-#: chat.php:3412
+#: chat.php:3401
 msgid "Delete account"
 msgstr "Изтрий акаунт"
 
-#: chat.php:3438
+#: chat.php:3427
 msgid "Reload Post Box"
 msgstr "Презареди пощенската кутия"
 
-#: chat.php:3441
+#: chat.php:3430
 msgid "Reload Messages"
 msgstr "Презареди съобщенията"
 
-#: chat.php:3444
+#: chat.php:3433
 msgid "Profile"
 msgstr "Профил"
 
-#: chat.php:3455
+#: chat.php:3444
 msgid "View public notes"
 msgstr "Чета́ обще́ствен Бележки"
 
-#: chat.php:3462
+#: chat.php:3451
 msgid "Clone"
 msgstr "Клонирай"
 
-#: chat.php:3467
+#: chat.php:3456
 msgid "Private messages window"
 msgstr "Прозорец за лични съобщения"
 
-#: chat.php:3475
+#: chat.php:3464
 msgid "Rearrange"
 msgstr "Преподредба"
 
-#: chat.php:3478
+#: chat.php:3467
 msgid "Rules & Help"
 msgstr "Правила & Помощ"
 
-#: chat.php:3499 chat.php:3503
+#: chat.php:3488 chat.php:3492
 msgid "File not found!"
 msgstr "Файлът не е намерен!"
 
-#: chat.php:3511
+#: chat.php:3500
 #, php-format
 msgid "Bye %s, visit again soon!"
 msgstr "Чао, драги %s, скоро те очакваме отново!"
 
-#: chat.php:3518
+#: chat.php:3507
 msgid "Colourtable"
 msgstr "Таблица с цветове"
 
-#: chat.php:3529
+#: chat.php:3518
 msgid "Back to your Profile"
 msgstr "Обратно в твоя профил"
 
-#: chat.php:3537
+#: chat.php:3526
 msgid "PGP authentication"
 msgstr "PGP удостоверяване"
 
-#: chat.php:3538
+#: chat.php:3527
 msgid ""
 "Decrypt this message with your PGP private key, then enter the verification "
 "code."
@@ -1678,103 +1697,108 @@ msgstr ""
 "Дешифрирайте това съобщение с вашия личен PGP ключ, след което въведете кода "
 "за потвърждение."
 
-#: chat.php:3543
+#: chat.php:3532
 msgid "Verification code:"
 msgstr "Код за потвърждение:"
 
-#: chat.php:3544 chat.php:3581 chat.php:3598 chat.php:4098
+#: chat.php:3533 chat.php:3570 chat.php:3587 chat.php:4087
 msgid "Enter Chat"
 msgstr "Влез в чата"
 
-#: chat.php:3570
+#: chat.php:3559
 msgid "Repeat password<br>to register"
 msgstr "Повтори паролата <br>за да се регистрираш"
 
-#: chat.php:3570
+#: chat.php:3559
 msgid "(optional)"
 msgstr "(опционално)"
 
-#: chat.php:3575
+#: chat.php:3564
 msgid "Guests, choose a colour:"
 msgstr "Гости, изберете цвят:"
 
-#: chat.php:3575
+#: chat.php:3564
 msgid "Random Colour"
 msgstr "Произволен цвят"
 
-#: chat.php:3579 chat.php:3596 chat.php:3744
+#: chat.php:3564 chat.php:3566
+#, fuzzy
+msgid "Custom colour"
+msgstr "Персонализирани роли"
+
+#: chat.php:3568 chat.php:3585 chat.php:3733
 msgid "Sorry, currently members only!"
 msgstr "Съжаляваме, но в момента се допускат само членове!"
 
-#: chat.php:3582 chat.php:3583
+#: chat.php:3571 chat.php:3572
 msgid "- OR -"
 msgstr "- ИЛИ -"
 
-#: chat.php:3582
+#: chat.php:3571
 msgid "Log in with PGP"
 msgstr "Влизане с PGP"
 
-#: chat.php:3583
+#: chat.php:3572
 msgid "Log in with email"
 msgstr "Влизане с имейл"
 
-#: chat.php:3584
+#: chat.php:3573
 msgid "Forgot password? Reset with PGP or email"
 msgstr "Забравена парола? Нулирайте я с PGP или по имейл"
 
-#: chat.php:3621
+#: chat.php:3610
 #, php-format
 msgid "Error: %s"
 msgstr "Грешка: %s"
 
-#: chat.php:3634
+#: chat.php:3623
 msgid "Fatal error"
 msgstr "Фатална грешка"
 
-#: chat.php:3637
+#: chat.php:3626
 #, php-format
 msgid "Fatal error: %s"
 msgstr "Фатална грешка: %s"
 
-#: chat.php:3649 chat.php:4461
+#: chat.php:3638 chat.php:4451
 msgid "Failed login attempt(s)"
 msgstr "Неуспешен опит за влизане"
 
-#: chat.php:3656
+#: chat.php:3645
 #, php-format
 msgid "Read %d messages in your inbox"
 msgstr "Прочети %d съобщения в пощенската ти кутия"
 
-#: chat.php:3665
+#: chat.php:3654
 #, php-format
 msgid "%d new guests to approve"
 msgstr "%d нови гости чакат одобрение"
 
-#: chat.php:3685
+#: chat.php:3674
 msgid "logging out"
 msgstr "излизане"
 
-#: chat.php:3700
+#: chat.php:3689
 msgid "Admin:"
 msgstr "Администрация:"
 
-#: chat.php:3703
+#: chat.php:3692
 msgid "Staff"
 msgstr "Екипа"
 
-#: chat.php:3705
+#: chat.php:3694
 msgid "Staff:"
 msgstr "Екипа:"
 
-#: chat.php:3710
+#: chat.php:3699
 msgid "Members:"
 msgstr "Членове:"
 
-#: chat.php:3712
+#: chat.php:3701
 msgid "Guests"
 msgstr "Гости"
 
-#: chat.php:3738 chat.php:4805 chat.php:5104 chat.php:6726 bots.php:54
+#: chat.php:3727 chat.php:4807 chat.php:5110 chat.php:6759 bots.php:54
 #, php-format
 msgid ""
 "Invalid nickname (%1$d characters maximum and has to match the regular "
@@ -1783,8 +1807,8 @@ msgstr ""
 "Невалиден ник (Максимум %1$d символа и трябва да съвпада с регулярния израз "
 "\"%2$s\")"
 
-#: chat.php:3741 chat.php:4283 chat.php:4309 chat.php:4808 chat.php:5001
-#: chat.php:6728
+#: chat.php:3730 chat.php:4272 chat.php:4298 chat.php:4810 chat.php:5007
+#: chat.php:6761
 #, php-format
 msgid ""
 "Invalid password (At least %1$d characters and has to match the regular "
@@ -1793,11 +1817,11 @@ msgstr ""
 "Невалидна парола (Най-малко %1$d символа и трябва да съвпада с регулярния "
 "израз \"%2$s\")"
 
-#: chat.php:3749 chat.php:3915 chat.php:4110 chat.php:4530
+#: chat.php:3738 chat.php:3904 chat.php:4099 chat.php:4522
 msgid "Wrong global Password!"
 msgstr "Грешна глобална парола!"
 
-#: chat.php:3813
+#: chat.php:3802
 msgid ""
 "The PHP exec function or the gnupg extension is required for PGP two-factor "
 "authentication."
@@ -1805,24 +1829,24 @@ msgstr ""
 "За двуфакторно удостоверяване с PGP е необходима функцията exec на PHP или "
 "разширението gnupg."
 
-#: chat.php:3818
+#: chat.php:3807
 msgid ""
 "Could not create a temporary directory for PGP two-factor authentication."
 msgstr ""
 "Неуспешно създаване на временна директория за двуфакторно удостоверяване с "
 "PGP."
 
-#: chat.php:3828 chat.php:3839
+#: chat.php:3817 chat.php:3828
 msgid "Invalid PGP public key."
 msgstr "Невалиден публичен ключ PGP."
 
-#: chat.php:3843
+#: chat.php:3832
 msgid "Could not encrypt the PGP two-factor authentication challenge."
 msgstr ""
 "Неуспешно шифроване на предизвикателството за двуфакторно удостоверяване "
 "чрез PGP."
 
-#: chat.php:3862
+#: chat.php:3851
 msgid ""
 "The gpg command or the gnupg extension is required for PGP two-factor "
 "authentication."
@@ -1830,46 +1854,46 @@ msgstr ""
 "За двуфакторно удостоверяване с PGP е необходима командата gpg или "
 "разширението gnupg."
 
-#: chat.php:3901
+#: chat.php:3890
 #, php-format
 msgid "Your verification code for %s is: %s"
 msgstr "Кодът ви за потвърждение за %s е: %s"
 
-#: chat.php:3923
+#: chat.php:3912
 msgid "Enter a nickname to log in with PGP."
 msgstr "Въведете псевдоним, с който да влезете чрез PGP."
 
-#: chat.php:3929
+#: chat.php:3918
 msgid "This account does not have PGP authentication configured."
 msgstr "За този акаунт не е конфигурирано удостоверяване с PGP."
 
-#: chat.php:3936
+#: chat.php:3925
 #, php-format
 msgid "Your PGP login code for %s is: %s"
 msgstr "Кодът ви за вход с PGP за %s е: %s"
 
-#: chat.php:4096
+#: chat.php:4085
 msgid "Email authentication"
 msgstr "Удостоверяване по имейл"
 
-#: chat.php:4128
+#: chat.php:4117
 msgid ""
 "If an account with a verified email address exists, a login code has been "
 "sent."
 msgstr "Ако съществува акаунт с потвърден имейл адрес, е изпратен код за вход."
 
-#: chat.php:4135
+#: chat.php:4124
 msgid "Email two-factor authentication requires a verified email address."
 msgstr ""
 "За двуфакторното удостоверяване по имейл е необходим потвърден имейл адрес."
 
-#: chat.php:4142
+#: chat.php:4131
 msgid "Unable to send the email authentication code. Please try again later."
 msgstr ""
 "Неуспешно изпращане на кода за удостоверяване по имейл. Моля, опитайте "
 "отново по-късно."
 
-#: chat.php:4144
+#: chat.php:4133
 msgid ""
 "A two-factor authentication code has been sent to your verified email "
 "address."
@@ -1877,19 +1901,19 @@ msgstr ""
 "Код за двуфакторно удостоверяване беше изпратен на потвърдения ви имейл "
 "адрес."
 
-#: chat.php:4169
+#: chat.php:4158
 msgid "Invalid or expired email authentication code."
 msgstr "Невалиден или изтекъл код за удостоверяване по имейл."
 
-#: chat.php:4197
+#: chat.php:4186
 msgid "Invalid PGP two-factor authentication challenge."
 msgstr "Невалидно предизвикателство за двуфакторно удостоверяване чрез PGP."
 
-#: chat.php:4206
+#: chat.php:4195
 msgid "Invalid or expired PGP two-factor authentication code."
 msgstr "Невалиден или изтекъл код за двуфакторно удостоверяване чрез PGP."
 
-#: chat.php:4237
+#: chat.php:4226
 msgid ""
 "If this account has PGP authentication configured, a reset challenge can be "
 "requested."
@@ -1897,12 +1921,12 @@ msgstr ""
 "Ако за този акаунт е конфигурирано PGP удостоверяване, може да бъде заявено "
 "предизвикателство за нулиране."
 
-#: chat.php:4245
+#: chat.php:4234
 #, php-format
 msgid "Your password reset code for %s is: %s"
 msgstr "Кодът ви за нулиране на паролата за %s е: %s"
 
-#: chat.php:4248
+#: chat.php:4237
 msgid ""
 "Decrypt the challenge with your PGP key, then enter the code and your new "
 "password below."
@@ -1910,7 +1934,7 @@ msgstr ""
 "Дешифрирайте предизвикателството с вашия PGP ключ, след което въведете кода "
 "и новата си парола по-долу."
 
-#: chat.php:4263
+#: chat.php:4252
 msgid ""
 "If an account with a verified email address exists, a password reset code "
 "has been sent."
@@ -1918,147 +1942,147 @@ msgstr ""
 "Ако съществува акаунт с потвърден имейл адрес, е изпратен код за нулиране на "
 "паролата."
 
-#: chat.php:4279
+#: chat.php:4268
 msgid "Invalid or expired PGP password reset challenge."
 msgstr ""
 "Невалидно или изтекло предизвикателство за нулиране на паролата чрез PGP."
 
-#: chat.php:4289 chat.php:4315
+#: chat.php:4278 chat.php:4304
 msgid ""
 "Password reset successfully. You can now sign in with your new password."
 msgstr ""
 "Паролата беше успешно нулирана. Вече можете да влезете с новата си парола."
 
-#: chat.php:4305
+#: chat.php:4294
 msgid "Invalid or expired email password reset code."
 msgstr "Невалиден или изтекъл код за нулиране на паролата по имейл."
 
-#: chat.php:4327
+#: chat.php:4316
 msgid "Request PGP challenge"
 msgstr "Заявка за PGP предизвикателство"
 
-#: chat.php:4328
+#: chat.php:4317
 msgid "Send email reset code"
 msgstr "Изпрати код за нулиране по имейл"
 
-#: chat.php:4330
+#: chat.php:4319
 msgid "Encrypted PGP challenge"
 msgstr "Криптирано PGP предизвикателство"
 
-#: chat.php:4332
+#: chat.php:4321
 msgid "PGP verification code"
 msgstr "Код за потвърждение на PGP"
 
-#: chat.php:4333 chat.php:4340
+#: chat.php:4322 chat.php:4329
 msgid "New password"
 msgstr "Нова парола"
 
-#: chat.php:4334 chat.php:4341
+#: chat.php:4323 chat.php:4330
 msgid "Confirm new password"
 msgstr "Потвърдете новата парола"
 
-#: chat.php:4337
+#: chat.php:4326
 msgid "Reset password with email"
 msgstr "Нулиране на паролата чрез имейл"
 
-#: chat.php:4339
+#: chat.php:4328
 msgid "Email verification code"
 msgstr "Код за потвърждение по имейл"
 
-#: chat.php:4343
+#: chat.php:4332
 msgid "Back to login"
 msgstr "Обратно към входа"
 
-#: chat.php:4353 chat.php:4374
+#: chat.php:4342 chat.php:4364
 msgid "Wrong Captcha"
 msgstr "Грешна Captcha"
 
-#: chat.php:4358 chat.php:4366
+#: chat.php:4348 chat.php:4356
 msgid "Captcha already used or timed out."
 msgstr "Captcha-та е вече използвана или е изтекла."
 
-#: chat.php:4420
+#: chat.php:4410
 msgid "A user with this nickname is already logged in."
 msgstr "Потребителят с това потребителско име е вече логнат."
 
-#: chat.php:4420 chat.php:4742 chat.php:5015
+#: chat.php:4410 chat.php:4744 chat.php:5021
 msgid "Wrong Password!"
 msgstr "Грешна парола!"
 
-#: chat.php:4464
+#: chat.php:4454
 msgid "Dismiss"
 msgstr "Призна"
 
-#: chat.php:4579
+#: chat.php:4580
 msgid "no kick message"
 msgstr "Причина:"
 
-#: chat.php:4663
+#: chat.php:4665
 msgid "Invalid/expired session"
 msgstr "Невалидна/изтекла сесия"
 
-#: chat.php:4679 chat.php:5467
+#: chat.php:4681 chat.php:5477
 msgid "You have been kicked!"
 msgstr "Ти беше изгонен от чата!"
 
-#: chat.php:4689
+#: chat.php:4691
 #, php-format
 msgid "Currently %d chatter(s) in room:"
 msgstr "В стаята има %d потребители:"
 
-#: chat.php:4742
+#: chat.php:4744
 msgid "This nickname is a registered member."
 msgstr "Този ник е на регистриран член."
 
-#: chat.php:4771 chat.php:4813
+#: chat.php:4773 chat.php:4815
 #, php-format
 msgid "%s is already registered."
 msgstr "%s е вече регистриран."
 
-#: chat.php:4780 chat.php:4802
+#: chat.php:4782 chat.php:4804
 #, php-format
 msgid "Can't register %s"
 msgstr "Не мога да регистрирам %s"
 
-#: chat.php:4790 chat.php:4836
+#: chat.php:4792 chat.php:4838
 #, php-format
 msgid "%s successfully registered."
 msgstr "%s е успешно регистриран."
 
-#: chat.php:4844 chat.php:4849
+#: chat.php:4846 chat.php:4851
 #, php-format
 msgid "Can't change status of %s"
 msgstr "Не мога да променя статуса на %s"
 
-#: chat.php:4863
+#: chat.php:4865
 #, php-format
 msgid "%s successfully deleted from database."
 msgstr "%s е успешно изтрит от базата данни."
 
-#: chat.php:4873
+#: chat.php:4879
 #, php-format
 msgid "Status of %s successfully changed."
 msgstr "Статусът за %s бе успешно променен."
 
-#: chat.php:4891
+#: chat.php:4897
 #, php-format
 msgid "Successfully reset password for %s"
 msgstr "Паролата за %s беше нулирана успешно"
 
-#: chat.php:4893
+#: chat.php:4899
 #, php-format
 msgid "Can't reset password for %s"
 msgstr "Не може да се нулира паролата за %s"
 
-#: chat.php:4963 chat.php:4967
+#: chat.php:4969 chat.php:4973
 msgid "Invalid email address."
 msgstr "Невалиден имейл адрес."
 
-#: chat.php:5034
+#: chat.php:5040
 msgid "Could not load your account email settings."
 msgstr "Неуспешно зареждане на настройките за имейл на акаунта ви."
 
-#: chat.php:5064
+#: chat.php:5070
 msgid ""
 "The email address was saved, but the verification code could not be sent. "
 "Check the SMTP configuration and try again."
@@ -2066,38 +2090,38 @@ msgstr ""
 "Имейл адресът беше запазен, но кодът за потвърждение не можа да бъде "
 "изпратен. Проверете SMTP конфигурацията и опитайте отново."
 
-#: chat.php:5066
+#: chat.php:5072
 msgid "The email address was saved. A verification code has been sent."
 msgstr "Имейл адресът беше запазен. Изпратен е код за потвърждение."
 
-#: chat.php:5069
+#: chat.php:5075
 msgid "The email address was removed."
 msgstr "Имейл адресът беше премахнат."
 
-#: chat.php:5072
+#: chat.php:5078
 msgid "This email address is already verified."
 msgstr "Този имейл адрес вече е потвърден."
 
-#: chat.php:5075
+#: chat.php:5081
 msgid ""
 "The email address was saved. Verify it before using email account options."
 msgstr ""
 "Имейл адресът беше запазен. Потвърдете го, преди да използвате опциите на "
 "имейл акаунта."
 
-#: chat.php:5078
+#: chat.php:5084
 msgid "Your profile has successfully been saved."
 msgstr "Профилът ти беше успешно съхранен."
 
-#: chat.php:5085
+#: chat.php:5091
 msgid "Only registered members can verify an email address."
 msgstr "Само регистрирани членове могат да потвърдят имейл адрес."
 
-#: chat.php:5093
+#: chat.php:5099
 msgid "Invalid or expired email verification code."
 msgstr "Невалиден или изтекъл код за потвърждение по имейл."
 
-#: chat.php:5097
+#: chat.php:5103
 msgid ""
 "Email address verified. You can now enable email two-factor authentication "
 "in your profile."
@@ -2105,27 +2129,27 @@ msgstr ""
 "Имейл адресът е потвърден. Вече можете да включите двуфакторно "
 "удостоверяване по имейл в профила си."
 
-#: chat.php:5109
+#: chat.php:5115
 msgid "Nickname is already taken"
 msgstr "Този ник се използва от друг"
 
-#: chat.php:5902
+#: chat.php:5912
 msgid "system message"
 msgstr "съобщение от системата"
 
-#: chat.php:5934
+#: chat.php:5953
 msgid "Report message"
 msgstr "Докладвай съобщение"
 
-#: chat.php:5942
+#: chat.php:5963
 msgid "Reply"
 msgstr "Отговор"
 
-#: chat.php:5986
+#: chat.php:6008
 msgid "Unknown bot"
 msgstr "Неизвестен бот"
 
-#: chat.php:6212
+#: chat.php:6243
 msgid ""
 "Bot tokens cannot be kicked. Revoke the bot token from the bot management "
 "page."
@@ -2133,17 +2157,17 @@ msgstr ""
 "Бот токените не могат да бъдат изритани. Отнемете бот токена от страницата "
 "за управление на ботове."
 
-#: chat.php:6213
+#: chat.php:6244
 #, php-format
 msgid "Kicked from staff inbox after report #%d by %s"
 msgstr "Изгонен от служебната входяща кутия след сигнал №%d от %s"
 
-#: chat.php:6214
+#: chat.php:6245
 #, php-format
 msgid "Kicked %s for %d minutes."
 msgstr "%s беше изгонен за %d минути."
 
-#: chat.php:6216
+#: chat.php:6247
 msgid ""
 "This user could not be kicked. They may be offline or have equal or higher "
 "status."
@@ -2151,7 +2175,7 @@ msgstr ""
 "Този потребител не можа да бъде изгонен. Възможно е да е офлайн или да има "
 "равен или по-висок статус."
 
-#: chat.php:6262
+#: chat.php:6293
 msgid ""
 "Reported messages are visible only to staff with report-review access. "
 "Kicking a user applies the configured kick penalty."
@@ -2160,201 +2184,201 @@ msgstr ""
 "доклади. Изгонването на потребител прилага конфигурираната санкция за "
 "изгонване."
 
-#: chat.php:6270
+#: chat.php:6301
 msgid "Report"
 msgstr "Докладвай"
 
-#: chat.php:6271
+#: chat.php:6302
 #, php-format
 msgid "Reported by %1$s · Posted by %2$s · %3$s"
 msgstr "Докладвано от %1$s · Публикувано от %2$s · %3$s"
 
-#: chat.php:6273
+#: chat.php:6304
 msgid "Dismiss report"
 msgstr "Отхвърляне на сигнала"
 
-#: chat.php:6274
+#: chat.php:6305
 msgid "Remove message"
 msgstr "Премахване на съобщение"
 
-#: chat.php:6276
+#: chat.php:6307
 #, php-format
 msgid "Kick/ban %s for %d minutes"
 msgstr "Изгонване/блокиране на %s за %d минути"
 
-#: chat.php:6279
+#: chat.php:6310
 msgid "Manage bot tokens"
 msgstr "Управление на токени на ботове"
 
-#: chat.php:6290
+#: chat.php:6321
 msgid "System"
 msgstr "Система"
 
-#: chat.php:6323
+#: chat.php:6354
 msgid "Time"
 msgstr "Време"
 
-#: chat.php:6323
+#: chat.php:6354
 msgid "Staff member"
 msgstr "Член на персонала"
 
-#: chat.php:6323
+#: chat.php:6354
 msgid "Action"
 msgstr "Действие"
 
-#: chat.php:6323
+#: chat.php:6354
 msgid "Target"
 msgstr "Цел"
 
-#: chat.php:6323
+#: chat.php:6354
 msgid "Details"
 msgstr "Подробности"
 
-#: chat.php:6539
+#: chat.php:6574
 msgid "Beige"
 msgstr "Бежово"
 
-#: chat.php:6540
+#: chat.php:6575
 msgid "Black"
 msgstr "Черно"
 
-#: chat.php:6541
+#: chat.php:6576
 msgid "Blue"
 msgstr "Синьо"
 
-#: chat.php:6542
+#: chat.php:6577
 msgid "Blue violet"
 msgstr "Виолетово-синьо"
 
-#: chat.php:6543
+#: chat.php:6578
 msgid "Brown"
 msgstr "Кафяво"
 
-#: chat.php:6544
+#: chat.php:6579
 msgid "Cyan"
 msgstr "Зелено-синьо"
 
-#: chat.php:6545
+#: chat.php:6580
 msgid "Dark blue"
 msgstr "Тъмносиньо"
 
-#: chat.php:6546
+#: chat.php:6581
 msgid "Dark green"
 msgstr "Тъмнозелено"
 
-#: chat.php:6547
+#: chat.php:6582
 msgid "Dark red"
 msgstr "Тъмночервено"
 
-#: chat.php:6548
+#: chat.php:6583
 msgid "Dark violet"
 msgstr "Тъмновиолетово"
 
-#: chat.php:6549
+#: chat.php:6584
 msgid "Sky blue"
 msgstr "Небесно синьо"
 
-#: chat.php:6550
+#: chat.php:6585
 msgid "Gold"
 msgstr "Златно"
 
-#: chat.php:6551
+#: chat.php:6586
 msgid "Grey"
 msgstr "Сиво"
 
-#: chat.php:6552
+#: chat.php:6587
 msgid "Green"
 msgstr "Зелено"
 
-#: chat.php:6553
+#: chat.php:6588
 msgid "Hot pink"
 msgstr "Топло розово"
 
-#: chat.php:6554
+#: chat.php:6589
 msgid "Indigo"
 msgstr "Индиго"
 
-#: chat.php:6555
+#: chat.php:6590
 msgid "Light blue"
 msgstr "Светлосиньо"
 
-#: chat.php:6556
+#: chat.php:6591
 msgid "Light green"
 msgstr "Светлозелено"
 
-#: chat.php:6557
+#: chat.php:6592
 msgid "Lime green"
 msgstr "Липовозелено"
 
-#: chat.php:6558
+#: chat.php:6593
 msgid "Magenta"
 msgstr "Лилаво-червено (Маджента)"
 
-#: chat.php:6559
+#: chat.php:6594
 msgid "Olive"
 msgstr "Тъмно жълто-зелено"
 
-#: chat.php:6560
+#: chat.php:6595
 msgid "Orange"
 msgstr "Оранжево"
 
-#: chat.php:6561
+#: chat.php:6596
 msgid "Orange red"
 msgstr "Оранжево-червено"
 
-#: chat.php:6562
+#: chat.php:6597
 msgid "Purple"
 msgstr "Лилаво"
 
-#: chat.php:6563
+#: chat.php:6598
 msgid "Red"
 msgstr "Червено"
 
-#: chat.php:6564
+#: chat.php:6599
 msgid "Royal blue"
 msgstr "Кралско синьо"
 
-#: chat.php:6565
+#: chat.php:6600
 msgid "Sea green"
 msgstr "Морско зелено"
 
-#: chat.php:6566
+#: chat.php:6601
 msgid "Sienna"
 msgstr "Златисто-жълто (Охра)"
 
-#: chat.php:6567
+#: chat.php:6602
 msgid "Silver"
 msgstr "Сребърно"
 
-#: chat.php:6568
+#: chat.php:6603
 msgid "Tan"
 msgstr "Жълто-кафяво"
 
-#: chat.php:6569
+#: chat.php:6604
 msgid "Teal"
 msgstr "Синьо-зелено"
 
-#: chat.php:6570
+#: chat.php:6605
 msgid "Violet"
 msgstr "Виолетово"
 
-#: chat.php:6571
+#: chat.php:6606
 msgid "White"
 msgstr "Бяло"
 
-#: chat.php:6572
+#: chat.php:6607
 msgid "Yellow"
 msgstr "Жълто"
 
-#: chat.php:6573
+#: chat.php:6608
 msgid "Yellow green"
 msgstr "Жълто-зелено"
 
-#: chat.php:6711
+#: chat.php:6744
 msgid "Successfully destroyed chat"
 msgstr "Успешно унищожи чата"
 
-#: chat.php:6720
+#: chat.php:6753
 msgid ""
 "Database tables already exist! To continue, you have to delete these tables "
 "manually first."
@@ -2362,99 +2386,99 @@ msgstr ""
 "Таблиците в базата данни вече съществуват! За да продължите, моля първо "
 "изтрийте тези таблици ръчно."
 
-#: chat.php:6723
+#: chat.php:6756
 msgid "A Superadmin already exists!"
 msgstr "Вече съществува супер-администратор!"
 
-#: chat.php:6840 chat.php:7031
+#: chat.php:6877 chat.php:7068
 #, php-format
 msgid "%s - "
 msgstr "%s - "
 
-#: chat.php:6841 chat.php:7031
+#: chat.php:6878 chat.php:7068
 #, php-format
 msgid "[M] %s - "
 msgstr "[М] %s - "
 
-#: chat.php:6842 chat.php:7031
+#: chat.php:6879 chat.php:7068
 #, php-format
 msgid "[Staff] %s - "
 msgstr "[Екип] %s - "
 
-#: chat.php:6843 chat.php:7031
+#: chat.php:6880 chat.php:7068
 #, php-format
 msgid "[Admin] %s - "
 msgstr "[Админ] %s - "
 
-#: chat.php:6844 chat.php:7031
+#: chat.php:6881 chat.php:7068
 #, php-format
 msgid "[%1$s to %2$s] - "
 msgstr "[%1$s до %2$s] - "
 
-#: chat.php:6845
+#: chat.php:6882
 #, php-format
 msgid "%s entered the chat."
 msgstr "%s влезе в чата."
 
-#: chat.php:6846
+#: chat.php:6883
 #, php-format
 msgid "%s left the chat."
 msgstr "%s напусна чата."
 
-#: chat.php:6847
+#: chat.php:6884
 #, php-format
 msgid "%s is now a registered member."
 msgstr "%s вече е регистриран член."
 
-#: chat.php:6848
+#: chat.php:6885
 #, php-format
 msgid "%s is now a registered applicant."
 msgstr "%s вече е регистриран кандидат."
 
-#: chat.php:6849
+#: chat.php:6886
 #, php-format
 msgid "%1$s has been kicked: %2$s"
 msgstr "%s беше изгонен."
 
-#: chat.php:6850
+#: chat.php:6887
 #, php-format
 msgid "%1$s have been kicked: %2$s"
 msgstr "%s бяха изгонени."
 
-#: chat.php:6851
+#: chat.php:6888
 #, php-format
 msgid "All guests have been kicked: %1$s"
 msgstr "Всички гости бяха изгонени."
 
-#: chat.php:6852
+#: chat.php:6889
 #, php-format
 msgid "%s has been cleaned."
 msgstr "%s беше почистена."
 
-#: chat.php:6860 chat.php:7058
+#: chat.php:6897 chat.php:7093
 msgid "Temporarily disabled"
 msgstr "Временно забранен"
 
-#: chat.php:6876 chat.php:7256
+#: chat.php:6913 chat.php:7289
 msgid "A chat community"
 msgstr "Чат общност"
 
-#: chat.php:6917
+#: chat.php:6954
 msgid "Successfully registered!"
 msgstr "Успешна регистрация!"
 
-#: chat.php:7184 chat.php:7435 chat.php:7442
+#: chat.php:7217 chat.php:7480 chat.php:7487
 msgid "No connection to database!"
 msgstr "Няма връзка с базата данни!"
 
-#: chat.php:7193
+#: chat.php:7226
 msgid ""
 "Note: Default CSS is now hardcoded and can be removed from the CSS setting"
 msgstr ""
 "Забележка: CSS-ът по подразбиране е вече вграден в кода и може да бъде "
 "премахнат от CSS настройките"
 
-#: chat.php:7398 chat.php:7403 chat.php:7408
+#: chat.php:7443 chat.php:7448 chat.php:7453
 #, php-format
 msgid ""
 "The %s extension of PHP is required for the selected database driver. Please "
@@ -2463,7 +2487,7 @@ msgstr ""
 "Добавката %s за PHP е необходима за избрния драйвер за базата данни. Моля, "
 "първо я инсталирайте."
 
-#: chat.php:7421 chat.php:7429 chat.php:7433 chat.php:7440
+#: chat.php:7466 chat.php:7474 chat.php:7478 chat.php:7485
 msgid ""
 "No connection to database, please create a database and edit the script to "
 "use the correct database with given username and password!"
@@ -2471,15 +2495,7 @@ msgstr ""
 "Няма връзка с базата данни, моля създайте база данни и редактирайте скрипта "
 "да използва правилната база данни със съответния потребител и парола!"
 
-#: chat.php:7448
-msgid ""
-"The memcached extension of PHP is required for the caching feature. Please "
-"install it first or set the memcached setting back to false."
-msgstr ""
-"Добавката memcached за PHP е необходима за кеш функционалностите. Моля, "
-"първо я инсталирайте или върнете настройките за memcached обратно на false."
-
-#: chat.php:7462
+#: chat.php:7511
 msgid "Visit the Setup page to upgrade the database before continuing."
 msgstr ""
 "Посетете страницата за настройка, за да надстроите базата данни, преди да "
@@ -2871,11 +2887,51 @@ msgstr "Потвърдете новата парола за шифроване �
 msgid "Save DMS settings"
 msgstr "Запазване на настройките на DMS"
 
+#: includes/cache.php:31
+#, fuzzy
+msgid ""
+"The PHP memcached extension is required for the selected cache backend. "
+"Install it or set CACHE_BACKEND to \"none\"."
+msgstr ""
+"Добавката %s за PHP е необходима за избрния драйвер за базата данни. Моля, "
+"първо я инсталирайте."
+
+#: includes/cache.php:35
+msgid "Could not configure the memcached cache backend."
+msgstr ""
+
+#: includes/cache.php:41
+msgid ""
+"The APCu extension must be installed and enabled for the APCu cache backend."
+msgstr ""
+
+#: includes/cache.php:47
+#, fuzzy
+msgid "The PHP Redis extension is required for the Redis cache backend."
+msgstr "За шифроване на съобщения е необходимо разширението sodium."
+
+#: includes/cache.php:54
+msgid "Could not configure serialization for the Redis cache backend."
+msgstr ""
+
+#: includes/cache.php:58
+#, php-format
+msgid "Unknown cache backend: %s"
+msgstr ""
+
 #: includes/identity.php:522
 msgid "Identity data migration failed. Check the server log before retrying."
 msgstr ""
 "Неуспешна миграция на данните за самоличността. Проверете сървърния журнал, "
 "преди да опитате отново."
+
+#~ msgid ""
+#~ "The memcached extension of PHP is required for the caching feature. "
+#~ "Please install it first or set the memcached setting back to false."
+#~ msgstr ""
+#~ "Добавката memcached за PHP е необходима за кеш функционалностите. Моля, "
+#~ "първо я инсталирайте или върнете настройките за memcached обратно на "
+#~ "false."
 
 #~ msgid "Allow enhancing functionality with JavaScript"
 #~ msgstr "Разрешаване на подобряването на функционалността с JavaScript"
