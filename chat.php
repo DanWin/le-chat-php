@@ -130,6 +130,9 @@ function route(): void
 		check_session();
 		report_message();
 		send_messages();
+	}elseif($_REQUEST['action']==='moderate_message'){
+		check_session();
+		moderate_message_action();
 	}elseif($_REQUEST['action']==='staff_inbox'){
 		check_session();
 		send_staff_inbox();
@@ -606,6 +609,7 @@ function route_setup(): void
 		'hide_notes' => _('Hide notes button'),
 		'noignorestaff' => _('Prevent ignoring staff members'),
 		'disableignore' => _('Disable the ignore option'),
+		'moderationview' => _('Show moderation actions on every message'),
 		'msgreport' => _('Enable message reporting'),
 		'msgreply' => _('Enable message replies'),
 		'msgreactions' => _('Enable message reactions'),
@@ -5946,7 +5950,8 @@ function print_message_actions(array $message): void
 	$show_reactions=(bool) get_setting('msgreactions');
 	$show_report=(bool) get_setting('msgreport');
 	$show_reply=(bool) get_setting('msgreply');
-	if(!$show_reactions && !$show_report && !$show_reply){
+	$show_moderation=(bool) get_setting('moderationview') && $U['status']>=5;
+	if(!$show_reactions && !$show_report && !$show_reply && !$show_moderation){
 		return;
 	}
 	echo '<div class="msgactions">';
@@ -5972,6 +5977,17 @@ function print_message_actions(array $message): void
 			echo hidden('sort', '1');
 		}
 		echo submit(_('Reply')).'</form>';
+	}
+	if($show_moderation){
+		$message_id=(int) $message['id'];
+		$room_id=selected_room_id();
+		$poster=(string) $message['poster'];
+		if($poster!==$U['nickname'] && !is_bot_poster($poster)){
+			echo form('moderate_message').hidden('mid', (string) $message_id).hidden('moderation', 'kick').hidden('room_id', (string) $room_id);
+			echo submit(_('Kick'), 'class="delbutton"').'</form> ';
+		}
+		echo form('moderate_message').hidden('mid', (string) $message_id).hidden('moderation', 'delete').hidden('room_id', (string) $room_id);
+		echo submit(_('Delete'), 'class="delbutton"').'</form>';
 	}
 	echo '</div>';
 }
@@ -6232,6 +6248,92 @@ function report_message(): void
 	$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'reports (message_id, reporter, poster, message_date, message_text, status, created_at) VALUES (?, ?, ?, ?, ?, 0, ?);');
 	$stmt->execute([$message_id, $U['nickname'], $message['poster'], $message['postdate'], $message['text'], time()]);
 	write_staff_log('message_reported', (string) $message_id, 'Reported by '.$U['nickname']);
+}
+
+function moderate_message_action(): void
+{
+	global $U, $db;
+	if($_SERVER['REQUEST_METHOD']!=='POST' || $U['status']<5 || !(bool) get_setting('moderationview')){
+		send_access_denied();
+		return;
+	}
+	$message_id_input=$_POST['mid'] ?? 0;
+	$message_id=is_scalar($message_id_input) ? (int) $message_id_input : 0;
+	$moderation=$_POST['moderation'] ?? '';
+	if($message_id<1 || !is_string($moderation) || !in_array($moderation, ['kick', 'delete'], true)){
+		send_access_denied();
+		return;
+	}
+	$room_id_input=$_POST['room_id'] ?? 1;
+	$room_id=is_scalar($room_id_input) ? (int) $room_id_input : 0;
+	if($room_id<1 || !can_access_room($room_id)){
+		send_access_denied();
+		return;
+	}
+	if(!can_view_message($message_id)){
+		send_error(_('This message is no longer available.'));
+		return;
+	}
+	$stmt=$db->prepare('SELECT id, postdate, poster, text FROM ' . PREFIX . 'messages WHERE id=?;');
+	$stmt->execute([$message_id]);
+	$message=$stmt->fetch(PDO::FETCH_ASSOC);
+	if(!$message){
+		send_error(_('This message is no longer available.'));
+		return;
+	}
+	if($moderation==='kick' && ((string) $message['poster']===$U['nickname'] || is_bot_poster((string) $message['poster']))){
+		send_access_denied();
+		return;
+	}
+	if(!isset($_POST['confirm'])){
+		send_moderation_confirmation($message, $moderation, $room_id);
+		return;
+	}
+	if($_POST['confirm']!=='yes'){
+		send_access_denied();
+		return;
+	}
+	if($moderation==='kick'){
+		$poster=(string) $message['poster'];
+		if($poster===$U['nickname'] || is_bot_poster($poster)){
+			send_access_denied();
+			return;
+		}
+		if(!kick_chatter([$poster], sprintf(_('Kicked for message #%d'), $message_id), false, $U['nickname'])){
+			send_error(_('This user could not be kicked. They may be offline or have equal or higher status.'));
+			return;
+		}
+	}else{
+		$message=prepare_deleted_message_for_log($message);
+		$delete=$db->prepare('DELETE FROM ' . PREFIX . 'messages WHERE id=?;');
+		$delete->execute([$message_id]);
+		if($delete->rowCount()<1){
+			send_error(_('This message is no longer available.'));
+			return;
+		}
+		$stmt=$db->prepare('DELETE FROM ' . PREFIX . 'likes WHERE message_id=?;');
+		$stmt->execute([$message_id]);
+		$stmt=$db->prepare('DELETE FROM ' . PREFIX . 'inbox WHERE postid=?;');
+		$stmt->execute([$message_id]);
+		write_deleted_message_log($message, 'Deleted from moderation view');
+	}
+	send_messages();
+}
+
+function send_moderation_confirmation(array $message, string $moderation, int $room_id): void
+{
+	print_start('moderation_confirmation');
+	echo '<h2>'._('Are you sure?').'</h2><p>';
+	if($moderation==='kick'){
+		echo sprintf(_('Are you sure you want to kick %1$s for message #%2$d?'), htmlspecialchars((string) $message['poster'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'), (int) $message['id']);
+	}else{
+		echo sprintf(_('Are you sure you want to delete message #%d?'), (int) $message['id']);
+	}
+	echo '</p><table><tr><td>'.form('moderate_message');
+	echo hidden('mid', (string) $message['id']).hidden('moderation', $moderation).hidden('confirm', 'yes').hidden('room_id', (string) $room_id);
+	echo submit(_('Yes'), 'class="delbutton"').'</form></td><td>'.form('view').hidden('room_id', (string) $room_id);
+	echo submit(_('No'), 'class="backbutton"').'</form></td></tr></table>';
+	print_end();
 }
 
 function send_staff_inbox(): void
@@ -6882,6 +6984,7 @@ function init_chat(): void
 			['namedoers', '1'],
 			['noignorestaff', '0'],
 			['disableignore', '0'],
+			['moderationview', '0'],
 			['msgreport', '1'],
 			['msgreply', '1'],
 			['msgreactions', '1'],
@@ -7405,6 +7508,9 @@ function update_db(): void
 	if($dbversion<63){
 		$db->exec('INSERT INTO ' . PREFIX . "settings (setting, value) VALUES ('disableignore', '0');");
 	}
+	if($dbversion<64){
+		$db->exec('INSERT INTO ' . PREFIX . "settings (setting, value) VALUES ('moderationview', '0');");
+	}
 	update_setting('dbversion', DBVERSION);
 	if((int) get_setting('dataencryptionversion')<2 && !migrate_encryption_format($msgencrypted)){
 		return;
@@ -7600,7 +7706,7 @@ function load_lang(): void
 function load_config(): void
 {
 	define('VERSION', '2.0.6'); // Script version
-	define('DBVERSION', 63); // Database layout version
+	define('DBVERSION', 64); // Database layout version
 	define('MSGENCRYPTED', true); // (ENABLED BY DEFAULT) Store messages encrypted in the database to prevent other database users from reading them - true/false - visit the setup page after editing!
 	define('ENCRYPTKEY_PASS', 'MY_SECRET_KEY'); // Preserve this value to keep existing encrypted data readable
 	define('AES_IV_PASS', '012345678912'); // Legacy AES IV used only to decrypt existing data
