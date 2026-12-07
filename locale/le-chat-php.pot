@@ -291,6 +291,18 @@ msgstr ""
 msgid "Prevent ignoring staff members"
 msgstr ""
 
+#: chat.php:607
+msgid "Enable message reporting"
+msgstr ""
+
+#: chat.php:608
+msgid "Enable message replies"
+msgstr ""
+
+#: chat.php:609
+msgid "Enable message reactions"
+msgstr ""
+
 #: chat.php:603
 msgid "Hide clone button"
 msgstr ""

@@ -604,6 +604,9 @@ function route_setup(): void
 		'hide_admin' => _('Hide admin button'),
 		'hide_notes' => _('Hide notes button'),
 		'noignorestaff' => _('Prevent ignoring staff members'),
+		'msgreport' => _('Enable message reporting'),
+		'msgreply' => _('Enable message replies'),
+		'msgreactions' => _('Enable message reactions'),
 		'hide_clone' => _('Hide clone button'),
 		'hide_rearrange' => _('Hide rearrange button'),
 		'hide_help' => _('Hide help button'),
@@ -5938,7 +5941,7 @@ function print_messages(int $delstatus=0): void
 
 function print_reply_reference(int $reply_to): void
 {
-	if($reply_to<1 || !can_view_message($reply_to)){
+	if(!get_setting('msgreply') || $reply_to<1 || !can_view_message($reply_to)){
 		return;
 	}
 	echo '<span class="replyref"><a href="#message-'.(int) $reply_to.'">&gt;&gt;['.(int) $reply_to.']</a></span> ';
@@ -5947,24 +5950,36 @@ function print_reply_reference(int $reply_to): void
 function print_message_actions(array $message): void
 {
 	global $U;
-	$summary=get_message_reaction_summary((int) $message['id']);
+	$show_reactions=(bool) get_setting('msgreactions');
+	$show_report=(bool) get_setting('msgreport');
+	$show_reply=(bool) get_setting('msgreply');
+	if(!$show_reactions && !$show_report && !$show_reply){
+		return;
+	}
 	echo '<div class="msgactions">';
-	foreach(['❤️', '😂', '👌', '👍', '👎', '😡'] as $reaction){
-		$count=$summary['counts'][$reaction] ?? 0;
-		$selected=$summary['selected']===$reaction;
-		echo form('react').hidden('mid', (string) $message['id']).hidden('room_id', (string) selected_room_id());
-		echo '<button type="submit" name="reaction" value="'.htmlspecialchars($reaction, ENT_QUOTES, 'UTF-8').'" aria-label="'.htmlspecialchars($reaction, ENT_QUOTES, 'UTF-8').($selected ? ' (selected)' : '').'">'.$reaction.' '.$count.'</button></form> ';
+	if($show_reactions){
+		$summary=get_message_reaction_summary((int) $message['id']);
+		foreach(['❤️', '😂', '👌', '👍', '👎', '😡'] as $reaction){
+			$count=$summary['counts'][$reaction] ?? 0;
+			$selected=$summary['selected']===$reaction;
+			echo form('react').hidden('mid', (string) $message['id']).hidden('room_id', (string) selected_room_id());
+			echo '<button type="submit" name="reaction" value="'.htmlspecialchars($reaction, ENT_QUOTES, 'UTF-8').'" aria-label="'.htmlspecialchars($reaction, ENT_QUOTES, 'UTF-8').($selected ? ' (selected)' : '').'">'.$reaction.' '.$count.'</button></form> ';
+		}
 	}
-	echo form('report').hidden('mid', (string) $message['id']).hidden('room_id', (string) selected_room_id());
-	echo '<button class="reportbutton" type="submit" aria-label="'._('Report message').'">🚩</button></form> ';
-	echo form_target('post', 'post');
-	echo hidden('reply_to', (string) $message['id']);
-	echo hidden('room_id', (string) ((int) $message['room_id']));
-	echo hidden('sendto', htmlspecialchars(get_reply_sendto((int) $message['id'])));
-	if($U['sortupdown']){
-		echo hidden('sort', '1');
+	if($show_report){
+		echo form('report').hidden('mid', (string) $message['id']).hidden('room_id', (string) selected_room_id());
+		echo '<button class="reportbutton" type="submit" aria-label="'._('Report message').'">🚩</button></form> ';
 	}
-	echo submit(_('Reply')).'</form>';
+	if($show_reply){
+		echo form_target('post', 'post');
+		echo hidden('reply_to', (string) $message['id']);
+		echo hidden('room_id', (string) ((int) $message['room_id']));
+		echo hidden('sendto', htmlspecialchars(get_reply_sendto((int) $message['id'])));
+		if($U['sortupdown']){
+			echo hidden('sort', '1');
+		}
+		echo submit(_('Reply')).'</form>';
+	}
 	echo '</div>';
 }
 
@@ -6027,6 +6042,9 @@ function toggle_like(): void
 function toggle_reaction(): void
 {
 	global $U, $db;
+	if(!get_setting('msgreactions')){
+		return;
+	}
 	$message_id=(int) ($_POST['mid'] ?? 0);
 	if($message_id<1 || !can_view_message($message_id)){
 		return;
@@ -6068,6 +6086,9 @@ function get_message_reaction_summary(int $message_id): array
 
 function get_valid_reply_id($reply_to): int
 {
+	if(!get_setting('msgreply')){
+		return 0;
+	}
 	$reply_to=(int) $reply_to;
 	if($reply_to<1 || !can_view_message($reply_to)){
 		return 0;
@@ -6197,6 +6218,9 @@ function get_room_name(int $room_id): string
 function report_message(): void
 {
 	global $U, $db;
+	if(!get_setting('msgreport')){
+		return;
+	}
 	$message_id_input=$_POST['mid'] ?? 0;
 	$message_id=is_scalar($message_id_input) ? (int) $message_id_input : 0;
 	if($message_id<1 || !can_view_message($message_id)){
@@ -6862,6 +6886,9 @@ function init_chat(): void
 			['memkickalways', '0'],
 			['namedoers', '1'],
 			['noignorestaff', '0'],
+			['msgreport', '1'],
+			['msgreply', '1'],
+			['msgreactions', '1'],
 			['forceredirect', '0'],
 			['redirect', ''],
 			['incognito', '1'],
@@ -7380,6 +7407,9 @@ function update_db(): void
 	if($dbversion<61){
 		$db->exec('INSERT INTO ' . PREFIX . "settings (setting, value) VALUES ('noignorestaff', '0');");
 	}
+	if($dbversion<62){
+		$db->exec('INSERT INTO ' . PREFIX . "settings (setting, value) VALUES ('msgreport', '1'), ('msgreply', '1'), ('msgreactions', '1');");
+	}
 	update_setting('dbversion', DBVERSION);
 	if((int) get_setting('dataencryptionversion')<2 && !migrate_encryption_format($msgencrypted)){
 		return;
@@ -7392,6 +7422,10 @@ function update_db(): void
 
 function get_setting(string $setting) : string {
 	global $db, $memcached;
+	static $settings = [];
+	if(isset($settings[$setting])){
+		return $settings[$setting];
+	}
 	$value = '';
 	if($db instanceof PDO && ( !MEMCACHED || ! ($value = $memcached->get(DBNAME . '-' . PREFIX . "settings-$setting") ) ) ){
 		try {
@@ -7406,6 +7440,7 @@ function get_setting(string $setting) : string {
 			return '';
 		}
 	}
+	$settings[$setting] = $value;
 	return $value;
 }
 
@@ -7565,7 +7600,7 @@ function load_lang(): void
 function load_config(): void
 {
 	define('VERSION', '2.0.6'); // Script version
-	define('DBVERSION', 61); // Database layout version
+	define('DBVERSION', 62); // Database layout version
 	define('MSGENCRYPTED', true); // (ENABLED BY DEFAULT) Store messages encrypted in the database to prevent other database users from reading them - true/false - visit the setup page after editing!
 	define('ENCRYPTKEY_PASS', 'MY_SECRET_KEY'); // Preserve this value to keep existing encrypted data readable
 	define('AES_IV_PASS', '012345678912'); // Legacy AES IV used only to decrypt existing data
