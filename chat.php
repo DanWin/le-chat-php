@@ -718,6 +718,7 @@ function prepare_stylesheets(string $class): void
 	$styles['default'] .= '.post table,.controls table,.login table{border-spacing:0px;margin-left:auto;margin-right:auto} .login table{border:2px solid} .controls{overflow-y:none} ';
 	$styles['default'] .= 'body{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;padding:0.6rem} ';
 	$styles['default'] .= 'input,select,textarea,button{box-sizing:border-box;border:1px solid #536274;border-radius:0.45rem;padding:0.45rem 0.65rem;font:inherit} ';
+	$styles['default'] .= '#guest-custom-colour{display:none;margin-left:0.5rem} #guest-colour:has(option[value="custom"]:checked)+#guest-custom-colour{display:inline-flex;align-items:center;gap:0.4rem} ';
 	$styles['default'] .= 'input[type=submit],button{cursor:pointer;background:#24364a;color:inherit} input[type=submit]:hover,button:hover{background:#34516d} ';
 	$styles['default'] .= 'input[type=submit].delbutton{background:#660000} input[type=submit].backbutton{background:#004400} ';
 	$styles['default'] .= 'input:focus,select:focus,textarea:focus,button:focus,a:focus{outline:2px solid #68b7ff;outline-offset:2px} ';
@@ -3575,9 +3576,9 @@ function send_login(): void
 			if($englobal===2){
 				echo '<tr><td>'._('Global Password:').'</td><td><input type="password" name="globalpass" size="15"></td></tr>';
 			}
-			echo '<tr><td colspan="2">'._('Guests, choose a colour:').'<br><select name="colour"><option value="">* '._('Random Colour').' *</option>';
+			echo '<tr><td colspan="2">'._('Guests, choose a colour:').'<br><select name="colour" id="guest-colour"><option value="">* '._('Random Colour').' *</option><option value="custom">'._('Custom colour').'</option>';
 			print_colours();
-			echo '</select></td></tr>';
+			echo '</select><span id="guest-custom-colour"><label for="guest-custom-colour-input">'._('Custom colour').'</label> <input type="color" id="guest-custom-colour-input" name="customcolour" value="#FFFFFF"></span></td></tr>';
 		}else{
 			echo '<tr><td colspan="2">'._('Sorry, currently members only!').'</td></tr>';
 		}
@@ -5146,12 +5147,16 @@ function add_user_defaults(string $password): void
 	global $U;
 	$U['refresh']=get_setting('defaultrefresh');
 	$U['bgcolour']=get_setting('colbg');
-	if(!isset($_POST['colour']) || !preg_match('/^[a-f0-9]{6}$/i', $_POST['colour']) || abs(greyval($_POST['colour'])-greyval(get_setting('colbg')))<75){
+	$selected_colour=$_POST['colour'] ?? null;
+	$custom_colour=$_POST['customcolour'] ?? null;
+	if($selected_colour==='custom' && is_string($custom_colour) && preg_match('/^#([a-f0-9]{6})$/i', $custom_colour, $matches)){
+		$colour=$matches[1];
+	}elseif(!is_string($selected_colour) || !preg_match('/^[a-f0-9]{6}$/i', $selected_colour) || abs(greyval($selected_colour)-greyval(get_setting('colbg')))<75){
 		do{
 			$colour=sprintf('%06X', mt_rand(0, 16581375));
 		}while(abs(greyval($colour)-greyval(get_setting('colbg')))<75);
 	}else{
-		$colour=$_POST['colour'];
+		$colour=$selected_colour;
 	}
 	$U['style']="color:#$colour;";
 	$U['timestamps']=get_setting('timestamps');

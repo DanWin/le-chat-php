@@ -1628,6 +1628,10 @@ msgstr ""
 msgid "Random Colour"
 msgstr ""
 
+#: chat.php:3579 chat.php:3581
+msgid "Custom colour"
+msgstr ""
+
 #: chat.php:3579 chat.php:3596 chat.php:3744
 msgid "Sorry, currently members only!"
 msgstr ""
