@@ -159,9 +159,9 @@ function route(): void
 		if(isset($_POST['kick']) && isset($_POST['sendto']) && $_POST['sendto']!=='s *'){
 			if($U['status']>=5 || ($U['status']>=3 && (get_setting('memkickalways') || (get_count_mods()==0 && get_setting('memkick'))))){
 				if(isset($_POST['what']) && $_POST['what']==='purge'){
-					kick_chatter([$_POST['sendto']], $_POST['message'], true);
+					kick_chatter([$_POST['sendto']], $_POST['message'], true, $U['nickname']);
 				}else{
-					kick_chatter([$_POST['sendto']], $_POST['message'], false);
+					kick_chatter([$_POST['sendto']], $_POST['message'], false, $U['nickname']);
 				}
 			}
 		}elseif(isset($_POST['message']) && isset($_POST['sendto'])){
@@ -300,9 +300,9 @@ function route_admin() : string {
 	}elseif($_POST['do']==='kick'){
 		if(isset($_POST['name'])){
 			if(isset($_POST['what']) && $_POST['what']==='purge'){
-				kick_chatter($_POST['name'], $_POST['kickmessage'], true);
+				kick_chatter($_POST['name'], $_POST['kickmessage'], true, $U['nickname']);
 			}else{
-				kick_chatter($_POST['name'], $_POST['kickmessage'], false);
+				kick_chatter($_POST['name'], $_POST['kickmessage'], false, $U['nickname']);
 			}
 		}
 	}elseif($_POST['do']==='logout'){
@@ -311,7 +311,7 @@ function route_admin() : string {
 		}
 	}elseif($_POST['do']==='sessions'){
 		if(isset($_POST['kick']) && isset($_POST['nick'])){
-			kick_chatter([$_POST['nick']], '', false);
+			kick_chatter([$_POST['nick']], '', false, $U['nickname']);
 		}elseif(isset($_POST['logout']) && isset($_POST['nick'])){
 			logout_chatter([$_POST['nick']]);
 		}
@@ -4493,18 +4493,20 @@ function approve_session(): void
 			}
 		}elseif($_POST['what']==='denychecked' && isset($_POST['csid'])){
 			$time=60*(get_setting('kickpenalty')-get_setting('guestexpire'))+time();
+			$kick_message=kick_message_with_doer($_POST['kickmessage'], $U['nickname']);
 			$stmt=$db->prepare('UPDATE ' . PREFIX . 'sessions SET lastpost=?, status=0, kickmessage=? WHERE nickname=? AND status=1;');
 			foreach($_POST['csid'] as $nick){
-				$stmt->execute([$time, $_POST['kickmessage'], $nick]);
+				$stmt->execute([$time, $kick_message, $nick]);
 				if($stmt->rowCount()>0){
 					$acted[]=$nick;
 				}
 			}
 		}elseif($_POST['what']==='denyall' && isset($_POST['alls'])){
 			$time=60*(get_setting('kickpenalty')-get_setting('guestexpire'))+time();
+			$kick_message=kick_message_with_doer($_POST['kickmessage'], $U['nickname']);
 			$stmt=$db->prepare('UPDATE ' . PREFIX . 'sessions SET lastpost=?, status=0, kickmessage=? WHERE nickname=? AND status=1;');
 			foreach($_POST['alls'] as $nick){
-				$stmt->execute([$time, $_POST['kickmessage'], $nick]);
+				$stmt->execute([$time, $kick_message, $nick]);
 				if($stmt->rowCount()>0){
 					$acted[]=$nick;
 				}
@@ -4575,13 +4577,23 @@ function kill_session(): void
 	}
 }
 
-function kick_chatter(array $names, string $mes, bool $purge) : bool {
+function kick_message_with_doer(string $message, string $doer): string
+{
+	if($doer==='' || !get_setting('namedoers')){
+		return $message;
+	}
+	$suffix=' ('.htmlspecialchars($doer, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').')';
+	return mb_substr($message, 0, max(0, 255 - mb_strlen($suffix, 'UTF-8')), 'UTF-8').$suffix;
+}
+
+function kick_chatter(array $names, string $mes, bool $purge, string $doer='') : bool {
 	global $U, $db;
 	$lonick='';
 	$kicked_names=[];
 	if (strlen($mes)<1){
 		$mes=_("no kick message");
 	}
+	$kick_message=kick_message_with_doer($mes, $doer);
 	$time=60*(get_setting('kickpenalty')-get_setting('guestexpire'))+time();
 	$check=$db->prepare('SELECT style, entry FROM ' . PREFIX . 'sessions WHERE nickname=? AND status!=0 AND (status<? OR nickname=?);');
 	$stmt=$db->prepare('UPDATE ' . PREFIX . 'sessions SET lastpost=?, status=0, kickmessage=? WHERE nickname=?;');
@@ -4598,7 +4610,7 @@ function kick_chatter(array $names, string $mes, bool $purge) : bool {
 	foreach($names as $name){
 		$check->execute([$name, $U['status'], $U['nickname']]);
 		if($temp=$check->fetch(PDO::FETCH_ASSOC)){
-			$stmt->execute([$time, $mes, $name]);
+			$stmt->execute([$time, $kick_message, $name]);
 			if($purge){
 				del_all_messages($name, (int) $temp['entry'], true);
 			}
