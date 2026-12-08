@@ -604,6 +604,7 @@ function route_setup(): void
 		'namedoers' => _('Show who kicks people or purges all messages.'),
 		'hide_reload_post_box' => _('Hide reload post box button'),
 		'hide_reload_messages' => _('Hide reload messages button'),
+		'hide_manual_refresh' => _('Hide manual refresh button'),
 		'hide_profile' => _('Hide profile button'),
 		'hide_admin' => _('Hide admin button'),
 		'hide_notes' => _('Hide notes button'),
@@ -2369,7 +2370,9 @@ function send_pm_messages(): void
 	$url=$_SERVER['SCRIPT_NAME'].'?action=pm_view&session='.rawurlencode($U['session']).'&lang='.rawurlencode($language).'&room_id='.$room_id.$nocache.$sort;
 	print_start('pm_messages', $refresh, $url);
 	echo '<h2>'._('Private messages').'</h2>';
-	echo '<div id="manualrefresh">'.form('pm_view').hidden('room_id', (string) $room_id).submit(_('Reload messages')).'</form></div>';
+	if(!(bool) get_setting('hide_manual_refresh')){
+		echo '<div id="manualrefresh">'.form('pm_view').hidden('room_id', (string) $room_id).submit(_('Reload messages')).'</form></div>';
+	}
 	echo '<div id="messages">';
 	$stmt=$db->prepare('SELECT id, postdate, poster, recipient, text FROM ' . PREFIX . 'messages WHERE poststatus=9 AND ((poster=? AND recipient NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?)) OR recipient=?) AND postdate>=? AND poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?) ORDER BY id '.$direction.';');
 	$stmt->execute([$U['nickname'], $U['nickname'], $U['nickname'], $entry, $U['nickname']]);
@@ -7034,6 +7037,7 @@ function init_chat(): void
 			['sysmessagetxt', 'ℹ️ &nbsp;'],
 			['hide_reload_post_box', '0'],
 			['hide_reload_messages', '0'],
+			['hide_manual_refresh', '0'],
 			['hide_profile', '0'],
 			['hide_admin', '0'],
 			['hide_notes', '0'],
@@ -7511,6 +7515,9 @@ function update_db(): void
 	if($dbversion<64){
 		$db->exec('INSERT INTO ' . PREFIX . "settings (setting, value) VALUES ('moderationview', '0');");
 	}
+	if($dbversion<65){
+		$db->exec('INSERT INTO ' . PREFIX . "settings (setting, value) VALUES ('hide_manual_refresh', '0');");
+	}
 	update_setting('dbversion', DBVERSION);
 	if((int) get_setting('dataencryptionversion')<2 && !migrate_encryption_format($msgencrypted)){
 		return;
@@ -7706,7 +7713,7 @@ function load_lang(): void
 function load_config(): void
 {
 	define('VERSION', '2.0.6'); // Script version
-	define('DBVERSION', 64); // Database layout version
+	define('DBVERSION', 65); // Database layout version
 	define('MSGENCRYPTED', true); // (ENABLED BY DEFAULT) Store messages encrypted in the database to prevent other database users from reading them - true/false - visit the setup page after editing!
 	define('ENCRYPTKEY_PASS', 'MY_SECRET_KEY'); // Preserve this value to keep existing encrypted data readable
 	define('AES_IV_PASS', '012345678912'); // Legacy AES IV used only to decrypt existing data
