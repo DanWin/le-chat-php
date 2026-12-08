@@ -265,10 +265,25 @@ function route(): void
 		view_publicnotes();
 	}elseif($_REQUEST['action']==='inbox'){
 		check_session();
+		$confirm_clean_inbox=false;
 		if(isset($_POST['do'])){
-			clean_inbox_selected();
+			if(isset($_POST['clean_all'])){
+				$confirm_clean_inbox=true;
+			}elseif($_POST['do']==='clean_all'){
+				if(($_POST['confirm'] ?? '')==='yes'){
+					clean_inbox_all();
+				}else{
+					$confirm_clean_inbox=true;
+				}
+			}else{
+				clean_inbox_selected();
+			}
 		}
-		send_inbox();
+		if($confirm_clean_inbox){
+			send_inbox_clean_confirmation();
+		}else{
+			send_inbox();
+		}
 	}elseif($_REQUEST['action']==='download'){
 		send_download();
 	}elseif($_REQUEST['action']==='admin'){
@@ -2524,7 +2539,7 @@ function send_inbox(): void
 {
 	global $U, $db;
 	print_start('inbox');
-	echo form('inbox', 'clean').submit(_('Delete selected messages'), 'class="delbutton"').'<br><br>';
+	echo form('inbox', 'clean').submit(_('Delete selected messages'), 'class="delbutton"').' '.submit(_('Clean inbox'), 'name="clean_all" class="delbutton"').'<br><br>';
 	$dateformat=get_setting('dateformat');
 	if(!$U['embed'] && get_setting('imgembed')){
 		$removeEmbed=true;
@@ -2552,6 +2567,15 @@ function send_inbox(): void
 		echo " $message[text]</label></div>";
 	}
 	echo '</form><br>'.form('view').submit(_('Back to the chat.'), 'class="backbutton"').'</form>';
+	print_end();
+}
+
+function send_inbox_clean_confirmation(): void
+{
+	print_start('inbox_clean_confirmation');
+	echo '<h2>'._('Are you sure you want to delete all messages in your inbox?').'</h2><table><tr><td>';
+	echo form('inbox', 'clean_all').hidden('confirm', 'yes').submit(_('Yes'), 'class="delbutton"').'</form></td><td>';
+	echo form('inbox').submit(_('No'), 'class="backbutton"').'</form></td></tr></table>';
 	print_end();
 }
 
@@ -5867,6 +5891,13 @@ function clean_inbox_selected(): void
 			$stmt->execute([$mid, $U['nickname']]);
 		}
 	}
+}
+
+function clean_inbox_all(): void
+{
+	global $U, $db;
+	$stmt=$db->prepare('DELETE FROM ' . PREFIX . 'inbox WHERE recipient=?;');
+	$stmt->execute([$U['nickname']]);
 }
 
 function del_all_messages(string $nick, int $entry, bool $log_deletions=false): void
