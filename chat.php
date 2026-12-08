@@ -664,6 +664,7 @@ function route_setup(): void
 		'memberexpire' => _('Member timeout (minutes)'),
 		'guestexpire' => _('Guest timeout (minutes)'),
 		'afk_timeout' => _('Mark sessions AFK after inactivity (minutes; 0 disables)'),
+		'prune_accounts_days' => _('Prune accounts after inactivity (days; 0 disables)'),
 		'kickpenalty' => _('Kick penalty (minutes)'),
 		'entrywait' => _('Waiting room time (seconds)'),
 		'exitwait' => _('Logout delay (seconds)'),
@@ -4889,8 +4890,8 @@ function register_guest(int $status, string $nick) : string {
 	}else{
 		return sprintf(_("Can't register %s"), htmlspecialchars($nick));
 	}
-	$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'members (nickname, passhash, status, refresh, bgcolour, regedby, timestamps, embed, style, incognito, nocache, tz, eninbox, sortupdown, hidechatters, nocache_old) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);');
-	$stmt->execute([$reg['nickname'], $reg['passhash'], $reg['status'], $reg['refresh'], $reg['bgcolour'], $U['nickname'], $reg['timestamps'], $reg['embed'], $reg['style'], $reg['incognito'], $reg['nocache'], $reg['tz'], $reg['eninbox'], $reg['sortupdown'], $reg['hidechatters'], $reg['nocache_old']]);
+	$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'members (nickname, passhash, status, refresh, bgcolour, regedby, lastlogin, timestamps, embed, style, incognito, nocache, tz, eninbox, sortupdown, hidechatters, nocache_old) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);');
+	$stmt->execute([$reg['nickname'], $reg['passhash'], $reg['status'], $reg['refresh'], $reg['bgcolour'], $U['nickname'], time(), $reg['timestamps'], $reg['embed'], $reg['style'], $reg['incognito'], $reg['nocache'], $reg['tz'], $reg['eninbox'], $reg['sortupdown'], $reg['hidechatters'], $reg['nocache_old']]);
 	if($reg['status']==3){
 		add_system_message(sprintf(get_setting('msgmemreg'), style_this(htmlspecialchars($reg['nickname']), $reg['style'])), $U['nickname']);
 	}else{
@@ -4940,8 +4941,8 @@ function register_new(string $nick, string $pass) : string {
 		'sortupdown'	=>get_setting('sortupdown'),
 		'hidechatters'	=>get_setting('hidechatters'),
 	];
-	$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'members (nickname, passhash, status, refresh, bgcolour, regedby, timestamps, style, embed, incognito, nocache, tz, eninbox, sortupdown, hidechatters, nocache_old) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);');
-	$stmt->execute([$reg['nickname'], $reg['passhash'], $reg['status'], $reg['refresh'], $reg['bgcolour'], $reg['regedby'], $reg['timestamps'], $reg['style'], $reg['embed'], $reg['incognito'], $reg['nocache'], $reg['tz'], $reg['eninbox'], $reg['sortupdown'], $reg['hidechatters'], $reg['nocache_old']]);
+	$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'members (nickname, passhash, status, refresh, bgcolour, regedby, lastlogin, timestamps, style, embed, incognito, nocache, tz, eninbox, sortupdown, hidechatters, nocache_old) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);');
+	$stmt->execute([$reg['nickname'], $reg['passhash'], $reg['status'], $reg['refresh'], $reg['bgcolour'], $reg['regedby'], time(), $reg['timestamps'], $reg['style'], $reg['embed'], $reg['incognito'], $reg['nocache'], $reg['tz'], $reg['eninbox'], $reg['sortupdown'], $reg['hidechatters'], $reg['nocache_old']]);
 	write_staff_log('member_registered', $reg['nickname'], 'Registered by '.$U['nickname']);
 	return sprintf(_('%s successfully registered.'), htmlspecialchars($reg['nickname']));
 }
@@ -6626,6 +6627,7 @@ function save_setup(array $C): void
 	foreach($C['number_settings'] as $setting => $title){
 		settype($_POST[$setting], 'int');
 	}
+	$_POST['prune_accounts_days']=min(36500, max(0, $_POST['prune_accounts_days']));
 	foreach($C['colour_settings'] as $setting => $title){
 		if(preg_match('/^#([a-f0-9]{6})$/i', $_POST[$setting], $match)){
 			$_POST[$setting]=$match[1];
@@ -6881,6 +6883,7 @@ function cron(): void
 	// delete old sessions
 	$stmt=$db->prepare('DELETE FROM ' . PREFIX . 'sessions WHERE (status<=2 AND lastpost<(?-60*(SELECT value FROM ' . PREFIX . "settings WHERE setting='guestexpire'))) OR (status>2 AND lastpost<(?-60*(SELECT value FROM " . PREFIX . "settings WHERE setting='memberexpire'))) OR (status<3 AND exiting>0 AND lastpost<(?-(SELECT value FROM " . PREFIX . "settings WHERE setting='exitwait')));");
 	$stmt->execute([$time, $time, $time]);
+	prune_inactive_accounts($time);
 	// delete old messages
 	$limit=get_setting('messagelimit');
 	$stmt=$db->query('SELECT id FROM ' . PREFIX . "messages WHERE poststatus=1 OR poststatus=4 ORDER BY id DESC LIMIT 1 OFFSET $limit;");
@@ -6940,6 +6943,35 @@ function cron(): void
 	// delete member associated data of deleted accounts
 	$db->query('DELETE FROM ' . PREFIX . 'inbox WHERE recipient NOT IN (SELECT nickname FROM ' . PREFIX . 'members);');
 	$db->query('DELETE FROM ' . PREFIX . 'notes WHERE (type=2 OR type=3) AND editedby NOT IN (SELECT nickname FROM ' . PREFIX . 'members);');
+}
+
+function prune_inactive_accounts(int $time): void
+{
+	global $db;
+	$days=min(36500, max(0, (int) get_setting('prune_accounts_days')));
+	if($days===0){
+		return;
+	}
+	$cutoff=$time-86400*$days;
+	$stmt=$db->prepare('SELECT m.nickname FROM ' . PREFIX . 'members AS m WHERE m.status IN (2, 3) AND m.lastlogin<? AND NOT EXISTS (SELECT 1 FROM ' . PREFIX . 'sessions AS s WHERE s.nickname=m.nickname AND s.status>0) ORDER BY m.lastlogin ASC LIMIT 100;');
+	$stmt->execute([$cutoff]);
+	$inactive_members=identity_decode_result($stmt->fetchAll(PDO::FETCH_ASSOC));
+	$delete_member=$db->prepare('DELETE FROM ' . PREFIX . 'members WHERE nickname=? AND status IN (2, 3) AND lastlogin<? AND NOT EXISTS (SELECT 1 FROM ' . PREFIX . 'sessions AS s WHERE s.nickname=? AND s.status>0);');
+	$delete_roles=$db->prepare('DELETE FROM ' . PREFIX . 'member_roles WHERE nickname=?;');
+	$delete_sessions=$db->prepare('DELETE FROM ' . PREFIX . 'sessions WHERE nickname=? AND status=0;');
+	$delete_inbox=$db->prepare('DELETE FROM ' . PREFIX . 'inbox WHERE recipient=?;');
+	$delete_notes=$db->prepare('DELETE FROM ' . PREFIX . 'notes WHERE (type=2 OR type=3) AND editedby=?;');
+	foreach($inactive_members as $member){
+		$nickname=(string) $member['nickname'];
+		$delete_member->execute([$nickname, $cutoff, $nickname]);
+		if($delete_member->rowCount()<1){
+			continue;
+		}
+		$delete_roles->execute([$nickname]);
+		$delete_sessions->execute([$nickname]);
+		$delete_inbox->execute([$nickname]);
+		$delete_notes->execute([$nickname]);
+	}
 }
 
 function destroy_chat(array $C): void
@@ -7078,6 +7110,7 @@ function init_chat(): void
 			['memberexpire', '60'],
 			['guestexpire', '15'],
 			['afk_timeout', '0'],
+			['prune_accounts_days', '0'],
 			['kickpenalty', '10'],
 			['entrywait', '120'],
 			['exitwait', '180'],
@@ -7642,6 +7675,9 @@ function update_db(): void
 	if($dbversion<67){
 		$db->exec('INSERT INTO ' . PREFIX . "settings (setting, value) VALUES ('afk_timeout', '0');");
 	}
+	if($dbversion<68){
+		$db->exec('INSERT INTO ' . PREFIX . "settings (setting, value) VALUES ('prune_accounts_days', '0');");
+	}
 	update_setting('dbversion', DBVERSION);
 	if((int) get_setting('dataencryptionversion')<2 && !migrate_encryption_format($msgencrypted)){
 		return;
@@ -7837,7 +7873,7 @@ function load_lang(): void
 function load_config(): void
 {
 	define('VERSION', '2.0.6'); // Script version
-	define('DBVERSION', 67); // Database layout version
+	define('DBVERSION', 68); // Database layout version
 	define('MSGENCRYPTED', true); // (ENABLED BY DEFAULT) Store messages encrypted in the database to prevent other database users from reading them - true/false - visit the setup page after editing!
 	define('ENCRYPTKEY_PASS', 'MY_SECRET_KEY'); // Preserve this value to keep existing encrypted data readable
 	define('AES_IV_PASS', '012345678912'); // Legacy AES IV used only to decrypt existing data
