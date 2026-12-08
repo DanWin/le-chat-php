@@ -597,6 +597,7 @@ function route_setup(): void
 		'incognito' => _('Incognito mode'),
 		'sendmail' => _('Send mail on new public message'),
 		'modfallback' => _('Fallback to waiting room, if no moderator is present to approve guests'),
+		'guestreg_members_only' => _('Allow guest registration when chat is members only'),
 		'noguestpm' =>_('Disable Guests private messages'),
 		'disablepm' => _('Disable private messages'),
 		'eninbox' => _('Enable offline inbox'),
@@ -3607,6 +3608,7 @@ function send_login(): void
 {
 	global $language;
 	$ga=(int) get_setting('guestaccess');
+	$allow_guest_registration=guest_registration_allowed();
 	if($ga===4){
 		send_chat_disabled();
 	}
@@ -3622,7 +3624,7 @@ function send_login(): void
 		echo '<tr><td>'._('Nickname:').'</td><td><input type="text" name="nick" size="15" autocomplete="username" autofocus></td></tr>';
 		echo '<tr><td>'._('Password:').'</td><td><input type="password" name="pass" size="15" autocomplete="current-password"></td></tr>';
 		send_captcha();
-		if($ga!==0){
+		if($ga!==0 || $allow_guest_registration){
 			if(get_setting('guestreg')!=0){
 				echo '<tr><td>'._('Repeat password<br>to register').'</td><td><input type="password" name="regpass" size="15" placeholder="'._('(optional)').'" autocomplete="new-password"></td></tr>';
 			}
@@ -3667,6 +3669,12 @@ function send_chat_disabled(): void
 	print_start('disabled');
 	echo get_setting('disabletext');
 	print_end();
+}
+
+function guest_registration_allowed(): bool
+{
+	return in_array((int) get_setting('guestreg'), [1, 2], true)
+		&& ((int) get_setting('guestaccess')!==0 || (bool) get_setting('guestreg_members_only'));
 }
 
 function send_error(string $err): void
@@ -3797,7 +3805,10 @@ function create_session(bool $setup, string $nickname, string $password): void
 		if(!valid_pass($password)){
 			send_error(sprintf(_('Invalid password (At least %1$d characters and has to match the regular expression "%2$s")'), get_setting('minpass'), get_setting('passregex')));
 		}
-		if($ga===0){
+		$registration_requested=!$setup
+			&& !empty($_POST['regpass'])
+			&& guest_registration_allowed();
+		if($ga===0 && !$registration_requested){
 			send_error(_('Sorry, currently members only!'));
 		}elseif(in_array($ga, [2, 3], true)){
 			$U['entry'] = 0;
@@ -7075,6 +7086,7 @@ function init_chat(): void
 			['sendmail', '0'],
 			['modfallback', '1'],
 			['guestreg', '0'],
+			['guestreg_members_only', '0'],
 			['disablepm', '0'],
 			['disabletext', '<h1>'._('Temporarily disabled').'</h1>'],
 			['defaulttz', 'UTC'],
@@ -7578,6 +7590,9 @@ function update_db(): void
 	if($dbversion<65){
 		$db->exec('INSERT INTO ' . PREFIX . "settings (setting, value) VALUES ('hide_manual_refresh', '0');");
 	}
+	if($dbversion<66){
+		$db->exec('INSERT INTO ' . PREFIX . "settings (setting, value) VALUES ('guestreg_members_only', '0');");
+	}
 	update_setting('dbversion', DBVERSION);
 	if((int) get_setting('dataencryptionversion')<2 && !migrate_encryption_format($msgencrypted)){
 		return;
@@ -7773,7 +7788,7 @@ function load_lang(): void
 function load_config(): void
 {
 	define('VERSION', '2.0.6'); // Script version
-	define('DBVERSION', 65); // Database layout version
+	define('DBVERSION', 66); // Database layout version
 	define('MSGENCRYPTED', true); // (ENABLED BY DEFAULT) Store messages encrypted in the database to prevent other database users from reading them - true/false - visit the setup page after editing!
 	define('ENCRYPTKEY_PASS', 'MY_SECRET_KEY'); // Preserve this value to keep existing encrypted data readable
 	define('AES_IV_PASS', '012345678912'); // Legacy AES IV used only to decrypt existing data
