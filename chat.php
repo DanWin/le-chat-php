@@ -648,6 +648,7 @@ function route_setup(): void
 	$C['number_settings']=[
 		'memberexpire' => _('Member timeout (minutes)'),
 		'guestexpire' => _('Guest timeout (minutes)'),
+		'afk_timeout' => _('Mark sessions AFK after inactivity (minutes; 0 disables)'),
 		'kickpenalty' => _('Kick penalty (minutes)'),
 		'entrywait' => _('Waiting room time (seconds)'),
 		'exitwait' => _('Logout delay (seconds)'),
@@ -2033,6 +2034,9 @@ function send_sessions(): void
 			$s=' (A)';
 		}else{
 			$s=' (SA)';
+		}
+		if($temp['status']>0){
+			$s.=session_afk_indicator((int) $temp['lastpost']);
 		}
 		echo '<tr><td class="nickname">'.style_this(htmlspecialchars($temp['nickname']).$s, $temp['style']).'</td><td class="timeout">';
 		if($temp['status']>2){
@@ -3738,7 +3742,7 @@ function print_chatters(): void
 	global $U, $db, $language;
 	if(!$U['hidechatters']){
 		echo '<div id="chatters"><table><tr>';
-		$stmt=$db->prepare('SELECT nickname, style, status, exiting FROM ' . PREFIX . 'sessions WHERE entry!=0 AND status>0 AND incognito=0 AND nickname NOT IN (SELECT ign FROM '. PREFIX . 'ignored WHERE ignby=? UNION SELECT ignby FROM '. PREFIX . 'ignored WHERE ign=?) ORDER BY status DESC, lastpost DESC;');
+		$stmt=$db->prepare('SELECT nickname, style, status, exiting, lastpost FROM ' . PREFIX . 'sessions WHERE entry!=0 AND status>0 AND incognito=0 AND nickname NOT IN (SELECT ign FROM '. PREFIX . 'ignored WHERE ignby=? UNION SELECT ignby FROM '. PREFIX . 'ignored WHERE ign=?) ORDER BY status DESC, lastpost DESC;');
 		$stmt->execute([$U['nickname'], $U['nickname']]);
 		$nc=substr(time(), -6);
 		$G=$M=$S=$A=[];
@@ -3749,6 +3753,7 @@ function print_chatters(): void
 			if ($user[3]>0) {
 				$link .= '<span class="sysmsg" title="'._('logging out').'">'.get_setting('exitingtxt').'</span>';
 			}
+			$link.=session_afk_indicator((int) $user[4]);
 			if($user[2]<3){ // guest or superguest
 				$G[]=$link;
 			} elseif($user[2]>=7){ // admin or superadmin
@@ -4769,9 +4774,9 @@ function get_nowchatting(): void
 	$count=$stmt->fetch(PDO::FETCH_NUM);
 	echo '<div id="chatters">'.sprintf(_('Currently %d chatter(s) in room:'), $count[0]).'<br>';
 	if(!get_setting('hidechatters')){
-		$stmt=$db->query('SELECT nickname, style FROM ' . PREFIX . 'sessions WHERE entry!=0 AND status>0 AND incognito=0 ORDER BY status DESC, lastpost DESC;');
+		$stmt=$db->query('SELECT nickname, style, lastpost FROM ' . PREFIX . 'sessions WHERE entry!=0 AND status>0 AND incognito=0 ORDER BY status DESC, lastpost DESC;');
 		while($user=$stmt->fetch(PDO::FETCH_NUM)){
-			echo style_this(htmlspecialchars($user[0]), $user[1]).' &nbsp; ';
+			echo style_this(htmlspecialchars($user[0]), $user[1]).session_afk_indicator((int) $user[2]).' &nbsp; ';
 		}
 	}
 	echo '</div>';
@@ -6756,6 +6761,15 @@ function get_timeout(int $lastpost, int $expire): void
 	}
 }
 
+function session_afk_indicator(int $lastpost): string
+{
+	$afk_timeout=(int) get_setting('afk_timeout');
+	if($afk_timeout<=0 || $lastpost>time()-60*$afk_timeout){
+		return '';
+	}
+	return ' <span class="sysmsg" title="'._('Away from keyboard').'">('._('AFK').')</span>';
+}
+
 function print_colours(): void
 {
 	// Prints a short list with selected named HTML colours and filters out illegible text colours for the given background.
@@ -7032,6 +7046,7 @@ function init_chat(): void
 			['css', ''],
 			['memberexpire', '60'],
 			['guestexpire', '15'],
+			['afk_timeout', '0'],
 			['kickpenalty', '10'],
 			['entrywait', '120'],
 			['exitwait', '180'],
@@ -7593,6 +7608,9 @@ function update_db(): void
 	if($dbversion<66){
 		$db->exec('INSERT INTO ' . PREFIX . "settings (setting, value) VALUES ('guestreg_members_only', '0');");
 	}
+	if($dbversion<67){
+		$db->exec('INSERT INTO ' . PREFIX . "settings (setting, value) VALUES ('afk_timeout', '0');");
+	}
 	update_setting('dbversion', DBVERSION);
 	if((int) get_setting('dataencryptionversion')<2 && !migrate_encryption_format($msgencrypted)){
 		return;
@@ -7788,7 +7806,7 @@ function load_lang(): void
 function load_config(): void
 {
 	define('VERSION', '2.0.6'); // Script version
-	define('DBVERSION', 66); // Database layout version
+	define('DBVERSION', 67); // Database layout version
 	define('MSGENCRYPTED', true); // (ENABLED BY DEFAULT) Store messages encrypted in the database to prevent other database users from reading them - true/false - visit the setup page after editing!
 	define('ENCRYPTKEY_PASS', 'MY_SECRET_KEY'); // Preserve this value to keep existing encrypted data readable
 	define('AES_IV_PASS', '012345678912'); // Legacy AES IV used only to decrypt existing data
