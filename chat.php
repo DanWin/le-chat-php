@@ -108,6 +108,11 @@ function route(): void
 	}elseif($_REQUEST['action']==='view'){
 		check_session();
 		send_messages();
+	}elseif($_REQUEST['action']==='extend_session'){
+		check_session();
+		if(isset($U['entry']) && (int) $U['entry']>0){
+			extend_current_session();
+		}
 	}elseif($_REQUEST['action']==='pm_view'){
 		check_session();
 		send_pm_messages();
@@ -779,6 +784,8 @@ function prepare_stylesheets(string $class): void
 	}
 	if($class === 'messages' || $class === 'pm_messages'){
 		$styles['messages'] = '.nicklink{text-decoration:none}.channellink{text-decoration:underline}';
+		$styles['messages'] .= '.session-expiry-banner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;padding:.5rem;margin:.5rem 0;background:#553b00;border:1px solid #ffca65;border-radius:.5rem;color:#fff4d1} ';
+		$styles['messages'] .= '.session-expiry-banner form{display:inline;margin:0} ';
 		$styles['messages'] .= '#chatters{max-height:100px;overflow-y:auto} #chatters, #chatters table{border-spacing:0px} ';
 		$styles['messages'] .= '#manualrefresh{display:block;position:fixed;text-align:center;left:25%;width:50%;top:-200%;animation:timeout_messages ';
 		$styles['messages'] .= $U['refresh']+20;
@@ -2316,6 +2323,13 @@ function send_frameset(): void
 		}
 		$action_mid='view';
 	}
+	$room_query='';
+	if(isset($_REQUEST['room_id']) && is_scalar($_REQUEST['room_id'])){
+		$room_id=(int) $_REQUEST['room_id'];
+		if($room_id>0){
+			$room_query='&room_id='.$room_id;
+		}
+	}
 	if((!isset($_REQUEST['sort']) && !$U['sortupdown']) || (isset($_REQUEST['sort']) && $_REQUEST['sort']==0)){
 		$action_top='post';
 		$action_bot='controls';
@@ -2325,9 +2339,9 @@ function send_frameset(): void
 		$action_bot='post';
 		$sort_bot='';
 		}
-	echo "<div id=\"frameset-mid\"><iframe name=\"view\" src=\"$_SERVER[SCRIPT_NAME]?action=$action_mid&session=$U[session]&lang=$language$bottom\">".noframe_html()."</iframe></div>";
-	echo "<div id=\"frameset-top\"><iframe name=\"$action_top\" src=\"$_SERVER[SCRIPT_NAME]?action=$action_top&session=$U[session]&lang=$language\">".noframe_html()."</iframe></div>";
-	echo "<div id=\"frameset-bot\"><iframe name=\"$action_bot\" src=\"$_SERVER[SCRIPT_NAME]?action=$action_bot&session=$U[session]&lang=$language$sort_bot\">".noframe_html()."</iframe></div>";
+	echo "<div id=\"frameset-mid\"><iframe name=\"view\" src=\"$_SERVER[SCRIPT_NAME]?action=$action_mid&session=$U[session]&lang=$language$room_query$bottom\">".noframe_html()."</iframe></div>";
+	echo "<div id=\"frameset-top\"><iframe name=\"$action_top\" src=\"$_SERVER[SCRIPT_NAME]?action=$action_top&session=$U[session]&lang=$language$room_query\">".noframe_html()."</iframe></div>";
+	echo "<div id=\"frameset-bot\"><iframe name=\"$action_bot\" src=\"$_SERVER[SCRIPT_NAME]?action=$action_bot&session=$U[session]&lang=$language$room_query$sort_bot\">".noframe_html()."</iframe></div>";
 	echo '</body></html>';
 	exit;
 }
@@ -2413,6 +2427,7 @@ function send_messages(): void
 		$sort='';
 	}
 	print_start('messages', (int) $U['refresh'], "$_SERVER[SCRIPT_NAME]?action=view&session=$U[session]&lang=$language&room_id=$room_id$nocache$sort");
+	print_session_expiry_banner($room_id);
 	echo '<a id="top"></a>';
 	echo '<a id="bottom_link" href="#bottom">'._('Bottom').'</a>';
 	echo '<div id="manualrefresh"><br>'._('Manual refresh required').'<br>'.form('view').hidden('room_id', (string) $room_id).submit(_('Reload')).'</form><br></div>';
@@ -2461,6 +2476,43 @@ function send_messages(): void
 	}
 	echo '<a id="bottom"></a><a id="top_link" href="#top">'._('Top').'</a>';
 	print_end();
+}
+
+function print_session_expiry_banner(int $room_id): void
+{
+	global $U;
+	$expire_setting=$U['status']<=2 ? 'guestexpire' : 'memberexpire';
+	$seconds_remaining=(int) $U['lastpost']+60*(int) get_setting($expire_setting)-time();
+	if($seconds_remaining<=0 || $seconds_remaining>300){
+		return;
+	}
+	echo '<div class="session-expiry-banner" role="alert">'._('Your session is about to expire due to inactivity.').' ';
+	echo form_target('_parent', 'extend_session').hidden('room_id', (string) $room_id).submit(_('Extend session')).'</form></div>';
+}
+
+function extend_current_session(): void
+{
+	global $U, $db;
+	$room_id_input=$_POST['room_id'] ?? 0;
+	$room_id=is_scalar($room_id_input) ? (int) $room_id_input : 0;
+	if($room_id<1 || !can_access_room($room_id)){
+		send_access_denied();
+		return;
+	}
+	$expire_setting=$U['status']<=2 ? 'guestexpire' : 'memberexpire';
+	$expire_seconds=60*(int) get_setting($expire_setting);
+	$now=time();
+	if((int) $U['lastpost']+$expire_seconds<=$now){
+		send_error(_('Invalid/expired session'));
+		return;
+	}
+	$stmt=$db->prepare('UPDATE ' . PREFIX . 'sessions SET lastpost=? WHERE session=? AND lastpost + ? > ?;');
+	$stmt->execute([$now, $U['session'], $expire_seconds, $now]);
+	if($stmt->rowCount()<1){
+		send_error(_('Invalid/expired session'));
+		return;
+	}
+	send_frameset();
 }
 
 function send_inbox(): void
