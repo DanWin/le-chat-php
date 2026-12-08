@@ -100,11 +100,11 @@ if(!defined('LE_CHAT_LIBRARY_ONLY')){
 function route(): void
 {
 	global $U, $db;
-	if(isset($_GET['window']) && $_GET['window']==='pm'){
+	if(!isset($_REQUEST['action'])){
+		send_login();
+	}elseif($_REQUEST['action']==='pm_window'){
 		check_session();
 		send_pm_window();
-	}elseif(!isset($_REQUEST['action'])){
-		send_login();
 	}elseif($_REQUEST['action']==='view'){
 		check_session();
 		send_messages();
@@ -3550,8 +3550,7 @@ function send_controls(): void
 		}
 	}
 	if(!get_setting('disablepm') && !($U['status']==1 && get_setting('noguestpm'))){
-		$pm_url=htmlspecialchars($_SERVER['SCRIPT_NAME'], ENT_QUOTES, 'UTF-8').'?window=pm&amp;session='.rawurlencode($U['session']).'&amp;lang='.rawurlencode($language);
-		echo '<td><a href="'.$pm_url.'" target="_blank" rel="noopener noreferrer">'._('Private messages window').'</a></td>';
+		echo '<td>'.form_target('_blank', 'pm_window').submit(_('Private messages window')).'</form></td>';
 	}
 	if(!isset($_GET['sort'])){
 		$sort=0;
