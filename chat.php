@@ -6001,7 +6001,9 @@ function print_reply_reference(int $reply_to): void
 
 function print_message_actions(array $message): void
 {
-	global $U;
+	global $U, $db;
+	static $logged_in=[];
+	static $online_check=null;
 	$show_reactions=(bool) get_setting('msgreactions');
 	$show_report=(bool) get_setting('msgreport');
 	$show_reply=(bool) get_setting('msgreply');
@@ -6038,8 +6040,17 @@ function print_message_actions(array $message): void
 		$room_id=selected_room_id();
 		$poster=(string) $message['poster'];
 		if($poster!==$U['nickname'] && !is_bot_poster($poster)){
-			echo form('moderate_message').hidden('mid', (string) $message_id).hidden('moderation', 'kick').hidden('room_id', (string) $room_id);
-			echo submit(_('Kick'), 'class="delbutton"').'</form> ';
+			if(!array_key_exists($poster, $logged_in)){
+				if($online_check===null){
+					$online_check=$db->prepare('SELECT null FROM ' . PREFIX . 'sessions WHERE nickname=? AND status!=0;');
+				}
+				$online_check->execute([$poster]);
+				$logged_in[$poster]=(bool) $online_check->fetch(PDO::FETCH_NUM);
+			}
+			if($logged_in[$poster]){
+				echo form('moderate_message').hidden('mid', (string) $message_id).hidden('moderation', 'kick').hidden('room_id', (string) $room_id);
+				echo submit(_('Kick'), 'class="delbutton"').'</form> ';
+			}
 		}
 		echo form('moderate_message').hidden('mid', (string) $message_id).hidden('moderation', 'delete').hidden('room_id', (string) $room_id);
 		echo submit(_('Delete'), 'class="delbutton"').'</form>';
@@ -6354,10 +6365,7 @@ function moderate_message_action(): void
 			send_access_denied();
 			return;
 		}
-		if(!kick_chatter([$poster], sprintf(_('Kicked for message #%d'), $message_id), false, $U['nickname'])){
-			send_error(_('This user could not be kicked. They may be offline or have equal or higher status.'));
-			return;
-		}
+		kick_chatter([$poster], sprintf(_('Kicked for message #%d'), $message_id), false, $U['nickname']);
 	}else{
 		$message=prepare_deleted_message_for_log($message);
 		$delete=$db->prepare('DELETE FROM ' . PREFIX . 'messages WHERE id=?;');
