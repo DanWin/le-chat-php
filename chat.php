@@ -1596,6 +1596,29 @@ function restore_backup(array $C): void
 		$cache->delete(DBNAME . '-' . PREFIX . 'filter');
 		$cache->delete(DBNAME . '-' . PREFIX . 'linkfilter');
 	}
+	if(isset($_POST['nickname_filter']) && isset($code['nickname_filters']) && is_array($code['nickname_filters'])){
+		$nickname_filters=[];
+		foreach($code['nickname_filters'] as $filter){
+			if(!is_array($filter) || !isset($filter['pattern'], $filter['type'], $filter['case_sensitive']) || !is_string($filter['pattern']) || !is_string($filter['type'])){
+				send_error(_('The nickname filter backup is invalid.'));
+				return;
+			}
+			$pattern=$filter['pattern'];
+			$filtertype=$filter['type'];
+			$case_sensitive=$filter['case_sensitive'];
+			if($pattern==='' || mb_strlen($pattern)>255 || !in_array($filtertype, ['exact', 'partial', 'prefix', 'suffix', 'regex'], true) || !in_array($case_sensitive, [0, 1, '0', '1'], true) || ($filtertype==='regex' && @preg_match('/'.$pattern.'/u', '')===false)){
+				send_error(_('The nickname filter backup is invalid.'));
+				return;
+			}
+			$nickname_filters[]=[$pattern, $filtertype, (int) $case_sensitive];
+		}
+		$db->exec('DELETE FROM ' . PREFIX . 'nickname_filter;');
+		$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'nickname_filter (filterpattern, filtertype, case_sensitive) VALUES (?, ?, ?);');
+		foreach($nickname_filters as $filter){
+			$stmt->execute($filter);
+		}
+		$cache->delete(DBNAME . '-' . PREFIX . 'nickname_filter');
+	}
 	if(isset($_POST['members']) && isset($code['members'])){
 		$db->exec('DELETE FROM ' . PREFIX . 'inbox;');
 		$db->exec('DELETE FROM ' . PREFIX . 'member_roles;');
@@ -1701,6 +1724,17 @@ function send_backup(array $C): void
 				$code['linkfilters'][]=['match'=>$filter['filtermatch'], 'replace'=>$filter['filterreplace'], 'regex'=>$filter['regex']];
 			}
 		}
+		if(isset($_POST['nickname_filter'])){
+			$code['nickname_filters']=[];
+			$result=$db->query('SELECT filterpattern, filtertype, case_sensitive FROM ' . PREFIX . 'nickname_filter;');
+			while($filter=$result->fetch(PDO::FETCH_ASSOC)){
+				$code['nickname_filters'][]=[
+					'pattern'=>$filter['filterpattern'],
+					'type'=>$filter['filtertype'],
+					'case_sensitive'=>$filter['case_sensitive']
+				];
+			}
+		}
 		if(isset($_POST['members'])){
 			$result=$db->query('SELECT * FROM ' . PREFIX . 'members;');
 			while($member=$result->fetch(PDO::FETCH_ASSOC)){
@@ -1753,6 +1787,11 @@ function send_backup(array $C): void
 	}else{
 		$chkfilters='';
 	}
+	if(isset($_POST['nickname_filter'])){
+		$chknicknamefilter=' checked';
+	}else{
+		$chknicknamefilter='';
+	}
 	if(isset($_POST['members'])){
 		$chkmembers=' checked';
 	}else{
@@ -1773,6 +1812,7 @@ function send_backup(array $C): void
 		echo '<table id="backup"><tr><td id="backupcheck">';
 		echo '<label><input type="checkbox" name="settings" id="backupsettings" value="1"'.$chksettings.'>'._('Settings').'</label>';
 		echo '<label><input type="checkbox" name="filter" id="backupfilter" value="1"'.$chkfilters.'>'._('Filter').'</label>';
+		echo '<label><input type="checkbox" name="nickname_filter" id="backupnicknamefilter" value="1"'.$chknicknamefilter.'>'._('Nickname filter').'</label>';
 		echo '<label><input type="checkbox" name="members" id="backupmembers" value="1"'.$chkmembers.'>'._('Members').'</label>';
 		echo '<label><input type="checkbox" name="notes" id="backupnotes" value="1"'.$chknotes.'>'._('Notes').'</label>';
 		echo '</td><td id="backupsubmit">'.submit(_('Backup')).'</td></tr></table></form></td></tr>';
@@ -1782,6 +1822,7 @@ function send_backup(array $C): void
 		echo '<tr><td colspan="2"><textarea name="restore" rows="4" cols="60">'.htmlspecialchars($backup).'</textarea></td></tr>';
 		echo '<tr><td id=\"restorecheck\"><label><input type="checkbox" name="settings" id="restoresettings" value="1"'.$chksettings.'>'._('Settings').'</label>';
 		echo '<label><input type="checkbox" name="filter" id="restorefilter" value="1"'.$chkfilters.'>'._('Filter').'</label>';
+		echo '<label><input type="checkbox" name="nickname_filter" id="restorenicknamefilter" value="1"'.$chknicknamefilter.'>'._('Nickname filter').'</label>';
 		echo '<label><input type="checkbox" name="members" id="restoremembers" value="1"'.$chkmembers.'>'._('Members').'</label>';
 		echo '<label><input type="checkbox" name="notes" id="restorenotes" value="1"'.$chknotes.'>'._('Notes').'</label>';
 		echo '</td><td id="restoresubmit">'.submit(_('Restore')).'</td></tr></table>';
@@ -7307,6 +7348,7 @@ function destroy_chat(array $C): void
 	$db->exec('DROP TABLE ' . PREFIX . 'ignored;');
 	$db->exec('DROP TABLE ' . PREFIX . 'inbox;');
 	$db->exec('DROP TABLE ' . PREFIX . 'linkfilter;');
+	$db->exec('DROP TABLE ' . PREFIX . 'nickname_filter;');
 	$db->exec('DROP TABLE ' . PREFIX . 'likes;');
 	$db->exec('DROP TABLE ' . PREFIX . 'members;');
 	$db->exec('DROP TABLE ' . PREFIX . 'member_roles;');
@@ -7324,6 +7366,7 @@ function destroy_chat(array $C): void
 	$db->exec('DROP TABLE ' . identity_table_name() . ';');
 	$cache->delete(DBNAME . '-' . PREFIX . 'filter');
 	$cache->delete(DBNAME . '-' . PREFIX . 'linkfilter');
+	$cache->delete(DBNAME . '-' . PREFIX . 'nickname_filter');
 	foreach($C['settings'] as $setting){
 		$cache->delete(DBNAME . '-' . PREFIX . "settings-$setting");
 	}
