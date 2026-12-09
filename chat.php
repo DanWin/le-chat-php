@@ -141,6 +141,9 @@ function route(): void
 	}elseif($_REQUEST['action']==='staff_inbox'){
 		check_session();
 		send_staff_inbox();
+	}elseif($_REQUEST['action']==='staff_broadcast'){
+		check_session();
+		send_staff_broadcast();
 	}elseif($_REQUEST['action']==='staff_log'){
 		check_session();
 		send_staff_log();
@@ -2594,6 +2597,9 @@ function send_messages(): void
 		echo '<nav class="staffnav">';
 		if(has_staff_permission('review_reports')){
 			echo '<a href="'.htmlspecialchars($_SERVER['SCRIPT_NAME']).'?action=staff_inbox&amp;session='.rawurlencode($U['session']).'">'._('Staff inbox').'</a> ';
+		}
+		if($U['status']>=5){
+			echo '<a href="'.htmlspecialchars($_SERVER['SCRIPT_NAME']).'?action=staff_broadcast&amp;session='.rawurlencode($U['session']).'">'._('Staff broadcast').'</a> ';
 		}
 		if(has_staff_permission('view_staff_log')){
 			echo '<a href="'.htmlspecialchars($_SERVER['SCRIPT_NAME']).'?action=staff_log&amp;session='.rawurlencode($U['session']).'">'._('Staff log').'</a> ';
@@ -6674,6 +6680,139 @@ function send_staff_inbox(): void
 		}
 		echo '</form></article>';
 	}
+	echo '<p><a href="'.htmlspecialchars($_SERVER['SCRIPT_NAME']).'?action=view&amp;session='.rawurlencode($U['session']).'">'._('Return to chat').'</a></p>';
+	print_end();
+}
+
+function send_staff_broadcast(): void
+{
+	global $U, $db;
+	if($U['status']<5){
+		send_access_denied();
+	}
+	$notice='';
+	$message_input=$_POST['message'] ?? '';
+	$message_input=is_string($message_input) ? $message_input : '';
+	$to_inbox=($_POST['to_inbox'] ?? '')==='yes';
+	$to_online=($_POST['to_online'] ?? '')==='yes';
+	if(($_POST['do'] ?? '')==='send'){
+		$message_input=trim($message_input);
+		if($message_input==='' || mb_strlen($message_input)>(int) get_setting('maxmessage')){
+			$notice=sprintf(_('Enter a message no longer than %d characters.'), (int) get_setting('maxmessage'));
+		}elseif(!$to_inbox && !$to_online){
+			$notice=_('Choose at least one recipient group.');
+		}elseif($to_inbox && !get_setting('eninbox')){
+			$notice=_('The offline inbox is disabled.');
+		}else{
+			$recipients=[];
+			if($to_online){
+				$stmt=$db->prepare('SELECT nickname, style FROM ' . PREFIX . 'sessions WHERE entry!=0 AND status>0 AND nickname!=?;');
+				$stmt->execute([$U['nickname']]);
+				foreach(identity_sorted_rows($stmt, 'nickname') as $recipient){
+					$key='nickname:'.$recipient['nickname'];
+					$recipients[$key]=[
+						'nickname'=>$recipient['nickname'],
+						'style'=>$recipient['style'],
+						'inbox'=>false
+					];
+				}
+			}
+			if($to_inbox){
+				$stmt=$db->prepare('SELECT nickname, style FROM ' . PREFIX . 'members WHERE status>0 AND eninbox!=0 AND eninbox<=? AND nickname!=?;');
+				$stmt->execute([$U['status'], $U['nickname']]);
+				foreach(identity_sorted_rows($stmt, 'nickname') as $recipient){
+					$key='nickname:'.$recipient['nickname'];
+					if(!isset($recipients[$key])){
+						$recipients[$key]=[
+							'nickname'=>$recipient['nickname'],
+							'style'=>$recipient['style'],
+							'inbox'=>true
+						];
+					}else{
+						$recipients[$key]['inbox']=true;
+					}
+				}
+			}
+			if(!$recipients){
+				$notice=_('No recipients matched the selected groups.');
+			}else{
+				$message=htmlspecialchars($message_input, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+				$message=preg_replace("/(\r?\n|\r\n?)/u", '<br>', $message);
+				$message=apply_filter($message, 9, $U['nickname']);
+				$message=format_message_markup($message);
+				$message=create_hotlinks($message);
+				$message=apply_linkfilter($message);
+				$postdate=time();
+				$inbox_count=0;
+				$targets=[];
+				if($to_inbox){
+					$targets[]=_('inboxes');
+				}
+				if($to_online){
+					$targets[]=_('logged-in users');
+				}
+				try {
+					$db->beginTransaction();
+					foreach($recipients as $recipient){
+						$displaysend=sprintf(
+							get_setting('msgsendprv'),
+							style_this(htmlspecialchars($U['nickname'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'), $U['style']),
+							style_this(htmlspecialchars($recipient['nickname'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'), $recipient['style'])
+						);
+						$message_text='<span class="usermsg">'.$displaysend.style_this($message, $U['style']).'</span>';
+						write_message([
+							'postdate'=>$postdate,
+							'poststatus'=>9,
+							'poster'=>$U['nickname'],
+							'recipient'=>$recipient['nickname'],
+							'text'=>$message_text,
+							'delstatus'=>(int) $U['status'],
+							'reply_to'=>0,
+							'room_id'=>1
+						]);
+						if($recipient['inbox']){
+							$stored_text=$message_text;
+							if(MSGENCRYPTED){
+								$stored_text=encrypt_database_value($stored_text);
+							}
+							$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'inbox (postdate, postid, poster, recipient, text) VALUES (?, ?, ?, ?, ?);');
+							$stmt->execute([$postdate, (int) $db->lastInsertId(), $U['nickname'], $recipient['nickname'], $stored_text]);
+							++$inbox_count;
+						}
+					}
+					write_staff_log(
+						'broadcast_sent',
+						implode(', ', $targets),
+						sprintf('Sent by %s to %d recipient(s); %d inbox(es).', $U['nickname'], count($recipients), $inbox_count)
+					);
+					$db->commit();
+				} catch(Throwable $e){
+					if($db->inTransaction()){
+						$db->rollBack();
+					}
+					error_log('Staff broadcast could not be sent: '.$e->getMessage());
+					send_error(_('Unable to send the broadcast message.'));
+				}
+				$notice=sprintf(_('Broadcast sent to %d user(s).'), count($recipients));
+				$message_input='';
+				$to_inbox=false;
+				$to_online=false;
+			}
+		}
+	}
+	print_start('staff_broadcast');
+	echo '<h1>'._('Staff broadcast').'</h1>';
+	echo '<p>'._('Send a private broadcast to members who have enabled their offline inbox, to everyone currently logged in, or both.').'</p>';
+	if($notice!==''){
+		echo '<p class="notice">'.htmlspecialchars($notice, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</p>';
+	}
+	echo form('staff_broadcast', 'send');
+	if(get_setting('eninbox')){
+		echo '<p><label><input type="checkbox" name="to_inbox" value="yes"'.($to_inbox ? ' checked' : '').'> '._('Deliver to enabled inboxes').'</label></p>';
+	}
+	echo '<p><label><input type="checkbox" name="to_online" value="yes"'.($to_online ? ' checked' : '').'> '._('Send to everyone currently logged in').'</label></p>';
+	echo '<p><label>'._('Message').':<br><textarea name="message" rows="5" cols="60" maxlength="'.(int) get_setting('maxmessage').'" required>'.htmlspecialchars($message_input, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</textarea></label></p>';
+	echo submit(_('Send broadcast')).'</form>';
 	echo '<p><a href="'.htmlspecialchars($_SERVER['SCRIPT_NAME']).'?action=view&amp;session='.rawurlencode($U['session']).'">'._('Return to chat').'</a></p>';
 	print_end();
 }
