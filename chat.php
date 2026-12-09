@@ -3508,7 +3508,7 @@ function send_profile(string $arg=''): void
 
 function send_controls(): void
 {
-	global $U, $language;
+	global $U;
 	print_start('controls');
 	$personalnotes=(bool) get_setting('personalnotes');
 	$publicnotes=(bool) get_setting('publicnotes');
@@ -3637,6 +3637,8 @@ function send_login(): void
 	global $language;
 	$ga=(int) get_setting('guestaccess');
 	$allow_guest_registration=guest_registration_allowed();
+	$default_background=get_setting('colbg');
+	$custom_colour_default=colour_contrast_ratio('FFFFFF', $default_background)>=colour_contrast_ratio('000000', $default_background) ? 'FFFFFF' : '000000';
 	if($ga===4){
 		send_chat_disabled();
 	}
@@ -3661,7 +3663,7 @@ function send_login(): void
 			}
 			echo '<tr><td colspan="2">'._('Guests, choose a colour:').'<br><select name="colour" id="guest-colour"><option value="">* '._('Random Colour').' *</option><option value="custom">'._('Custom colour').'</option>';
 			print_colours();
-			echo '</select><span id="guest-custom-colour"><label for="guest-custom-colour-input">'._('Custom colour').'</label> <input type="color" id="guest-custom-colour-input" name="customcolour" value="#FFFFFF"></span></td></tr>';
+			echo '</select><span id="guest-custom-colour"><label for="guest-custom-colour-input">'._('Custom colour').'</label> <input type="color" id="guest-custom-colour-input" name="customcolour" value="#'.$custom_colour_default.'"></span></td></tr>';
 		}else{
 			echo '<tr><td colspan="2">'._('Sorry, currently members only!').'</td></tr>';
 		}
@@ -5081,6 +5083,9 @@ function save_profile() : string {
 			return _('Invalid email address.');
 		}
 	}
+	if(isset($_POST['colour']) && is_string($_POST['colour']) && preg_match('/^#([a-f0-9]{6})$/i', $_POST['colour'], $colour_match) && preg_match('/#([a-f0-9]{6})/i', $U['style'], $current_colour_match) && strtolower($colour_match[1])!==strtolower($current_colour_match[1]) && colour_contrast_ratio($colour_match[1], get_setting('colbg'))<4.5){
+		return _('The selected font colour is not readable on the default background colour.');
+	}
 	amend_profile();
 	$stmt=$db->prepare('UPDATE ' . PREFIX . 'sessions SET refresh=?, style=?, bgcolour=?, timestamps=?, embed=?, incognito=?, nocache=?, tz=?, eninbox=?, sortupdown=?, hidechatters=? WHERE session=?;');
 	$stmt->execute([$U['refresh'], $U['style'], $U['bgcolour'], $U['timestamps'], $U['embed'], $U['incognito'], $U['nocache'], $U['tz'], $U['eninbox'], $U['sortupdown'], $U['hidechatters'], $U['session']]);
@@ -5262,11 +5267,14 @@ function add_user_defaults(string $password): void
 	$selected_colour=$_POST['colour'] ?? null;
 	$custom_colour=$_POST['customcolour'] ?? null;
 	if($selected_colour==='custom' && is_string($custom_colour) && preg_match('/^#([a-f0-9]{6})$/i', $custom_colour, $matches)){
+		if(colour_contrast_ratio($matches[1], get_setting('colbg'))<4.5){
+			send_error(_('The selected font colour is not readable on the default background colour.'));
+		}
 		$colour=$matches[1];
-	}elseif(!is_string($selected_colour) || !preg_match('/^[a-f0-9]{6}$/i', $selected_colour) || abs(greyval($selected_colour)-greyval(get_setting('colbg')))<75){
+	}elseif(!is_string($selected_colour) || !preg_match('/^[a-f0-9]{6}$/i', $selected_colour) || colour_contrast_ratio($selected_colour, get_setting('colbg'))<4.5){
 		do{
 			$colour=sprintf('%06X', mt_rand(0, 16581375));
-		}while(abs(greyval($colour)-greyval(get_setting('colbg')))<75);
+		}while(colour_contrast_ratio($colour, get_setting('colbg'))<4.5);
 	}else{
 		$colour=$selected_colour;
 	}
@@ -6804,56 +6812,65 @@ function session_afk_indicator(int $lastpost): string
 
 function print_colours(): void
 {
-	// Prints a short list with selected named HTML colours and filters out illegible text colours for the given background.
-	// It's a simple comparison of weighted grey values. This is not very accurate but gets the job done well enough.
-	// name=>[colour, greyval(colour), translated name]
+	// name=>[colour, translated name]
 	$colours=[
-		'Beige'=>['F5F5DC', 242.25, _('Beige')],
-		'Black'=>['000000', 0, _('Black')],
-		'Blue'=>['0000FF', 28.05, _('Blue')],
-		'BlueViolet'=>['8A2BE2', 91.63, _('Blue violet')],
-		'Brown'=>['A52A2A', 78.9, _('Brown')],
-		'Cyan'=>['00FFFF', 178.5, _('Cyan')],
-		'DarkBlue'=>['00008B', 15.29, _('Dark blue')],
-		'DarkGreen'=>['006400', 59, _('Dark green')],
-		'DarkRed'=>['8B0000', 41.7, _('Dark red')],
-		'DarkViolet'=>['9400D3', 67.61, _('Dark violet')],
-		'DeepSkyBlue'=>['00BFFF', 140.74, _('Sky blue')],
-		'Gold'=>['FFD700', 203.35, _('Gold')],
-		'Grey'=>['808080', 128, _('Grey')],
-		'Green'=>['008000', 75.52, _('Green')],
-		'HotPink'=>['FF69B4', 158.25, _('Hot pink')],
-		'Indigo'=>['4B0082', 36.8, _('Indigo')],
-		'LightBlue'=>['ADD8E6', 204.64, _('Light blue')],
-		'LightGreen'=>['90EE90', 199.46, _('Light green')],
-		'LimeGreen'=>['32CD32', 141.45, _('Lime green')],
-		'Magenta'=>['FF00FF', 104.55, _('Magenta')],
-		'Olive'=>['808000', 113.92, _('Olive')],
-		'Orange'=>['FFA500', 173.85, _('Orange')],
-		'OrangeRed'=>['FF4500', 117.21, _('Orange red')],
-		'Purple'=>['800080', 52.48, _('Purple')],
-		'Red'=>['FF0000', 76.5, _('Red')],
-		'RoyalBlue'=>['4169E1', 106.2, _('Royal blue')],
-		'SeaGreen'=>['2E8B57', 105.38, _('Sea green')],
-		'Sienna'=>['A0522D', 101.33, _('Sienna')],
-		'Silver'=>['C0C0C0', 192, _('Silver')],
-		'Tan'=>['D2B48C', 184.6, _('Tan')],
-		'Teal'=>['008080', 89.6, _('Teal')],
-		'Violet'=>['EE82EE', 174.28, _('Violet')],
-		'White'=>['FFFFFF', 255, _('White')],
-		'Yellow'=>['FFFF00', 226.95, _('Yellow')],
-		'YellowGreen'=>['9ACD32', 172.65, _('Yellow green')],
+		'Beige'=>['F5F5DC', _('Beige')],
+		'Black'=>['000000', _('Black')],
+		'Blue'=>['0000FF', _('Blue')],
+		'BlueViolet'=>['8A2BE2', _('Blue violet')],
+		'Brown'=>['A52A2A', _('Brown')],
+		'Cyan'=>['00FFFF', _('Cyan')],
+		'DarkBlue'=>['00008B', _('Dark blue')],
+		'DarkGreen'=>['006400', _('Dark green')],
+		'DarkRed'=>['8B0000', _('Dark red')],
+		'DarkViolet'=>['9400D3', _('Dark violet')],
+		'DeepSkyBlue'=>['00BFFF', _('Sky blue')],
+		'Gold'=>['FFD700', _('Gold')],
+		'Grey'=>['808080', _('Grey')],
+		'Green'=>['008000', _('Green')],
+		'HotPink'=>['FF69B4', _('Hot pink')],
+		'Indigo'=>['4B0082', _('Indigo')],
+		'LightBlue'=>['ADD8E6', _('Light blue')],
+		'LightGreen'=>['90EE90', _('Light green')],
+		'LimeGreen'=>['32CD32', _('Lime green')],
+		'Magenta'=>['FF00FF', _('Magenta')],
+		'Olive'=>['808000', _('Olive')],
+		'Orange'=>['FFA500', _('Orange')],
+		'OrangeRed'=>['FF4500', _('Orange red')],
+		'Purple'=>['800080', _('Purple')],
+		'Red'=>['FF0000', _('Red')],
+		'RoyalBlue'=>['4169E1', _('Royal blue')],
+		'SeaGreen'=>['2E8B57', _('Sea green')],
+		'Sienna'=>['A0522D', _('Sienna')],
+		'Silver'=>['C0C0C0', _('Silver')],
+		'Tan'=>['D2B48C', _('Tan')],
+		'Teal'=>['008080', _('Teal')],
+		'Violet'=>['EE82EE', _('Violet')],
+		'White'=>['FFFFFF', _('White')],
+		'Yellow'=>['FFFF00', _('Yellow')],
+		'YellowGreen'=>['9ACD32', _('Yellow green')],
 	];
-	$greybg=greyval(get_setting('colbg'));
-	foreach($colours as $name=>$colour){
-		if(abs($greybg-$colour[1])>75){
-			echo "<option value=\"$colour[0]\" style=\"color:#$colour[0];\">$colour[2]</option>";
+	$background=get_setting('colbg');
+	foreach($colours as $colour){
+		if(colour_contrast_ratio($colour[0], $background)>=4.5){
+			echo "<option value=\"$colour[0]\" style=\"color:#$colour[0];\">$colour[1]</option>";
 		}
 	}
 }
 
-function greyval(string $colour) : string {
-	return hexdec(substr($colour, 0, 2))*.3+hexdec(substr($colour, 2, 2))*.59+hexdec(substr($colour, 4, 2))*.11;
+function colour_contrast_ratio(string $foreground, string $background): float
+{
+	$luminance=static function(string $colour): float {
+		$channels=[];
+		for($i=0; $i<6; $i+=2){
+			$channel=hexdec(substr($colour, $i, 2))/255;
+			$channels[]=$channel<=0.04045 ? $channel/12.92 : pow(($channel+0.055)/1.055, 2.4);
+		}
+		return 0.2126*$channels[0]+0.7152*$channels[1]+0.0722*$channels[2];
+	};
+	$foreground_luminance=$luminance($foreground);
+	$background_luminance=$luminance($background);
+	return (max($foreground_luminance, $background_luminance)+0.05)/(min($foreground_luminance, $background_luminance)+0.05);
 }
 
 function style_this(string $text, string $styleinfo) : string {
