@@ -361,6 +361,8 @@ function route_admin() : string {
 		send_filter(manage_filter());
 	}elseif($_POST['do']==='linkfilter'){
 		send_linkfilter(manage_linkfilter());
+	}elseif($_POST['do']==='nicknamefilter'){
+		send_nicknamefilter(manage_nicknamefilter());
 	}elseif($_POST['do']==='topic'){
 		if(isset($_POST['topic'])){
 			update_setting('topic', htmlspecialchars($_POST['topic']));
@@ -743,7 +745,7 @@ function prepare_stylesheets(string $class): void
 	$styles['default'] .= 'input,select,textarea{color:#FFFFFF;background-color:#000000} ';
 	$styles['default'] .= '.error{color:#FF0033;text-align:left} .delbutton{background-color:#660000} .backbutton{background-color:#004400} #exitbutton{background-color:#AA0000} ';
 	$styles['default'] .= '.setup table table,.admin table table,.profile table table{width:100%;text-align:left} ';
-	$styles['default'] .= '.alogin table,.init table,.destroy_chat table,.delete_account table,.sessions table,.filter table,.linkfilter table,.notes table,.approve_waiting table,.del_confirm table,.profile table,.admin table,.backup table,.setup table{margin-left:auto;margin-right:auto} ';
+	$styles['default'] .= '.alogin table,.init table,.destroy_chat table,.delete_account table,.sessions table,.filter table,.linkfilter table,.nicknamefilter table,.notes table,.approve_waiting table,.del_confirm table,.profile table,.admin table,.backup table,.setup table{margin-left:auto;margin-right:auto} ';
 	$styles['default'] .= '.setup table table table,.admin table table table,.profile table table table{border-spacing:0px;margin-left:auto;margin-right:unset;width:unset} ';
 	$styles['default'] .= '.setup table table td,.backup #restoresubmit,.backup #backupsubmit,.admin table table td,.profile table table td,.login td+td,.alogin td+td{text-align:right} ';
 	$styles['default'] .= '.init td,.backup #restorecheck td,.admin #clean td,.admin #regnew td,.session td,.messages,.inbox,.approve_waiting td,.choose_messages,.greeting,.help,.login td,.alogin td{text-align:left} ';
@@ -796,6 +798,15 @@ function prepare_stylesheets(string $class): void
 		$styles['linkfilter'] .= 'table table td:nth-child(1){width:8em;font-weight:bold} ';
 		$styles['linkfilter'] .= 'table table td:nth-child(2),table table td:nth-child(3){width:12em} ';
 		$styles['linkfilter'] .= 'table table td:nth-child(4),table table td:nth-child(5){width:5em} ';
+	}
+	if($class === 'nicknamefilter'){
+		$styles['nicknamefilter'] = 'table table{width:100%} ';
+		$styles['nicknamefilter'] .= 'table table td:nth-child(1){width:5em;font-weight:bold} ';
+		$styles['nicknamefilter'] .= 'table table td:nth-child(2){width:15em} ';
+		$styles['nicknamefilter'] .= 'table table td:nth-child(3){width:12em} ';
+		$styles['nicknamefilter'] .= 'table table td:nth-child(4){width:8em} ';
+		$styles['nicknamefilter'] .= 'table table td:nth-child(5){width:8em} ';
+		$styles['nicknamefilter'] .= 'table table td:nth-child(6){width:5em} ';
 	}
 	if($class === 'post'){
 		$styles['post'] = '.spacer{width:10px} #firstline{vertical-align:top}';
@@ -1912,7 +1923,7 @@ function send_admin(string $arg): void
 	echo form('admin', 'logout');
 	echo "<table><tr><td>$chlist</td><td>";
 	echo submit(_('Logout')).'</td></tr></table></form></td></tr></table></td></tr>';
-	$views=['sessions' => _('View active sessions'), 'filter' => _('Filter'), 'linkfilter' => _('Linkfilter')];
+	$views=['sessions' => _('View active sessions'), 'filter' => _('Filter'), 'linkfilter' => _('Linkfilter'), 'nicknamefilter' => _('Nickname filter')];
 	foreach($views as $view => $title){
 		thr();
 		echo "<tr><td><table id=\"$view\"><tr><th>".$title.'</th><td>';
@@ -2195,6 +2206,41 @@ function manage_linkfilter() : string {
 	return '';
 }
 
+function manage_nicknamefilter() : string {
+	global $db, $cache;
+	if(isset($_POST['id'])){
+		$pattern=htmlspecialchars($_POST['pattern'] ?? '');
+		$filtertype=$_POST['filtertype'] ?? 'exact';
+		$case_sensitive=isset($_POST['case_sensitive']) && $_POST['case_sensitive']==1 ? 1 : 0;
+		if(empty($pattern)){
+			return _('Filter pattern cannot be empty.');
+		}
+		if(!in_array($filtertype, ['exact', 'partial', 'prefix', 'suffix', 'regex'], true)){
+			return _('Invalid filter type.');
+		}
+		if(mb_strlen($pattern) > 255){
+			return _('Filter pattern is too long (max 255 characters).');
+		}
+		if($filtertype === 'regex' && !valid_regex($pattern)){
+			return _('Invalid regular expression for filter pattern.');
+		}
+		if(preg_match('/^[0-9]+$/', $_POST['id'])){
+			if(empty($_POST['pattern'])){
+				$stmt=$db->prepare('DELETE FROM ' . PREFIX . 'nickname_filter WHERE id=?;');
+				$stmt->execute([$_POST['id']]);
+			}else{
+				$stmt=$db->prepare('UPDATE ' . PREFIX . 'nickname_filter SET filterpattern=?, filtertype=?, case_sensitive=? WHERE id=?;');
+				$stmt->execute([$pattern, $filtertype, $case_sensitive, $_POST['id']]);
+			}
+		}elseif($_POST['id']==='+'){
+			$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'nickname_filter (filterpattern, filtertype, case_sensitive) VALUES (?, ?, ?, ?);');
+			$stmt->execute([$pattern, $filtertype, $case_sensitive]);
+		}
+		$cache->delete(DBNAME . '-' . PREFIX . 'nickname_filter');
+	}
+	return '';
+}
+
 function get_filters() : array {
 	global $db, $cache;
 	$filters=$cache->get(DBNAME . '-' . PREFIX . 'filter');
@@ -2219,6 +2265,20 @@ function get_linkfilters() : array {
 			$filters[]=['id'=>$filter['id'], 'match'=>$filter['filtermatch'], 'replace'=>$filter['filterreplace'], 'regex'=>$filter['regex']];
 		}
 		$cache->set(DBNAME . '-' . PREFIX . 'linkfilter', $filters);
+	}
+	return $filters;
+}
+
+function get_nickname_filters() : array {
+	global $db, $cache;
+	$filters=$cache->get(DBNAME . '-' . PREFIX . 'nickname_filter');
+	if($filters===null){
+		$filters=[];
+		$result=$db->query('SELECT id, filterpattern, filtertype, case_sensitive FROM ' . PREFIX . 'nickname_filter;');
+		while($filter=$result->fetch(PDO::FETCH_ASSOC)){
+			$filters[]=['id'=>$filter['id'], 'filterpattern'=>$filter['filterpattern'], 'filtertype'=>$filter['filtertype'], 'case_sensitive'=>$filter['case_sensitive']];
+		}
+		$cache->set(DBNAME . '-' . PREFIX . 'nickname_filter', $filters);
 	}
 	return $filters;
 }
@@ -2326,6 +2386,59 @@ function send_linkfilter(string $arg=''): void
 	echo '<td class="filtersubmit">'.submit(_('Add')).'</td></tr></table></form></td></tr>';
 	echo '</table><br>';
 	echo form('admin', 'linkfilter').submit(_('Reload')).'</form>';
+	print_end();
+}
+
+function send_nicknamefilter(string $arg=''): void
+{
+	global $U;
+	print_start('nicknamefilter');
+	echo '<h2>'._('Nickname Filter')."</h2><i>$arg</i><table>";
+	thr();
+	echo '<tr><th><table><tr>';
+	echo '<td>'._('ID').'</td>';
+	echo '<td>'._('Pattern').'</td>';
+	echo '<td>'._('Type').'</td>';
+	echo '<td>'._('Match Mode').'</td>';
+	echo '<td>'._('Case Sensitive').'</td>';
+	echo '<td>'._('Apply').'</td>';
+	echo '</tr></table></th></tr>';
+	$filters=get_nickname_filters();
+	$filter_types=[
+		'exact' => _('Exact match'),
+		'partial' => _('Partial match'),
+		'prefix' => _('Prefix match'),
+		'suffix' => _('Suffix match'),
+		'regex' => _('Regular Expression')
+	];
+	foreach($filters as $filter){
+		$case_checked=$filter['case_sensitive'] ? ' checked' : '';
+		echo '<tr><td>';
+		echo form('admin', 'nicknamefilter').hidden('id', $filter['id']);
+		echo '<table><tr><td>'._('Filter')." $filter[id]:</td>";
+		echo '<td><input type="text" name="pattern" value="'.htmlspecialchars($filter['filterpattern']).'" size="20" style="'.$U['style'].'"></td>';
+		echo '<td><select name="filtertype" style="'.$U['style'].'">';
+		foreach($filter_types as $ftype => $label){
+			$selected=$filter['filtertype']==$ftype ? ' selected' : '';
+			echo '<option value="'.$ftype.'"'.$selected.'>'.$label.'</option>';
+		}
+		echo '</select></td>';
+		echo '<td><label><input type="checkbox" name="case_sensitive" value="1"'.$case_checked.'>'._('Yes').'</label></td>';
+		echo '<td class="filtersubmit">'.submit(_('Change')).'</td></tr></table></form></td></tr>';
+	}
+	echo '<tr><td>';
+	echo form('admin', 'nicknamefilter').hidden('id', '+');
+	echo '<table><tr><td>'._('New filter:').'</td>';
+	echo '<td><input type="text" name="pattern" value="" size="20" style="'.$U['style'].'"></td>';
+	echo '<td><select name="filtertype" style="'.$U['style'].'">';
+	foreach($filter_types as $ftype => $label){
+		echo '<option value="'.$ftype.'">'.$label.'</option>';
+	}
+	echo '</select></td>';
+	echo '<td><label><input type="checkbox" name="case_sensitive" value="1">'._('Yes').'</label></td>';
+	echo '<td class="filtersubmit">'.submit(_('Add')).'</td></tr></table></form></td></tr>';
+	echo '</table><br>';
+	echo form('admin', 'nicknamefilter').submit(_('Reload')).'</form>';
 	print_end();
 }
 
@@ -6774,6 +6887,15 @@ function valid_nick(string $nick) : bool{
 	if(!preg_match('/'.get_setting('nickregex').'/u', $nick)){
 		return false;
 	}
+	// Check against nickname filters
+	if($db instanceof PDO && (int) get_setting('dbversion')>=69){
+		$filters=get_nickname_filters();
+		foreach($filters as $filter){
+			if(check_nickname_filter($nick, $filter)){
+				return false; // Nickname blocked by filter
+			}
+		}
+	}
 	if($db instanceof PDO && (int) get_setting('dbversion')>=DBVERSION){
 		$stmt=$db->query('SELECT name FROM ' . PREFIX . 'bots;');
 		while($encrypted_name=$stmt->fetchColumn()){
@@ -6789,6 +6911,28 @@ function valid_nick(string $nick) : bool{
 		}
 	}
 	return true;
+}
+
+function check_nickname_filter(string $nick, array $filter) : bool {
+	$pattern=$filter['filterpattern'];
+	$filtertype=$filter['filtertype'];
+	$case_sensitive=$filter['case_sensitive'];
+	$test_nick=$case_sensitive ? $nick : mb_strtolower($nick);
+	$test_pattern=$case_sensitive ? $pattern : mb_strtolower($pattern);
+	switch($filtertype){
+		case 'exact':
+			return $test_nick === $test_pattern;
+		case 'partial':
+			return strpos($test_nick, $test_pattern) !== false;
+		case 'prefix':
+			return strpos($test_nick, $test_pattern) === 0;
+		case 'suffix':
+			return substr($test_nick, -mb_strlen($test_pattern)) === $test_pattern;
+		case 'regex':
+			return (bool)preg_match('/' . $test_pattern . '/u', $test_nick);
+		default:
+			return false;
+	}
 }
 
 function valid_pass(string $pass) : bool {
@@ -7093,6 +7237,7 @@ function init_chat(): void
 		$db->exec('CREATE TABLE ' . PREFIX . "files (id $primary, postid integer NOT NULL UNIQUE, filename varchar(255) NOT NULL, hash char(40) NOT NULL, type varchar(255) NOT NULL, data $longtext NOT NULL)$diskengine$charset;");
 		$db->exec('CREATE INDEX ' . PREFIX . 'files_hash ON ' . PREFIX . 'files(hash);');
 		$db->exec('CREATE TABLE ' . PREFIX . "filter (id $primary, filtermatch varchar(255) NOT NULL, filterreplace text NOT NULL, allowinpm smallint NOT NULL, regex smallint NOT NULL, kick smallint NOT NULL, cs smallint NOT NULL)$diskengine$charset;");
+		$db->exec('CREATE TABLE ' . PREFIX . "nickname_filter (id $primary, filterpattern varchar(255) NOT NULL, filtertype varchar(20) NOT NULL, case_sensitive smallint NOT NULL)$diskengine$charset;");
 		$db->exec('CREATE TABLE ' . PREFIX . "ignored (id $primary, ign varchar(50) NOT NULL, ignby varchar(50) NOT NULL)$diskengine$charset;");
 		$db->exec('CREATE INDEX ' . PREFIX . 'ign ON ' . PREFIX . 'ignored(ign);');
 		$db->exec('CREATE INDEX ' . PREFIX . 'ignby ON ' . PREFIX . 'ignored(ignby);');
@@ -7716,6 +7861,9 @@ function update_db(): void
 	if($dbversion<68){
 		$db->exec('INSERT INTO ' . PREFIX . "settings (setting, value) VALUES ('prune_accounts_days', '0');");
 	}
+	if($dbversion<69){
+		$db->exec('CREATE TABLE ' . PREFIX . "nickname_filter (id $primary, filterpattern varchar(255) NOT NULL, filtertype varchar(20) NOT NULL, case_sensitive smallint NOT NULL)$diskengine$charset;");
+	}
 	update_setting('dbversion', DBVERSION);
 	if((int) get_setting('dataencryptionversion')<2 && !migrate_encryption_format($msgencrypted)){
 		return;
@@ -7911,7 +8059,7 @@ function load_lang(): void
 function load_config(): void
 {
 	define('VERSION', '2.0.6'); // Script version
-	define('DBVERSION', 68); // Database layout version
+	define('DBVERSION', 69); // Database layout version
 	define('MSGENCRYPTED', true); // (ENABLED BY DEFAULT) Store messages encrypted in the database to prevent other database users from reading them - true/false - visit the setup page after editing!
 	define('ENCRYPTKEY_PASS', 'MY_SECRET_KEY'); // Preserve this value to keep existing encrypted data readable
 	define('AES_IV_PASS', '012345678912'); // Legacy AES IV used only to decrypt existing data
