@@ -677,7 +677,6 @@ function route_setup(): void
 		'defaultrefresh' => _('Default message reload time (seconds)'),
 		'numnotes' => _('Number of notes revisions to keep'),
 		'maxuploadsize' => _('Maximum upload size in KB'),
-		'enfileupload' => _('Enable file uploads'),
 		'max_refresh_rate' => _('Lowest refresh rate'),
 		'min_refresh_rate' => _('Highest refresh rate'),
 	];
@@ -711,6 +710,7 @@ function route_setup(): void
 		'topic' => _('Topic'),
 		'guestreg' => _('Let guests register themselves'),
 		'defaulttz' => _('Default time zone'),
+		'enfileupload' => _('Enable file uploads'),
 	];
 	$C['settings']=array_keys(array_merge($extra_settings, $C['bool_settings'], $C['colour_settings'], $C['msg_settings'], $C['number_settings'], $C['textarea_settings'], $C['text_settings'])); // All settings in the database
 	if(!isset($_POST['do'])){
@@ -1357,6 +1357,25 @@ function send_setup(array $C): void
 		echo ' selected';
 	}
 	echo '>'._('As member').'</option>';
+	echo '</select></td></tr></table></td></tr>';
+	thr();
+	echo "<tr><td><table id=\"enfileupload\"><tr><th>"._('Enable file uploads').'</th><td>';
+	echo "<select name=\"enfileupload\">";
+	$value=(int) get_setting('enfileupload');
+	$roles=[
+		0 => _('Disabled'),
+		1 => _('For everyone'),
+		3 => _('Members only'),
+		5 => _('Moderators only'),
+		7 => _('Admin only'),
+	];
+	foreach($roles as $status => $label){
+		echo '<option value="'.$status.'"';
+		if($value === $status){
+			echo ' selected';
+		}
+		echo '>'.$label.'</option>';
+	}
 	echo '</select></td></tr></table></td></tr>';
 	thr();
 	echo '<tr><td><table id="sysmessages"><tr><th>'._('System messages').'</th><td>';
@@ -6632,6 +6651,9 @@ function save_setup(array $C): void
 		$_POST[$setting]=htmlspecialchars($_POST[$setting]);
 	}
 	foreach($C['number_settings'] as $setting => $title){
+		settype($_POST[$setting], 'int');
+	}
+	foreach($C['select_settings'] as $setting => $title){
 		settype($_POST[$setting], 'int');
 	}
 	$_POST['prune_accounts_days']=min(36500, max(0, $_POST['prune_accounts_days']));
