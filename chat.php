@@ -368,6 +368,12 @@ function route_admin() : string {
 		send_nicknamefilter(manage_nicknamefilter());
 	}elseif($_POST['do']==='topic'){
 		if(isset($_POST['topic'])){
+			foreach(array_keys(LANGUAGES) as $lang_code){
+				$lang_setting = 'topic_' . $lang_code;
+				if(isset($_POST[$lang_setting])){
+					update_setting($lang_setting, htmlspecialchars($_POST[$lang_setting]));
+				}
+			}
 			update_setting('topic', htmlspecialchars($_POST['topic']));
 			write_staff_log('topic_changed', 'chat', 'Changed by '.$U['nickname']);
 		}
@@ -603,121 +609,10 @@ function send_manage_roles(string $notice=''): void
 function route_setup(): void
 {
 	global $U;
+	$C = load_settings_options();
 	if(!valid_admin()){
 		send_alogin();
 	}
-	$C['bool_settings']=[
-		'suguests' => _('Enable applicants'),
-		'imgembed' => _('Embed images'),
-		'timestamps' => _('Show Timestamps'),
-		'trackip' => _('Show session-IP'),
-		'memkick' => _('Members can kick, if no moderator is present'),
-		'memkickalways' => _('Members can always kick'),
-		'forceredirect' => _('Force redirection'),
-		'incognito' => _('Incognito mode'),
-		'sendmail' => _('Send mail on new public message'),
-		'modfallback' => _('Fallback to waiting room, if no moderator is present to approve guests'),
-		'guestreg_members_only' => _('Allow guest registration when chat is members only'),
-		'noguestpm' =>_('Disable Guests private messages'),
-		'disablepm' => _('Disable private messages'),
-		'eninbox' => _('Enable offline inbox'),
-		'enablegreeting' => _('Show a greeting message before showing the messages'),
-		'sortupdown' => _('Sort messages from top to bottom'),
-		'hidechatters' => _('Hide list of chatters'),
-		'personalnotes' => _('Personal notes'),
-		'publicnotes' => _('Public notes'),
-		'filtermodkick' => _('Apply kick filter on moderators'),
-		'namedoers' => _('Show who kicks people or purges all messages.'),
-		'hide_reload_post_box' => _('Hide reload post box button'),
-		'hide_reload_messages' => _('Hide reload messages button'),
-		'hide_manual_refresh' => _('Hide manual refresh button'),
-		'hide_profile' => _('Hide profile button'),
-		'hide_admin' => _('Hide admin button'),
-		'hide_notes' => _('Hide notes button'),
-		'noignorestaff' => _('Prevent ignoring staff members'),
-		'disableignore' => _('Disable the ignore option'),
-		'moderationview' => _('Show moderation actions on every message'),
-		'msgreport' => _('Enable message reporting'),
-		'msgreply' => _('Enable message replies'),
-		'msgreactions' => _('Enable message reactions'),
-		'hide_clone' => _('Hide clone button'),
-		'hide_rearrange' => _('Hide rearrange button'),
-		'hide_help' => _('Hide help button'),
-		'postbox_delete_globally' => _('Apply postbox delete button globally'),
-	];
-	$C['colour_settings']=[
-		'colbg' => _('Background colour'),
-		'coltxt' => _('Font colour'),
-	];
-	$C['msg_settings']=[
-		'msgenter' => _('Entrance'),
-		'msgexit' => _('Leaving'),
-		'msgmemreg' => _('Member registered'),
-		'msgsureg' => _('Applicant registered'),
-		'msgkick' => _('Kicked'),
-		'msgmultikick' => _('Multiple kicked'),
-		'msgallkick' => _('All kicked'),
-		'msgclean' => _('Room cleaned'),
-		'msgsendall' => _('Message to all'),
-		'msgsendmem' => _('Message to members only'),
-		'msgsendmod' => _('Message to staff only'),
-		'msgsendadm' => _('Message to admins only'),
-		'msgsendprv' => _('Private message'),
-		'msgattache' => _('Attachement'),
-	];
-	$C['number_settings']=[
-		'memberexpire' => _('Member timeout (minutes)'),
-		'guestexpire' => _('Guest timeout (minutes)'),
-		'afk_timeout' => _('Mark sessions AFK after inactivity (minutes; 0 disables)'),
-		'prune_accounts_days' => _('Prune accounts after inactivity (days; 0 disables)'),
-		'kickpenalty' => _('Kick penalty (minutes)'),
-		'entrywait' => _('Waiting room time (seconds)'),
-		'exitwait' => _('Logout delay (seconds)'),
-		'captchatime' => _('Captcha timeout (seconds)'),
-		'messageexpire' => _('Message timeout (minutes)'),
-		'messagelimit' => _('Message limit (public)'),
-		'maxmessage' => _('Maximal message length'),
-		'maxname' => _('Maximal nickname length'),
-		'minpass' => _('Minimal password length'),
-		'defaultrefresh' => _('Default message reload time (seconds)'),
-		'numnotes' => _('Number of notes revisions to keep'),
-		'maxuploadsize' => _('Maximum upload size in KB'),
-		'max_refresh_rate' => _('Lowest refresh rate'),
-		'min_refresh_rate' => _('Highest refresh rate'),
-	];
-	$C['textarea_settings']=[
-		'rulestxt' => _('Rules (html)'),
-		'css' => _('CSS Style'),
-		'disabletext' => _('Chat disabled message (html)'),
-	];
-	$C['text_settings']=[
-		'dateformat' => sprintf(_('<a target="_blank" href="%s" rel="noopener noreferrer">Date formating</a>'), 'https://www.php.net/manual/en/function.date.php#refsect1-function.date-parameters'),
-		'captchachars' => _('Characters used in Captcha'),
-		'captchagdfont' => _('File name or path and file name for optional GD font for captcha'),
-		'captchattfont' => _('Font name or path and filename for TrueType font used in some captchas'),
-		'redirect' => _('Custom redirection script'),
-		'chatname' => _('Chat name'),
-		'mailsender' => _('Send mail using this address'),
-		'mailreceiver' => _('Send mail to this address'),
-		'nickregex' => _('Nickname regex'),
-		'passregex' => _('Password regex'),
-		'externalcss' => _('Link to external CSS file (on your own server)'),
-		'metadescription' => _('Meta description (best 50 - 160 characters for SEO)'),
-		'exitingtxt' => _('Show this text when a user\'s logout is delayed'),
-		'sysmessagetxt' => _('Prepend this text to system messages'),
-	];
-	$extra_settings=[
-		'guestaccess' => _('Change Guestaccess'),
-		'englobalpass' => _('Enable global Password'),
-		'globalpass' => _('Global Password:'),
-		'captcha' => _('Captcha'),
-		'dismemcaptcha' => _('Only for guests'),
-		'topic' => _('Topic'),
-		'guestreg' => _('Let guests register themselves'),
-		'defaulttz' => _('Default time zone'),
-		'enfileupload' => _('Enable file uploads'),
-	];
-	$C['settings']=array_keys(array_merge($extra_settings, $C['bool_settings'], $C['colour_settings'], $C['msg_settings'], $C['number_settings'], $C['textarea_settings'], $C['text_settings'])); // All settings in the database
 	if(!isset($_POST['do'])){
 	}elseif($_POST['do']==='save'){
 		save_setup($C);
@@ -1401,7 +1296,25 @@ function send_setup(array $C): void
 	foreach($C['text_settings'] as $setting => $title){
 		thr();
 		echo "<tr><td><table id=\"$setting\"><tr><th>".$title.'</th><td>';
-		echo "<input type=\"text\" name=\"$setting\" value=\"".htmlspecialchars(get_setting($setting)).'">';
+		if(in_array($setting, $C['translatable_settings'])) {
+			// Show language-specific inputs for translatable settings
+			echo '<div class="language-inputs">';
+			echo '<p><em>'._('Enter text for each language (leave blank to use default):').'</em></p>';
+			echo '<div style="max-height: 300px; overflow-y: auto; border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">';
+			foreach(LANGUAGES as $lang_code => $lang_info) {
+				echo "<div class=\"language-input\" style=\"margin-bottom: 8px;\">";
+				echo "<label for=\"{$setting}_{$lang_code}\" style=\"font-weight: bold;\">{$lang_info['name']}:</label><br>";
+				echo "<input type=\"text\" name=\"{$setting}_{$lang_code}\" value=\"".htmlspecialchars(get_setting($setting . '_' . $lang_code))."\" style=\"width: 95%;\" placeholder=\""._('Leave blank to use default value').'">';
+				echo "</div>";
+			}
+			echo '</div>';
+			// Also show the default/fallback input
+			echo '<p><strong>'._('Default (fallback):').'</strong></p>';
+			echo "<input type=\"text\" name=\"$setting\" value=\"".htmlspecialchars(get_setting($setting, false))."\" style=\"width: 95%;\">";
+		} else {
+			// Non-translatable setting - show single input
+			echo "<input type=\"text\" name=\"$setting\" value=\"".htmlspecialchars(get_setting($setting)).'">';
+		}
 		echo '</td></tr></table></td></tr>';
 	}
 	foreach($C['colour_settings'] as $setting => $title){
@@ -1510,7 +1423,25 @@ function send_setup(array $C): void
 	foreach($C['textarea_settings'] as $setting => $title){
 		thr();
 		echo "<tr><td><table id=\"$setting\"><tr><th>".$title.'</th><td>';
-		echo "<textarea name=\"$setting\" rows=\"4\" cols=\"60\">".htmlspecialchars(get_setting($setting)).'</textarea>';
+		if(in_array($setting, $C['translatable_settings'])) {
+			// Show language-specific inputs for translatable settings
+			echo '<div class="language-inputs">';
+			echo '<p><em>'._('Enter text for each language (leave blank to use default):').'</em></p>';
+			echo '<div style="max-height: 300px; overflow-y: auto; border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">';
+			foreach(LANGUAGES as $lang_code => $lang_info) {
+				echo "<div class=\"language-input\" style=\"margin-bottom: 8px;\">";
+				echo "<label for=\"{$setting}_{$lang_code}\" style=\"font-weight: bold;\">{$lang_info['name']}:</label><br>";
+				echo "<textarea name=\"{$setting}_{$lang_code}\" rows=\"2\" cols=\"60\" style=\"width: 95%;\" placeholder=\""._('Leave blank to use default value')."\">".htmlspecialchars(get_setting($setting . '_' . $lang_code)).'</textarea>';
+				echo "</div>";
+			}
+			echo '</div>';
+			// Also show the default/fallback input
+			echo '<p><strong>'._('Default (fallback):').'</strong></p>';
+			echo "<textarea name=\"$setting\" rows=\"4\" cols=\"60\" style=\"width: 95%;\">".htmlspecialchars(get_setting($setting, false)).'</textarea>';
+		} else {
+			// Non-translatable setting - show single input
+			echo "<textarea name=\"$setting\" rows=\"4\" cols=\"60\">".htmlspecialchars(get_setting($setting)).'</textarea>';
+		}
 		echo '</td></tr></table></td></tr>';
 	}
 	foreach($C['number_settings'] as $setting => $title){
@@ -1977,8 +1908,19 @@ function send_admin(string $arg): void
 	thr();
 	echo '<tr><td><table id="topic"><tr><th>'._('Topic').'</th><td>';
 	echo form('admin', 'topic');
-	echo '<table><tr><td><input type="text" name="topic" size="20" value="'.get_setting('topic').'"></td><td>';
-	echo submit(_('Change')).'</td></tr></table></form></td></tr></table></td></tr>';
+	echo '<div class="language-inputs">';
+	echo '<p><em>'._('Enter text for each language (leave blank to use default):').'</em></p>';
+	echo '<div style="max-height: 300px; overflow-y: auto; border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">';
+	foreach(LANGUAGES as $lang_code => $lang_info){
+		echo "<div class=\"language-input\" style=\"margin-bottom: 8px;\">";
+		echo "<label for=\"topic_{$lang_code}\" style=\"font-weight: bold;\">{$lang_info['name']}:</label><br>";
+		echo "<input type=\"text\" id=\"topic_{$lang_code}\" name=\"topic_{$lang_code}\" value=\"".htmlspecialchars(get_setting('topic_' . $lang_code))."\" style=\"width: 95%;\" placeholder=\""._('Leave blank to use default value').'">';
+		echo '</div>';
+	}
+	echo '</div>';
+	echo '<p><strong>'._('Default (fallback):').'</strong></p>';
+	echo '<input type="text" name="topic" value="'.htmlspecialchars(get_setting('topic', false)).'" style="width: 95%;">';
+	echo submit(_('Change')).'</form></td></tr></table></td></tr>';
 	thr();
 	echo '<tr><td><table id="guestaccess"><tr><th>'._('Change Guestaccess').'</th><td>';
 	echo form('admin', 'guestaccess');
@@ -6939,14 +6881,12 @@ function send_headers(): void
 function save_setup(array $C): void
 {
 	global $db;
+	$C = load_settings_options();
 	//sanity checks and escaping
 	foreach($C['msg_settings'] as $setting => $title){
 		$_POST[$setting]=htmlspecialchars($_POST[$setting]);
 	}
 	foreach($C['number_settings'] as $setting => $title){
-		settype($_POST[$setting], 'int');
-	}
-	foreach($C['select_settings'] as $setting => $title){
 		settype($_POST[$setting], 'int');
 	}
 	$_POST['prune_accounts_days']=min(36500, max(0, $_POST['prune_accounts_days']));
@@ -6969,6 +6909,7 @@ function save_setup(array $C): void
 	settype($_POST['captcha'], 'int');
 	settype($_POST['dismemcaptcha'], 'int');
 	settype($_POST['guestreg'], 'int');
+	settype($_POST['enfileupload'], 'int');
 	if(isset($_POST['defaulttz'])){
 		$tzs=timezone_identifiers_list();
 		if(!in_array($_POST['defaulttz'], $tzs)){
@@ -6976,7 +6917,27 @@ function save_setup(array $C): void
 		}
 	}
 	$_POST['rulestxt']=preg_replace("/(\r?\n|\r\n?)/u", '<br>', $_POST['rulestxt']);
+	// Also convert line breaks for language-specific rulestxt
+	foreach(LANGUAGES as $lang_code => $lang_info) {
+		$lang_setting = 'rulestxt_' . $lang_code;
+		if(isset($_POST[$lang_setting])) {
+			$_POST[$lang_setting] = preg_replace("/(\r?\n|\r\n?)/u", '<br>', $_POST[$lang_setting]);
+		}
+	}
 	$_POST['chatname']=htmlspecialchars($_POST['chatname']);
+	// Also escape language-specific chatname and other text fields
+	foreach($C['translatable_settings'] as $setting) {
+		if($setting === 'rulestxt' || $setting === 'disabletext') {
+			// These are HTML fields, don't escape
+			continue;
+		}
+		foreach(LANGUAGES as $lang_code => $lang_info) {
+			$lang_setting = $setting . '_' . $lang_code;
+			if(isset($_POST[$lang_setting])) {
+				$_POST[$lang_setting] = htmlspecialchars($_POST[$lang_setting]);
+			}
+		}
+	}
 	$_POST['redirect']=htmlspecialchars($_POST['redirect']);
 	if($_POST['memberexpire']<5){
 		$_POST['memberexpire']=5;
@@ -8056,9 +8017,51 @@ function update_db(): void
 	send_update($msg);
 }
 
-function get_setting(string $setting) : string {
-	global $db, $cache;
+function get_setting(string $setting, bool $translate = true) : string {
+	global $db, $cache, $language;
 	static $settings = [];
+	static $C = load_settings_options();
+	// Check if setting name ends with a language code (e.g., 'chatname_de')
+	$is_lang_specific = false;
+	foreach(array_keys(LANGUAGES) as $lang_code) {
+		$suffix = '_' . $lang_code;
+		if(substr($setting, -strlen($suffix)) === $suffix) {
+			$is_lang_specific = true;
+			break;
+		}
+	}
+	if($translate && in_array($setting, $C['translatable_settings']) && !$is_lang_specific) {
+		// First try to get language-specific version
+		if(isset($language)) {
+			$lang_specific_setting = $setting . '_' . $language;
+			if(isset($settings[$lang_specific_setting])){
+				return $settings[$lang_specific_setting];
+			}
+			$value = '';
+			if($db instanceof PDO){
+				$cached=$cache->get(DBNAME . '-' . PREFIX . "settings-$lang_specific_setting");
+				if($cached!==null){
+					$value=$cached;
+				}else{
+					try {
+						$stmt = $db->prepare( 'SELECT value FROM ' . PREFIX . 'settings WHERE setting=?;' );
+						$stmt->execute( [ $lang_specific_setting ] );
+						$stmt->bindColumn( 1, $value );
+						$stmt->fetch( PDO::FETCH_BOUND );
+						$cache->set(DBNAME . '-' . PREFIX . "settings-$lang_specific_setting", $value);
+					} catch (Exception $e){
+						// If language-specific version not found, fall through to default
+					}
+				}
+			}
+			// If we found a language-specific value, return it
+			if($value !== '') {
+				$settings[$lang_specific_setting] = $value;
+				return $value;
+			}
+		}
+	}
+	// Fall back to default or non-translatable setting
 	if(isset($settings[$setting])){
 		return $settings[$setting];
 	}
@@ -8086,8 +8089,17 @@ function get_setting(string $setting) : string {
 function update_setting(string $setting, $value): void
 {
 	global $db, $cache;
-	$stmt=$db->prepare('UPDATE ' . PREFIX . 'settings SET value=? WHERE setting=?;');
-	$stmt->execute([$value, $setting]);
+	// Insert or update the setting
+	if(DBDRIVER===0){ // MySQL
+		$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'settings (setting, value) VALUES (?, ?) ON DUPLICATE KEY UPDATE value=?;');
+		$stmt->execute([$setting, $value, $value]);
+	} elseif(DBDRIVER===1){ // PostgreSQL
+		$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'settings (setting, value) VALUES (?, ?) ON CONFLICT (setting) DO UPDATE SET value=?;');
+		$stmt->execute([$setting, $value, $value]);
+	} else { // SQLite
+		$stmt=$db->prepare('INSERT OR REPLACE INTO ' . PREFIX . 'settings (setting, value) VALUES (?, ?);');
+		$stmt->execute([$setting, $value]);
+	}
 	$cache->set(DBNAME . '-' . PREFIX . "settings-$setting", $value);
 }
 
@@ -8197,6 +8209,138 @@ function load_fonts() : array {
 	];
 }
 
+function load_settings_options() : array {
+	$C=[
+		'bool_settings' => [
+			'suguests' => _('Enable applicants'),
+			'imgembed' => _('Embed images'),
+			'timestamps' => _('Show Timestamps'),
+			'trackip' => _('Show session-IP'),
+			'memkick' => _('Members can kick, if no moderator is present'),
+			'memkickalways' => _('Members can always kick'),
+			'forceredirect' => _('Force redirection'),
+			'incognito' => _('Incognito mode'),
+			'sendmail' => _('Send mail on new public message'),
+			'modfallback' => _('Fallback to waiting room, if no moderator is present to approve guests'),
+			'guestreg_members_only' => _('Allow guest registration when chat is members only'),
+			'noguestpm' =>_('Disable Guests private messages'),
+			'disablepm' => _('Disable private messages'),
+			'eninbox' => _('Enable offline inbox'),
+			'enablegreeting' => _('Show a greeting message before showing the messages'),
+			'sortupdown' => _('Sort messages from top to bottom'),
+			'hidechatters' => _('Hide list of chatters'),
+			'personalnotes' => _('Personal notes'),
+			'publicnotes' => _('Public notes'),
+			'filtermodkick' => _('Apply kick filter on moderators'),
+			'namedoers' => _('Show who kicks people or purges all messages.'),
+			'hide_reload_post_box' => _('Hide reload post box button'),
+			'hide_reload_messages' => _('Hide reload messages button'),
+			'hide_manual_refresh' => _('Hide manual refresh button'),
+			'hide_profile' => _('Hide profile button'),
+			'hide_admin' => _('Hide admin button'),
+			'hide_notes' => _('Hide notes button'),
+			'noignorestaff' => _('Prevent ignoring staff members'),
+			'disableignore' => _('Disable the ignore option'),
+			'moderationview' => _('Show moderation actions on every message'),
+			'msgreport' => _('Enable message reporting'),
+			'msgreply' => _('Enable message replies'),
+			'msgreactions' => _('Enable message reactions'),
+			'hide_clone' => _('Hide clone button'),
+			'hide_rearrange' => _('Hide rearrange button'),
+			'hide_help' => _('Hide help button'),
+			'postbox_delete_globally' => _('Apply postbox delete button globally'),
+		],
+		'colour_settings' => [
+			'colbg' => _('Background colour'),
+			'coltxt' => _('Font colour'),
+		],
+		'msg_settings' => [
+			'msgenter' => _('Entrance'),
+			'msgexit' => _('Leaving'),
+			'msgmemreg' => _('Member registered'),
+			'msgsureg' => _('Applicant registered'),
+			'msgkick' => _('Kicked'),
+			'msgmultikick' => _('Multiple kicked'),
+			'msgallkick' => _('All kicked'),
+			'msgclean' => _('Room cleaned'),
+			'msgsendall' => _('Message to all'),
+			'msgsendmem' => _('Message to members only'),
+			'msgsendmod' => _('Message to staff only'),
+			'msgsendadm' => _('Message to admins only'),
+			'msgsendprv' => _('Private message'),
+			'msgattache' => _('Attachement'),
+		],
+		'number_settings' => [
+			'memberexpire' => _('Member timeout (minutes)'),
+			'guestexpire' => _('Guest timeout (minutes)'),
+			'afk_timeout' => _('Mark sessions AFK after inactivity (minutes; 0 disables)'),
+			'prune_accounts_days' => _('Prune accounts after inactivity (days; 0 disables)'),
+			'kickpenalty' => _('Kick penalty (minutes)'),
+			'entrywait' => _('Waiting room time (seconds)'),
+			'exitwait' => _('Logout delay (seconds)'),
+			'captchatime' => _('Captcha timeout (seconds)'),
+			'messageexpire' => _('Message timeout (minutes)'),
+			'messagelimit' => _('Message limit (public)'),
+			'maxmessage' => _('Maximal message length'),
+			'maxname' => _('Maximal nickname length'),
+			'minpass' => _('Minimal password length'),
+			'defaultrefresh' => _('Default message reload time (seconds)'),
+			'numnotes' => _('Number of notes revisions to keep'),
+			'maxuploadsize' => _('Maximum upload size in KB'),
+			'max_refresh_rate' => _('Lowest refresh rate'),
+			'min_refresh_rate' => _('Highest refresh rate'),
+		],
+		'textarea_settings' => [
+			'rulestxt' => _('Rules (html)'),
+			'css' => _('CSS Style'),
+			'disabletext' => _('Chat disabled message (html)'),
+		],
+		'text_settings' => [
+			'dateformat' => sprintf(_('<a target="_blank" href="%s" rel="noopener noreferrer">Date formating</a>'), 'https://www.php.net/manual/en/function.date.php#refsect1-function.date-parameters'),
+			'captchachars' => _('Characters used in Captcha'),
+			'captchagdfont' => _('File name or path and file name for optional GD font for captcha'),
+			'captchattfont' => _('Font name or path and filename for TrueType font used in some captchas'),
+			'redirect' => _('Custom redirection script'),
+			'chatname' => _('Chat name'),
+			'mailsender' => _('Send mail using this address'),
+			'mailreceiver' => _('Send mail to this address'),
+			'nickregex' => _('Nickname regex'),
+			'passregex' => _('Password regex'),
+			'externalcss' => _('Link to external CSS file (on your own server)'),
+			'metadescription' => _('Meta description (best 50 - 160 characters for SEO)'),
+			'exitingtxt' => _('Show this text when a user\'s logout is delayed'),
+			'sysmessagetxt' => _('Prepend this text to system messages'),
+		],
+		'extra_settings' => [
+			'guestaccess' => _('Change Guestaccess'),
+			'englobalpass' => _('Enable global Password'),
+			'globalpass' => _('Global Password:'),
+			'captcha' => _('Captcha'),
+			'dismemcaptcha' => _('Only for guests'),
+			'topic' => _('Topic'),
+			'guestreg' => _('Let guests register themselves'),
+			'defaulttz' => _('Default time zone'),
+			'enfileupload' => _('Enable file uploads'),
+		],
+		'translatable_settings' => [
+			'rulestxt',
+			'disabletext',
+			'chatname',
+			'metadescription',
+			'exitingtxt',
+			'sysmessagetxt',
+			'topic'
+		],
+	];
+	$C['settings']=array_keys(array_merge($C['extra_settings'], $C['bool_settings'], $C['colour_settings'], $C['msg_settings'], $C['number_settings'], $C['textarea_settings'], $C['text_settings'])); // All settings in the database
+	foreach($C['translatable_settings'] as $setting){
+		foreach(array_keys(LANGUAGES) as $lang_code){
+			$C['settings'][]=$setting . '_' . $lang_code;
+		}
+	}
+	return $C;
+}
+
 function load_lang(): void
 {
 	global $language, $locale, $dir;
@@ -8270,11 +8414,8 @@ function load_config(): void
 	}
 	define('COOKIENAME', PREFIX . 'chat_session'); // Cookie name storing the session information
 	define('LANG', 'en'); // Default language
-	if (MSGENCRYPTED){
-		if (version_compare(PHP_VERSION, '8.3.0') < 0) {
-			die("Le-Chat-PHP v2 requires PHP 8.3 or higher to run. Please upgrade your PHP version.");
-		}
-		define_encryption_constants();
+	if (version_compare(PHP_VERSION, '8.3.0') < 0) {
+		die('PHP 8.3 or higher is required. Please upgrade your PHP version.');
 	}
-
+	define_encryption_constants();
 }
