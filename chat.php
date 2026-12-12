@@ -4008,10 +4008,10 @@ function create_session(bool $setup, string $nickname, string $password): void
 		check_captcha($_POST['challenge'] ?? '', $_POST['captcha'] ?? '');
 		$ga=(int) get_setting('guestaccess');
 		if(!valid_nick($U['nickname'])){
-			send_error(sprintf(_('Invalid nickname (%1$d characters maximum and has to match the regular expression "%2$s")'), get_setting('maxname'), get_setting('nickregex')));
+			send_error(invalid_nick_message());
 		}
 		if(!valid_pass($password)){
-			send_error(sprintf(_('Invalid password (At least %1$d characters and has to match the regular expression "%2$s")'), get_setting('minpass'), get_setting('passregex')));
+			send_error(invalid_pass_message());
 		}
 		$registration_requested=!$setup
 			&& !empty($_POST['regpass'])
@@ -4556,7 +4556,7 @@ function send_password_reset(): void
 		}elseif($pass!==$confirm){
 			$notice=_('Password confirmation does not match!');
 		}elseif(!valid_pass($pass)){
-			$notice=sprintf(_('Invalid password (At least %1$d characters and has to match the regular expression "%2$s")'), get_setting('minpass'), get_setting('passregex'));
+			$notice=invalid_pass_message();
 		}else{
 			$stmt=$db->prepare('UPDATE ' . PREFIX . 'members SET passhash=?, pgpchallengehash=?, pgpchallengeexpires=?, pgpchallengepurpose=?, emailchallengehash=?, emailchallengeexpires=?, emailchallengepurpose=?, loginfails=0 WHERE nickname=?;');
 			$stmt->execute([hash_account_password($pass), '', 0, '', '', 0, '', $nickname]);
@@ -4582,7 +4582,7 @@ function send_password_reset(): void
 		}elseif($pass!==$confirm){
 			$notice=_('Password confirmation does not match!');
 		}elseif(!valid_pass($pass)){
-			$notice=sprintf(_('Invalid password (At least %1$d characters and has to match the regular expression "%2$s")'), get_setting('minpass'), get_setting('passregex'));
+			$notice=invalid_pass_message();
 		}else{
 			$stmt=$db->prepare('UPDATE ' . PREFIX . 'members SET passhash=?, pgpchallengehash=?, pgpchallengeexpires=?, pgpchallengepurpose=?, emailchallengehash=?, emailchallengeexpires=?, emailchallengepurpose=?, loginfails=0 WHERE nickname=?;');
 			$stmt->execute([hash_account_password($pass), '', 0, '', '', 0, '', $nickname]);
@@ -5159,10 +5159,10 @@ function register_new(string $nick, string $pass) : string {
 		return sprintf(_("Can't register %s"), htmlspecialchars($nick));
 	}
 	if(!valid_nick($nick)){
-		return sprintf(_('Invalid nickname (%1$d characters maximum and has to match the regular expression "%2$s")'), get_setting('maxname'), get_setting('nickregex'));
+		return invalid_nick_message();
 	}
 	if(!valid_pass($pass)){
-		return sprintf(_('Invalid password (At least %1$d characters and has to match the regular expression "%2$s")'), get_setting('minpass'), get_setting('passregex'));
+		return invalid_pass_message();
 	}
 	$stmt=$db->prepare('SELECT null FROM ' . PREFIX . 'members WHERE nickname=?');
 	$stmt->execute([$nick]);
@@ -5365,7 +5365,7 @@ function save_profile() : string {
 	}
 	if($U['status']>1 && !empty($_POST['newpass'])){
 		if(!valid_pass($_POST['newpass'])){
-			return sprintf(_('Invalid password (At least %1$d characters and has to match the regular expression "%2$s")'), get_setting('minpass'), get_setting('passregex'));
+			return invalid_pass_message();
 		}
 		if(!isset($_POST['oldpass'])){
 			$_POST['oldpass']='';
@@ -5468,7 +5468,7 @@ function set_new_nickname() : string {
 	global $U, $db;
 	$_POST['newnickname']=preg_replace('/\s/', '', $_POST['newnickname']);
 	if(!valid_nick($_POST['newnickname'])){
-		return sprintf(_('Invalid nickname (%1$d characters maximum and has to match the regular expression "%2$s")'), get_setting('maxname'), get_setting('nickregex'));
+		return invalid_nick_message();
 	}
 	$stmt=$db->prepare('SELECT id FROM ' . PREFIX . 'sessions WHERE nickname=? UNION SELECT id FROM ' . PREFIX . 'members WHERE nickname=?;');
 	$stmt->execute([$_POST['newnickname'], $_POST['newnickname']]);
@@ -7066,6 +7066,8 @@ function save_setup(array $C): void
 		}
 	}
 	$_POST['redirect']=htmlspecialchars($_POST['redirect']);
+	$_POST['nickerrormsg']=htmlspecialchars($_POST['nickerrormsg']);
+	$_POST['passerrormsg']=htmlspecialchars($_POST['passerrormsg']);
 	if($_POST['memberexpire']<5){
 		$_POST['memberexpire']=5;
 	}
@@ -7144,6 +7146,22 @@ function valid_admin() : bool {
 		send_access_denied();
 	}
 	return false;
+}
+
+function invalid_nick_message() : string {
+	$custom=get_setting('nickerrormsg');
+	if($custom!==''){
+		return sprintf($custom, (int) get_setting('maxname'), get_setting('nickregex'));
+	}
+	return sprintf(_('Invalid nickname (%1$d characters maximum and has to match the regular expression "%2$s")'), get_setting('maxname'), get_setting('nickregex'));
+}
+
+function invalid_pass_message() : string {
+	$custom=get_setting('passerrormsg');
+	if($custom!==''){
+		return sprintf($custom, (int) get_setting('minpass'), get_setting('passregex'));
+	}
+	return sprintf(_('Invalid password (At least %1$d characters and has to match the regular expression "%2$s")'), get_setting('minpass'), get_setting('passregex'));
 }
 
 function valid_nick(string $nick) : bool{
@@ -7628,6 +7646,8 @@ function init_chat(): void
 			['eninbox', '0'],
 			['passregex', '.*'],
 			['nickregex', '^[A-Za-z0-9]*$'],
+			['nickerrormsg', ''],
+			['passerrormsg', ''],
 			['externalcss', ''],
 			['enablegreeting', '0'],
 			['sortupdown', '0'],
@@ -8143,6 +8163,9 @@ function update_db(): void
 		$db->exec('CREATE TABLE ' . PREFIX . "stats (bucket integer NOT NULL, metric varchar(32) NOT NULL, count integer NOT NULL DEFAULT 0, PRIMARY KEY (bucket, metric))$diskengine$charset;");
 		$db->exec('INSERT INTO ' . PREFIX . "settings (setting, value) VALUES ('collectstats', '0'), ('statsretentiondays', '0');");
 	}
+	if($dbversion<71){
+		$db->exec('INSERT INTO ' . PREFIX . "settings (setting, value) VALUES ('nickerrormsg', ''), ('passerrormsg', '');");
+	}
 	update_setting('dbversion', DBVERSION);
 	if((int) get_setting('dataencryptionversion')<2 && !migrate_encryption_format($msgencrypted)){
 		return;
@@ -8444,6 +8467,8 @@ function load_settings_options() : array {
 			'mailreceiver' => _('Send mail to this address'),
 			'nickregex' => _('Nickname regex'),
 			'passregex' => _('Password regex'),
+			'nickerrormsg' => _('Custom nickname error message (empty = default; %1$d = max length, %2$s = regex)'),
+			'passerrormsg' => _('Custom password error message (empty = default; %1$d = min length, %2$s = regex)'),
 			'externalcss' => _('Link to external CSS file (on your own server)'),
 			'metadescription' => _('Meta description (best 50 - 160 characters for SEO)'),
 			'exitingtxt' => _('Show this text when a user\'s logout is delayed'),
@@ -8467,7 +8492,9 @@ function load_settings_options() : array {
 			'metadescription',
 			'exitingtxt',
 			'sysmessagetxt',
-			'topic'
+			'topic',
+			'nickerrormsg',
+			'passerrormsg',
 		],
 	];
 	$C['settings']=array_keys(array_merge($C['extra_settings'], $C['bool_settings'], $C['colour_settings'], $C['msg_settings'], $C['number_settings'], $C['textarea_settings'], $C['text_settings'])); // All settings in the database
@@ -8523,7 +8550,7 @@ function load_lang(): void
 function load_config(): void
 {
 	define('VERSION', '2.0.6'); // Script version
-	define('DBVERSION', 70); // Database layout version
+	define('DBVERSION', 71); // Database layout version
 	define('MSGENCRYPTED', true); // (ENABLED BY DEFAULT) Store messages encrypted in the database to prevent other database users from reading them - true/false - visit the setup page after editing!
 	define('ENCRYPTKEY_PASS', 'MY_SECRET_KEY'); // Preserve this value to keep existing encrypted data readable
 	define('AES_IV_PASS', '012345678912'); // Legacy AES IV used only to decrypt existing data
