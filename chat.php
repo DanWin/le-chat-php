@@ -2812,6 +2812,8 @@ function send_inbox(): void
 	}
 	$stmt=$db->prepare('SELECT id, postdate, text FROM ' . PREFIX . "inbox WHERE recipient=? ORDER BY id $direction;");
 	$stmt->execute([$U['nickname']]);
+	$mark_read=$db->prepare('UPDATE ' . PREFIX . 'inbox SET `read`=1 WHERE recipient=? AND `read`=0;');
+	$mark_read->execute([$U['nickname']]);
 	while($message=$stmt->fetch(PDO::FETCH_ASSOC)){
 		prepare_message_print($message, $removeEmbed);
 		echo "<div class=\"msg\"><label><input type=\"checkbox\" name=\"mid[]\" value=\"$message[id]\">";
@@ -4132,11 +4134,11 @@ function print_notifications(): void
 		echo '<p align="middle">' . $temp[0] . "&nbsp;" . _('Failed login attempt(s)') . "</p>";
 	}
 	if($U['status']>=2 && $U['eninbox']!=0){
-		$stmt=$db->prepare('SELECT COUNT(*) FROM ' . PREFIX . 'inbox WHERE recipient=?;');
+		$stmt=$db->prepare('SELECT COUNT(*), SUM(CASE WHEN `read`=0 THEN 1 ELSE 0 END) FROM ' . PREFIX . 'inbox WHERE recipient=?;');
 		$stmt->execute([$U['nickname']]);
 		$tmp=$stmt->fetch(PDO::FETCH_NUM);
 		if($tmp[0]>0){
-			echo '<p>'.form('inbox').submit(sprintf(_('Read %d messages in your inbox'), $tmp[0])).'</form></p>';
+			echo '<p>'.form('inbox').submit(sprintf(_('%1$d of %2$d unread messages in your inbox'), (int) $tmp[1], (int) $tmp[0])).'</form></p>';
 		}
 	}
 	if($U['status']>=5 && get_setting('guestaccess')==3){
@@ -5810,7 +5812,7 @@ function validate_input() : string {
 			// Guest user disabled from sending PMs
 			return '';
 		}
-		$stmt=$db->prepare('SELECT null FROM ' . PREFIX . 'ignored WHERE (ignby=? AND ign=?) OR (ign=? AND ignby=?) OR (ignby=\'*\');');
+		$stmt=$db->prepare('SELECT null FROM ' . PREFIX . 'ignored WHERE (ignby=? AND ign=?) OR (ign=? AND ignby=?);');
 		$stmt->execute([$_POST['sendto'], $U['nickname'], $_POST['sendto'], $U['nickname']]);
 		if($stmt->fetch(PDO::FETCH_NUM)){
 			//ignored
@@ -7767,7 +7769,7 @@ function init_chat(): void
 		$db->exec('CREATE INDEX ' . PREFIX . 'ign ON ' . PREFIX . 'ignored(ign);');
 		$db->exec('CREATE INDEX ' . PREFIX . 'ignby ON ' . PREFIX . 'ignored(ignby);');
 		$db->exec('CREATE TABLE ' . PREFIX . "members (id $primary, nickname varchar(50) NOT NULL UNIQUE, passhash varchar(255) NOT NULL, status smallint NOT NULL, refresh smallint NOT NULL, bgcolour char(6) NOT NULL, regedby varchar(50) DEFAULT '', lastlogin integer DEFAULT 0, loginfails integer unsigned NOT NULL DEFAULT 0, timestamps smallint NOT NULL, embed smallint NOT NULL, incognito smallint NOT NULL, style varchar(255) NOT NULL, nocache smallint NOT NULL, tz varchar(255) NOT NULL, eninbox smallint NOT NULL, sortupdown smallint NOT NULL, hidechatters smallint NOT NULL, nocache_old smallint NOT NULL, pgpkey text, pgpchallengehash varchar(64) NOT NULL DEFAULT '', pgpchallengeexpires integer NOT NULL DEFAULT 0, pgpchallengepurpose varchar(32) NOT NULL DEFAULT '', email text, emailverified smallint NOT NULL DEFAULT 0, email2fa smallint NOT NULL DEFAULT 0, emailchallengehash varchar(64) NOT NULL DEFAULT '', emailchallengeexpires integer NOT NULL DEFAULT 0, emailchallengepurpose varchar(32) NOT NULL DEFAULT '')$diskengine$charset;");
-		$db->exec('CREATE TABLE ' . PREFIX . "inbox (id $primary, postdate integer NOT NULL, postid integer NOT NULL UNIQUE, poster varchar(50) NOT NULL, recipient varchar(50) NOT NULL, text text NOT NULL, FOREIGN KEY (recipient) REFERENCES " . PREFIX . "members(nickname) ON DELETE CASCADE ON UPDATE CASCADE)$diskengine$charset;");
+		$db->exec('CREATE TABLE ' . PREFIX . "inbox (id $primary, postdate integer NOT NULL, postid integer NOT NULL UNIQUE, poster varchar(50) NOT NULL, recipient varchar(50) NOT NULL, text text NOT NULL, `read` smallint NOT NULL DEFAULT 0, FOREIGN KEY (recipient) REFERENCES " . PREFIX . "members(nickname) ON DELETE CASCADE ON UPDATE CASCADE)$diskengine$charset;");
 		$db->exec('CREATE INDEX ' . PREFIX . 'inbox_poster ON ' . PREFIX . 'inbox(poster);');
 		$db->exec('CREATE INDEX ' . PREFIX . 'inbox_recipient ON ' . PREFIX . 'inbox(recipient);');
 		$db->exec('CREATE TABLE ' . PREFIX . "linkfilter (id $primary, filtermatch varchar(255) NOT NULL, filterreplace varchar(255) NOT NULL, regex smallint NOT NULL)$diskengine$charset;");
@@ -8412,6 +8414,9 @@ function update_db(): void
 		}
 		$db->exec('ALTER TABLE ' . PREFIX . 'files DROP COLUMN data;');
 	}
+	if($dbversion<74){
+		$db->exec('ALTER TABLE ' . PREFIX . 'inbox ADD COLUMN `read` smallint NOT NULL DEFAULT 0;');
+	}
 	update_setting('dbversion', DBVERSION);
 	if((int) get_setting('dataencryptionversion')<2 && !migrate_encryption_format($msgencrypted)){
 		return;
@@ -8796,7 +8801,7 @@ function load_lang(): void
 function load_config(): void
 {
 	define('VERSION', '2.0.6'); // Script version
-	define('DBVERSION', 73); // Database layout version
+	define('DBVERSION', 74); // Database layout version
 	define('MSGENCRYPTED', true); // (ENABLED BY DEFAULT) Store messages encrypted in the database to prevent other database users from reading them - true/false - visit the setup page after editing!
 	define('ENCRYPTKEY_PASS', 'MY_SECRET_KEY'); // Preserve this value to keep existing encrypted data readable
 	define('AES_IV_PASS', '012345678912'); // Legacy AES IV used only to decrypt existing data
