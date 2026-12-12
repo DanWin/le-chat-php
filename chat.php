@@ -343,6 +343,8 @@ function route_admin() : string {
 			logout_chatter([$_POST['nick']]);
 		}
 		send_sessions();
+	}elseif($_POST['do']==='stats'){
+		send_stats();
 	}elseif($_POST['do']==='register'){
 		return register_guest(3, $_POST['name']);
 	}elseif($_POST['do']==='superguest'){
@@ -643,11 +645,11 @@ function prepare_stylesheets(string $class): void
 	$styles['default'] .= 'input,select,textarea{color:#FFFFFF;background-color:#000000} ';
 	$styles['default'] .= '.error{color:#FF0033;text-align:left} .delbutton{background-color:#660000} .backbutton{background-color:#004400} #exitbutton{background-color:#AA0000} ';
 	$styles['default'] .= '.setup table table,.admin table table,.profile table table{width:100%;text-align:left} ';
-	$styles['default'] .= '.alogin table,.init table,.destroy_chat table,.delete_account table,.sessions table,.filter table,.linkfilter table,.nicknamefilter table,.notes table,.approve_waiting table,.del_confirm table,.profile table,.admin table,.backup table,.setup table{margin-left:auto;margin-right:auto} ';
+	$styles['default'] .= '.alogin table,.init table,.destroy_chat table,.delete_account table,.sessions table,.stats table,.filter table,.linkfilter table,.nicknamefilter table,.notes table,.approve_waiting table,.del_confirm table,.profile table,.admin table,.backup table,.setup table{margin-left:auto;margin-right:auto} ';
 	$styles['default'] .= '.setup table table table,.admin table table table,.profile table table table{border-spacing:0px;margin-left:auto;margin-right:unset;width:unset} ';
 	$styles['default'] .= '.setup table table td,.backup #restoresubmit,.backup #backupsubmit,.admin table table td,.profile table table td,.login td+td,.alogin td+td{text-align:right} ';
 	$styles['default'] .= '.init td,.backup #restorecheck td,.admin #clean td,.admin #regnew td,.session td,.messages,.inbox,.approve_waiting td,.choose_messages,.greeting,.help,.login td,.alogin td{text-align:left} ';
-	$styles['default'] .= '.approve_waiting #action td:only-child,.help #backcredit,.login td:only-child,.alogin td:only-child,.init td:only-child{text-align:center} .sessions td,.sessions th,.approve_waiting td,.approve_waiting th{padding: 5px} ';
+	$styles['default'] .= '.approve_waiting #action td:only-child,.help #backcredit,.login td:only-child,.alogin td:only-child,.init td:only-child{text-align:center} .sessions td,.sessions th,.stats td,.stats th,.approve_waiting td,.approve_waiting th{padding: 5px} ';
 	$styles['default'] .= '.sessions td td{padding: 1px} .notes textarea{height:80vh;width:80%} ';
 	$styles['default'] .= '.post table,.controls table,.login table{border-spacing:0px;margin-left:auto;margin-right:auto} .login table{border:2px solid} .controls{overflow-y:none} ';
 	$styles['default'] .= 'body{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;padding:0.6rem} ';
@@ -1898,7 +1900,7 @@ function send_admin(string $arg): void
 	echo form('admin', 'logout');
 	echo "<table><tr><td>$chlist</td><td>";
 	echo submit(_('Logout')).'</td></tr></table></form></td></tr></table></td></tr>';
-	$views=['sessions' => _('View active sessions'), 'filter' => _('Filter'), 'linkfilter' => _('Linkfilter'), 'nicknamefilter' => _('Nickname filter')];
+	$views=['sessions' => _('View active sessions'), 'filter' => _('Filter'), 'linkfilter' => _('Linkfilter'), 'nicknamefilter' => _('Nickname filter'), 'stats' => _('Usage statistics')];
 	foreach($views as $view => $title){
 		thr();
 		echo "<tr><td><table id=\"$view\"><tr><th>".$title.'</th><td>';
@@ -2107,6 +2109,62 @@ function send_sessions(): void
 	}
 	echo "</table><br>";
 	echo form('admin', 'sessions').submit(_('Reload')).'</form>';
+	print_end();
+}
+
+function send_stats(): void
+{
+	$grouping=$_POST['grouping'] ?? 'hourly';
+	if(!in_array($grouping, ['hourly', 'daily', 'weekly'], true)){
+		$grouping='hourly';
+	}
+	print_start('stats');
+	echo '<h1>'._('Usage statistics').'</h1>';
+	if(!stats_enabled()){
+		echo '<p>'._('Usage statistics collection is disabled. Enable it on the Setup page to collect statistics.').'</p>';
+		echo form('admin', 'stats').submit(_('Reload')).'</form>';
+		print_end();
+		return;
+	}
+	echo form('admin', 'stats');
+	echo '<p><label>'._('Grouping').': <select name="grouping">';
+	foreach(['hourly' => _('Hourly'), 'daily' => _('Daily'), 'weekly' => _('Weekly')] as $value => $label){
+		echo '<option value="'.$value.'"';
+		if($grouping===$value){
+			echo ' selected';
+		}
+		echo '>'.$label.'</option>';
+	}
+	echo '</select></label> '.submit(_('Show')).'</p></form>';
+	$rows=get_stats_grouped($grouping);
+	if(!$rows){
+		echo '<p>'._('No statistics collected yet.').'</p>';
+	}else{
+		echo '<table><tr><th>';
+		if($grouping==='daily'){
+			echo _('Day');
+		}elseif($grouping==='weekly'){
+			echo _('Week starting');
+		}else{
+			echo _('Hour');
+		}
+		echo '</th><th>'._('Logins').'</th><th>'._('Messages').'</th><th>'._('Private messages').'</th><th>'._('Registrations').'</th><th>'._('Applicant registrations').'</th><th>'._('Kicks').'</th></tr>';
+		$totals=['logins'=>0, 'messages'=>0, 'privatemessages'=>0, 'registrations'=>0, 'registrations_applicant'=>0, 'kicks'=>0];
+		foreach($rows as $bucket => $counts){
+			if($grouping==='hourly'){
+				$label=date('Y-m-d H:00', $bucket);
+			}else{
+				$label=date('Y-m-d', $bucket);
+			}
+			echo '<tr><td>'.$label.'</td><td>'.$counts['logins'].'</td><td>'.$counts['messages'].'</td><td>'.$counts['privatemessages'].'</td><td>'.$counts['registrations'].'</td><td>'.$counts['registrations_applicant'].'</td><td>'.$counts['kicks'].'</td></tr>';
+			foreach($totals as $metric => $total){
+				$totals[$metric]+=$counts[$metric];
+			}
+		}
+		echo '<tr><th>'._('Total').'</th><th>'.$totals['logins'].'</th><th>'.$totals['messages'].'</th><th>'.$totals['privatemessages'].'</th><th>'.$totals['registrations'].'</th><th>'.$totals['registrations_applicant'].'</th><th>'.$totals['kicks'].'</th></tr>';
+		echo '</table>';
+	}
+	echo '<br>'.form('admin', 'stats').submit(_('Reload')).'</form>';
 	print_end();
 }
 
@@ -4618,6 +4676,68 @@ function set_secure_cookie(string $name, string $value): void
 	}
 }
 
+function stats_enabled(): bool
+{
+	return (bool) get_setting('collectstats');
+}
+
+function record_stat(string $metric, int $count=1): void
+{
+	global $db;
+	if(!stats_enabled() || $count<1){
+		return;
+	}
+	$bucket=intdiv(time(), 3600)*3600;
+	if(DBDRIVER===0){ // MySQL
+		$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'stats (bucket, metric, count) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE count=count+VALUES(count);');
+	}elseif(DBDRIVER===1){ // PostgreSQL
+		$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'stats (bucket, metric, count) VALUES (?, ?, ?) ON CONFLICT (bucket, metric) DO UPDATE SET count=stats.count+EXCLUDED.count;');
+	}else{ // SQLite
+		$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'stats (bucket, metric, count) VALUES (?, ?, ?) ON CONFLICT (bucket, metric) DO UPDATE SET count=count+excluded.count;');
+	}
+	$stmt->execute([$bucket, $metric, $count]);
+}
+
+function prune_stats(int $time): void
+{
+	global $db;
+	$days=min(36500, max(0, (int) get_setting('statsretentiondays')));
+	if($days===0){
+		return;
+	}
+	$stmt=$db->prepare('DELETE FROM ' . PREFIX . 'stats WHERE bucket<?;');
+	$stmt->execute([$time-86400*$days]);
+}
+
+function get_stats_grouped(string $grouping): array
+{
+	global $db;
+	$rows=[];
+	try {
+		$stmt=$db->query('SELECT bucket, metric, SUM(count) AS total FROM ' . PREFIX . 'stats GROUP BY bucket, metric ORDER BY bucket;');
+		foreach($stmt->fetchAll(PDO::FETCH_ASSOC) as $row){
+			$bucket=(int) $row['bucket'];
+			if($grouping==='daily'){
+				$key=intdiv($bucket, 86400)*86400;
+			}elseif($grouping==='weekly'){
+				$day=intdiv($bucket, 86400);
+				$key=($day-((($day+3)%7+7)%7))*86400;
+			}else{
+				$key=$bucket;
+			}
+			if(!isset($rows[$key])){
+				$rows[$key]=['logins'=>0, 'messages'=>0, 'privatemessages'=>0, 'registrations'=>0, 'registrations_applicant'=>0, 'kicks'=>0];
+			}
+			if(isset($rows[$key][$row['metric']])){
+				$rows[$key][$row['metric']]+=(int) $row['total'];
+			}
+		}
+	} catch(Throwable $e){
+	}
+	ksort($rows);
+	return $rows;
+}
+
 function write_new_session(string $password, bool $authenticated=false): void
 {
 	global $U, $db, $session;
@@ -4663,6 +4783,7 @@ function write_new_session(string $password, bool $authenticated=false): void
 		$stmt->execute([$U['session'], $U['nickname'], $U['status'], $U['refresh'], $U['style'], $U['lastpost'], $U['passhash'], $useragent, $U['bgcolour'], $U['entry'], $U['exiting'], $U['timestamps'], $U['embed'], $U['incognito'], $ip, $U['nocache'], $U['tz'], $U['eninbox'], $U['sortupdown'], $U['hidechatters'], $U['nocache_old'], $U['postid']]);
 		$session = $U['session'];
 		set_secure_cookie(COOKIENAME, $U['session']);
+		record_stat('logins');
 		if($U['status']>=3 && !$U['incognito']){
 			add_system_message(sprintf(get_setting('msgenter'), style_this(htmlspecialchars($U['nickname']), $U['style'])), '');
 		}
@@ -4727,6 +4848,9 @@ function approve_session(): void
 				}
 			}
 		}
+	}
+	if(in_array($_POST['what'] ?? '', ['denychecked', 'denyall'], true) && $acted){
+		record_stat('kicks', count($acted));
 	}
 	foreach($acted as $nickname){
 		$denied=in_array($_POST['what'], ['denychecked', 'denyall'], true);
@@ -4835,6 +4959,7 @@ function kick_chatter(array $names, string $mes, bool $purge, string $doer='') :
 		}
 	}
 	if($i>0){
+		record_stat('kicks', $i);
 		if($all){
 			add_system_message(sprintf(get_setting('msgallkick'), $mes), $U['nickname']);
 		}else{
@@ -5012,6 +5137,7 @@ function register_guest(int $status, string $nick) : string {
 	}
 	$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'members (nickname, passhash, status, refresh, bgcolour, regedby, lastlogin, timestamps, embed, style, incognito, nocache, tz, eninbox, sortupdown, hidechatters, nocache_old) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);');
 	$stmt->execute([$reg['nickname'], $reg['passhash'], $reg['status'], $reg['refresh'], $reg['bgcolour'], $U['nickname'], time(), $reg['timestamps'], $reg['embed'], $reg['style'], $reg['incognito'], $reg['nocache'], $reg['tz'], $reg['eninbox'], $reg['sortupdown'], $reg['hidechatters'], $reg['nocache_old']]);
+	record_stat($reg['status']==3 ? 'registrations' : 'registrations_applicant');
 	if($reg['status']==3){
 		add_system_message(sprintf(get_setting('msgmemreg'), style_this(htmlspecialchars($reg['nickname']), $reg['style'])), $U['nickname']);
 	}else{
@@ -5063,6 +5189,7 @@ function register_new(string $nick, string $pass) : string {
 	];
 	$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'members (nickname, passhash, status, refresh, bgcolour, regedby, lastlogin, timestamps, style, embed, incognito, nocache, tz, eninbox, sortupdown, hidechatters, nocache_old) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);');
 	$stmt->execute([$reg['nickname'], $reg['passhash'], $reg['status'], $reg['refresh'], $reg['bgcolour'], $reg['regedby'], time(), $reg['timestamps'], $reg['style'], $reg['embed'], $reg['incognito'], $reg['nocache'], $reg['tz'], $reg['eninbox'], $reg['sortupdown'], $reg['hidechatters'], $reg['nocache_old']]);
+	record_stat('registrations');
 	write_staff_log('member_registered', $reg['nickname'], 'Registered by '.$U['nickname']);
 	return sprintf(_('%s successfully registered.'), htmlspecialchars($reg['nickname']));
 }
@@ -5851,6 +5978,7 @@ function add_message(string $message, string $recipient, string $poster, int $de
 		return false;
 	}
 	write_message($newmessage);
+	record_stat($poststatus===9 ? 'privatemessages' : 'messages');
 	return true;
 }
 
@@ -6888,6 +7016,7 @@ function save_setup(array $C): void
 		settype($_POST[$setting], 'int');
 	}
 	$_POST['prune_accounts_days']=min(36500, max(0, $_POST['prune_accounts_days']));
+	$_POST['statsretentiondays']=min(36500, max(0, $_POST['statsretentiondays']));
 	foreach($C['colour_settings'] as $setting => $title){
 		if(preg_match('/^#([a-f0-9]{6})$/i', $_POST[$setting], $match)){
 			$_POST[$setting]=$match[1];
@@ -7201,6 +7330,7 @@ function cron(): void
 		return;
 	}
 	update_setting('nextcron', $time+10);
+	prune_stats($time);
 	// delete old sessions
 	$stmt=$db->prepare('DELETE FROM ' . PREFIX . 'sessions WHERE (status<=2 AND lastpost<(?-60*(SELECT value FROM ' . PREFIX . "settings WHERE setting='guestexpire'))) OR (status>2 AND lastpost<(?-60*(SELECT value FROM " . PREFIX . "settings WHERE setting='memberexpire'))) OR (status<3 AND exiting>0 AND lastpost<(?-(SELECT value FROM " . PREFIX . "settings WHERE setting='exitwait')));");
 	$stmt->execute([$time, $time, $time]);
@@ -7308,6 +7438,7 @@ function destroy_chat(array $C): void
 	$db->exec('DROP TABLE ' . PREFIX . 'inbox;');
 	$db->exec('DROP TABLE ' . PREFIX . 'linkfilter;');
 	$db->exec('DROP TABLE ' . PREFIX . 'nickname_filter;');
+	$db->exec('DROP TABLE ' . PREFIX . 'stats;');
 	$db->exec('DROP TABLE ' . PREFIX . 'likes;');
 	$db->exec('DROP TABLE ' . PREFIX . 'members;');
 	$db->exec('DROP TABLE ' . PREFIX . 'member_roles;');
@@ -7379,6 +7510,7 @@ function init_chat(): void
 		$db->exec('CREATE INDEX ' . PREFIX . 'files_hash ON ' . PREFIX . 'files(hash);');
 		$db->exec('CREATE TABLE ' . PREFIX . "filter (id $primary, filtermatch varchar(255) NOT NULL, filterreplace text NOT NULL, allowinpm smallint NOT NULL, regex smallint NOT NULL, kick smallint NOT NULL, cs smallint NOT NULL)$diskengine$charset;");
 		$db->exec('CREATE TABLE ' . PREFIX . "nickname_filter (id $primary, filterpattern varchar(255) NOT NULL, filtertype varchar(20) NOT NULL, case_sensitive smallint NOT NULL)$diskengine$charset;");
+		$db->exec('CREATE TABLE ' . PREFIX . "stats (bucket integer NOT NULL, metric varchar(32) NOT NULL, count integer NOT NULL DEFAULT 0, PRIMARY KEY (bucket, metric))$diskengine$charset;");
 		$db->exec('CREATE TABLE ' . PREFIX . "ignored (id $primary, ign varchar(50) NOT NULL, ignby varchar(50) NOT NULL)$diskengine$charset;");
 		$db->exec('CREATE INDEX ' . PREFIX . 'ign ON ' . PREFIX . 'ignored(ign);');
 		$db->exec('CREATE INDEX ' . PREFIX . 'ignby ON ' . PREFIX . 'ignored(ignby);');
@@ -7522,6 +7654,8 @@ function init_chat(): void
 			['max_refresh_rate', '150'],
 			['min_refresh_rate', '5'],
 			['postbox_delete_globally', '0'],
+			['collectstats', '0'],
+			['statsretentiondays', '0'],
 		];
 		$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'settings (setting, value) VALUES (?, ?);');
 		foreach($settings as $pair){
@@ -8005,6 +8139,10 @@ function update_db(): void
 	if($dbversion<69){
 		$db->exec('CREATE TABLE ' . PREFIX . "nickname_filter (id $primary, filterpattern varchar(255) NOT NULL, filtertype varchar(20) NOT NULL, case_sensitive smallint NOT NULL)$diskengine$charset;");
 	}
+	if($dbversion<70){
+		$db->exec('CREATE TABLE ' . PREFIX . "stats (bucket integer NOT NULL, metric varchar(32) NOT NULL, count integer NOT NULL DEFAULT 0, PRIMARY KEY (bucket, metric))$diskengine$charset;");
+		$db->exec('INSERT INTO ' . PREFIX . "settings (setting, value) VALUES ('collectstats', '0'), ('statsretentiondays', '0');");
+	}
 	update_setting('dbversion', DBVERSION);
 	if((int) get_setting('dataencryptionversion')<2 && !migrate_encryption_format($msgencrypted)){
 		return;
@@ -8247,6 +8385,7 @@ function load_settings_options() : array {
 			'hide_rearrange' => _('Hide rearrange button'),
 			'hide_help' => _('Hide help button'),
 			'postbox_delete_globally' => _('Apply postbox delete button globally'),
+			'collectstats' => _('Collect usage statistics'),
 		],
 		'colour_settings' => [
 			'colbg' => _('Background colour'),
@@ -8273,6 +8412,7 @@ function load_settings_options() : array {
 			'guestexpire' => _('Guest timeout (minutes)'),
 			'afk_timeout' => _('Mark sessions AFK after inactivity (minutes; 0 disables)'),
 			'prune_accounts_days' => _('Prune accounts after inactivity (days; 0 disables)'),
+			'statsretentiondays' => _('Usage statistics retention (days; 0 keeps forever)'),
 			'kickpenalty' => _('Kick penalty (minutes)'),
 			'entrywait' => _('Waiting room time (seconds)'),
 			'exitwait' => _('Logout delay (seconds)'),
@@ -8383,7 +8523,7 @@ function load_lang(): void
 function load_config(): void
 {
 	define('VERSION', '2.0.6'); // Script version
-	define('DBVERSION', 69); // Database layout version
+	define('DBVERSION', 70); // Database layout version
 	define('MSGENCRYPTED', true); // (ENABLED BY DEFAULT) Store messages encrypted in the database to prevent other database users from reading them - true/false - visit the setup page after editing!
 	define('ENCRYPTKEY_PASS', 'MY_SECRET_KEY'); // Preserve this value to keep existing encrypted data readable
 	define('AES_IV_PASS', '012345678912'); // Legacy AES IV used only to decrypt existing data
