@@ -368,6 +368,8 @@ function route_admin() : string {
 		send_linkfilter(manage_linkfilter());
 	}elseif($_POST['do']==='nicknamefilter'){
 		send_nicknamefilter(manage_nicknamefilter());
+	}elseif($_POST['do']==='globalignore'){
+		send_globalignore(manage_globalignore());
 	}elseif($_POST['do']==='topic'){
 		if(isset($_POST['topic'])){
 			foreach(array_keys(LANGUAGES) as $lang_code){
@@ -645,7 +647,7 @@ function prepare_stylesheets(string $class): void
 	$styles['default'] .= 'input,select,textarea{color:#FFFFFF;background-color:#000000} ';
 	$styles['default'] .= '.error{color:#FF0033;text-align:left} .delbutton{background-color:#660000} .backbutton{background-color:#004400} #exitbutton{background-color:#AA0000} ';
 	$styles['default'] .= '.setup table table,.admin table table,.profile table table{width:100%;text-align:left} ';
-	$styles['default'] .= '.alogin table,.init table,.destroy_chat table,.delete_account table,.sessions table,.stats table,.filter table,.linkfilter table,.nicknamefilter table,.notes table,.approve_waiting table,.del_confirm table,.profile table,.admin table,.backup table,.setup table{margin-left:auto;margin-right:auto} ';
+	$styles['default'] .= '.alogin table,.init table,.destroy_chat table,.delete_account table,.sessions table,.stats table,.globalignore table,.filter table,.linkfilter table,.nicknamefilter table,.notes table,.approve_waiting table,.del_confirm table,.profile table,.admin table,.backup table,.setup table{margin-left:auto;margin-right:auto} ';
 	$styles['default'] .= '.setup table table table,.admin table table table,.profile table table table{border-spacing:0px;margin-left:auto;margin-right:unset;width:unset} ';
 	$styles['default'] .= '.setup table table td,.backup #restoresubmit,.backup #backupsubmit,.admin table table td,.profile table table td,.login td+td,.alogin td+td{text-align:right} ';
 	$styles['default'] .= '.init td,.backup #restorecheck td,.admin #clean td,.admin #regnew td,.session td,.messages,.inbox,.approve_waiting td,.choose_messages,.greeting,.help,.login td,.alogin td{text-align:left} ';
@@ -1900,7 +1902,7 @@ function send_admin(string $arg): void
 	echo form('admin', 'logout');
 	echo "<table><tr><td>$chlist</td><td>";
 	echo submit(_('Logout')).'</td></tr></table></form></td></tr></table></td></tr>';
-	$views=['sessions' => _('View active sessions'), 'filter' => _('Filter'), 'linkfilter' => _('Linkfilter'), 'nicknamefilter' => _('Nickname filter'), 'stats' => _('Usage statistics')];
+	$views=['sessions' => _('View active sessions'), 'filter' => _('Filter'), 'linkfilter' => _('Linkfilter'), 'nicknamefilter' => _('Nickname filter'), 'globalignore' => _('Global ignore'), 'stats' => _('Usage statistics')];
 	foreach($views as $view => $title){
 		thr();
 		echo "<tr><td><table id=\"$view\"><tr><th>".$title.'</th><td>';
@@ -2325,6 +2327,80 @@ function get_nickname_filters() : array {
 	return $filters;
 }
 
+function get_globally_ignored() : array {
+	global $db;
+	$ignored=[];
+	$result=$db->query('SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=\'*\';');
+	while($row=$result->fetch(PDO::FETCH_NUM)){
+		$ignored[]=$row[0];
+	}
+	return identity_decode_result($ignored);
+}
+
+function manage_globalignore() : string {
+	global $U, $db;
+	if(isset($_POST['id'])){
+		if(preg_match('/^[0-9]+$/', $_POST['id'])){
+			$stmt=$db->prepare('SELECT ign FROM ' . PREFIX . 'ignored WHERE id=? AND ignby=\'*\';');
+			$stmt->execute([$_POST['id']]);
+			$nickname=$stmt->fetchColumn();
+			if($nickname!==false){
+				$stmt=$db->prepare('DELETE FROM ' . PREFIX . 'ignored WHERE id=? AND ignby=\'*\';');
+				$stmt->execute([$_POST['id']]);
+				write_staff_log('global_ignore_removed', (string) $nickname, 'Global ignore removed by '.$U['nickname']);
+			}
+		}elseif($_POST['id']==='+'){
+			$nickname=preg_replace('/\s/', '', $_POST['nickname'] ?? '');
+			if($nickname===''){
+				return _('Nickname cannot be empty.');
+			}
+			if(!valid_nick($nickname)){
+				return invalid_nick_message();
+			}
+			$stmt=$db->prepare('SELECT null FROM ' . PREFIX . 'ignored WHERE ign=? AND ignby=\'*\';');
+			$stmt->execute([$nickname]);
+			if($stmt->fetch(PDO::FETCH_NUM)){
+				return sprintf(_('%s is already globally ignored.'), htmlspecialchars($nickname));
+			}
+			$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'ignored (ign, ignby) VALUES (?, \'*\');');
+			$stmt->execute([$nickname]);
+			write_staff_log('global_ignore_added', $nickname, 'Globally ignored by '.$U['nickname']);
+		}
+	}
+	return '';
+}
+
+function send_globalignore(string $arg=''): void
+{
+	global $U, $db;
+	print_start('globalignore');
+	echo '<h2>'._('Global ignore')."</h2><i>$arg</i>";
+	echo '<p>'._('Globally ignored users can still see their own messages, but everyone else treats them as ignored: their messages are hidden and they disappear from chatter and private-message recipient lists.').'</p><table>';
+	thr();
+	echo '<tr><th><table><tr>';
+	echo '<td>'._('ID').'</td>';
+	echo '<td>'._('Nickname').'</td>';
+	echo '<td>'._('Apply').'</td>';
+	echo '</tr></table></th></tr>';
+	$stmt=$db->query('SELECT id, ign FROM ' . PREFIX . 'ignored WHERE ignby=\'*\';');
+	$entries=identity_decode_result($stmt->fetchAll(PDO::FETCH_ASSOC));
+	foreach($entries as $entry){
+		echo '<tr><td>';
+		echo form('admin', 'globalignore').hidden('id', $entry['id']);
+		echo '<table><tr><td>'._('Globally ignored')." $entry[id]:</td>";
+		echo '<td>'.htmlspecialchars($entry['ign']).'</td>';
+		echo '<td class="filtersubmit">'.submit(_('Remove')).'</td></tr></table></form></td></tr>';
+	}
+	echo '<tr><td>';
+	echo form('admin', 'globalignore').hidden('id', '+');
+	echo '<table><tr><td>'._('New globally ignored nickname:').'</td>';
+	echo '<td><input type="text" name="nickname" value="" size="20" style="'.$U['style'].'"></td>';
+	echo '<td class="filtersubmit">'.submit(_('Add')).'</td></tr></table></form></td></tr>';
+	echo '</table><br>';
+	echo form('admin', 'globalignore').submit(_('Reload')).'</form>';
+	print_end();
+}
+
 function send_filter(string $arg=''): void
 {
 	global $U;
@@ -2583,8 +2659,8 @@ function send_pm_messages(): void
 		echo '<div id="manualrefresh">'.form('pm_view').hidden('room_id', (string) $room_id).submit(_('Reload messages')).'</form></div>';
 	}
 	echo '<div id="messages">';
-	$stmt=$db->prepare('SELECT id, postdate, poster, recipient, text FROM ' . PREFIX . 'messages WHERE poststatus=9 AND ((poster=? AND recipient NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?)) OR recipient=?) AND postdate>=? AND poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?) ORDER BY id '.$direction.';');
-	$stmt->execute([$U['nickname'], $U['nickname'], $U['nickname'], $entry, $U['nickname']]);
+	$stmt=$db->prepare('SELECT id, postdate, poster, recipient, text FROM ' . PREFIX . 'messages WHERE poststatus=9 AND ((poster=? AND recipient NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=? OR ignby=\'*\')) OR recipient=?) AND postdate>=? AND poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?) AND (poster=? OR poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=\'*\')) ORDER BY id '.$direction.';');
+	$stmt->execute([$U['nickname'], $U['nickname'], $U['nickname'], $entry, $U['nickname'], $U['nickname']]);
 	$found=false;
 	while($message=$stmt->fetch(PDO::FETCH_ASSOC)){
 		$found=true;
@@ -3320,7 +3396,7 @@ function send_post(string $rejected=''): void
 	$disablepm=(bool) get_setting('disablepm');
 	if(!$disablepm && !($U['status']==1 && get_setting('noguestpm'))){
 		$users=[];
-		$stmt=$db->prepare('SELECT * FROM (SELECT nickname, style, exiting, 0 AS offline FROM ' . PREFIX . 'sessions WHERE entry!=0 AND status>0 AND incognito=0 UNION SELECT nickname, style, 0, 1 AS offline FROM ' . PREFIX . 'members WHERE eninbox!=0 AND eninbox<=? AND status>0 AND nickname NOT IN (SELECT nickname FROM ' . PREFIX . 'sessions WHERE incognito=0)) AS t WHERE nickname NOT IN (SELECT ign FROM '. PREFIX . 'ignored WHERE ignby=? UNION SELECT ignby FROM '. PREFIX . 'ignored WHERE ign=?);');
+		$stmt=$db->prepare('SELECT * FROM (SELECT nickname, style, exiting, 0 AS offline FROM ' . PREFIX . 'sessions WHERE entry!=0 AND status>0 AND incognito=0 UNION SELECT nickname, style, 0, 1 AS offline FROM ' . PREFIX . 'members WHERE eninbox!=0 AND eninbox<=? AND status>0 AND nickname NOT IN (SELECT nickname FROM ' . PREFIX . 'sessions WHERE incognito=0)) AS t WHERE nickname NOT IN (SELECT ign FROM '. PREFIX . 'ignored WHERE ignby=? OR ignby=\'*\') AND nickname NOT IN (SELECT ignby FROM '. PREFIX . 'ignored WHERE ign=?);');
 		$stmt->execute([$U['status'], $U['nickname'], $U['nickname']]);
 		foreach(identity_sorted_rows($stmt, 'nickname') as $tmp){
 			if($tmp['offline']){
@@ -3394,7 +3470,7 @@ function send_pm_post(string $rejected=''): void
 		echo '<p class="replyref">'.sprintf(_('Replying to message #%d'), $reply_to).'</p>';
 	}
 	echo '<label>'._('To').': <select name="sendto" required><option value="">'.htmlspecialchars(_('Choose a recipient')).'</option>';
-	$stmt=$db->prepare('SELECT * FROM (SELECT nickname, style, exiting, 0 AS offline FROM ' . PREFIX . 'sessions WHERE entry!=0 AND status>0 AND incognito=0 UNION SELECT nickname, style, 0, 1 AS offline FROM ' . PREFIX . 'members WHERE eninbox!=0 AND eninbox<=? AND status>0 AND nickname NOT IN (SELECT nickname FROM ' . PREFIX . 'sessions WHERE incognito=0)) AS t WHERE nickname NOT IN (SELECT ign FROM '. PREFIX . 'ignored WHERE ignby=? UNION SELECT ignby FROM '. PREFIX . 'ignored WHERE ign=?);');
+	$stmt=$db->prepare('SELECT * FROM (SELECT nickname, style, exiting, 0 AS offline FROM ' . PREFIX . 'sessions WHERE entry!=0 AND status>0 AND incognito=0 UNION SELECT nickname, style, 0, 1 AS offline FROM ' . PREFIX . 'members WHERE eninbox!=0 AND eninbox<=? AND status>0 AND nickname NOT IN (SELECT nickname FROM ' . PREFIX . 'sessions WHERE incognito=0)) AS t WHERE nickname NOT IN (SELECT ign FROM '. PREFIX . 'ignored WHERE ignby=? OR ignby=\'*\') AND nickname NOT IN (SELECT ignby FROM '. PREFIX . 'ignored WHERE ign=?);');
 	$stmt->execute([$U['status'], $U['nickname'], $U['nickname']]);
 	foreach(identity_sorted_rows($stmt, 'nickname') as $recipient){
 		if($recipient['nickname']===$U['nickname']){
@@ -3524,7 +3600,7 @@ function send_profile(string $arg=''): void
 	if($ignore_enabled){
 		echo '<tr><td><table id="ignore"><tr><th>'._('Ignore').'</th><td>';
 		echo '<select name="ignore" size="1"><option value="">'._('(choose)').'</option>';
-		$stmt=$db->prepare('SELECT DISTINCT poster, style FROM ' . PREFIX . 'messages INNER JOIN (SELECT nickname, style FROM ' . PREFIX . 'sessions UNION SELECT nickname, style FROM ' . PREFIX . 'members) AS t ON (' . PREFIX . 'messages.poster=t.nickname) WHERE poster!=? AND poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?) AND (?=0 OR poster NOT IN (SELECT nickname FROM ' . PREFIX . 'sessions WHERE status>=5 UNION SELECT nickname FROM ' . PREFIX . 'members WHERE status>=5));');
+		$stmt=$db->prepare('SELECT DISTINCT poster, style FROM ' . PREFIX . 'messages INNER JOIN (SELECT nickname, style FROM ' . PREFIX . 'sessions UNION SELECT nickname, style FROM ' . PREFIX . 'members) AS t ON (' . PREFIX . 'messages.poster=t.nickname) WHERE poster!=? AND poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=? OR ignby=\'*\') AND (?=0 OR poster NOT IN (SELECT nickname FROM ' . PREFIX . 'sessions WHERE status>=5 UNION SELECT nickname FROM ' . PREFIX . 'members WHERE status>=5));');
 		$stmt->execute([$U['nickname'], $U['nickname'], (int) get_setting('noignorestaff')]);
 		foreach(identity_sorted_rows($stmt, 'poster') as $nick){
 			echo '<option value="'.htmlspecialchars($nick['poster'])."\" style=\"".$nick['style']."\">".htmlspecialchars($nick['poster']).'</option>';
@@ -3945,7 +4021,7 @@ function print_chatters(): void
 	global $U, $db, $language;
 	if(!$U['hidechatters']){
 		echo '<div id="chatters"><table><tr>';
-		$stmt=$db->prepare('SELECT nickname, style, status, exiting, lastpost FROM ' . PREFIX . 'sessions WHERE entry!=0 AND status>0 AND incognito=0 AND nickname NOT IN (SELECT ign FROM '. PREFIX . 'ignored WHERE ignby=? UNION SELECT ignby FROM '. PREFIX . 'ignored WHERE ign=?) ORDER BY status DESC, lastpost DESC;');
+		$stmt=$db->prepare('SELECT nickname, style, status, exiting, lastpost FROM ' . PREFIX . 'sessions WHERE entry!=0 AND status>0 AND incognito=0 AND nickname NOT IN (SELECT ign FROM '. PREFIX . 'ignored WHERE ignby=? OR ignby=\'*\') AND nickname NOT IN (SELECT ignby FROM '. PREFIX . 'ignored WHERE ign=?) ORDER BY status DESC, lastpost DESC;');
 		$stmt->execute([$U['nickname'], $U['nickname']]);
 		$nc=substr(time(), -6);
 		$G=$M=$S=$A=[];
@@ -5356,7 +5432,7 @@ function save_profile() : string {
 		}
 	}
 	if(!empty($_POST['ignore']) && (int) get_setting('disableignore')!==1){
-		$stmt=$db->prepare('SELECT null FROM ' . PREFIX . 'messages WHERE poster=? AND poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?) AND (?=0 OR poster NOT IN (SELECT nickname FROM ' . PREFIX . 'sessions WHERE status>=5 UNION SELECT nickname FROM ' . PREFIX . 'members WHERE status>=5));');
+		$stmt=$db->prepare('SELECT null FROM ' . PREFIX . 'messages WHERE poster=? AND poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=? OR ignby=\'*\') AND (?=0 OR poster NOT IN (SELECT nickname FROM ' . PREFIX . 'sessions WHERE status>=5 UNION SELECT nickname FROM ' . PREFIX . 'members WHERE status>=5));');
 		$stmt->execute([$_POST['ignore'], $U['nickname'], (int) get_setting('noignorestaff')]);
 		if($U['nickname']!==$_POST['ignore'] && $stmt->fetch(PDO::FETCH_NUM)){
 			$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'ignored (ign, ignby) VALUES (?, ?);');
@@ -5599,7 +5675,7 @@ function validate_input() : string {
 			// Guest user disabled from sending PMs
 			return '';
 		}
-		$stmt=$db->prepare('SELECT null FROM ' . PREFIX . 'ignored WHERE (ignby=? AND ign=?) OR (ign=? AND ignby=?);');
+		$stmt=$db->prepare('SELECT null FROM ' . PREFIX . 'ignored WHERE (ignby=? AND ign=?) OR (ign=? AND ignby=?) OR (ignby=\'*\');');
 		$stmt->execute([$_POST['sendto'], $U['nickname'], $_POST['sendto'], $U['nickname']]);
 		if($stmt->fetch(PDO::FETCH_NUM)){
 			//ignored
@@ -6270,9 +6346,9 @@ function print_messages(int $delstatus=0): void
 		}
 	}else{
 		$stmt=$db->prepare('SELECT id, postdate, poststatus, poster, recipient, text, reply_to, room_id FROM ' . PREFIX . 'messages WHERE (poststatus<=? OR poststatus=4 OR '.
-		'(poststatus=9 AND ( (poster=? AND recipient NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?) ) OR recipient=?) AND postdate>=?)'.
-		') AND poster NOT IN (SELECT ign FROM ' . PREFIX . "ignored WHERE ignby=?) AND (room_id=? OR poststatus=9) ORDER BY id $direction;");
-		$stmt->execute([$U['status'], $U['nickname'], $U['nickname'], $U['nickname'], $entry, $U['nickname'], $room_id]);
+		'(poststatus=9 AND ( (poster=? AND recipient NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=? OR ignby=\'*\') ) OR recipient=?) AND postdate>=?)'.
+		') AND poster NOT IN (SELECT ign FROM ' . PREFIX . "ignored WHERE ignby=?) AND (poster=? OR poster NOT IN (SELECT ign FROM " . PREFIX . "ignored WHERE ignby='*')) AND (room_id=? OR poststatus=9) ORDER BY id $direction;");
+		$stmt->execute([$U['status'], $U['nickname'], $U['nickname'], $U['nickname'], $entry, $U['nickname'], $U['nickname'], $room_id]);
 		while($message=$stmt->fetch(PDO::FETCH_ASSOC)){
 			prepare_message_print($message, $removeEmbed);
 			echo '<div class="msg" id="message-'.(int) $message['id'].'">';
@@ -6494,9 +6570,9 @@ function can_view_message(int $message_id): bool
 	}
 	$entry=$U['status']>1 ? 0 : $U['entry'];
 	$stmt=$db->prepare('SELECT poststatus, room_id FROM ' . PREFIX . 'messages WHERE id=? AND (poststatus<=? OR poststatus=4 OR '.
-	'(poststatus=9 AND ( (poster=? AND recipient NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?) ) OR recipient=?) AND postdate>=?)'.
-	') AND poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?);');
-	$stmt->execute([$message_id, $U['status'], $U['nickname'], $U['nickname'], $U['nickname'], $entry, $U['nickname']]);
+	'(poststatus=9 AND ( (poster=? AND recipient NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=? OR ignby=\'*\') ) OR recipient=?) AND postdate>=?)'.
+	') AND poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?) AND (poster=? OR poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=\'*\'));');
+	$stmt->execute([$message_id, $U['status'], $U['nickname'], $U['nickname'], $U['nickname'], $entry, $U['nickname'], $U['nickname']]);
 	$message=$stmt->fetch(PDO::FETCH_ASSOC);
 	return $message && ((int) $message['poststatus']===9 || can_access_room((int) $message['room_id']));
 }
@@ -7363,7 +7439,7 @@ function cron(): void
 	$stmt=$db->prepare('DELETE FROM ' . PREFIX . 'messages WHERE id IN (SELECT * FROM (SELECT id FROM ' . PREFIX . 'messages WHERE postdate<(?-60*(SELECT value FROM ' . PREFIX . "settings WHERE setting='messageexpire'))) AS t);");
 	$stmt->execute([$time]);
 	// delete expired ignored people
-	$result=$db->query('SELECT id FROM ' . PREFIX . 'ignored WHERE ign NOT IN (SELECT nickname FROM ' . PREFIX . 'sessions UNION SELECT nickname FROM ' . PREFIX . 'members UNION SELECT poster FROM ' . PREFIX . 'messages) OR ignby NOT IN (SELECT nickname FROM ' . PREFIX . 'sessions UNION SELECT nickname FROM ' . PREFIX . 'members UNION SELECT poster FROM ' . PREFIX . 'messages);');
+	$result=$db->query('SELECT id FROM ' . PREFIX . 'ignored WHERE ign NOT IN (SELECT nickname FROM ' . PREFIX . 'sessions UNION SELECT nickname FROM ' . PREFIX . 'members UNION SELECT poster FROM ' . PREFIX . 'messages) OR (ignby NOT IN (SELECT nickname FROM ' . PREFIX . 'sessions UNION SELECT nickname FROM ' . PREFIX . 'members UNION SELECT poster FROM ' . PREFIX . 'messages) AND ignby!=\'*\');');
 	$stmt=$db->prepare('DELETE FROM ' . PREFIX . 'ignored WHERE id=?;');
 	while($tmp=$result->fetch(PDO::FETCH_NUM)){
 		$stmt->execute($tmp);
