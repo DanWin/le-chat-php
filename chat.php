@@ -631,6 +631,12 @@ function route_setup(): void
 		}else{
 			send_destroy_chat();
 		}
+	}elseif($_POST['do']==='renumber' && $U['status']==8){
+		if(isset($_POST['confirm'])){
+			renumber_ids();
+		}else{
+			send_renumber_ids();
+		}
 	}
 	send_setup($C);
 }
@@ -1479,7 +1485,9 @@ function send_setup(array $C): void
 		echo form('setup', 'backup');
 		echo submit(_('Backup and restore')).'</form></td><td>';
 		echo form('setup', 'destroy');
-		echo submit(_('Destroy chat'), 'class="delbutton"').'</form></td></tr></table><br>';
+		echo submit(_('Destroy chat'), 'class="delbutton"').'</form></td><td>';
+		echo form('setup', 'renumber');
+		echo submit(_('Renumber IDs')).'</form></td></tr></table><br>';
 	}
 	echo form_target('_parent', 'logout');
 	echo submit(_('Logout'), 'id="exitbutton"').'</form>'.credit();
@@ -1767,6 +1775,128 @@ function send_backup(array $C): void
 	echo '<tr><td>'.form('setup').submit(_('Go to the Setup-Page'), 'class="backbutton"')."</form></tr></td>";
 	echo '</table>';
 	print_end();
+}
+
+function send_renumber_ids(): void
+{
+	print_start('renumber_ids');
+	echo '<table><tr><td colspan="2">'._('Renumber all table IDs starting from 1 and reset the auto-increment counters? Message numbers, reply links, file links and room/role references will be updated accordingly.').'</td></tr><tr><td>';
+	echo form_target('_parent', 'setup', 'renumber').hidden('confirm', 'yes').submit(_('Yes'), 'class="delbutton"').'</form></td><td>';
+	echo form('setup').submit(_('No'), 'class="backbutton"').'</form></td><tr></table>';
+	print_end();
+}
+
+function renumber_ids(): void
+{
+	global $db, $cache;
+	ignore_user_abort(true);
+	set_time_limit(0);
+	$tables=['files', 'filter', 'nickname_filter', 'ignored', 'members', 'inbox', 'linkfilter', 'messages', 'likes', 'rooms', 'roles', 'member_roles', 'room_roles', 'reports', 'staff_log', 'bots', 'notes'];
+	$memory_tables=['captcha', 'sessions'];
+	$references=[
+		['messages', 'reply_to', 'messages'],
+		['messages', 'room_id', 'rooms'],
+		['inbox', 'postid', 'messages'],
+		['files', 'postid', 'messages'],
+		['likes', 'message_id', 'messages'],
+		['reports', 'message_id', 'messages'],
+		['member_roles', 'role_id', 'roles'],
+		['room_roles', 'room_id', 'rooms'],
+		['room_roles', 'role_id', 'roles'],
+		['file_chunks', 'file_id', 'files'],
+	];
+	try {
+		$db->beginTransaction();
+		if(DBDRIVER===2){
+			$db->exec('PRAGMA foreign_keys = OFF;');
+		}
+		$maps=[];
+		foreach(array_merge($tables, $memory_tables) as $table){
+			$maps[$table]=[];
+			$ids=$db->query('SELECT id FROM ' . PREFIX . $table . ' ORDER BY id;')->fetchAll(PDO::FETCH_COLUMN);
+			$next=1;
+			foreach($ids as $old_id){
+				$maps[$table][(int) $old_id]=$next;
+				++$next;
+			}
+		}
+		$offset=-1000000000;
+		foreach($tables as $table){
+			$db->exec('UPDATE ' . PREFIX . $table . ' SET id=id+'.$offset.';');
+		}
+		foreach($references as [$ref_table, $ref_column, $target_table]){
+			$db->exec('UPDATE ' . PREFIX . $ref_table . ' SET ' . $ref_column . '=' . $ref_column . '+'.$offset.' WHERE ' . $ref_column . '>0;');
+		}
+		foreach($tables as $table){
+			$stmt=$db->prepare('UPDATE ' . PREFIX . $table . ' SET id=? WHERE id=?;');
+			foreach($maps[$table] as $old_id => $new_id){
+				$stmt->execute([$new_id, $old_id+$offset]);
+			}
+		}
+		foreach($references as [$ref_table, $ref_column, $target_table]){
+			$stmt=$db->prepare('UPDATE ' . PREFIX . $ref_table . ' SET ' . $ref_column . '=? WHERE ' . $ref_column . '=?;');
+			foreach($maps[$target_table] as $old_id => $new_id){
+				$stmt->execute([$new_id, $old_id+$offset]);
+			}
+		}
+		$db->commit();
+		foreach($tables as $table){
+			$count=count($maps[$table]);
+			if(DBDRIVER===0){
+				$db->exec('ALTER TABLE ' . PREFIX . $table . ' AUTO_INCREMENT=' . ($count+1) . ';');
+			}elseif(DBDRIVER===1){
+				$seq=$db->query("SELECT pg_get_serial_sequence('" . PREFIX . $table . "', 'id');")->fetchColumn();
+				if($seq){
+					$db->exec('ALTER SEQUENCE ' . $seq . ' RESTART WITH ' . ($count+1) . ';');
+				}
+			}else{
+				$db->exec('DELETE FROM sqlite_sequence WHERE name=\'' . PREFIX . $table . '\';');
+				if($count>0){
+					$db->exec('INSERT INTO sqlite_sequence (name, seq) VALUES (\'' . PREFIX . $table . '\', ' . $count . ');');
+				}
+			}
+		}
+		if(DBDRIVER===2){
+			$db->exec('PRAGMA foreign_keys = ON;');
+		}
+	} catch (Throwable $e){
+		if($db->inTransaction()){
+			$db->rollBack();
+		}
+		send_fatal_error(sprintf(_('Could not renumber IDs: %s'), $e->getMessage()));
+		return;
+	}
+	// MEMORY tables (MySQL) cannot participate in transactions; renumber them outside.
+	try {
+		foreach($memory_tables as $table){
+			$db->exec('UPDATE ' . PREFIX . $table . ' SET id=id-1000000000;');
+			$stmt=$db->prepare('UPDATE ' . PREFIX . $table . ' SET id=? WHERE id=?;');
+			foreach($maps[$table] as $old_id => $new_id){
+				$stmt->execute([$new_id, $old_id-1000000000]);
+			}
+			$count=count($maps[$table]);
+			if(DBDRIVER===0){
+				$db->exec('ALTER TABLE ' . PREFIX . $table . ' AUTO_INCREMENT=' . ($count+1) . ';');
+			}elseif(DBDRIVER===1){
+				$seq=$db->query("SELECT pg_get_serial_sequence('" . PREFIX . $table . "', 'id');")->fetchColumn();
+				if($seq){
+					$db->exec('ALTER SEQUENCE ' . $seq . ' RESTART WITH ' . ($count+1) . ';');
+				}
+			}else{
+				$db->exec('DELETE FROM sqlite_sequence WHERE name=\'' . PREFIX . $table . '\';');
+				if($count>0){
+					$db->exec('INSERT INTO sqlite_sequence (name, seq) VALUES (\'' . PREFIX . $table . '\', ' . $count . ');');
+				}
+			}
+		}
+	} catch (Throwable $e){
+		send_fatal_error(sprintf(_('Could not renumber IDs: %s'), $e->getMessage()));
+		return;
+	}
+	foreach(['filter', 'linkfilter', 'nickname_filter'] as $cache_key){
+		$cache->delete(DBNAME . '-' . PREFIX . $cache_key);
+	}
+	send_update(_('All IDs have been renumbered starting from 1.'));
 }
 
 function send_destroy_chat(): void
