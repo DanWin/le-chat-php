@@ -3148,6 +3148,39 @@ function migrate_encryption_format(bool $stored_encrypted): bool
 	}
 }
 
+function migrate_file_encryption(): bool
+{
+	global $db;
+	if(!extension_loaded('sodium')){
+		send_fatal_error(_('The sodium extension is required for file encryption.'));
+		return false;
+	}
+	try {
+		$db->beginTransaction();
+		$result=$db->query('SELECT id, data FROM ' . PREFIX . 'files;');
+		$stmt=$db->prepare('UPDATE ' . PREFIX . 'files SET data=? WHERE id=?;');
+		while($file=$result->fetch(PDO::FETCH_ASSOC)){
+			$data=(string) $file['data'];
+			if(strpos($data, 'LCENC2:')===0){
+				continue;
+			}
+			$plaintext=base64_decode($data, true);
+			if($plaintext===false){
+				throw new RuntimeException(_('Invalid stored file data.'));
+			}
+			$stmt->execute([encrypt_database_value($plaintext), $file['id']]);
+		}
+		$db->commit();
+		return true;
+	} catch (Throwable $e){
+		if($db->inTransaction()){
+			$db->rollBack();
+		}
+		send_fatal_error(sprintf(_('Could not encrypt uploaded files: %s'), $e->getMessage()));
+		return false;
+	}
+}
+
 function migrate_message_encryption(bool $target_encrypted): bool
 {
 	global $db, $cache;
@@ -3832,7 +3865,11 @@ function send_download(): void
 			header("Content-Type: $data[type]");
 			header("Content-Disposition: filename=\"$data[filename]\"");
 			header("Content-Security-Policy: default-src 'none'");
-			echo base64_decode($data['data']);
+			try {
+				echo decrypt_database_value($data['data']);
+			} catch (Throwable $e){
+				send_error($e->getMessage());
+			}
 		}else{
 			http_response_code(404);
 			send_error(_('File not found!'));
@@ -5752,7 +5789,12 @@ function validate_input() : string {
 				$type = 'application/octet-stream';
 			}
 			$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'files (postid, hash, filename, type, data) VALUES (?, ?, ?, ?, ?);');
-			$stmt->execute([$id[0], $hash, str_replace('"', '\"', $_FILES['file']['name']), $type, base64_encode(file_get_contents($_FILES['file']['tmp_name']))]);
+			try {
+				$stored_data=encrypt_database_value((string) file_get_contents($_FILES['file']['tmp_name']));
+			} catch (Throwable $e){
+				send_error($e->getMessage());
+			}
+			$stmt->execute([$id[0], $hash, str_replace('"', '\"', $_FILES['file']['name']), $type, $stored_data]);
 			unlink($_FILES['file']['tmp_name']);
 		}
 	}
@@ -8242,6 +8284,11 @@ function update_db(): void
 	if($dbversion<71){
 		$db->exec('INSERT INTO ' . PREFIX . "settings (setting, value) VALUES ('nickerrormsg', ''), ('passerrormsg', '');");
 	}
+	if($dbversion<72){
+		if(!migrate_file_encryption()){
+			return;
+		}
+	}
 	update_setting('dbversion', DBVERSION);
 	if((int) get_setting('dataencryptionversion')<2 && !migrate_encryption_format($msgencrypted)){
 		return;
@@ -8626,7 +8673,7 @@ function load_lang(): void
 function load_config(): void
 {
 	define('VERSION', '2.0.6'); // Script version
-	define('DBVERSION', 71); // Database layout version
+	define('DBVERSION', 72); // Database layout version
 	define('MSGENCRYPTED', true); // (ENABLED BY DEFAULT) Store messages encrypted in the database to prevent other database users from reading them - true/false - visit the setup page after editing!
 	define('ENCRYPTKEY_PASS', 'MY_SECRET_KEY'); // Preserve this value to keep existing encrypted data readable
 	define('AES_IV_PASS', '012345678912'); // Legacy AES IV used only to decrypt existing data
