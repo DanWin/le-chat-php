@@ -1964,70 +1964,68 @@ function send_admin(string $arg): void
 		echo '</select></td><td>'.submit(_('Register')).'</td></tr></table></form></td></tr></table></td></tr>';
 		thr();
 	}
-	if($U['status']>=7){
-		echo '<tr><td><table id="status"><tr><th>'._('Members').'</th><td>';
-		echo form('admin', 'status');
-		echo '<table><tr><td><select name="name" size="1"><option value="">'._('(choose)').'</option>';
-		$members=[];
-		$result=$db->query('SELECT nickname, style, status FROM ' . PREFIX . 'members;');
-		foreach(identity_sorted_rows($result, 'nickname') as $temp){
-			$members[]=[htmlspecialchars($temp['nickname']), $temp['style'], $temp['status']];
-		}
-		foreach($members as $member){
-			echo "<option value=\"$member[0]\" style=\"$member[1]\">$member[0]";
-			if($member[2]==0){
-				echo ' (!)';
-			}elseif($member[2]==2){
-				echo ' (SG)';
-			}elseif($member[2]==3){
-			}elseif($member[2]==5){
-				echo ' (M)';
-			}elseif($member[2]==6){
-				echo ' (SM)';
-			}elseif($member[2]==7){
-				echo ' (A)';
-			}else{
-				echo ' (SA)';
-			}
-			echo '</option>';
-		}
-		echo '</select><select name="set" size="1"><option value="">'._('(choose)').'</option><option value="-">'._('Delete from database').'</option><option value="0">'._('Deny access (!)').'</option>';
-		if(get_setting('suguests')){
-			echo '<option value="2">'._('Set to applicant (SG)').'</option>';
-		}
-		echo '<option value="3">'._('Set to regular member').'</option>';
-		echo '<option value="5">'._('Set to moderator (M)').'</option>';
-		echo '<option value="6">'._('Set to supermod (SM)').'</option>';
-		if($U['status']>=8){
-			echo '<option value="7">'._('Set to admin (A)').'</option>';
-		}
-		echo '</select></td><td>'.submit(_('Change')).'</td></tr></table></form></td></tr></table></td></tr>';
-		thr();
-		echo '<tr><td><table id="passreset"><tr><th>'._('Reset password').'</th><td>';
-		echo form('admin', 'passreset');
-		echo '<table><tr><td><select name="name" size="1"><option value="">'._('(choose)').'</option>';
-		foreach($members as $member){
-			echo "<option value=\"$member[0]\" style=\"$member[1]\">$member[0]</option>";
-		}
-		echo '</select></td><td><input type="password" name="pass" autocomplete="off"></td><td>'.submit(_('Change')).'</td></tr></table></form></td></tr></table></td></tr>';
-		thr();
-		echo '<tr><td><table id="register"><tr><th>'._('Register Guest').'</th><td>';
-		echo form('admin', 'register');
-		echo '<table><tr><td><select name="name" size="1"><option value="">'._('(choose)').'</option>';
-		foreach($users as $user){
-			if($user[2]==1){
-				echo "<option value=\"$user[0]\" style=\"$user[1]\">$user[0]</option>";
-			}
-		}
-		echo '</select></td><td>'.submit(_('Register')).'</td></tr></table></form></td></tr></table></td></tr>';
-		thr();
-		echo '<tr><td><table id="regnew"><tr><th>'._('Register new Member').'</th></tr><tr><td>';
-		echo form('admin', 'regnew');
-		echo '<table><tr><td>'._('Nickname:').'</td><td>&nbsp;</td><td><input type="text" name="name" size="20"></td><td>&nbsp;</td></tr>';
-		echo '<tr><td>'._('Password:').'</td><td>&nbsp;</td><td><input type="password" name="pass" size="20" autocomplete="off"></td><td>';
-		echo submit(_('Register')).'</td></tr></table></form></td></tr></table></td></tr>';
-		thr();
+	echo '<tr><td><table id="status"><tr><th>'._('Members').'</th><td>';
+	echo form('admin', 'status');
+	echo '<table><tr><td><select name="name" size="1"><option value="">'._('(choose)').'</option>';
+	$members=[];
+	$result=$db->query('SELECT nickname, style, status FROM ' . PREFIX . 'members;');
+	foreach(identity_sorted_rows($result, 'nickname') as $temp){
+		$members[]=[htmlspecialchars($temp['nickname']), $temp['style'], $temp['status']];
 	}
+	foreach($members as $member){
+		echo "<option value=\"$member[0]\" style=\"$member[1]\">$member[0]";
+		if($member[2]==0){
+			echo ' (!)';
+		}elseif($member[2]==2){
+			echo ' (SG)';
+		}elseif($member[2]==3){
+		}elseif($member[2]==5){
+			echo ' (M)';
+		}elseif($member[2]==6){
+			echo ' (SM)';
+		}elseif($member[2]==7){
+			echo ' (A)';
+		}else{
+			echo ' (SA)';
+		}
+		echo '</option>';
+	}
+	echo '</select><select name="set" size="1"><option value="">'._('(choose)').'</option><option value="-">'._('Delete from database').'</option><option value="0">'._('Deny access (!)').'</option>';
+	if(get_setting('suguests')){
+		echo '<option value="2">'._('Set to applicant (SG)').'</option>';
+	}
+	echo '<option value="3">'._('Set to regular member').'</option>';
+	echo '<option value="5">'._('Set to moderator (M)').'</option>';
+	echo '<option value="6">'._('Set to supermod (SM)').'</option>';
+	if($U['status']>=8){
+		echo '<option value="7">'._('Set to admin (A)').'</option>';
+	}
+	echo '</select></td><td>'.submit(_('Change')).'</td></tr></table></form></td></tr></table></td></tr>';
+	thr();
+	echo '<tr><td><table id="passreset"><tr><th>'._('Reset password').'</th><td>';
+	echo form('admin', 'passreset');
+	echo '<table><tr><td><select name="name" size="1"><option value="">'._('(choose)').'</option>';
+	foreach($members as $member){
+		echo "<option value=\"$member[0]\" style=\"$member[1]\">$member[0]</option>";
+	}
+	echo '</select></td><td><input type="password" name="pass" autocomplete="off"></td><td>'.submit(_('Change')).'</td></tr></table></form></td></tr></table></td></tr>';
+	thr();
+	echo '<tr><td><table id="register"><tr><th>'._('Register Guest').'</th><td>';
+	echo form('admin', 'register');
+	echo '<table><tr><td><select name="name" size="1"><option value="">'._('(choose)').'</option>';
+	foreach($users as $user){
+		if($user[2]==1){
+			echo "<option value=\"$user[0]\" style=\"$user[1]\">$user[0]</option>";
+		}
+	}
+	echo '</select></td><td>'.submit(_('Register')).'</td></tr></table></form></td></tr></table></td></tr>';
+	thr();
+	echo '<tr><td><table id="regnew"><tr><th>'._('Register new Member').'</th></tr><tr><td>';
+	echo form('admin', 'regnew');
+	echo '<table><tr><td>'._('Nickname:').'</td><td>&nbsp;</td><td><input type="text" name="name" size="20"></td><td>&nbsp;</td></tr>';
+	echo '<tr><td>'._('Password:').'</td><td>&nbsp;</td><td><input type="password" name="pass" size="20" autocomplete="off"></td><td>';
+	echo submit(_('Register')).'</td></tr></table></form></td></tr></table></td></tr>';
+	thr();
 	echo "</table><br>";
 	echo form('admin').submit(_('Reload')).'</form>';
 	print_end();
