@@ -4079,14 +4079,18 @@ function send_download(): void
 	if(isset($_GET['id'])){
 		$hash=$_GET['id'];
 		$file_id=isset($_GET['fid']) ? (int) $_GET['fid'] : 0;
+		$data=false;
 		if($file_id>0){
 			$stmt=$db->prepare('SELECT id, filename, type FROM ' . PREFIX . 'files WHERE id=? AND hash=?;');
 			$stmt->execute([$file_id, $hash]);
-		}else{
+			$data=$stmt->fetch(PDO::FETCH_ASSOC);
+		}
+		if(!$data){
 			$stmt=$db->prepare('SELECT id, filename, type FROM ' . PREFIX . 'files WHERE hash=? ORDER BY id LIMIT 1;');
 			$stmt->execute([$hash]);
+			$data=$stmt->fetch(PDO::FETCH_ASSOC);
 		}
-		if($data=$stmt->fetch(PDO::FETCH_ASSOC)){
+		if($data){
 			send_headers();
 			header("Content-Type: $data[type]");
 			header("Content-Disposition: filename=\"$data[filename]\"");
