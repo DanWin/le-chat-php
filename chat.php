@@ -2990,6 +2990,15 @@ function define_encryption_constants(): void
 	}
 }
 
+function file_stream_key(): string
+{
+	if(!extension_loaded('sodium')){
+		throw new RuntimeException(_('The sodium extension is required to encrypt uploaded files.'));
+	}
+	define_encryption_constants();
+	return hash_hmac('sha256', 'le-chat-php:file-stream:v1', ENCRYPTKEY_V2, true);
+}
+
 function encrypt_database_value(string $plaintext): string
 {
 	if(!extension_loaded('sodium')){
@@ -3148,6 +3157,75 @@ function migrate_encryption_format(bool $stored_encrypted): bool
 	}
 }
 
+function store_file_chunks(int $file_id, $input): void
+{
+	global $db;
+	$key=file_stream_key();
+	[$state, $header]=sodium_crypto_secretstream_xchacha20poly1305_init_push($key);
+	$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'file_chunks (file_id, seq, data) VALUES (?, ?, ?);');
+	$seq=0;
+	$stmt->execute([$file_id, $seq, base64_encode($header)]);
+	++$seq;
+	$pending='';
+	while(!feof($input)){
+		$chunk=fread($input, 65536);
+		if($chunk===false){
+			throw new RuntimeException(_('Could not read uploaded file.'));
+		}
+		$pending.=$chunk;
+		if(strlen($pending)<65536 && !feof($input)){
+			continue;
+		}
+		$tag=feof($input) ? SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_FINAL : SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_MESSAGE;
+		$cipher=sodium_crypto_secretstream_xchacha20poly1305_push($state, $pending, '', $tag);
+		$stmt->execute([$file_id, $seq, base64_encode($cipher)]);
+		++$seq;
+		$pending='';
+	}
+	sodium_memzero($state);
+	sodium_memzero($key);
+}
+
+function stream_file_chunks(int $file_id): void
+{
+	global $db;
+	$key=file_stream_key();
+	$stmt=$db->prepare('SELECT data FROM ' . PREFIX . 'file_chunks WHERE file_id=? ORDER BY seq;');
+	$stmt->execute([$file_id]);
+	$state=null;
+	$finished=false;
+	while($row=$stmt->fetch(PDO::FETCH_NUM)){
+		$chunk=base64_decode($row[0], true);
+		if($chunk===false){
+			throw new RuntimeException(_('Invalid stored file data.'));
+		}
+		if($state===null){
+			if(strlen($chunk)!==SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_HEADERBYTES){
+				throw new RuntimeException(_('Invalid stored file data.'));
+			}
+			$state=sodium_crypto_secretstream_xchacha20poly1305_init_pull($chunk, $key);
+			continue;
+		}
+		$result=sodium_crypto_secretstream_xchacha20poly1305_pull($state, $chunk);
+		if($result===false){
+			throw new RuntimeException(_('Could not authenticate stored file data.'));
+		}
+		[$plaintext, $tag]=$result;
+		echo $plaintext;
+		flush();
+		if($tag===SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_FINAL){
+			$finished=true;
+		}
+	}
+	if($state!==null){
+		sodium_memzero($state);
+	}
+	sodium_memzero($key);
+	if(!$finished){
+		throw new RuntimeException(_('Stored file data is incomplete.'));
+	}
+}
+
 function migrate_file_encryption(): bool
 {
 	global $db;
@@ -3157,18 +3235,27 @@ function migrate_file_encryption(): bool
 	}
 	try {
 		$db->beginTransaction();
-		$result=$db->query('SELECT id, data FROM ' . PREFIX . 'files;');
-		$stmt=$db->prepare('UPDATE ' . PREFIX . 'files SET data=? WHERE id=?;');
+		$result=$db->query('SELECT id, hash, data FROM ' . PREFIX . 'files;');
+		$update=$db->prepare('UPDATE ' . PREFIX . 'files SET data=? WHERE id=?;');
 		while($file=$result->fetch(PDO::FETCH_ASSOC)){
 			$data=(string) $file['data'];
 			if(strpos($data, 'LCENC2:')===0){
-				continue;
+				$plaintext=decrypt_database_value($data);
+			}else{
+				$plaintext=base64_decode($data, true);
+				if($plaintext===false){
+					throw new RuntimeException(_('Invalid stored file data.'));
+				}
 			}
-			$plaintext=base64_decode($data, true);
-			if($plaintext===false){
-				throw new RuntimeException(_('Invalid stored file data.'));
+			$input=fopen('php://temp', 'r+b');
+			if($input===false){
+				throw new RuntimeException(_('Could not create temporary stream.'));
 			}
-			$stmt->execute([encrypt_database_value($plaintext), $file['id']]);
+			fwrite($input, $plaintext);
+			rewind($input);
+			store_file_chunks((int) $file['id'], $input);
+			fclose($input);
+			$update->execute(['', $file['id']]);
 		}
 		$db->commit();
 		return true;
@@ -3858,15 +3945,26 @@ function send_download(): void
 {
 	global $db;
 	if(isset($_GET['id'])){
-		$stmt=$db->prepare('SELECT filename, type, data FROM ' . PREFIX . 'files WHERE hash=?;');
-		$stmt->execute([$_GET['id']]);
+		$hash=$_GET['id'];
+		$file_id=isset($_GET['fid']) ? (int) $_GET['fid'] : 0;
+		if($file_id>0){
+			$stmt=$db->prepare('SELECT id, filename, type FROM ' . PREFIX . 'files WHERE id=? AND hash=?;');
+			$stmt->execute([$file_id, $hash]);
+		}else{
+			$stmt=$db->prepare('SELECT id, filename, type FROM ' . PREFIX . 'files WHERE hash=? ORDER BY id LIMIT 1;');
+			$stmt->execute([$hash]);
+		}
 		if($data=$stmt->fetch(PDO::FETCH_ASSOC)){
 			send_headers();
 			header("Content-Type: $data[type]");
 			header("Content-Disposition: filename=\"$data[filename]\"");
 			header("Content-Security-Policy: default-src 'none'");
 			try {
-				echo decrypt_database_value($data['data']);
+				$chunk_stmt=$db->prepare('SELECT COUNT(*) FROM ' . PREFIX . 'file_chunks WHERE file_id=?;');
+				$chunk_stmt->execute([(int) $data['id']]);
+				if((int) $chunk_stmt->fetchColumn()>0){
+					stream_file_chunks((int) $data['id']);
+				}
 			} catch (Throwable $e){
 				send_error($e->getMessage());
 			}
@@ -5741,11 +5839,33 @@ function validate_input() : string {
 	$message=format_message_markup($message);
 	$message=create_hotlinks($message);
 	$message=apply_linkfilter($message);
+	$file_id=0;
 	if(isset($_FILES['file']) && get_setting('enfileupload')>0 && get_setting('enfileupload')<=$U['status']){
 		if($_FILES['file']['error']===UPLOAD_ERR_OK && $_FILES['file']['size']<=(1024*get_setting('maxuploadsize'))){
 			$hash=sha1_file($_FILES['file']['tmp_name']);
 			$name=htmlspecialchars($_FILES['file']['name']);
-			$message=sprintf(get_setting('msgattache'), "<a class=\"attachement\" href=\"$_SERVER[SCRIPT_NAME]?action=download&amp;id=$hash\" target=\"_blank\">$name</a>", $message);
+			if(function_exists('mime_content_type')){
+				$type = mime_content_type($_FILES['file']['tmp_name']);
+			}elseif(!empty($_FILES['file']['type']) && preg_match('~^[a-z0-9/\-.+]*$~i', $_FILES['file']['type'])){
+				$type = $_FILES['file']['type'];
+			}else{
+				$type = 'application/octet-stream';
+			}
+			$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'files (postid, hash, filename, type) VALUES (?, ?, ?, ?);');
+			$stmt->execute([0, $hash, str_replace('"', '\"', $_FILES['file']['name']), $type]);
+			$file_id=(int) $db->lastInsertId();
+			try {
+				$input=fopen($_FILES['file']['tmp_name'], 'rb');
+				if($input===false){
+					throw new RuntimeException(_('Could not read uploaded file.'));
+				}
+				store_file_chunks($file_id, $input);
+				fclose($input);
+			} catch (Throwable $e){
+				send_error($e->getMessage());
+			}
+			unlink($_FILES['file']['tmp_name']);
+			$message=sprintf(get_setting('msgattache'), "<a class=\"attachement\" href=\"$_SERVER[SCRIPT_NAME]?action=download&amp;id=$hash&amp;fid=$file_id\" target=\"_blank\">$name</a>", $message);
 		}
 	}
 	$reply_to=get_valid_reply_id($_POST['reply_to'] ?? 0);
@@ -5780,23 +5900,15 @@ function validate_input() : string {
 			$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'inbox (postdate, postid, poster, recipient, text) VALUES(?, ?, ?, ?, ?)');
 			$stmt->execute([$newmessage['postdate'], $id[0], $newmessage['poster'], $newmessage['recipient'], $newmessage['text']]);
 		}
-		if(isset($hash) && $id){
-			if(function_exists('mime_content_type')){
-				$type = mime_content_type($_FILES['file']['tmp_name']);
-			}elseif(!empty($_FILES['file']['type']) && preg_match('~^[a-z0-9/\-.+]*$~i', $_FILES['file']['type'])){
-				$type = $_FILES['file']['type'];
-			}else{
-				$type = 'application/octet-stream';
-			}
-			$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'files (postid, hash, filename, type, data) VALUES (?, ?, ?, ?, ?);');
-			try {
-				$stored_data=encrypt_database_value((string) file_get_contents($_FILES['file']['tmp_name']));
-			} catch (Throwable $e){
-				send_error($e->getMessage());
-			}
-			$stmt->execute([$id[0], $hash, str_replace('"', '\"', $_FILES['file']['name']), $type, $stored_data]);
-			unlink($_FILES['file']['tmp_name']);
+		if($file_id>0 && $id){
+			$stmt=$db->prepare('UPDATE ' . PREFIX . 'files SET postid=? WHERE id=?;');
+			$stmt->execute([$id[0], $file_id]);
 		}
+	}elseif($file_id>0){
+		$stmt=$db->prepare('DELETE FROM ' . PREFIX . 'files WHERE id=?;');
+		$stmt->execute([$file_id]);
+		$stmt=$db->prepare('DELETE FROM ' . PREFIX . 'file_chunks WHERE file_id=?;');
+		$stmt->execute([$file_id]);
 	}
 	return $rejected;
 }
@@ -7489,8 +7601,10 @@ function cron(): void
 	// delete files that do not belong to any message
 	$result=$db->query('SELECT id FROM ' . PREFIX . 'files WHERE postid NOT IN (SELECT id FROM ' . PREFIX . 'messages UNION SELECT postid FROM ' . PREFIX . 'inbox);');
 	$stmt=$db->prepare('DELETE FROM ' . PREFIX . 'files WHERE id=?;');
+	$chunk_stmt=$db->prepare('DELETE FROM ' . PREFIX . 'file_chunks WHERE file_id=?;');
 	while($tmp=$result->fetch(PDO::FETCH_NUM)){
-		$stmt->execute($tmp);
+		$stmt->execute([$tmp[0]]);
+		$chunk_stmt->execute([$tmp[0]]);
 	}
 	// delete likes that do not belong to any message
 	$result=$db->query('SELECT id FROM ' . PREFIX . 'likes WHERE message_id NOT IN (SELECT id FROM ' . PREFIX . 'messages);');
@@ -7569,6 +7683,7 @@ function destroy_chat(array $C): void
 	print_start('destroy');
 	$db->exec('DROP TABLE ' . PREFIX . 'captcha;');
 	$db->exec('DROP TABLE ' . PREFIX . 'files;');
+	$db->exec('DROP TABLE ' . PREFIX . 'file_chunks;');
 	$db->exec('DROP TABLE ' . PREFIX . 'filter;');
 	$db->exec('DROP TABLE ' . PREFIX . 'ignored;');
 	$db->exec('DROP TABLE ' . PREFIX . 'inbox;');
@@ -7642,8 +7757,9 @@ function init_chat(): void
 			$longtext='text';
 		}
 		$db->exec('CREATE TABLE ' . PREFIX . "captcha (id $primary, time integer NOT NULL, code char(5) NOT NULL)$memengine$charset;");
-		$db->exec('CREATE TABLE ' . PREFIX . "files (id $primary, postid integer NOT NULL UNIQUE, filename varchar(255) NOT NULL, hash char(40) NOT NULL, type varchar(255) NOT NULL, data $longtext NOT NULL)$diskengine$charset;");
+		$db->exec('CREATE TABLE ' . PREFIX . "files (id $primary, postid integer NOT NULL UNIQUE, filename varchar(255) NOT NULL, hash char(40) NOT NULL, type varchar(255) NOT NULL)$diskengine$charset;");
 		$db->exec('CREATE INDEX ' . PREFIX . 'files_hash ON ' . PREFIX . 'files(hash);');
+		$db->exec('CREATE TABLE ' . PREFIX . "file_chunks (file_id integer NOT NULL, seq integer NOT NULL, data $longtext NOT NULL, PRIMARY KEY (file_id, seq))$diskengine$charset;");
 		$db->exec('CREATE TABLE ' . PREFIX . "filter (id $primary, filtermatch varchar(255) NOT NULL, filterreplace text NOT NULL, allowinpm smallint NOT NULL, regex smallint NOT NULL, kick smallint NOT NULL, cs smallint NOT NULL)$diskengine$charset;");
 		$db->exec('CREATE TABLE ' . PREFIX . "nickname_filter (id $primary, filterpattern varchar(255) NOT NULL, filtertype varchar(20) NOT NULL, case_sensitive smallint NOT NULL)$diskengine$charset;");
 		$db->exec('CREATE TABLE ' . PREFIX . "stats (bucket integer NOT NULL, metric varchar(32) NOT NULL, count integer NOT NULL DEFAULT 0, PRIMARY KEY (bucket, metric))$diskengine$charset;");
@@ -8289,6 +8405,13 @@ function update_db(): void
 			return;
 		}
 	}
+	if($dbversion<73){
+		$db->exec('CREATE TABLE ' . PREFIX . "file_chunks (file_id integer NOT NULL, seq integer NOT NULL, data $longtext NOT NULL, PRIMARY KEY (file_id, seq))$diskengine$charset;");
+		if(!migrate_file_encryption()){
+			return;
+		}
+		$db->exec('ALTER TABLE ' . PREFIX . 'files DROP COLUMN data;');
+	}
 	update_setting('dbversion', DBVERSION);
 	if((int) get_setting('dataencryptionversion')<2 && !migrate_encryption_format($msgencrypted)){
 		return;
@@ -8673,7 +8796,7 @@ function load_lang(): void
 function load_config(): void
 {
 	define('VERSION', '2.0.6'); // Script version
-	define('DBVERSION', 72); // Database layout version
+	define('DBVERSION', 73); // Database layout version
 	define('MSGENCRYPTED', true); // (ENABLED BY DEFAULT) Store messages encrypted in the database to prevent other database users from reading them - true/false - visit the setup page after editing!
 	define('ENCRYPTKEY_PASS', 'MY_SECRET_KEY'); // Preserve this value to keep existing encrypted data readable
 	define('AES_IV_PASS', '012345678912'); // Legacy AES IV used only to decrypt existing data
