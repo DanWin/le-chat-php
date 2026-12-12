@@ -5621,7 +5621,7 @@ function validate_input() : string {
 		$inbox=$tmp['inbox'];
 	}
 	if($poststatus!==9 && preg_match('~^/me~iu', $message)){
-		$displaysend=style_this(htmlspecialchars("$U[nickname] "), $U['style']);
+		$displaysend=preg_replace('/\s*-\s*$/', ' ', $displaysend);
 		$message=preg_replace("~^/me\s?~iu", '', $message);
 	}
 	$message=apply_filter($message, $poststatus, $U['nickname']);
