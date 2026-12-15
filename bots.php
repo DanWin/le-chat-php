@@ -1,5 +1,4 @@
 <?php
-define('LE_CHAT_HTML_MODE', true);
 require_once __DIR__.DIRECTORY_SEPARATOR.'api'.DIRECTORY_SEPARATOR.'auth.php';
 
 load_lang();
@@ -148,13 +147,15 @@ session_write_close();
 header('Cache-Control: no-store');
 
 $bots=[];
-$stmt=$db->query('SELECT id, name, created_by, created_at, revoked_at FROM ' . PREFIX . 'bots ORDER BY created_at DESC, id DESC;');
+$stmt=$db->query('SELECT id, name, created_by, created_at, revoked_at, last_read_at, send1_at, send2_at, send3_at, send4_at, send5_at FROM ' . PREFIX . 'bots ORDER BY created_at DESC, id DESC;');
 while($bot=$stmt->fetch(PDO::FETCH_ASSOC)){
 	try {
 		$bot['name']=decrypt_database_value((string) $bot['name']);
 	} catch (Throwable $e){
 		send_error($e->getMessage());
 	}
+	$bot['last_send_at']=max((int) $bot['send1_at'], (int) $bot['send2_at'], (int) $bot['send3_at'], (int) $bot['send4_at'], (int) $bot['send5_at']);
+	$bot['last_activity_at']=max((int) $bot['last_read_at'], $bot['last_send_at']);
 	$bots[]=$bot;
 }
 
@@ -179,13 +180,20 @@ echo '<h2>'._('Registered bots').'</h2>';
 if(!$bots){
 	echo '<p>'._('No bots have been created.').'</p>';
 }else{
-	echo '<table><thead><tr><th>'._('Name').'</th><th>'._('Created by').'</th><th>'._('Created').'</th><th>'._('Status').'</th><th>'._('Actions').'</th></tr></thead><tbody>';
+	echo '<table><thead><tr><th>'._('Name').'</th><th>'._('Created by').'</th><th>'._('Created').'</th><th>'._('Status').'</th><th>'._('Last activity').'</th><th>'._('Last read').'</th><th>'._('Last sent').'</th><th>'._('Actions').'</th></tr></thead><tbody>';
 	foreach($bots as $bot){
 		$bot_id=(int) $bot['id'];
+		$dateformat=get_setting('dateformat');
+		$format_bot_time=function(int $timestamp) use ($dateformat): string {
+			return $timestamp>0 ? htmlspecialchars(date($dateformat, $timestamp), ENT_QUOTES, 'UTF-8') : '&mdash;';
+		};
 		echo '<tr><td>'.htmlspecialchars((string) $bot['name'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</td>';
 		echo '<td>'.htmlspecialchars((string) $bot['created_by'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</td>';
-		echo '<td>'.htmlspecialchars(date(get_setting('dateformat'), (int) $bot['created_at']), ENT_QUOTES, 'UTF-8').'</td>';
-		echo '<td>'.((int) $bot['revoked_at']===0 ? _('Active') : _('Revoked')).'</td><td>';
+		echo '<td>'.htmlspecialchars(date($dateformat, (int) $bot['created_at']), ENT_QUOTES, 'UTF-8').'</td>';
+		echo '<td>'.((int) $bot['revoked_at']===0 ? _('Active') : _('Revoked')).'</td>';
+		echo '<td>'.$format_bot_time((int) $bot['last_activity_at']).'</td>';
+		echo '<td>'.$format_bot_time((int) $bot['last_read_at']).'</td>';
+		echo '<td>'.$format_bot_time((int) $bot['last_send_at']).'</td><td>';
 		if((int) $bot['revoked_at']===0){
 			echo form('bots', 'rotate').'<input type="hidden" name="csrf" value="'.htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8').'">'.hidden('bot_id', (string) $bot_id).submit(_('Rotate token')).'</form> ';
 			echo form('bots', 'revoke').'<input type="hidden" name="csrf" value="'.htmlspecialchars($csrf, ENT_QUOTES, 'UTF-8').'">'.hidden('bot_id', (string) $bot_id).submit(_('Revoke'), 'class="delbutton"').'</form>';

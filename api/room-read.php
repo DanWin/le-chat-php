@@ -15,8 +15,8 @@ if(!can_access_room($room_id)){
 api_take_read_slot($bot);
 
 $expiry=time()-60*(int) get_setting('messageexpire');
-$stmt=$db->prepare('SELECT id, postdate, poststatus, poster, text, reply_to FROM ' . PREFIX . 'messages WHERE room_id=? AND id>? AND postdate>=? AND (poststatus<=? OR poststatus=4) AND poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?) ORDER BY id ASC LIMIT '.$limit.';');
-$stmt->execute([$room_id, $since_id, $expiry, $U['status'], $U['nickname']]);
+$stmt=$db->prepare('SELECT id, postdate, poststatus, poster, text, reply_to FROM ' . PREFIX . 'messages WHERE room_id=? AND id>? AND postdate>=? AND (poststatus<=? OR poststatus=4) AND poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?) AND (poster=? OR poster NOT IN (SELECT ign FROM ' . PREFIX . "ignored WHERE ignby='*')) ORDER BY id ASC LIMIT ".$limit.';');
+$stmt->execute([$room_id, $since_id, $expiry, $U['status'], $U['nickname'], $U['nickname']]);
 $messages=[];
 $next_since_id=$since_id;
 while($message=$stmt->fetch(PDO::FETCH_ASSOC)){

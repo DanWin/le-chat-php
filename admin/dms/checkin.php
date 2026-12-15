@@ -1,5 +1,4 @@
 <?php
-define('LE_CHAT_HTML_MODE', true);
 try {
 	require_once dirname(__DIR__, 2).DIRECTORY_SEPARATOR.'includes'.DIRECTORY_SEPARATOR.'dms-trigger.php';
 } catch (Throwable $e){

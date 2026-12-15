@@ -117,7 +117,7 @@ function api_set_bot_user(array $bot): void
 	$U=[
 		'nickname'=>'LECHATBOT:'.$bot['id'],
 		'status'=>1,
-		'style'=>'color:#FFFFFF;',
+		'style'=>'color:#'.get_setting('coltxt').';',
 		'session'=>'',
 		'entry'=>0
 	];

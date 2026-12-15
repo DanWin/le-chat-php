@@ -1645,6 +1645,34 @@ function restore_backup(array $C): void
 			$stmt->execute([$note['type'], $note['lastedited'], $note['editedby'], $note['text']]);
 		}
 	}
+	if(isset($_POST['bots']) && isset($code['bots']) && is_array($code['bots'])){
+		$bots=[];
+		foreach($code['bots'] as $bot){
+			if(!is_array($bot) || !isset($bot['name'], $bot['token_hash']) || !is_string($bot['name']) || !is_string($bot['token_hash'])){
+				continue;
+			}
+			$name=trim($bot['name']);
+			$token_hash=strtolower(trim($bot['token_hash']));
+			if($name==='' || !preg_match('/^[a-f0-9]{64}$/', $token_hash)){
+				continue;
+			}
+			$created_by=isset($bot['created_by']) && is_string($bot['created_by']) ? $bot['created_by'] : '';
+			$created_at=isset($bot['created_at']) && is_numeric($bot['created_at']) ? (int) $bot['created_at'] : 0;
+			$revoked_at=isset($bot['revoked_at']) && is_numeric($bot['revoked_at']) ? (int) $bot['revoked_at'] : 0;
+			$bots[]=['name'=>$name, 'token_hash'=>$token_hash, 'created_by'=>$created_by, 'created_at'=>$created_at, 'revoked_at'=>$revoked_at];
+		}
+		$db->exec('DELETE FROM ' . PREFIX . 'bots;');
+		$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'bots (name, token_cipher, token_hash, created_by, created_at, revoked_at) VALUES (?, ?, ?, ?, ?, ?);');
+		foreach($bots as $bot){
+			try {
+				$encrypted_name=encrypt_database_value($bot['name']);
+				$token_cipher=encrypt_database_value($bot['token_hash']);
+			} catch (Throwable $e){
+				send_error($e->getMessage());
+			}
+			$stmt->execute([$encrypted_name, $token_cipher, $bot['token_hash'], $bot['created_by'], $bot['created_at'], $bot['revoked_at']]);
+		}
+	}
 }
 
 function send_backup(array $C): void
@@ -1714,6 +1742,24 @@ function send_backup(array $C): void
 				$code['notes'][]=$note;
 			}
 		}
+		if(isset($_POST['bots'])){
+			$code['bots']=[];
+			$result=$db->query('SELECT name, token_hash, created_by, created_at, revoked_at FROM ' . PREFIX . 'bots ORDER BY id;');
+			while($bot=$result->fetch(PDO::FETCH_ASSOC)){
+				try {
+					$bot_name=decrypt_database_value((string) $bot['name']);
+				} catch (Throwable $e){
+					send_error($e->getMessage());
+				}
+				$code['bots'][]=[
+					'name'=>$bot_name,
+					'token_hash'=>(string) $bot['token_hash'],
+					'created_by'=>(string) $bot['created_by'],
+					'created_at'=>(int) $bot['created_at'],
+					'revoked_at'=>(int) $bot['revoked_at']
+				];
+			}
+		}
 	}
 	try {
 		$backup=encrypt_database_value(json_encode($code, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
@@ -1745,6 +1791,11 @@ function send_backup(array $C): void
 	}else{
 		$chknotes='';
 	}
+	if(isset($_POST['bots'])){
+		$chkbots=' checked';
+	}else{
+		$chkbots='';
+	}
 	print_start('backup');
 	echo '<h2>'._('Backup and restore').'</h2><table>';
 	thr();
@@ -1758,6 +1809,7 @@ function send_backup(array $C): void
 		echo '<label><input type="checkbox" name="nickname_filter" id="backupnicknamefilter" value="1"'.$chknicknamefilter.'>'._('Nickname filter').'</label>';
 		echo '<label><input type="checkbox" name="members" id="backupmembers" value="1"'.$chkmembers.'>'._('Members').'</label>';
 		echo '<label><input type="checkbox" name="notes" id="backupnotes" value="1"'.$chknotes.'>'._('Notes').'</label>';
+		echo '<label><input type="checkbox" name="bots" id="backupbots" value="1"'.$chkbots.'>'._('Bots').'</label>';
 		echo '</td><td id="backupsubmit">'.submit(_('Backup')).'</td></tr></table></form></td></tr>';
 		thr();
 		echo '<tr><td>'.form('setup', 'restore');
@@ -1768,6 +1820,7 @@ function send_backup(array $C): void
 		echo '<label><input type="checkbox" name="nickname_filter" id="restorenicknamefilter" value="1"'.$chknicknamefilter.'>'._('Nickname filter').'</label>';
 		echo '<label><input type="checkbox" name="members" id="restoremembers" value="1"'.$chkmembers.'>'._('Members').'</label>';
 		echo '<label><input type="checkbox" name="notes" id="restorenotes" value="1"'.$chknotes.'>'._('Notes').'</label>';
+		echo '<label><input type="checkbox" name="bots" id="restorebots" value="1"'.$chkbots.'>'._('Bots').'</label>';
 		echo '</td><td id="restoresubmit">'.submit(_('Restore')).'</td></tr></table>';
 		echo '</form></td></tr>';
 	}
@@ -1837,6 +1890,23 @@ function renumber_ids(): void
 			$stmt=$db->prepare('UPDATE ' . PREFIX . $ref_table . ' SET ' . $ref_column . '=? WHERE ' . $ref_column . '=?;');
 			foreach($maps[$target_table] as $old_id => $new_id){
 				$stmt->execute([$new_id, $old_id+$offset]);
+			}
+		}
+		// Bot posters embed the bot ID (LECHATBOT:{id}); rewrite them to the renumbered IDs.
+		foreach(['messages', 'reports', 'inbox'] as $bot_table){
+			$poster_stmt=$db->prepare('SELECT DISTINCT poster FROM ' . PREFIX . $bot_table . ';');
+			$poster_stmt->execute();
+			$bot_posters=$poster_stmt->fetchAll(PDO::FETCH_COLUMN);
+			$bot_update=$db->prepare('UPDATE ' . PREFIX . $bot_table . ' SET poster=? WHERE poster=?;');
+			foreach($bot_posters as $old_poster){
+				if(!is_string($old_poster) || !is_bot_poster($old_poster)){
+					continue;
+				}
+				$old_bot_id=(int) substr($old_poster, strlen('LECHATBOT:'));
+				if(!isset($maps['bots'][$old_bot_id]) || $maps['bots'][$old_bot_id]===$old_bot_id){
+					continue;
+				}
+				$bot_update->execute(['LECHATBOT:'.$maps['bots'][$old_bot_id], $old_poster]);
 			}
 		}
 		$db->commit();
@@ -6201,6 +6271,12 @@ function apply_filter(string $message, int $poststatus, string $nickname) : stri
 			}
 		}
 		if(isset($count) && $count>0 && $filter['kick'] && ($U['status']<5 || get_setting('filtermodkick'))){
+			if(is_bot_poster($nickname) || (isset($U['nickname']) && is_bot_poster((string) $U['nickname']))){
+				if(defined('LE_CHAT_JSON_MODE') && function_exists('api_json_response')){
+					api_json_response(['error'=>'Message rejected by filter.'], 422);
+				}
+				send_error(_('Message rejected by filter.'));
+			}
 			kick_chatter([$nickname], $filter['replace'], false);
 			setcookie(COOKIENAME, false);
 			$session = '';
@@ -6209,6 +6285,20 @@ function apply_filter(string $message, int $poststatus, string $nickname) : stri
 	}
 	$message=str_replace("\n", '<br>', $message);
 	return $message;
+}
+
+function chat_script_url(): string
+{
+	$chat_file=basename(__FILE__);
+	$script_name=(string) ($_SERVER['SCRIPT_NAME'] ?? '');
+	if($script_name!=='' && basename($script_name)!==$chat_file){
+		$dir=dirname($script_name);
+		if(basename($dir)==='api'){
+			$dir=dirname($dir);
+		}
+		return ($dir==='/' || $dir==='.' || $dir==='') ? '/'.$chat_file : $dir.'/'.$chat_file;
+	}
+	return $script_name!=='' ? $script_name : $chat_file;
 }
 
 function apply_linkfilter(string $message) : string {
@@ -6229,7 +6319,7 @@ function apply_linkfilter(string $message) : string {
 		, $message);
 	}
 	if(empty($redirect)){
-		$redirect="$_SERVER[SCRIPT_NAME]?action=redirect&amp;url=";
+		$redirect=chat_script_url().'?action=redirect&amp;url=';
 	}
 	if(get_setting('forceredirect')){
 		$message=preg_replace_callback('/<a href="([^"]+)" target="_blank" rel="noreferrer noopener">([^<]*)<\/a>/u',
@@ -6738,7 +6828,7 @@ function prepare_message_print(array &$message, bool $removeEmbed): void
 	if(isset($message['poster']) && is_string($message['poster']) && is_bot_poster($message['poster'])){
 		$bot_name=resolve_bot_poster_name($message['poster']);
 		$message['poster']=$bot_name;
-		$bot_label=style_this(htmlspecialchars($bot_name, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'), 'color:#FFFFFF;');
+		$bot_label=style_this(htmlspecialchars($bot_name, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'), 'color:#'.get_setting('coltxt').';');
 		$message['text']=str_replace('<span class="lechat-bot-name"></span>', $bot_label, (string) $message['text']);
 	}
 	if($removeEmbed){
