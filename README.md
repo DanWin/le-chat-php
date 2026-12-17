@@ -25,6 +25,9 @@ Features:
 * Admin-created chatrooms with built-in-role and custom-role access restrictions
 * Custom permission roles alongside the built-in roles
 * Private messages
+* Message editing, encrypted @mention notices, and message search
+* Staff-pinned messages and private per-user bookmarks
+* Private group chats and expiring rooms with encrypted metadata; group memberships are encrypted
 * Multi-line messages
 * Change font, colour and refresh rate in profile settings
 * Autologout when inactive for some time
@@ -60,7 +63,9 @@ Account passwords use PHP's Argon2id password API with 1,000 KiB memory cost, 20
 
 Members can optionally add an email address in their profile. The address must be verified before it can be used for email login, password reset, or email two-factor authentication, and it is encrypted before it is stored in the database. Configure SMTP and database credentials in the configuration section at the bottom of `chat.php`. Use TLS or SSL for SMTP and protect the script because it contains credentials. When both PGP and email are configured for two-factor authentication, PGP is used for password logins; passwordless login and password reset let the member choose either configured method. New backup exports are encrypted with `ENCRYPTKEY_PASS`; older plaintext JSON backups remain importable. Protect backup exports and retain the same encryption key for restoration.
 
-Database note encryption, staff-log encryption, and optional message encryption require `libsodium`. New encrypted data uses XChaCha20-Poly1305 with a fresh random nonce per value; the updater migrates legacy AES-GCM data while retaining read compatibility for old ciphertext. Set `ENCRYPTKEY_PASS` to a unique, high-entropy secret before relying on database encryption, and preserve that secret in a secure backup. Encryption protects database contents at rest, not data from a compromised application server.
+Database note encryption, staff-log encryption, and optional public-message encryption require `libsodium`. Private messages, group-chat messages, and sensitive feature metadata remain encrypted even when public-message encryption is disabled. New encrypted data uses XChaCha20-Poly1305 with a fresh random nonce per value; the updater migrates legacy AES-GCM data while retaining read compatibility for old ciphertext. Set `ENCRYPTKEY_PASS` to a unique, high-entropy secret before relying on database encryption, and preserve that secret in a secure backup. Encryption protects database contents at rest, not data from a compromised application server.
+
+Uploaded files use a separate `FILE_ENCRYPTKEY_PASS` secret. Set it to a unique, high-entropy value and keep it backed up; changing it makes existing uploads unreadable. Files use authenticated AES-256-GCM when OpenSSL supports it, otherwise XChaCha20-Poly1305 through libsodium. Per-file keys are derived with PBKDF2-HMAC-SHA-256 and a random salt, and each chunk is authenticated against its sequence position and total chunk count. The Setup-page database upgrade migrates existing secretstream-encrypted uploads; back up the database and preserve both encryption passwords before upgrading.
 
 The identity-aware database statements require non-persistent PDO connections, so the `PERSISTENT` setting is disabled for these connections.
 
@@ -68,7 +73,7 @@ Super-Admins can configure the Dead Man's Switch at `admin/dms/checkin.php`. Ini
 
 Run `php cron/dms-check.php` from the command line on a schedule (once per minute is recommended). The checker is CLI-only, serializes concurrent runs, logs missed deadlines to the PHP/server error log, replaces `chat.php` once, and exits on later runs using a local trigger marker. Serve the check-in page over HTTPS and ensure the account running the checker can write to `chat.php` and the `cron` directory. Back up `chat.php` and the database before enabling the switch; database destruction is irreversible, and a replacement file must be valid PHP. After restoring the application manually, visit the DMS page to reconfigure or re-arm it.
 
-To configure the application, edit the database, encryption, and SMTP constants in the configuration section at the bottom of `chat.php`. `SMTP_PORT` defaults to `587`, and `SMTP_SECURITY` accepts `tls`, `ssl`, or `none`. Set unique encryption keys for a new installation. When upgrading an existing deployment, retain its current `ENCRYPTKEY_PASS` and `AES_IV_PASS` values so encrypted data remains readable.
+To configure the application, edit the database, encryption, and SMTP constants in the configuration section at the bottom of `chat.php`. `SMTP_PORT` defaults to `587`, and `SMTP_SECURITY` accepts `tls`, `ssl`, or `none`. Set unique encryption keys for a new installation. When upgrading an existing deployment, retain its current `ENCRYPTKEY_PASS`, `FILE_ENCRYPTKEY_PASS`, and `AES_IV_PASS` values so encrypted data remains readable.
 
 Messages support safe inline BBCode (`[b]`, `[i]`, `[u]`, `[s]`, `[quote]`, `[code]`, and `[url]`) and common Markdown emphasis, links, headings, quotes, lists, and code. Open a separate JavaScript-free PM window at `chat.php?window=pm` while logged in.
 

@@ -131,6 +131,40 @@ function route(): void
 		check_session();
 		toggle_reaction();
 		send_messages();
+	}elseif($_REQUEST['action']==='edit_message'){
+		check_session();
+		if(($_POST['do'] ?? '')==='save'){
+			if(edit_message_action()){
+				send_messages();
+			}
+		}else{
+			send_message_edit_form();
+		}
+	}elseif($_REQUEST['action']==='search'){
+		check_session();
+		send_message_search();
+	}elseif($_REQUEST['action']==='bookmark'){
+		check_session();
+		if(toggle_message_bookmark()){
+			send_messages();
+		}
+	}elseif($_REQUEST['action']==='bookmarks'){
+		check_session();
+		send_message_bookmarks();
+	}elseif($_REQUEST['action']==='pin'){
+		check_session();
+		if(toggle_message_pin()){
+			send_messages();
+		}
+	}elseif($_REQUEST['action']==='group_rooms'){
+		check_session();
+		$notice=create_group_room();
+		send_group_rooms($notice);
+	}elseif($_REQUEST['action']==='join_room'){
+		check_session();
+		if(join_group_room()){
+			send_messages();
+		}
 	}elseif($_REQUEST['action']==='report'){
 		check_session();
 		report_message();
@@ -387,6 +421,246 @@ function route_admin() : string {
 	return '';
 }
 
+function decrypt_room_data(string $cipher): array
+{
+	$data=json_decode(decrypt_database_value($cipher), true, 16, JSON_THROW_ON_ERROR);
+	if(!is_array($data)){
+		throw new RuntimeException(_('Invalid encrypted room data.'));
+	}
+	return $data;
+}
+
+function room_name_exists(string $name): bool
+{
+	global $db;
+	$wanted=mb_strtolower($name);
+	$result=$db->query('SELECT name, is_private, room_data_cipher FROM ' . PREFIX . 'rooms;');
+	while($room=$result->fetch(PDO::FETCH_ASSOC)){
+		$current=(string) $room['name'];
+		if((string) $room['room_data_cipher']!==''){
+			$data=decrypt_room_data((string) $room['room_data_cipher']);
+			$current=(string) ($data['name'] ?? '');
+		}
+		if(mb_strtolower($current)===$wanted){
+			return true;
+		}
+	}
+	return false;
+}
+
+function is_group_room_member(int $room_id, string $nickname): bool
+{
+	global $db;
+	$stmt=$db->prepare('SELECT member_cipher FROM ' . PREFIX . 'room_members WHERE room_id=?;');
+	$stmt->execute([$room_id]);
+	while($cipher=$stmt->fetchColumn()){
+		$data=json_decode(decrypt_database_value((string) $cipher), true);
+		if(is_array($data) && isset($data['member']) && hash_equals((string) $data['member'], $nickname)){
+			return true;
+		}
+	}
+	return false;
+}
+
+function get_group_room_members(int $room_id): array
+{
+	global $db;
+	$stmt=$db->prepare('SELECT member_cipher FROM ' . PREFIX . 'room_members WHERE room_id=?;');
+	$stmt->execute([$room_id]);
+	$members=[];
+	while($cipher=$stmt->fetchColumn()){
+		$data=json_decode(decrypt_database_value((string) $cipher), true);
+		if(is_array($data) && isset($data['member']) && is_string($data['member'])){
+			$members[]=$data['member'];
+		}
+	}
+	sort($members, SORT_NATURAL | SORT_FLAG_CASE);
+	return $members;
+}
+
+function add_group_room_member(int $room_id, string $nickname): void
+{
+	global $db;
+	if(is_group_room_member($room_id, $nickname)){
+		return;
+	}
+	$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'room_members (room_id, member_cipher) VALUES (?, ?);');
+	$stmt->execute([$room_id, encrypt_database_value(json_encode(['member'=>$nickname], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR))]);
+}
+
+function insert_private_group_room(string $name, string $owner, array $members, int $min_status, int $expires_at, bool $joinable=false): int
+{
+	global $db;
+	$members=array_values(array_unique(array_filter($members, static fn($member): bool => is_string($member) && $member!=='')));
+	if(!in_array($owner, $members, true)){
+		$members[]=$owner;
+	}
+	$data=[
+		'name'=>$name,
+		'owner'=>$owner,
+		'created_at'=>time(),
+		'expires_at'=>$expires_at,
+		'members'=>$members,
+		'joinable'=>$joinable
+	];
+	$db->beginTransaction();
+	try {
+		$placeholder='Private group '.bin2hex(random_bytes(12));
+		$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'rooms (name, min_status, is_private, groupchat, expires_at, room_data_cipher) VALUES (?, ?, 1, 1, 0, ?);');
+		$stmt->execute([$placeholder, $min_status, encrypt_database_value(json_encode($data, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR))]);
+		$room_id=(int) $db->lastInsertId();
+		foreach($members as $member){
+			add_group_room_member($room_id, $member);
+		}
+		$db->commit();
+		return $room_id;
+	} catch(Throwable $e){
+		if($db->inTransaction()){
+			$db->rollBack();
+		}
+		throw $e;
+	}
+}
+
+function group_room_expiry_options(): array
+{
+	return [3600, 21600, 86400, 604800, 2592000];
+}
+
+function create_group_room(): string
+{
+	global $U, $db;
+	if($_SERVER['REQUEST_METHOD']!=='POST' || $U['status']<3){
+		return '';
+	}
+	$name_input=$_POST['room_name'] ?? '';
+	$name=is_string($name_input) ? trim($name_input) : '';
+	$expiry_input=$_POST['expiry_seconds'] ?? 86400;
+	$expiry_seconds=is_scalar($expiry_input) ? (int) $expiry_input : 0;
+	if($name==='' || mb_strlen($name)>40 || !in_array($expiry_seconds, group_room_expiry_options(), true)){
+		return _('Invalid room name or expiration.');
+	}
+	if(room_name_exists($name)){
+		return _('A room with that name already exists.');
+	}
+	$selected=$_POST['members'] ?? [];
+	if(!is_array($selected) || count($selected)>19){
+		return _('Invalid group chat members.');
+	}
+	$members=[$U['nickname']];
+	$member_query=$db->prepare('SELECT nickname FROM ' . PREFIX . 'members WHERE status>=3 AND nickname=?;');
+	foreach(array_slice($selected, 0, 19) as $candidate){
+		if(!is_string($candidate) || $candidate===$U['nickname']){
+			continue;
+		}
+		$member_query->execute([$candidate]);
+		if($member_query->fetchColumn()!==false){
+			$members[]=$candidate;
+		}
+	}
+	if(count($members)<2){
+		return _('Choose at least one other member for the group chat.');
+	}
+	$room_id=insert_private_group_room($name, $U['nickname'], $members, 3, time()+$expiry_seconds);
+	$_REQUEST['room_id']=$room_id;
+	$_GET['room_id']=$room_id;
+	$_POST['room_id']=$room_id;
+	return _('Group chat created.');
+}
+
+function get_joinable_group_rooms(): array
+{
+	global $db, $U;
+	if($U['status']<3){
+		return [];
+	}
+	$rooms=[];
+	$result=$db->query('SELECT id, min_status, room_data_cipher FROM ' . PREFIX . 'rooms WHERE is_private=1 AND groupchat=1 ORDER BY id;');
+	while($room=$result->fetch(PDO::FETCH_ASSOC)){
+		$data=decrypt_room_data((string) $room['room_data_cipher']);
+		$expires_at=(int) ($data['expires_at'] ?? 0);
+		if(($expires_at>0 && $expires_at<=time()) || empty($data['joinable']) || (int) $U['status']<(int) $room['min_status'] || !has_room_role_access((int) $room['id']) || is_group_room_member((int) $room['id'], $U['nickname'])){
+			continue;
+		}
+		$rooms[]=['id'=>(int) $room['id'], 'name'=>(string) ($data['name'] ?? _('Private group chat'))];
+	}
+	return $rooms;
+}
+
+function join_group_room(): bool
+{
+	global $U, $db;
+	if($_SERVER['REQUEST_METHOD']!=='POST' || $U['status']<3){
+		send_access_denied();
+		return false;
+	}
+	$room_id_input=$_POST['room_id'] ?? 0;
+	$room_id=is_scalar($room_id_input) ? (int) $room_id_input : 0;
+	$stmt=$db->prepare('SELECT min_status, room_data_cipher FROM ' . PREFIX . 'rooms WHERE id=? AND is_private=1 AND groupchat=1;');
+	$stmt->execute([$room_id]);
+	$room=$stmt->fetch(PDO::FETCH_ASSOC);
+	if(!$room || $U['status']<(int) $room['min_status'] || !has_room_role_access($room_id)){
+		send_access_denied();
+		return false;
+	}
+	$data=decrypt_room_data((string) $room['room_data_cipher']);
+	$expires_at=(int) ($data['expires_at'] ?? 0);
+	if(($expires_at>0 && $expires_at<=time()) || empty($data['joinable'])){
+		send_access_denied();
+		return false;
+	}
+	add_group_room_member($room_id, $U['nickname']);
+	$data['members']=isset($data['members']) && is_array($data['members']) ? $data['members'] : [];
+	if(!in_array($U['nickname'], $data['members'], true)){
+		$data['members'][]=$U['nickname'];
+		$update=$db->prepare('UPDATE ' . PREFIX . 'rooms SET room_data_cipher=? WHERE id=?;');
+		$update->execute([encrypt_database_value(json_encode($data, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)), $room_id]);
+	}
+	$_REQUEST['room_id']=$room_id;
+	$_GET['room_id']=$room_id;
+	$_POST['room_id']=$room_id;
+	return true;
+}
+
+function send_group_rooms(string $notice=''): void
+{
+	global $U, $db;
+	if($U['status']<3){
+		send_access_denied();
+		return;
+	}
+	print_start('group_rooms');
+	echo '<h1>'._('Group chats').'</h1>';
+	if($notice!==''){
+		echo '<p role="status">'.htmlspecialchars($notice, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</p>';
+	}
+	echo '<h2>'._('Create a private group chat').'</h2>'.form('group_rooms', 'create');
+	echo '<p><label>'._('Group chat name').': <input type="text" name="room_name" maxlength="40" required></label></p>';
+	echo '<p><label>'._('Expires after').': <select name="expiry_seconds">';
+	foreach([3600=>_('1 hour'), 21600=>_('6 hours'), 86400=>_('24 hours'), 604800=>_('7 days'), 2592000=>_('30 days')] as $seconds=>$label){
+		echo '<option value="'.$seconds.'"'.($seconds===86400 ? ' selected' : '').'>'.$label.'</option>';
+	}
+	echo '</select></label></p><fieldset><legend>'._('Members').'</legend>';
+	$members=identity_sorted_rows($db->query('SELECT nickname, status FROM ' . PREFIX . 'members WHERE status>=3;'), 'nickname');
+	foreach($members as $member){
+		if($member['nickname']===$U['nickname']){
+			continue;
+		}
+		echo '<label><input type="checkbox" name="members[]" value="'.htmlspecialchars($member['nickname'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'"> '.htmlspecialchars($member['nickname'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</label><br>';
+	}
+	echo '</fieldset>'.submit(_('Create group chat')).'</form>';
+	$joinable=get_joinable_group_rooms();
+	if($joinable){
+		echo '<h2>'._('Joinable group chats').'</h2>';
+		foreach($joinable as $room){
+			echo '<div class="roomitem"><strong>'.htmlspecialchars($room['name']).'</strong> '.form('join_room').hidden('room_id', (string) $room['id']).submit(_('Join')).'</form></div>';
+		}
+	}
+	$room_query=(int) ($_REQUEST['room_id'] ?? 0)>0 ? '&amp;room_id='.(int) $_REQUEST['room_id'] : '';
+	echo '<p><a href="'.htmlspecialchars($_SERVER['SCRIPT_NAME']).'?action=view&amp;session='.rawurlencode($U['session']).$room_query.'">'._('Return to chat').'</a></p>';
+	print_end();
+}
+
 function manage_rooms(): string
 {
 	global $U, $db;
@@ -400,12 +674,19 @@ function manage_rooms(): string
 	$name=is_string($name_input) ? trim($name_input) : '';
 	$min_status=(int) ($_POST['min_status'] ?? 1);
 	$role_id=(int) ($_POST['role_id'] ?? 0);
+	$groupchat=($_POST['groupchat'] ?? '')==='1';
+	$joinable=$groupchat && ($_POST['joinable'] ?? '')==='1';
+	$expiry_hours=(int) ($_POST['expiry_hours'] ?? 0);
 	if($name==='' || mb_strlen($name)>40 || !in_array($min_status, [1, 3, 5, 7], true)){
 		return _('Invalid room name or access level.');
 	}
-	$check=$db->prepare('SELECT null FROM ' . PREFIX . 'rooms WHERE name=?;');
-	$check->execute([$name]);
-	if($check->fetch(PDO::FETCH_NUM)){
+	if($groupchat && $min_status<3){
+		return _('Group chats must be restricted to members or staff.');
+	}
+	if(!in_array($expiry_hours, [0, 1, 6, 24, 168, 720], true)){
+		return _('Invalid room expiration.');
+	}
+	if(room_name_exists($name)){
 		return _('A room with that name already exists.');
 	}
 	if($role_id>0){
@@ -415,11 +696,25 @@ function manage_rooms(): string
 			return _('The selected role does not exist.');
 		}
 	}
-	$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'rooms (name, min_status) VALUES (?, ?);');
-	$stmt->execute([$name, $min_status]);
-	$stmt=$db->prepare('SELECT id FROM ' . PREFIX . 'rooms WHERE name=?;');
-	$stmt->execute([$name]);
-	$room_id=(int) $stmt->fetchColumn();
+	if($groupchat){
+		$room_id=insert_private_group_room($name, $U['nickname'], [], $min_status, $expiry_hours===0 ? 0 : time()+$expiry_hours*3600, $joinable);
+	}elseif($expiry_hours>0){
+		$expires_at=time()+$expiry_hours*3600;
+		$room_data=encrypt_database_value(json_encode([
+			'name'=>$name,
+			'owner'=>$U['nickname'],
+			'created_at'=>time(),
+			'expires_at'=>$expires_at
+		], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
+		$placeholder='Temporary room '.bin2hex(random_bytes(12));
+		$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'rooms (name, min_status, is_private, groupchat, expires_at, room_data_cipher) VALUES (?, ?, 0, 0, 0, ?);');
+		$stmt->execute([$placeholder, $min_status, $room_data]);
+		$room_id=(int) $db->lastInsertId();
+	}else{
+		$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'rooms (name, min_status) VALUES (?, ?);');
+		$stmt->execute([$name, $min_status]);
+		$room_id=(int) $db->lastInsertId();
+	}
 	if($role_id>0){
 		$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'room_roles (room_id, role_id) VALUES (?, ?);');
 		$stmt->execute([$room_id, $role_id]);
@@ -447,16 +742,27 @@ function send_manage_rooms(string $notice=''): void
 	while($role=$result->fetch(PDO::FETCH_ASSOC)){
 		echo '<option value="'.(int) $role['id'].'">'.htmlspecialchars($role['name']).'</option>';
 	}
-	echo '</select></label></p>'.submit(_('Create room')).'</form>';
+	echo '</select></label></p>';
+	echo '<p><label><input type="checkbox" name="groupchat" value="1"> '._('Create as a private group chat').'</label></p>';
+	echo '<p><label><input type="checkbox" name="joinable" value="1"> '._('Allow members to join this group chat').'</label></p>';
+	echo '<p><label>'._('Expiration').': <select name="expiry_hours"><option value="0">'._('Never').'</option><option value="1">'._('1 hour').'</option><option value="6">'._('6 hours').'</option><option value="24">'._('24 hours').'</option><option value="168">'._('7 days').'</option><option value="720">'._('30 days').'</option></select></label></p>'.submit(_('Create room')).'</form>';
 	echo '<h2>'._('Existing rooms').'</h2>';
-	$result=$db->query('SELECT id, name, min_status FROM ' . PREFIX . 'rooms ORDER BY id;');
+	$result=$db->query('SELECT id, name, min_status, is_private, expires_at, room_data_cipher FROM ' . PREFIX . 'rooms ORDER BY id;');
 	while($room=$result->fetch(PDO::FETCH_ASSOC)){
 		$role_stmt=$db->prepare('SELECT r.name FROM ' . PREFIX . 'roles r INNER JOIN ' . PREFIX . 'room_roles rr ON rr.role_id=r.id WHERE rr.room_id=? ORDER BY r.name;');
 		$role_stmt->execute([$room['id']]);
 		$roles=$role_stmt->fetchAll(PDO::FETCH_COLUMN);
-		echo '<div class="roomitem"><strong>'.htmlspecialchars($room['name']).'</strong> — '._('Minimum built-in role').': '.(int) $room['min_status'];
+		echo '<div class="roomitem"><strong>'.htmlspecialchars(get_room_name((int) $room['id'])).'</strong> — '._('Minimum built-in role').': '.(int) $room['min_status'];
 		if($roles){
 			echo ' — '._('Custom roles').': '.htmlspecialchars(implode(', ', $roles));
+		}
+		$expires_at=(int) $room['expires_at'];
+		if((string) $room['room_data_cipher']!==''){
+			$room_data=decrypt_room_data((string) $room['room_data_cipher']);
+			$expires_at=(int) ($room_data['expires_at'] ?? 0);
+		}
+		if($expires_at>0){
+			echo ' — '._('Expires').': '.htmlspecialchars(date(get_setting('dateformat'), $expires_at));
 		}
 		echo '</div>';
 	}
@@ -1844,7 +2150,7 @@ function renumber_ids(): void
 	global $db, $cache;
 	ignore_user_abort(true);
 	set_time_limit(0);
-	$tables=['files', 'filter', 'nickname_filter', 'ignored', 'members', 'inbox', 'linkfilter', 'messages', 'likes', 'rooms', 'roles', 'member_roles', 'room_roles', 'reports', 'staff_log', 'bots', 'notes'];
+	$tables=['files', 'filter', 'nickname_filter', 'ignored', 'members', 'inbox', 'linkfilter', 'messages', 'likes', 'rooms', 'roles', 'member_roles', 'room_roles', 'room_members', 'message_mentions', 'message_pins', 'message_bookmarks', 'reports', 'staff_log', 'bots', 'notes'];
 	$memory_tables=['captcha', 'sessions'];
 	$references=[
 		['messages', 'reply_to', 'messages'],
@@ -1856,6 +2162,10 @@ function renumber_ids(): void
 		['member_roles', 'role_id', 'roles'],
 		['room_roles', 'room_id', 'rooms'],
 		['room_roles', 'role_id', 'roles'],
+		['room_members', 'room_id', 'rooms'],
+		['message_mentions', 'message_id', 'messages'],
+		['message_pins', 'message_id', 'messages'],
+		['message_bookmarks', 'message_id', 'messages'],
 		['file_chunks', 'file_id', 'files'],
 	];
 	try {
@@ -2903,11 +3213,32 @@ function send_messages(): void
 	echo '<a id="bottom_link" href="#bottom">'._('Bottom').'</a>';
 	echo '<div id="manualrefresh"><br>'._('Manual refresh required').'<br>'.form('view').hidden('room_id', (string) $room_id).submit(_('Reload')).'</form><br></div>';
 	echo '<div class="roomnav"><strong>'.htmlspecialchars(get_room_name($room_id)).'</strong> ';
+	if(is_private_room($room_id)){
+		$members=get_group_room_members($room_id);
+		if($members){
+			echo '<small>'._('Members').': '.htmlspecialchars(implode(', ', $members), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</small> ';
+		}
+	}
 	echo form('view').'<label>'._('Chatroom').': <select name="room_id">';
 	foreach(get_accessible_rooms() as $room){
 		echo '<option value="'.(int) $room['id'].'"'.((int) $room['id']===$room_id ? ' selected' : '').'>'.htmlspecialchars($room['name']).'</option>';
 	}
 	echo '</select></label> '.submit(_('Open room')).'</form></div>';
+	echo '<div class="roomnav">'.form('search').hidden('room_id', (string) $room_id).'<label>'._('Search messages').': <input type="search" name="q" maxlength="100" required></label> '.submit(_('Search')).'</form> ';
+	echo '<a href="'.htmlspecialchars($_SERVER['SCRIPT_NAME']).'?action=bookmarks&amp;session='.rawurlencode($U['session']).'">'._('My bookmarks').'</a>';
+	if($U['status']>=3){
+		echo ' <a href="'.htmlspecialchars($_SERVER['SCRIPT_NAME']).'?action=group_rooms&amp;session='.rawurlencode($U['session']).'">'._('Group chats').'</a>';
+	}
+	echo '</div>';
+	print_mention_notices($room_id);
+	$joinable=get_joinable_group_rooms();
+	if($joinable){
+		echo '<div class="roomnav">'._('Joinable group chats').': ';
+		foreach($joinable as $joinable_room){
+			echo form('join_room').hidden('room_id', (string) $joinable_room['id']).submit(htmlspecialchars($joinable_room['name'].' — '._('Join'))).'</form> ';
+		}
+		echo '</div>';
+	}
 	if(has_staff_permission('review_reports') || $U['status']>=5 || has_staff_permission('view_staff_log') || has_staff_permission('manage_rooms') || has_staff_permission('manage_bots')){
 		echo '<nav class="staffnav">';
 		if(has_staff_permission('review_reports')){
@@ -2950,6 +3281,32 @@ function send_messages(): void
 	}
 	echo '<a id="bottom"></a><a id="top_link" href="#top">'._('Top').'</a>';
 	print_end();
+}
+
+function print_mention_notices(int $room_id): void
+{
+	global $U, $db;
+	$stmt=$db->prepare('SELECT mm.target_cipher, m.id, m.poster FROM ' . PREFIX . 'message_mentions mm INNER JOIN ' . PREFIX . 'messages m ON m.id=mm.message_id WHERE m.room_id=? ORDER BY m.id DESC LIMIT 200;');
+	$stmt->execute([$room_id]);
+	$notices=[];
+	while($row=$stmt->fetch(PDO::FETCH_ASSOC)){
+		$mention=json_decode(decrypt_database_value((string) $row['target_cipher']), true);
+		$message_id=(int) $row['id'];
+		if(is_array($mention) && isset($mention['target']) && hash_equals((string) $mention['target'], $U['nickname']) && !isset($notices[$message_id]) && can_view_message($message_id)){
+			$notices[$message_id]=(string) $row['poster'];
+		}
+		if(count($notices)>=10){
+			break;
+		}
+	}
+	if(!$notices){
+		return;
+	}
+	echo '<div class="mention-notices" role="status"><strong>'._('You were mentioned').':</strong> ';
+	foreach($notices as $message_id=>$poster){
+		echo '<a href="#message-'.$message_id.'">#'.$message_id.' '.htmlspecialchars($poster, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</a> ';
+	}
+	echo '</div>';
 }
 
 function print_session_expiry_banner(int $room_id): void
@@ -3201,6 +3558,25 @@ function file_stream_key(): string
 	return hash_hmac('sha256', 'le-chat-php:file-stream:v1', ENCRYPTKEY_V2, true);
 }
 
+function file_encryption_algorithm(): string
+{
+	if(function_exists('openssl_encrypt') && in_array('aes-256-gcm', openssl_get_cipher_methods(), true)){
+		return 'AES256GCM';
+	}
+	if(extension_loaded('sodium')){
+		return 'XCHACHA20POLY1305';
+	}
+	throw new RuntimeException(_('OpenSSL AES-256-GCM or libsodium XChaCha20-Poly1305 is required to encrypt uploaded files.'));
+}
+
+function file_encryption_key(string $salt): string
+{
+	if(hash_equals(FILE_ENCRYPTKEY_PASS, ENCRYPTKEY_PASS)){
+		throw new RuntimeException(_('The uploaded-file encryption password must be different from the database encryption password.'));
+	}
+	return hash_pbkdf2('sha256', FILE_ENCRYPTKEY_PASS, $salt, 200000, 32, true);
+}
+
 function encrypt_database_value(string $plaintext): string
 {
 	if(!extension_loaded('sodium')){
@@ -3340,7 +3716,7 @@ function migrate_encryption_format(bool $stored_encrypted): bool
 			}
 			$stmt->execute([encrypt_database_value($text), $note['id']]);
 		}
-		if($stored_encrypted && MSGENCRYPTED){
+		if($stored_encrypted){
 			transform_encrypted_table('messages', 'text', 'reencrypt');
 			transform_encrypted_table('inbox', 'text', 'reencrypt');
 			transform_encrypted_table('reports', 'message_text', 'reencrypt');
@@ -3362,42 +3738,146 @@ function migrate_encryption_format(bool $stored_encrypted): bool
 function store_file_chunks(int $file_id, $input): void
 {
 	global $db;
-	$key=file_stream_key();
-	[$state, $header]=sodium_crypto_secretstream_xchacha20poly1305_init_push($key);
-	$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'file_chunks (file_id, seq, data) VALUES (?, ?, ?);');
-	$seq=0;
-	$stmt->execute([$file_id, $seq, base64_encode($header)]);
-	++$seq;
-	$pending='';
-	while(!feof($input)){
-		$chunk=fread($input, 65536);
-		if($chunk===false){
-			throw new RuntimeException(_('Could not read uploaded file.'));
-		}
-		$pending.=$chunk;
-		if(strlen($pending)<65536 && !feof($input)){
-			continue;
-		}
-		$tag=feof($input) ? SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_FINAL : SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_MESSAGE;
-		$cipher=sodium_crypto_secretstream_xchacha20poly1305_push($state, $pending, '', $tag);
-		$stmt->execute([$file_id, $seq, base64_encode($cipher)]);
-		++$seq;
-		$pending='';
+	$stat=fstat($input);
+	if(!is_array($stat) || !isset($stat['size']) || (int) $stat['size']<0 || ftell($input)!==0){
+		throw new RuntimeException(_('Could not determine uploaded file size.'));
 	}
-	sodium_memzero($state);
-	sodium_memzero($key);
+	$size=(int) $stat['size'];
+	$chunk_size=65536;
+	$total_chunks=max(1, (int) ceil($size/$chunk_size));
+	$salt=random_bytes(16);
+	$key=file_encryption_key($salt);
+	$algorithm=file_encryption_algorithm();
+	$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'file_chunks (file_id, seq, data) VALUES (?, ?, ?);');
+	$stmt->execute([$file_id, 0, 'LECHATFILE2|'.$algorithm.'|'.base64_encode($salt).'|'.$total_chunks]);
+	for($seq=1; $seq<=$total_chunks; ++$seq){
+		$plaintext='';
+		while(strlen($plaintext)<$chunk_size && !feof($input)){
+			$chunk=fread($input, $chunk_size-strlen($plaintext));
+			if($chunk===false){
+				throw new RuntimeException(_('Could not read uploaded file.'));
+			}
+			$plaintext.=$chunk;
+		}
+		$aad='le-chat-php:file:v2:'.$seq.':'.$total_chunks;
+		if($algorithm==='AES256GCM'){
+			$nonce=random_bytes(12);
+			$tag='';
+			$cipher=openssl_encrypt($plaintext, 'aes-256-gcm', $key, OPENSSL_RAW_DATA, $nonce, $tag, $aad, 16);
+			if($cipher===false || strlen($tag)!==16){
+				throw new RuntimeException(_('Could not encrypt uploaded file chunk.'));
+			}
+			$payload=$nonce.$tag.$cipher;
+		}else{
+			$nonce=random_bytes(SODIUM_CRYPTO_AEAD_XCHACHA20POLY1305_IETF_NPUBBYTES);
+			$cipher=sodium_crypto_aead_xchacha20poly1305_ietf_encrypt($plaintext, $aad, $nonce, $key);
+			$payload=$nonce.$cipher;
+		}
+		$stmt->execute([$file_id, $seq, base64_encode($payload)]);
+	}
+	if(function_exists('sodium_memzero')){
+		sodium_memzero($key);
+	}
 }
 
 function stream_file_chunks(int $file_id): void
 {
 	global $db;
-	$key=file_stream_key();
+	$header_stmt=$db->prepare('SELECT data FROM ' . PREFIX . 'file_chunks WHERE file_id=? AND seq=0;');
+	$header_stmt->execute([$file_id]);
+	$header=$header_stmt->fetchColumn();
+	if($header===false){
+		throw new RuntimeException(_('Stored file data is incomplete.'));
+	}
+	if(strpos((string) $header, 'LECHATFILE2|')===0){
+		stream_file_chunks_v2($file_id, (string) $header);
+		return;
+	}
+	stream_legacy_file_chunks($file_id);
+}
+
+function stream_file_chunks_v2(int $file_id, string $header, $output=null): void
+{
+	global $db;
+	$parts=explode('|', $header);
+	if(count($parts)!==4 || $parts[0]!=='LECHATFILE2' || !in_array($parts[1], ['AES256GCM', 'XCHACHA20POLY1305'], true) || !ctype_digit($parts[3])){
+		throw new RuntimeException(_('Invalid stored file data.'));
+	}
+	$salt=base64_decode($parts[2], true);
+	$total_chunks=(int) $parts[3];
+	if($salt===false || strlen($salt)!==16 || $total_chunks<1 || $total_chunks>10000000){
+		throw new RuntimeException(_('Invalid stored file data.'));
+	}
+	$algorithm=$parts[1];
+	if($algorithm==='AES256GCM' && (!function_exists('openssl_decrypt') || !in_array('aes-256-gcm', openssl_get_cipher_methods(), true))){
+		throw new RuntimeException(_('OpenSSL AES-256-GCM is required to decrypt this uploaded file.'));
+	}
+	if($algorithm==='XCHACHA20POLY1305' && !extension_loaded('sodium')){
+		throw new RuntimeException(_('The sodium extension is required to decrypt this uploaded file.'));
+	}
+	$key=file_encryption_key($salt);
 	$stmt=$db->prepare('SELECT data FROM ' . PREFIX . 'file_chunks WHERE file_id=? ORDER BY seq;');
+	$stmt->execute([$file_id]);
+	$stored_header=$stmt->fetchColumn();
+	if($stored_header===false || (string) $stored_header!==$header){
+		throw new RuntimeException(_('Invalid stored file data.'));
+	}
+	$received=0;
+	while($row=$stmt->fetch(PDO::FETCH_NUM)){
+		$payload=base64_decode((string) $row[0], true);
+		if($payload===false || ++$received>$total_chunks){
+			throw new RuntimeException(_('Invalid stored file data.'));
+		}
+		$aad='le-chat-php:file:v2:'.$received.':'.$total_chunks;
+		if($algorithm==='AES256GCM'){
+			if(strlen($payload)<28){
+				throw new RuntimeException(_('Invalid stored file data.'));
+			}
+			$nonce=substr($payload, 0, 12);
+			$tag=substr($payload, 12, 16);
+			$cipher=substr($payload, 28);
+			$plaintext=openssl_decrypt($cipher, 'aes-256-gcm', $key, OPENSSL_RAW_DATA, $nonce, $tag, $aad);
+		}else{
+			$nonce_length=SODIUM_CRYPTO_AEAD_XCHACHA20POLY1305_IETF_NPUBBYTES;
+			if(strlen($payload)<$nonce_length+SODIUM_CRYPTO_AEAD_XCHACHA20POLY1305_IETF_ABYTES){
+				throw new RuntimeException(_('Invalid stored file data.'));
+			}
+			$nonce=substr($payload, 0, $nonce_length);
+			$cipher=substr($payload, $nonce_length);
+			$plaintext=sodium_crypto_aead_xchacha20poly1305_ietf_decrypt($cipher, $aad, $nonce, $key);
+		}
+		if($plaintext===false){
+			throw new RuntimeException(_('Could not authenticate stored file data.'));
+		}
+		if(is_resource($output)){
+			if(fwrite($output, $plaintext)!==strlen($plaintext)){
+				throw new RuntimeException(_('Could not write temporary file data.'));
+			}
+		}else{
+			echo $plaintext;
+			flush();
+		}
+	}
+	if(function_exists('sodium_memzero')){
+		sodium_memzero($key);
+	}
+	if($received!==$total_chunks){
+		throw new RuntimeException(_('Stored file data is incomplete.'));
+	}
+}
+
+function stream_legacy_file_chunks(int $file_id, $output=null): void
+{
+	if(!extension_loaded('sodium')){
+		throw new RuntimeException(_('The sodium extension is required to decrypt legacy uploaded files.'));
+	}
+	$key=file_stream_key();
+	$stmt=$GLOBALS['db']->prepare('SELECT data FROM ' . PREFIX . 'file_chunks WHERE file_id=? ORDER BY seq;');
 	$stmt->execute([$file_id]);
 	$state=null;
 	$finished=false;
 	while($row=$stmt->fetch(PDO::FETCH_NUM)){
-		$chunk=base64_decode($row[0], true);
+		$chunk=base64_decode((string) $row[0], true);
 		if($chunk===false){
 			throw new RuntimeException(_('Invalid stored file data.'));
 		}
@@ -3413,8 +3893,14 @@ function stream_file_chunks(int $file_id): void
 			throw new RuntimeException(_('Could not authenticate stored file data.'));
 		}
 		[$plaintext, $tag]=$result;
-		echo $plaintext;
-		flush();
+		if(is_resource($output)){
+			if(fwrite($output, $plaintext)!==strlen($plaintext)){
+				throw new RuntimeException(_('Could not write temporary file data.'));
+			}
+		}else{
+			echo $plaintext;
+			flush();
+		}
 		if($tag===SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_FINAL){
 			$finished=true;
 		}
@@ -3425,6 +3911,42 @@ function stream_file_chunks(int $file_id): void
 	sodium_memzero($key);
 	if(!$finished){
 		throw new RuntimeException(_('Stored file data is incomplete.'));
+	}
+}
+
+function migrate_file_stream_encryption(): bool
+{
+	global $db;
+	try {
+		$db->beginTransaction();
+		$files=$db->query('SELECT DISTINCT file_id FROM ' . PREFIX . 'file_chunks ORDER BY file_id;');
+		$delete=$db->prepare('DELETE FROM ' . PREFIX . 'file_chunks WHERE file_id=?;');
+		foreach($files->fetchAll(PDO::FETCH_COLUMN) as $file_id){
+			$file_id=(int) $file_id;
+			$first=$db->prepare('SELECT data FROM ' . PREFIX . 'file_chunks WHERE file_id=? AND seq=0;');
+			$first->execute([$file_id]);
+			$header=$first->fetchColumn();
+			if(is_string($header) && strpos($header, 'LECHATFILE2|')===0){
+				continue;
+			}
+			$temp=fopen('php://temp', 'w+b');
+			if($temp===false){
+				throw new RuntimeException(_('Could not create temporary stream.'));
+			}
+			stream_legacy_file_chunks($file_id, $temp);
+			rewind($temp);
+			$delete->execute([$file_id]);
+			store_file_chunks($file_id, $temp);
+			fclose($temp);
+		}
+		$db->commit();
+		return true;
+	} catch(Throwable $e){
+		if($db->inTransaction()){
+			$db->rollBack();
+		}
+		send_fatal_error(sprintf(_('Could not migrate uploaded-file encryption: %s'), $e->getMessage()));
+		return false;
 	}
 }
 
@@ -3479,10 +4001,37 @@ function migrate_message_encryption(bool $target_encrypted): bool
 	}
 	try {
 		$db->beginTransaction();
-		$mode=$target_encrypted ? 'encrypt' : 'decrypt';
-		transform_encrypted_table('messages', 'text', $mode);
-		transform_encrypted_table('inbox', 'text', $mode);
-		transform_encrypted_table('reports', 'message_text', $mode);
+		$messages=$db->query('SELECT m.id, m.poststatus, m.room_id, m.text, r.is_private, r.room_data_cipher FROM ' . PREFIX . 'messages m LEFT JOIN ' . PREFIX . 'rooms r ON r.id=m.room_id;');
+		$update=$db->prepare('UPDATE ' . PREFIX . 'messages SET text=? WHERE id=?;');
+		while($message=$messages->fetch(PDO::FETCH_ASSOC)){
+			$text=(string) $message['text'];
+			$must_encrypt=$target_encrypted || (int) $message['poststatus']===9 || (int) ($message['is_private'] ?? 0)===1 || (string) ($message['room_data_cipher'] ?? '')!=='';
+			$is_encrypted=strpos($text, 'LCENC2:')===0;
+			if($must_encrypt && !$is_encrypted){
+				$text=encrypt_database_value($text);
+			}elseif(!$must_encrypt && $is_encrypted){
+				$text=decrypt_database_value($text);
+			}
+			$update->execute([$text, $message['id']]);
+		}
+		$inbox=$db->query('SELECT id, text FROM ' . PREFIX . 'inbox;');
+		$update_inbox=$db->prepare('UPDATE ' . PREFIX . 'inbox SET text=? WHERE id=?;');
+		while($message=$inbox->fetch(PDO::FETCH_ASSOC)){
+			$text=(string) $message['text'];
+			if(strpos($text, 'LCENC2:')!==0){
+				$text=encrypt_database_value($text);
+			}
+			$update_inbox->execute([$text, $message['id']]);
+		}
+		$reports=$db->query('SELECT id, message_text FROM ' . PREFIX . 'reports;');
+		$update_report=$db->prepare('UPDATE ' . PREFIX . 'reports SET message_text=? WHERE id=?;');
+		while($report=$reports->fetch(PDO::FETCH_ASSOC)){
+			$text=(string) $report['message_text'];
+			if(strpos($text, 'LCENC2:')!==0){
+				$text=encrypt_database_value($text);
+			}
+			$update_report->execute([$text, $report['id']]);
+		}
 		$setting=$db->prepare('UPDATE ' . PREFIX . 'settings SET value=? WHERE setting=?;');
 		$setting->execute([(int) $target_encrypted, 'msgencrypted']);
 		$db->commit();
@@ -6076,7 +6625,8 @@ function validate_input() : string {
 	}
 	$reply_to=get_valid_reply_id($_POST['reply_to'] ?? 0);
 	$room_id=selected_room_id();
-	if(add_message($message, $recipient, $U['nickname'], (int) $U['status'], $poststatus, $displaysend, $U['style'], $reply_to, $room_id)){
+	$source_text=is_string($_POST['message'] ?? null) ? (string) $_POST['message'] : '';
+	if(add_message($message, $recipient, $U['nickname'], (int) $U['status'], $poststatus, $displaysend, $U['style'], $reply_to, $room_id, $source_text)){
 		unset($_REQUEST['reply_to']);
 		$U['lastpost']=time();
 		try {
@@ -6096,12 +6646,10 @@ function validate_input() : string {
 				'recipient'	=>$recipient,
 				'text'		=>"<span class=\"usermsg\">$displaysend".style_this($message, $U['style']).'</span>'
 			];
-			if(MSGENCRYPTED){
-				try {
-					$newmessage['text']=encrypt_database_value($newmessage['text']);
-				} catch (Throwable $e){
-					send_error($e->getMessage());
-				}
+			try {
+				$newmessage['text']=encrypt_database_value($newmessage['text']);
+			} catch (Throwable $e){
+				send_error($e->getMessage());
 			}
 			$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'inbox (postdate, postid, poster, recipient, text) VALUES(?, ?, ?, ?, ?)');
 			$stmt->execute([$newmessage['postdate'], $id[0], $newmessage['poster'], $newmessage['recipient'], $newmessage['text']]);
@@ -6405,7 +6953,7 @@ function apply_mention(string $message) : string {
 	}, $message);
 }
 
-function add_message(string $message, string $recipient, string $poster, int $delstatus, int $poststatus, string $displaysend, string $style, int $reply_to=0, int $room_id=1) : bool {
+function add_message(string $message, string $recipient, string $poster, int $delstatus, int $poststatus, string $displaysend, string $style, int $reply_to=0, int $room_id=1, string $source_text='') : bool {
 	global $db;
 	if($message==='' || !can_access_room($room_id)){
 		return false;
@@ -6417,12 +6965,18 @@ function add_message(string $message, string $recipient, string $poster, int $de
 			return false;
 		}
 	}
+	if($source_text===''){
+		$source_text=strip_tags($message);
+	}
+	$prefix="<span class=\"usermsg\">$displaysend";
 	$newmessage=[
 		'postdate'	=>time(),
 		'poststatus'	=>$poststatus,
 		'poster'	=>$poster,
 		'recipient'	=>$recipient,
-		'text'		=>"<span class=\"usermsg\">$displaysend".style_this($message, $style).'</span>',
+		'text'		=>$prefix.style_this($message, $style).'</span>',
+		'source_text'=>json_encode(['text'=>$source_text, 'style'=>$style], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
+		'message_prefix'=>$prefix,
 		'delstatus'	=>$delstatus,
 		'reply_to'	=>$reply_to,
 		'room_id'	=>$room_id
@@ -6433,7 +6987,8 @@ function add_message(string $message, string $recipient, string $poster, int $de
 	if($stmt->fetch(PDO::FETCH_NUM)){
 		return false;
 	}
-	write_message($newmessage);
+	$message_id=write_message($newmessage);
+	store_message_mentions($message_id, $source_text, $poster, $room_id);
 	record_stat($poststatus===9 ? 'privatemessages' : 'messages');
 	return true;
 }
@@ -6496,12 +7051,14 @@ function add_system_pm_message(string $mes, string $recipient, string $doer): vo
 	}
 	write_message($sysmessage);
 }
-function write_message(array $message): void
+function write_message(array $message): int
 {
 	global $db;
-	if(MSGENCRYPTED){
+	$force_encryption=(int) ($message['poststatus'] ?? 0)===9 || is_encrypted_room((int) ($message['room_id'] ?? 1));
+	if(MSGENCRYPTED || $force_encryption){
 		try {
-			$message['text']=encrypt_database_value((string) $message['text']);
+			$text=(string) $message['text'];
+			$message['text']=strpos($text, 'LCENC2:')===0 ? $text : encrypt_database_value($text);
 		} catch (Throwable $e){
 			send_error($e->getMessage());
 		}
@@ -6512,14 +7069,24 @@ function write_message(array $message): void
 	if(!isset($message['room_id'])){
 		$message['room_id']=1;
 	}
-	$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'messages (postdate, poststatus, poster, recipient, text, delstatus, reply_to, room_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?);');
-	$stmt->execute([$message['postdate'], $message['poststatus'], $message['poster'], $message['recipient'], $message['text'], $message['delstatus'], $message['reply_to'], $message['room_id']]);
+	$source_text=(string) ($message['source_text'] ?? '');
+	$message_prefix=(string) ($message['message_prefix'] ?? '');
+	if($source_text!=='' && strpos($source_text, 'LCENC2:')!==0){
+		$source_text=encrypt_database_value($source_text);
+	}
+	if($message_prefix!=='' && strpos($message_prefix, 'LCENC2:')!==0){
+		$message_prefix=encrypt_database_value($message_prefix);
+	}
+	$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'messages (postdate, poststatus, poster, recipient, text, delstatus, reply_to, room_id, source_text, message_prefix) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);');
+	$stmt->execute([$message['postdate'], $message['poststatus'], $message['poster'], $message['recipient'], $message['text'], $message['delstatus'], $message['reply_to'], $message['room_id'], $source_text, $message_prefix]);
+	$message_id=(int) $db->lastInsertId();
 	if($message['poststatus']<9 && get_setting('sendmail')){
 		$subject='New Chat message';
 		$headers='From: '.get_setting('mailsender')."\r\nX-Mailer: PHP/".phpversion()."\r\nContent-Type: text/html; charset=UTF-8\r\n";
 		$body='<html><body style="background-color:#'.get_setting('colbg').';color:#'.get_setting('coltxt').";\">$message[text]</body></html>";
 		mail(get_setting('mailreceiver'), $subject, $body, $headers);
 	}
+	return $message_id;
 }
 
 function clean_room(): void
@@ -6544,12 +7111,10 @@ function clean_room(): void
 
 function prepare_deleted_message_for_log(array $message): array
 {
-	if(MSGENCRYPTED){
-		try {
-			$message['text']=decrypt_database_value((string) $message['text']);
-		} catch (Throwable $e){
-			send_error($e->getMessage());
-		}
+	try {
+		$message['text']=decrypt_message_body((string) $message['text']);
+	} catch (Throwable $e){
+		send_error($e->getMessage());
 	}
 	return $message;
 }
@@ -6725,7 +7290,7 @@ function print_messages(int $delstatus=0): void
 			echo " $message[text]</label></div>";
 		}
 	}else{
-		$stmt=$db->prepare('SELECT id, postdate, poststatus, poster, recipient, text, reply_to, room_id FROM ' . PREFIX . 'messages WHERE (poststatus<=? OR poststatus=4 OR '.
+		$stmt=$db->prepare('SELECT id, postdate, poststatus, poster, recipient, text, reply_to, room_id, edited_at FROM ' . PREFIX . 'messages WHERE (poststatus<=? OR poststatus=4 OR '.
 		'(poststatus=9 AND ( (poster=? AND recipient NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=? OR ignby=\'*\') ) OR recipient=?) AND postdate>=?)'.
 		') AND poster NOT IN (SELECT ign FROM ' . PREFIX . "ignored WHERE ignby=?) AND (poster=? OR poster NOT IN (SELECT ign FROM " . PREFIX . "ignored WHERE ignby='*')) AND (room_id=? OR poststatus=9) ORDER BY id $direction;");
 		$stmt->execute([$U['status'], $U['nickname'], $U['nickname'], $U['nickname'], $entry, $U['nickname'], $U['nickname'], $room_id]);
@@ -6740,7 +7305,13 @@ function print_messages(int $delstatus=0): void
 				echo '<span class="sysmsg" title="'._('system message').'">'.get_setting('sysmessagetxt')."$message[text]</span></div>";
 			} else {
 				print_reply_reference((int) $message['reply_to']);
+				if(isset(get_pinned_message_ids($room_id)[(int) $message['id']])){
+					echo '<span class="pinned" title="'._('Pinned message').'">📌</span> ';
+				}
 				echo "$message[text]";
+				if((int) ($message['edited_at'] ?? 0)>0){
+					echo ' <small class="edited">('._('edited').')</small>';
+				}
 				print_message_actions($message);
 				echo '</div>';
 			}
@@ -6766,12 +7337,31 @@ function print_message_actions(array $message): void
 	$show_report=(bool) get_setting('msgreport');
 	$show_reply=(bool) get_setting('msgreply');
 	$show_moderation=(bool) get_setting('moderationview') && $U['status']>=5;
-	if(!$show_reactions && !$show_report && !$show_reply && !$show_moderation){
+	$show_bookmark=(int) ($message['poststatus'] ?? 0)!==4;
+	$show_pin=$U['status']>=5 && (int) ($message['poststatus'] ?? 0)!==4;
+	$show_edit=can_edit_message($message);
+	if(!$show_reactions && !$show_report && !$show_reply && !$show_moderation && !$show_bookmark && !$show_pin && !$show_edit){
 		return;
 	}
 	echo '<div class="msgactions">';
+	$message_id=(int) $message['id'];
+	$room_id=(int) ($message['room_id'] ?? selected_room_id());
+	if($show_bookmark){
+		$bookmarked=isset(get_user_bookmarked_message_ids()[$message_id]);
+		echo form('bookmark').hidden('mid', (string) $message_id).hidden('room_id', (string) $room_id);
+		echo submit($bookmarked ? _('Remove bookmark') : _('Bookmark')).'</form> ';
+	}
+	if($show_pin){
+		$pinned=(int) $db->query('SELECT COUNT(*) FROM ' . PREFIX . 'message_pins WHERE message_id=' . $message_id)->fetchColumn()>0;
+		echo form('pin').hidden('mid', (string) $message_id).hidden('room_id', (string) $room_id);
+		echo submit($pinned ? _('Unpin') : _('Pin')).'</form> ';
+	}
+	if($show_edit){
+		echo form('edit_message').hidden('mid', (string) $message_id).hidden('room_id', (string) $room_id);
+		echo submit(_('Edit')).'</form> ';
+	}
 	if($show_reactions){
-		$summary=get_message_reaction_summary((int) $message['id']);
+		$summary=get_message_reaction_summary($message_id);
 		foreach(['❤️', '😂', '👌', '👍', '👎', '😡'] as $reaction){
 			$count=$summary['counts'][$reaction] ?? 0;
 			$selected=$summary['selected']===$reaction;
@@ -6780,21 +7370,20 @@ function print_message_actions(array $message): void
 		}
 	}
 	if($show_report){
-		echo form('report').hidden('mid', (string) $message['id']).hidden('room_id', (string) selected_room_id());
+		echo form('report').hidden('mid', (string) $message_id).hidden('room_id', (string) $room_id);
 		echo '<button class="reportbutton" type="submit" aria-label="'._('Report message').'">🚩</button></form> ';
 	}
 	if($show_reply){
 		echo form_target('post', 'post');
-		echo hidden('reply_to', (string) $message['id']);
-		echo hidden('room_id', (string) ((int) $message['room_id']));
-		echo hidden('sendto', htmlspecialchars(get_reply_sendto((int) $message['id'])));
+		echo hidden('reply_to', (string) $message_id);
+		echo hidden('room_id', (string) $room_id);
+		echo hidden('sendto', htmlspecialchars(get_reply_sendto($message_id)));
 		if($U['sortupdown']){
 			echo hidden('sort', '1');
 		}
 		echo submit(_('Reply')).'</form>';
 	}
 	if($show_moderation){
-		$message_id=(int) $message['id'];
 		$room_id=selected_room_id();
 		$poster=(string) $message['poster'];
 		if($poster!==$U['nickname'] && !is_bot_poster($poster)){
@@ -6816,11 +7405,11 @@ function print_message_actions(array $message): void
 	echo '</div>';
 }
 
-function prepare_message_print(array &$message, bool $removeEmbed): void
+function prepare_message_print(array &$message, bool $removeEmbed, bool $alreadyDecrypted=false): void
 {
-	if(MSGENCRYPTED){
+	if(!$alreadyDecrypted){
 		try {
-			$message['text']=decrypt_database_value((string) $message['text']);
+			$message['text']=decrypt_message_body((string) $message['text']);
 		} catch (Throwable $e){
 			send_error($e->getMessage());
 		}
@@ -6838,6 +7427,325 @@ function prepare_message_print(array &$message, bool $removeEmbed): void
 			}
 		, $message['text']);
 	}
+}
+
+function decrypt_message_body(string $stored): string
+{
+	if(strpos($stored, 'LCENC2:')===0 || MSGENCRYPTED){
+		return decrypt_database_value($stored);
+	}
+	return $stored;
+}
+
+function decrypt_message_source(string $cipher, string $display_text=''): array
+{
+	if($cipher!=='' && strpos($cipher, 'LCENC2:')===0){
+		$source=json_decode(decrypt_database_value($cipher), true);
+		if(is_array($source) && isset($source['text']) && is_string($source['text'])){
+			return ['text'=>$source['text'], 'style'=>(string) ($source['style'] ?? 'color:#FFFFFF;')];
+		}
+	}
+	return ['text'=>html_entity_decode(strip_tags($display_text), ENT_QUOTES | ENT_HTML5, 'UTF-8'), 'style'=>'color:#FFFFFF;'];
+}
+
+function resolve_mention_nickname(string $candidate): string
+{
+	global $db;
+	for($trimmed=0; $trimmed<=3 && $candidate!==''; ++$trimmed){
+		foreach(['sessions', 'members'] as $table){
+			$stmt=$db->prepare('SELECT nickname FROM ' . PREFIX . $table . ' WHERE LOWER(nickname)=LOWER(?) AND status>0;');
+			$stmt->execute([$candidate]);
+			$nickname=$stmt->fetchColumn();
+			if($nickname!==false){
+				return (string) $nickname;
+			}
+		}
+		$candidate=mb_substr($candidate, 0, -1);
+	}
+	return '';
+}
+
+function store_message_mentions(int $message_id, string $source, string $poster, int $room_id): void
+{
+	global $db;
+	if($message_id<1 || $source===''){
+		return;
+	}
+	preg_match_all('/@([^\s,;!?()[\]{}<>]+)/u', $source, $matches);
+	$targets=[];
+	foreach($matches[1] as $candidate){
+		$nickname=resolve_mention_nickname($candidate);
+		if($nickname==='' || $nickname===$poster || isset($targets[$nickname])){
+			continue;
+		}
+		if(!is_group_room_member($room_id, $nickname) && is_private_room($room_id)){
+			continue;
+		}
+		$targets[$nickname]=true;
+	}
+	$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'message_mentions (message_id, target_cipher) VALUES (?, ?);');
+	foreach(array_keys($targets) as $nickname){
+		$stmt->execute([$message_id, encrypt_database_value(json_encode(['target'=>$nickname], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR))]);
+	}
+}
+
+function is_private_room(int $room_id): bool
+{
+	global $db;
+	$stmt=$db->prepare('SELECT is_private FROM ' . PREFIX . 'rooms WHERE id=?;');
+	$stmt->execute([$room_id]);
+	return (int) $stmt->fetchColumn()===1;
+}
+
+function is_encrypted_room(int $room_id): bool
+{
+	global $db;
+	$stmt=$db->prepare('SELECT is_private, room_data_cipher FROM ' . PREFIX . 'rooms WHERE id=?;');
+	$stmt->execute([$room_id]);
+	$room=$stmt->fetch(PDO::FETCH_ASSOC);
+	return $room && ((int) $room['is_private']===1 || (string) $room['room_data_cipher']!=='');
+}
+
+function get_user_bookmarked_message_ids(): array
+{
+	global $U, $db;
+	static $cache=[];
+	$nickname=(string) $U['nickname'];
+	if(isset($cache[$nickname])){
+		return $cache[$nickname];
+	}
+	$ids=[];
+	$result=$db->query('SELECT message_id, payload_cipher FROM ' . PREFIX . 'message_bookmarks;');
+	while($bookmark=$result->fetch(PDO::FETCH_ASSOC)){
+		$data=json_decode(decrypt_database_value((string) $bookmark['payload_cipher']), true);
+		if(is_array($data) && isset($data['owner']) && hash_equals((string) $data['owner'], $nickname)){
+			$ids[(int) $bookmark['message_id']]=true;
+		}
+	}
+	return $cache[$nickname]=$ids;
+}
+
+function get_pinned_message_ids(int $room_id): array
+{
+	global $db;
+	static $cache=[];
+	if(isset($cache[$room_id])){
+		return $cache[$room_id];
+	}
+	$stmt=$db->prepare('SELECT p.message_id FROM ' . PREFIX . 'message_pins p INNER JOIN ' . PREFIX . 'messages m ON m.id=p.message_id WHERE m.room_id=?;');
+	$stmt->execute([$room_id]);
+	$ids=[];
+	while($id=$stmt->fetchColumn()){
+		$ids[(int) $id]=true;
+	}
+	return $cache[$room_id]=$ids;
+}
+
+function toggle_message_bookmark(): bool
+{
+	global $U, $db;
+	if($_SERVER['REQUEST_METHOD']!=='POST'){
+		send_access_denied();
+		return false;
+	}
+	$message_id_input=$_POST['mid'] ?? 0;
+	$message_id=is_scalar($message_id_input) ? (int) $message_id_input : 0;
+	if($message_id<1 || !can_view_message($message_id)){
+		send_access_denied();
+		return false;
+	}
+	$stmt=$db->prepare('SELECT id, payload_cipher FROM ' . PREFIX . 'message_bookmarks WHERE message_id=?;');
+	$stmt->execute([$message_id]);
+	while($bookmark=$stmt->fetch(PDO::FETCH_ASSOC)){
+		$data=json_decode(decrypt_database_value((string) $bookmark['payload_cipher']), true);
+		if(is_array($data) && isset($data['owner']) && hash_equals((string) $data['owner'], $U['nickname'])){
+			$delete=$db->prepare('DELETE FROM ' . PREFIX . 'message_bookmarks WHERE id=?;');
+			$delete->execute([$bookmark['id']]);
+			return true;
+		}
+	}
+	$payload=encrypt_database_value(json_encode(['owner'=>$U['nickname'], 'created_at'=>time()], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
+	$insert=$db->prepare('INSERT INTO ' . PREFIX . 'message_bookmarks (message_id, payload_cipher) VALUES (?, ?);');
+	$insert->execute([$message_id, $payload]);
+	return true;
+}
+
+function toggle_message_pin(): bool
+{
+	global $U, $db;
+	if($_SERVER['REQUEST_METHOD']!=='POST' || $U['status']<5){
+		send_access_denied();
+		return false;
+	}
+	$message_id_input=$_POST['mid'] ?? 0;
+	$message_id=is_scalar($message_id_input) ? (int) $message_id_input : 0;
+	if($message_id<1 || !can_view_message($message_id)){
+		send_access_denied();
+		return false;
+	}
+	$stmt=$db->prepare('SELECT id FROM ' . PREFIX . 'message_pins WHERE message_id=?;');
+	$stmt->execute([$message_id]);
+	$pin_id=$stmt->fetchColumn();
+	if($pin_id!==false){
+		$delete=$db->prepare('DELETE FROM ' . PREFIX . 'message_pins WHERE id=?;');
+		$delete->execute([$pin_id]);
+		return true;
+	}
+	$payload=encrypt_database_value(json_encode(['pinned_by'=>$U['nickname'], 'pinned_at'=>time()], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
+	$insert=$db->prepare('INSERT INTO ' . PREFIX . 'message_pins (message_id, payload_cipher) VALUES (?, ?);');
+	$insert->execute([$message_id, $payload]);
+	return true;
+}
+
+function can_edit_message(array $message): bool
+{
+	global $U;
+	if((int) $message['poststatus']===4 || !can_view_message((int) $message['id'])){
+		return false;
+	}
+	if($U['status']>=5){
+		return true;
+	}
+	return (string) $message['poster']===$U['nickname'];
+}
+
+function send_message_edit_form(): void
+{
+	global $U, $db;
+	$message_id_input=$_REQUEST['mid'] ?? 0;
+	$message_id=is_scalar($message_id_input) ? (int) $message_id_input : 0;
+	$stmt=$db->prepare('SELECT id, poster, poststatus, postdate, text, source_text, room_id FROM ' . PREFIX . 'messages WHERE id=?;');
+	$stmt->execute([$message_id]);
+	$message=$stmt->fetch(PDO::FETCH_ASSOC);
+	if(!$message || !can_edit_message($message)){
+		send_access_denied();
+		return;
+	}
+	$message['text']=decrypt_message_body((string) $message['text']);
+	$source=decrypt_message_source((string) ($message['source_text'] ?? ''), (string) $message['text']);
+	print_start('edit_message');
+	echo '<h2>'._('Edit message').'</h2>'.form('edit_message', 'save');
+	echo hidden('mid', (string) $message_id).hidden('room_id', (string) $message['room_id']);
+	echo '<p><label>'._('Message').':<br><textarea name="message" rows="5" cols="60" maxlength="'.(int) get_setting('maxmessage').'" required>'.htmlspecialchars($source['text'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</textarea></label></p>';
+	echo submit(_('Save changes')).'</form>';
+	print_end();
+}
+
+function edit_message_action(): bool
+{
+	global $U, $db;
+	if($_SERVER['REQUEST_METHOD']!=='POST'){
+		send_error(_('Invalid message edit request.'));
+		return false;
+	}
+	$message_id_input=$_POST['mid'] ?? 0;
+	$message_id=is_scalar($message_id_input) ? (int) $message_id_input : 0;
+	$stmt=$db->prepare('SELECT id, poster, poststatus, postdate, recipient, text, source_text, message_prefix, room_id FROM ' . PREFIX . 'messages WHERE id=?;');
+	$stmt->execute([$message_id]);
+	$message=$stmt->fetch(PDO::FETCH_ASSOC);
+	if(!$message || !can_edit_message($message)){
+		send_access_denied();
+		return false;
+	}
+	$raw=$_POST['message'] ?? null;
+	if(!is_string($raw) || trim($raw)==='' || mb_strlen($raw)>(int) get_setting('maxmessage')){
+		send_error(_('The edited message must be non-empty and within the configured maximum length.'));
+		return false;
+	}
+	$raw=trim($raw);
+	$body=htmlspecialchars($raw, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+	$body=preg_replace("/(\r?\n|\r\n?)/u", '<br>', $body);
+	$body=apply_filter($body, (int) $message['poststatus'], $U['nickname']);
+	$body=format_message_markup(create_hotlinks($body));
+	$body=apply_linkfilter($body);
+	$source=decrypt_message_source((string) ($message['source_text'] ?? ''), (string) $message['text']);
+	$prefix=(string) ($message['message_prefix'] ?? '');
+	if(strpos($prefix, 'LCENC2:')===0){
+		$prefix=decrypt_database_value($prefix);
+	}
+	if($prefix===''){
+		$prefix='<span class="usermsg">';
+	}
+	$updated_text=$prefix.style_this($body, $source['style']).'</span>';
+	if(MSGENCRYPTED || (int) $message['poststatus']===9 || is_encrypted_room((int) $message['room_id'])){
+		$updated_text=encrypt_database_value($updated_text);
+	}
+	$updated_source=encrypt_database_value(json_encode(['text'=>$raw, 'style'=>$source['style']], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
+	$update=$db->prepare('UPDATE ' . PREFIX . 'messages SET text=?, source_text=?, edited_at=? WHERE id=? AND postdate=?;');
+	$update->execute([$updated_text, $updated_source, time(), $message_id, $message['postdate']]);
+	if($update->rowCount()>0){
+		$delete=$db->prepare('DELETE FROM ' . PREFIX . 'message_mentions WHERE message_id=?;');
+		$delete->execute([$message_id]);
+		store_message_mentions($message_id, $raw, (string) $message['poster'], (int) $message['room_id']);
+		write_staff_log('message_edited', 'Message #'.$message_id, 'Edited by '.$U['nickname']);
+		return true;
+	}
+	send_error(_('The message changed before your edit could be saved.'));
+	return false;
+}
+
+function send_message_search(): void
+{
+	global $U, $db;
+	$room_id=selected_room_id();
+	$query_input=$_POST['q'] ?? '';
+	$query=is_string($query_input) ? trim($query_input) : '';
+	print_start('message_search');
+	echo '<h1>'._('Search messages').'</h1>'.form('search').hidden('room_id', (string) $room_id);
+	echo '<label>'._('Search terms').': <input type="search" name="q" maxlength="100" value="'.htmlspecialchars($query, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'" required></label> '.submit(_('Search')).'</form>';
+	if($query!==''){
+		$stmt=$db->prepare('SELECT id, postdate, poststatus, poster, recipient, text, source_text, reply_to, room_id, edited_at FROM ' . PREFIX . 'messages WHERE room_id=? AND postdate>=? ORDER BY id DESC LIMIT 1000;');
+		$stmt->execute([$room_id, time()-60*(int) get_setting('messageexpire')]);
+		$found=0;
+		while($message=$stmt->fetch(PDO::FETCH_ASSOC)){
+			if(!can_view_message((int) $message['id'])){
+				continue;
+			}
+			$display=decrypt_message_body((string) $message['text']);
+			$source=decrypt_message_source((string) ($message['source_text'] ?? ''), $display);
+			if(mb_stripos($source['text'], $query)===false){
+				continue;
+			}
+			$message['text']=$display;
+			prepare_message_print($message, false, true);
+			echo '<div class="msg"><a href="'.htmlspecialchars($_SERVER['SCRIPT_NAME']).'?action=view&amp;session='.rawurlencode($U['session']).'&amp;room_id='.$room_id.'#message-'.(int) $message['id'].'">#'.(int) $message['id'].'</a> ';
+			echo '<small>'.htmlspecialchars(date(get_setting('dateformat'), (int) $message['postdate'])).' - '.htmlspecialchars((string) $message['poster']).'</small> '.$message['text'].'</div>';
+			++$found;
+			if($found>=50){
+				break;
+			}
+		}
+		if($found===0){
+			echo '<p>'._('No matching messages found.').'</p>';
+		}
+	}
+	echo '<p><a href="'.htmlspecialchars($_SERVER['SCRIPT_NAME']).'?action=view&amp;session='.rawurlencode($U['session']).'&amp;room_id='.$room_id.'">'._('Return to chat').'</a></p>';
+	print_end();
+}
+
+function send_message_bookmarks(): void
+{
+	global $U, $db;
+	print_start('message_bookmarks');
+	echo '<h1>'._('Bookmarked messages').'</h1>';
+	$bookmarks=get_user_bookmarked_message_ids();
+	if(!$bookmarks){
+		echo '<p>'._('You have no bookmarked messages.').'</p>';
+	}else{
+		$ids=array_keys($bookmarks);
+		$stmt=$db->prepare('SELECT id, postdate, poster, text, room_id FROM ' . PREFIX . 'messages WHERE id=?;');
+		foreach(array_reverse($ids) as $message_id){
+			$stmt->execute([$message_id]);
+			$message=$stmt->fetch(PDO::FETCH_ASSOC);
+			if(!$message || !can_view_message((int) $message['id'])){
+				continue;
+			}
+			prepare_message_print($message, false);
+			echo '<div class="msg"><a href="'.htmlspecialchars($_SERVER['SCRIPT_NAME']).'?action=view&amp;session='.rawurlencode($U['session']).'&amp;room_id='.(int) $message['room_id'].'#message-'.(int) $message['id'].'">#'.(int) $message['id'].'</a> '.$message['text'].'</div>';
+		}
+	}
+	echo '<p><a href="'.htmlspecialchars($_SERVER['SCRIPT_NAME']).'?action=view&amp;session='.rawurlencode($U['session']).'">'._('Return to chat').'</a></p>';
+	print_end();
 }
 
 function is_bot_poster(string $poster): bool
@@ -6990,21 +7898,9 @@ function has_role_id(int $role_id): bool
 	return (bool) $stmt->fetch(PDO::FETCH_NUM);
 }
 
-function can_access_room(int $room_id): bool
+function has_room_role_access(int $room_id): bool
 {
-	global $U, $db;
-	$stmt=$db->prepare('SELECT min_status FROM ' . PREFIX . 'rooms WHERE id=?;');
-	$stmt->execute([$room_id]);
-	$min_status=$stmt->fetchColumn();
-	if($min_status===false){
-		return false;
-	}
-	if($U['status']>=7){
-		return true;
-	}
-	if($U['status']<(int) $min_status){
-		return false;
-	}
+	global $db;
 	$stmt=$db->prepare('SELECT role_id FROM ' . PREFIX . 'room_roles WHERE room_id=?;');
 	$stmt->execute([$room_id]);
 	$restricted=false;
@@ -7017,14 +7913,57 @@ function can_access_room(int $room_id): bool
 	return !$restricted;
 }
 
+function can_access_room(int $room_id): bool
+{
+	global $U, $db;
+	$stmt=$db->prepare('SELECT min_status, is_private, expires_at, room_data_cipher FROM ' . PREFIX . 'rooms WHERE id=?;');
+	$stmt->execute([$room_id]);
+	$room=$stmt->fetch(PDO::FETCH_ASSOC);
+	if(!$room){
+		return false;
+	}
+	$is_private=(int) $room['is_private']===1;
+	$room_data_cipher=(string) $room['room_data_cipher'];
+	if($room_data_cipher!==''){
+		$data=decrypt_room_data($room_data_cipher);
+		$expires_at=(int) ($data['expires_at'] ?? 0);
+	}else{
+		$expires_at=(int) $room['expires_at'];
+	}
+	if($expires_at>0 && $expires_at<=time()){
+		return false;
+	}
+	$min_status=(int) $room['min_status'];
+	if($U['status']>=7){
+		return true;
+	}
+	if($U['status']<$min_status){
+		return false;
+	}
+	if(!has_room_role_access($room_id)){
+		return false;
+	}
+	if($is_private){
+		if(is_group_room_member($room_id, (string) $U['nickname'])){
+			return true;
+		}
+		if(isset($U['nickname']) && isset($U['status']) && $U['status']>=5 && has_staff_permission('manage_rooms')){
+			return true;
+		}
+		return false;
+	}
+	return true;
+}
+
 function get_accessible_rooms(): array
 {
 	global $db;
 	$rooms=[];
-	$result=$db->query('SELECT id, name FROM ' . PREFIX . 'rooms ORDER BY id;');
+	$result=$db->query('SELECT id FROM ' . PREFIX . 'rooms ORDER BY id;');
 	while($room=$result->fetch(PDO::FETCH_ASSOC)){
-		if(can_access_room((int) $room['id'])){
-			$rooms[]=$room;
+		$room_id=(int) $room['id'];
+		if(can_access_room($room_id)){
+			$rooms[]=['id'=>$room_id, 'name'=>get_room_name($room_id)];
 		}
 	}
 	return $rooms;
@@ -7042,10 +7981,17 @@ function selected_room_id(): int
 function get_room_name(int $room_id): string
 {
 	global $db;
-	$stmt=$db->prepare('SELECT name FROM ' . PREFIX . 'rooms WHERE id=?;');
+	$stmt=$db->prepare('SELECT name, room_data_cipher, is_private FROM ' . PREFIX . 'rooms WHERE id=?;');
 	$stmt->execute([$room_id]);
-	$name=$stmt->fetchColumn();
-	return $name===false ? _('Chatroom') : (string) $name;
+	$room=$stmt->fetch(PDO::FETCH_ASSOC);
+	if(!$room){
+		return _('Chatroom');
+	}
+	if((string) $room['room_data_cipher']!==''){
+		$data=decrypt_room_data((string) $room['room_data_cipher']);
+		return (string) ($data['name'] ?? _('Private group chat'));
+	}
+	return (string) $room['name'];
 }
 
 function report_message(): void
@@ -7337,9 +8283,7 @@ function send_staff_broadcast(): void
 						]);
 						if($recipient['inbox']){
 							$stored_text=$message_text;
-							if(MSGENCRYPTED){
-								$stored_text=encrypt_database_value($stored_text);
-							}
+							$stored_text=encrypt_database_value($stored_text);
 							$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'inbox (postdate, postid, poster, recipient, text) VALUES (?, ?, ?, ?, ?);');
 							$stmt->execute([$postdate, (int) $db->lastInsertId(), $U['nickname'], $recipient['nickname'], $stored_text]);
 							++$inbox_count;
@@ -7805,6 +8749,27 @@ function cron(): void
 	}
 	update_setting('nextcron', $time+10);
 	prune_stats($time);
+	$expired_rooms=$db->query('SELECT id, room_data_cipher FROM ' . PREFIX . 'rooms WHERE room_data_cipher IS NOT NULL AND room_data_cipher!=\'\';');
+	$expired_room_ids=[];
+	while($expired_room=$expired_rooms->fetch(PDO::FETCH_ASSOC)){
+		$room_data=decrypt_room_data((string) $expired_room['room_data_cipher']);
+		$expires_at=(int) ($room_data['expires_at'] ?? 0);
+		if($expires_at>0 && $expires_at<=$time){
+			$expired_room_ids[]=(int) $expired_room['id'];
+		}
+	}
+	foreach($expired_room_ids as $room_id){
+		$delete_room_reports=$db->prepare('DELETE FROM ' . PREFIX . 'reports WHERE message_id IN (SELECT id FROM ' . PREFIX . 'messages WHERE room_id=?);');
+		$delete_room_reports->execute([$room_id]);
+		$delete_room_messages=$db->prepare('DELETE FROM ' . PREFIX . 'messages WHERE room_id=?;');
+		$delete_room_messages->execute([$room_id]);
+		$delete_room_members=$db->prepare('DELETE FROM ' . PREFIX . 'room_members WHERE room_id=?;');
+		$delete_room_members->execute([$room_id]);
+		$delete_room_roles=$db->prepare('DELETE FROM ' . PREFIX . 'room_roles WHERE room_id=?;');
+		$delete_room_roles->execute([$room_id]);
+		$delete_room=$db->prepare('DELETE FROM ' . PREFIX . 'rooms WHERE id=?;');
+		$delete_room->execute([$room_id]);
+	}
 	// delete old sessions
 	$stmt=$db->prepare('DELETE FROM ' . PREFIX . 'sessions WHERE (status<=2 AND lastpost<(?-60*(SELECT value FROM ' . PREFIX . "settings WHERE setting='guestexpire'))) OR (status>2 AND lastpost<(?-60*(SELECT value FROM " . PREFIX . "settings WHERE setting='memberexpire'))) OR (status<3 AND exiting>0 AND lastpost<(?-(SELECT value FROM " . PREFIX . "settings WHERE setting='exitwait')));");
 	$stmt->execute([$time, $time, $time]);
@@ -7818,6 +8783,10 @@ function cron(): void
 	}
 	$stmt=$db->prepare('DELETE FROM ' . PREFIX . 'messages WHERE id IN (SELECT * FROM (SELECT id FROM ' . PREFIX . 'messages WHERE postdate<(?-60*(SELECT value FROM ' . PREFIX . "settings WHERE setting='messageexpire'))) AS t);");
 	$stmt->execute([$time]);
+	$db->exec('DELETE FROM ' . PREFIX . 'message_mentions WHERE message_id NOT IN (SELECT id FROM ' . PREFIX . 'messages);');
+	$db->exec('DELETE FROM ' . PREFIX . 'message_pins WHERE message_id NOT IN (SELECT id FROM ' . PREFIX . 'messages);');
+	$db->exec('DELETE FROM ' . PREFIX . 'message_bookmarks WHERE message_id NOT IN (SELECT id FROM ' . PREFIX . 'messages);');
+	$db->exec('DELETE FROM ' . PREFIX . 'room_members WHERE room_id NOT IN (SELECT id FROM ' . PREFIX . 'rooms);');
 	// delete expired ignored people
 	$result=$db->query('SELECT id FROM ' . PREFIX . 'ignored WHERE ign NOT IN (SELECT nickname FROM ' . PREFIX . 'sessions UNION SELECT nickname FROM ' . PREFIX . 'members UNION SELECT poster FROM ' . PREFIX . 'messages) OR (ignby NOT IN (SELECT nickname FROM ' . PREFIX . 'sessions UNION SELECT nickname FROM ' . PREFIX . 'members UNION SELECT poster FROM ' . PREFIX . 'messages) AND ignby!=\'*\');');
 	$stmt=$db->prepare('DELETE FROM ' . PREFIX . 'ignored WHERE id=?;');
@@ -7917,12 +8886,16 @@ function destroy_chat(array $C): void
 	$db->exec('DROP TABLE ' . PREFIX . 'nickname_filter;');
 	$db->exec('DROP TABLE ' . PREFIX . 'stats;');
 	$db->exec('DROP TABLE ' . PREFIX . 'likes;');
+	$db->exec('DROP TABLE ' . PREFIX . 'message_mentions;');
+	$db->exec('DROP TABLE ' . PREFIX . 'message_pins;');
+	$db->exec('DROP TABLE ' . PREFIX . 'message_bookmarks;');
 	$db->exec('DROP TABLE ' . PREFIX . 'members;');
 	$db->exec('DROP TABLE ' . PREFIX . 'member_roles;');
 	$db->exec('DROP TABLE ' . PREFIX . 'messages;');
 	$db->exec('DROP TABLE ' . PREFIX . 'notes;');
 	$db->exec('DROP TABLE ' . PREFIX . 'reports;');
 	$db->exec('DROP TABLE ' . PREFIX . 'roles;');
+	$db->exec('DROP TABLE ' . PREFIX . 'room_members;');
 	$db->exec('DROP TABLE ' . PREFIX . 'room_roles;');
 	$db->exec('DROP TABLE ' . PREFIX . 'rooms;');
 	$db->exec('DROP TABLE ' . PREFIX . 'sessions;');
@@ -7997,7 +8970,7 @@ function init_chat(): void
 		$db->exec('CREATE INDEX ' . PREFIX . 'inbox_poster ON ' . PREFIX . 'inbox(poster);');
 		$db->exec('CREATE INDEX ' . PREFIX . 'inbox_recipient ON ' . PREFIX . 'inbox(recipient);');
 		$db->exec('CREATE TABLE ' . PREFIX . "linkfilter (id $primary, filtermatch varchar(255) NOT NULL, filterreplace varchar(255) NOT NULL, regex smallint NOT NULL)$diskengine$charset;");
-		$db->exec('CREATE TABLE ' . PREFIX . "messages (id $primary, postdate integer NOT NULL, poststatus smallint NOT NULL, poster varchar(50) NOT NULL, recipient varchar(50) NOT NULL, text text NOT NULL, delstatus smallint NOT NULL, reply_to integer NOT NULL DEFAULT 0, room_id integer NOT NULL DEFAULT 1)$diskengine$charset;");
+		$db->exec('CREATE TABLE ' . PREFIX . "messages (id $primary, postdate integer NOT NULL, poststatus smallint NOT NULL, poster varchar(50) NOT NULL, recipient varchar(50) NOT NULL, text text NOT NULL, delstatus smallint NOT NULL, reply_to integer NOT NULL DEFAULT 0, room_id integer NOT NULL DEFAULT 1, source_text $longtext, message_prefix $longtext, edited_at integer NOT NULL DEFAULT 0)$diskengine$charset;");
 		$db->exec('CREATE INDEX ' . PREFIX . 'poster ON ' . PREFIX . 'messages (poster);');
 		$db->exec('CREATE INDEX ' . PREFIX . 'recipient ON ' . PREFIX . 'messages(recipient);');
 		$db->exec('CREATE INDEX ' . PREFIX . 'postdate ON ' . PREFIX . 'messages(postdate);');
@@ -8006,8 +8979,15 @@ function init_chat(): void
 		$db->exec('CREATE TABLE ' . PREFIX . "likes (id $primary, message_id integer NOT NULL, nickname varchar(50) NOT NULL, reaction varchar(16) NOT NULL DEFAULT '❤️')$diskengine$charset;");
 		$db->exec('CREATE INDEX ' . PREFIX . 'likes_message_id ON ' . PREFIX . 'likes(message_id);');
 		$db->exec('CREATE UNIQUE INDEX ' . PREFIX . 'likes_message_nickname ON ' . PREFIX . 'likes(message_id, nickname);');
-		$db->exec('CREATE TABLE ' . PREFIX . "rooms (id $primary, name varchar(40) NOT NULL UNIQUE, min_status smallint NOT NULL)$diskengine$charset;");
+		$db->exec('CREATE TABLE ' . PREFIX . "rooms (id $primary, name varchar(40) NOT NULL UNIQUE, min_status smallint NOT NULL, is_private smallint NOT NULL DEFAULT 0, groupchat smallint NOT NULL DEFAULT 0, expires_at integer NOT NULL DEFAULT 0, room_data_cipher $longtext)$diskengine$charset;");
 		$db->exec('INSERT INTO ' . PREFIX . "rooms (name, min_status) VALUES ('General', 1);");
+		$db->exec('CREATE TABLE ' . PREFIX . "room_members (id $primary, room_id integer NOT NULL, member_cipher $longtext NOT NULL)$diskengine$charset;");
+		$db->exec('CREATE INDEX ' . PREFIX . 'room_members_room ON ' . PREFIX . 'room_members(room_id);');
+		$db->exec('CREATE TABLE ' . PREFIX . "message_mentions (id $primary, message_id integer NOT NULL, target_cipher $longtext NOT NULL)$diskengine$charset;");
+		$db->exec('CREATE INDEX ' . PREFIX . 'message_mentions_message ON ' . PREFIX . 'message_mentions(message_id);');
+		$db->exec('CREATE TABLE ' . PREFIX . "message_pins (id $primary, message_id integer NOT NULL UNIQUE, payload_cipher $longtext NOT NULL)$diskengine$charset;");
+		$db->exec('CREATE TABLE ' . PREFIX . "message_bookmarks (id $primary, message_id integer NOT NULL, payload_cipher $longtext NOT NULL)$diskengine$charset;");
+		$db->exec('CREATE INDEX ' . PREFIX . 'message_bookmarks_message ON ' . PREFIX . 'message_bookmarks(message_id);');
 		$db->exec('CREATE TABLE ' . PREFIX . "roles (id $primary, name varchar(40) NOT NULL UNIQUE, permissions text NOT NULL)$diskengine$charset;");
 		$db->exec('CREATE TABLE ' . PREFIX . "member_roles (id $primary, nickname varchar(50) NOT NULL, role_id integer NOT NULL)$diskengine$charset;");
 		$db->exec('CREATE UNIQUE INDEX ' . PREFIX . 'member_roles_member_role ON ' . PREFIX . 'member_roles(nickname, role_id);');
@@ -8626,11 +9606,6 @@ function update_db(): void
 	if($dbversion<71){
 		$db->exec('INSERT INTO ' . PREFIX . "settings (setting, value) VALUES ('nickerrormsg', ''), ('passerrormsg', '');");
 	}
-	if($dbversion<72){
-		if(!migrate_file_encryption()){
-			return;
-		}
-	}
 	if($dbversion<73){
 		$db->exec('CREATE TABLE ' . PREFIX . "file_chunks (file_id integer NOT NULL, seq integer NOT NULL, data $longtext NOT NULL, PRIMARY KEY (file_id, seq))$diskengine$charset;");
 		if(!migrate_file_encryption()){
@@ -8641,11 +9616,32 @@ function update_db(): void
 	if($dbversion<74){
 		$db->exec('ALTER TABLE ' . PREFIX . 'inbox ADD COLUMN `read` smallint NOT NULL DEFAULT 0;');
 	}
+	if($dbversion<75){
+		$db->exec('ALTER TABLE ' . PREFIX . 'messages ADD COLUMN source_text ' . $longtext . ';');
+		$db->exec('ALTER TABLE ' . PREFIX . 'messages ADD COLUMN message_prefix ' . $longtext . ';');
+		$db->exec('ALTER TABLE ' . PREFIX . 'messages ADD COLUMN edited_at integer NOT NULL DEFAULT 0;');
+		$db->exec('ALTER TABLE ' . PREFIX . 'rooms ADD COLUMN is_private smallint NOT NULL DEFAULT 0;');
+		$db->exec('ALTER TABLE ' . PREFIX . 'rooms ADD COLUMN groupchat smallint NOT NULL DEFAULT 0;');
+		$db->exec('ALTER TABLE ' . PREFIX . 'rooms ADD COLUMN expires_at integer NOT NULL DEFAULT 0;');
+		$db->exec('ALTER TABLE ' . PREFIX . 'rooms ADD COLUMN room_data_cipher ' . $longtext . ';');
+		$db->exec('CREATE TABLE ' . PREFIX . "room_members (id $primary, room_id integer NOT NULL, member_cipher $longtext NOT NULL)$diskengine$charset;");
+		$db->exec('CREATE INDEX ' . PREFIX . 'room_members_room ON ' . PREFIX . 'room_members(room_id);');
+		$db->exec('CREATE TABLE ' . PREFIX . "message_mentions (id $primary, message_id integer NOT NULL, target_cipher $longtext NOT NULL)$diskengine$charset;");
+		$db->exec('CREATE INDEX ' . PREFIX . 'message_mentions_message ON ' . PREFIX . 'message_mentions(message_id);');
+		$db->exec('CREATE TABLE ' . PREFIX . "message_pins (id $primary, message_id integer NOT NULL UNIQUE, payload_cipher $longtext NOT NULL)$diskengine$charset;");
+		$db->exec('CREATE TABLE ' . PREFIX . "message_bookmarks (id $primary, message_id integer NOT NULL, payload_cipher $longtext NOT NULL)$diskengine$charset;");
+		$db->exec('CREATE INDEX ' . PREFIX . 'message_bookmarks_message ON ' . PREFIX . 'message_bookmarks(message_id);');
+	}
+	if($dbversion<76){
+		if(!migrate_file_stream_encryption()){
+			return;
+		}
+	}
 	update_setting('dbversion', DBVERSION);
 	if((int) get_setting('dataencryptionversion')<2 && !migrate_encryption_format($msgencrypted)){
 		return;
 	}
-	if($msgencrypted!==MSGENCRYPTED && !migrate_message_encryption(MSGENCRYPTED)){
+	if(($dbversion<76 || $msgencrypted!==MSGENCRYPTED) && !migrate_message_encryption(MSGENCRYPTED)){
 		return;
 	}
 	send_update($msg);
@@ -9024,10 +10020,11 @@ function load_lang(): void
 
 function load_config(): void
 {
-	define('VERSION', '2.0.6'); // Script version
-	define('DBVERSION', 74); // Database layout version
+	define('VERSION', '2.0.7'); // Script version
+	define('DBVERSION', 76); // Database layout version
 	define('MSGENCRYPTED', true); // (ENABLED BY DEFAULT) Store messages encrypted in the database to prevent other database users from reading them - true/false - visit the setup page after editing!
 	define('ENCRYPTKEY_PASS', 'MY_SECRET_KEY'); // Preserve this value to keep existing encrypted data readable
+	define('FILE_ENCRYPTKEY_PASS', 'MY_FILE_SECRET_KEY'); // Use a separate high-entropy secret and preserve it to decrypt uploaded files
 	define('AES_IV_PASS', '012345678912'); // Legacy AES IV used only to decrypt existing data
 	define('DBHOST', 'localhost'); // Database host
 	define('DBUSER', 'www-data'); // Database user
