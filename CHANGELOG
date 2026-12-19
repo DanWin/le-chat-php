@@ -6,6 +6,20 @@ Encrypt uploaded files with a separate key using AES-256-GCM, with an XChaCha20-
 Migrate existing uploaded files to the new encryption format
 
 Version 2.0.7 by [Daniel Winzen](danwin.dev)
+Add APCu and Redis cache backends alongside Memcached
+Encrypt uploaded files and chunk/stream file transfers instead of loading them into memory
+Add global ignore to silence spammers, plus options to disable ignore or disallow ignoring staff members
+Add broadcast messaging for staff and optional usage statistics
+Add user-friendly nickname filters and include them in backup, restore, and destroy
+Add moderation options and enable/disable toggles for message actions; only show kick action when the user is online
+Include the moderator's name in kick messages
+Add AFK indicator, inbox read/total message count, clean inbox button, and PM window action button styling
+Add colour chooser on the login page and prevent unreadable text colours based on the default background
+Add options for guest registration in member-only mode, file upload select mode, disabling manual refresh, extending expiring sessions, and pruning inactive accounts
+Add message renumbering option in setup and fix file links broken after renumbering
+Make custom setup texts translatable and allow custom error messages for nickname/password regex
+Add Afrikaans, Azerbaijani, and Japanese languages; update existing translations
+Fix Bot API integration bugs, admin page visibility, banned accounts in post box when inbox is enabled, and retaining [permission] tags with /me
 
 Version 2.0.6 by [Nix Hartogh](nixie.online)
 Encrypt stored account nicknames and identity references with keyed lookup indexes; encrypt PGP public keys
