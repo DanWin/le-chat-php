@@ -209,6 +209,8 @@ function route(): void
 				}else{
 					kick_chatter([$_POST['sendto']], $_POST['message'], false, $U['nickname']);
 				}
+			}elseif(can_guest_vote_kick()){
+				cast_guest_kick_vote((string) $_POST['sendto'], isset($_POST['message']) ? (string) $_POST['message'] : '');
 			}
 		}elseif(isset($_POST['message']) && isset($_POST['sendto'])){
 			send_post(validate_input()); // Not a guest
@@ -4290,7 +4292,7 @@ function send_post(string $rejected=''): void
 	}
 	echo '</select></td>';
 	if(get_setting('enfileupload')>0 && get_setting('enfileupload')<=$U['status']){
-		if(!$disablepm && ($U['status']>=5 || ($U['status']>=3 && (get_setting('memkickalways') || (get_count_mods()==0 && get_setting('memkick')))))){
+		if(!$disablepm && ($U['status']>=5 || ($U['status']>=3 && (get_setting('memkickalways') || (get_count_mods()==0 && get_setting('memkick')))) || can_guest_vote_kick())){
 			echo '</tr></table><table><tr id="secondline">';
 		}
 		printf('<td><input type="file" name="file"><small>'.('Max %d KB').'</small></td>', get_setting('maxuploadsize'));
@@ -4298,6 +4300,8 @@ function send_post(string $rejected=''): void
 	if(!$disablepm && ($U['status']>=5 || ($U['status']>=3 && (get_setting('memkickalways') || (get_count_mods()==0 && get_setting('memkick')))))){
 		echo '<td><label><input type="checkbox" name="kick" id="kick" value="kick">'._('Kick').'</label></td>';
 		echo '<td><label><input type="checkbox" name="what" id="what" value="purge" checked>'._('Also purge messages').'</label></td>';
+	}elseif(!$disablepm && can_guest_vote_kick()){
+		echo '<td><label><input type="checkbox" name="kick" id="kick" value="kick">'._('Vote to kick').'</label></td>';
 	}
 	echo '</tr></table></td></tr></table></form></td></tr><tr><td><table><tr id="thirdline"><td>'.form('delete');
 	if(isset($_POST['multi'])){
@@ -5990,6 +5994,65 @@ function get_count_mods() : int {
 	global $db;
 	$c=$db->query('SELECT COUNT(*) FROM ' . PREFIX . 'sessions WHERE status>=5')->fetch(PDO::FETCH_NUM);
 	return (int) $c[0];
+}
+
+function can_guest_vote_kick() : bool {
+	global $U;
+	return isset($U['status']) && (int) $U['status']===1 && (bool) get_setting('guestvotekick') && get_count_mods()===0;
+}
+
+function guest_vote_kick_threshold() : int {
+	return max(2, (int) get_setting('guestvotekick_votes'));
+}
+
+function cast_guest_kick_vote(string $target, string $reason='') : bool {
+	global $U, $db;
+	if(!can_guest_vote_kick() || $target==='' || $target===$U['nickname'] || $target==='s *'){
+		return false;
+	}
+	$check=$db->prepare('SELECT style FROM ' . PREFIX . 'sessions WHERE nickname=? AND status=1;');
+	$check->execute([$target]);
+	$target_session=$check->fetch(PDO::FETCH_ASSOC);
+	if(!$target_session){
+		return false;
+	}
+	$now=time();
+	$expire=$now-max(60, (int) get_setting('guestexpire')*60);
+	$prune=$db->prepare('DELETE FROM ' . PREFIX . 'guest_kick_votes WHERE created_at<?;');
+	$prune->execute([$expire]);
+	$existing=$db->prepare('SELECT id FROM ' . PREFIX . 'guest_kick_votes WHERE target=? AND voter=?;');
+	$existing->execute([$target, $U['nickname']]);
+	$is_new=false;
+	if(!$existing->fetch(PDO::FETCH_NUM)){
+		$ins=$db->prepare('INSERT INTO ' . PREFIX . 'guest_kick_votes (target, voter, created_at) VALUES (?, ?, ?);');
+		$ins->execute([$target, $U['nickname'], $now]);
+		$is_new=true;
+	}
+	$count_stmt=$db->prepare('SELECT COUNT(*) FROM ' . PREFIX . 'guest_kick_votes WHERE target=?;');
+	$count_stmt->execute([$target]);
+	$votes=(int) $count_stmt->fetch(PDO::FETCH_NUM)[0];
+	$threshold=guest_vote_kick_threshold();
+	$target_html=style_this(htmlspecialchars($target, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'), (string) $target_session['style']);
+	if($votes>=$threshold){
+		$del=$db->prepare('DELETE FROM ' . PREFIX . 'guest_kick_votes WHERE target=?;');
+		$del->execute([$target]);
+		$mes=trim($reason)!=='' ? trim($reason) : _('kicked by guest vote');
+		$kick_message=kick_message_with_doer($mes, _('guest vote'));
+		$kick_time=60*((int) get_setting('kickpenalty')-(int) get_setting('guestexpire'))+$now;
+		$stmt=$db->prepare('UPDATE ' . PREFIX . 'sessions SET lastpost=?, status=0, kickmessage=? WHERE nickname=? AND status=1;');
+		$stmt->execute([$kick_time, $kick_message, $target]);
+		if($stmt->rowCount()>0){
+			record_stat('kicks', 1);
+			add_system_message(sprintf(get_setting('msgkick'), $target_html, $mes), _('guest vote'));
+			write_staff_log('user_kicked', $target, 'Guest vote kick ('.$votes.'/'.$threshold.'). '.substr($mes, 0, 180));
+		}
+		return true;
+	}
+	if($is_new){
+		$voter_html=style_this(htmlspecialchars($U['nickname'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'), (string) $U['style']);
+		add_system_message(sprintf(_('%1$s voted to kick %2$s (%3$d/%4$d votes)'), $voter_html, $target_html, $votes, $threshold), '');
+	}
+	return true;
 }
 
 function check_kicked(): void
@@ -8987,6 +9050,7 @@ function init_chat(): void
 		$db->exec('CREATE INDEX ' . PREFIX . 'message_mentions_message ON ' . PREFIX . 'message_mentions(message_id);');
 		$db->exec('CREATE TABLE ' . PREFIX . "message_pins (id $primary, message_id integer NOT NULL UNIQUE, payload_cipher $longtext NOT NULL)$diskengine$charset;");
 		$db->exec('CREATE TABLE ' . PREFIX . "message_bookmarks (id $primary, message_id integer NOT NULL, payload_cipher $longtext NOT NULL)$diskengine$charset;");
+		$db->exec('CREATE TABLE ' . PREFIX . "guest_kick_votes (id $primary, target varchar(50) NOT NULL, voter varchar(50) NOT NULL, created_at integer NOT NULL, UNIQUE (target, voter))$diskengine$charset;");
 		$db->exec('CREATE INDEX ' . PREFIX . 'message_bookmarks_message ON ' . PREFIX . 'message_bookmarks(message_id);');
 		$db->exec('CREATE TABLE ' . PREFIX . "roles (id $primary, name varchar(40) NOT NULL UNIQUE, permissions text NOT NULL)$diskengine$charset;");
 		$db->exec('CREATE TABLE ' . PREFIX . "member_roles (id $primary, nickname varchar(50) NOT NULL, role_id integer NOT NULL)$diskengine$charset;");
@@ -9048,6 +9112,8 @@ function init_chat(): void
 			['captchachars', '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'],
 			['memkick', '1'],
 			['memkickalways', '0'],
+			['guestvotekick', '0'],
+			['guestvotekick_votes', '3'],
 			['namedoers', '1'],
 			['noignorestaff', '0'],
 			['disableignore', '0'],
@@ -9637,6 +9703,12 @@ function update_db(): void
 			return;
 		}
 	}
+	if($dbversion<77){
+		$db->exec('CREATE TABLE ' . PREFIX . "guest_kick_votes (id $primary, target varchar(50) NOT NULL, voter varchar(50) NOT NULL, created_at integer NOT NULL, UNIQUE (target, voter))$diskengine$charset;");
+		$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'settings (setting, value) VALUES (?, ?);');
+		$stmt->execute(['guestvotekick', '0']);
+		$stmt->execute(['guestvotekick_votes', '3']);
+	}
 	update_setting('dbversion', DBVERSION);
 	if((int) get_setting('dataencryptionversion')<2 && !migrate_encryption_format($msgencrypted)){
 		return;
@@ -9848,6 +9920,7 @@ function load_settings_options() : array {
 			'trackip' => _('Show session-IP'),
 			'memkick' => _('Members can kick, if no moderator is present'),
 			'memkickalways' => _('Members can always kick'),
+			'guestvotekick' => _('Guests can vote to kick other guests, if no staff is present'),
 			'forceredirect' => _('Force redirection'),
 			'incognito' => _('Incognito mode'),
 			'sendmail' => _('Send mail on new public message'),
@@ -9908,6 +9981,7 @@ function load_settings_options() : array {
 			'prune_accounts_days' => _('Prune accounts after inactivity (days; 0 disables)'),
 			'statsretentiondays' => _('Usage statistics retention (days; 0 keeps forever)'),
 			'kickpenalty' => _('Kick penalty (minutes)'),
+			'guestvotekick_votes' => _('Votes required for guests to kick another guest'),
 			'entrywait' => _('Waiting room time (seconds)'),
 			'exitwait' => _('Logout delay (seconds)'),
 			'captchatime' => _('Captcha timeout (seconds)'),
@@ -10021,7 +10095,7 @@ function load_lang(): void
 function load_config(): void
 {
 	define('VERSION', '2.0.7'); // Script version
-	define('DBVERSION', 76); // Database layout version
+	define('DBVERSION', 77); // Database layout version
 	define('MSGENCRYPTED', true); // (ENABLED BY DEFAULT) Store messages encrypted in the database to prevent other database users from reading them - true/false - visit the setup page after editing!
 	define('ENCRYPTKEY_PASS', 'MY_SECRET_KEY'); // Preserve this value to keep existing encrypted data readable
 	define('FILE_ENCRYPTKEY_PASS', 'MY_FILE_SECRET_KEY'); // Use a separate high-entropy secret and preserve it to decrypt uploaded files
