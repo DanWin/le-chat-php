@@ -1,11 +1,9 @@
-Version 2.0.8 [Nix Hartogh](nixie.online)
+Version 2.0.7 by [Nix Hartogh](nixie.online) and [Daniel Winzen](danwin.dev)
 Add message editing, encrypted mentions, message search, pinned messages, private bookmarks, and group chats
 Add expiring rooms with encrypted metadata and encrypted private-group memberships
 Keep private-message and group-chat contents encrypted when public-message encryption is disabled
 Encrypt uploaded files with a separate key using AES-256-GCM, with an XChaCha20-Poly1305 fallback
 Migrate existing uploaded files to the new encryption format
-
-Version 2.0.7 by [Daniel Winzen](danwin.dev)
 Add APCu and Redis cache backends alongside Memcached
 Encrypt uploaded files and chunk/stream file transfers instead of loading them into memory
 Add global ignore to silence spammers, plus options to disable ignore or disallow ignoring staff members
