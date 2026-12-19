@@ -5773,6 +5773,28 @@ function get_stats_grouped(string $grouping): array
 	return $rows;
 }
 
+function nick_case_conflict(string $table, string $nick, string $exclude_nick='') : ?string {
+	global $db;
+	if(!(bool) get_setting('case_insensitive_nicks')){
+		return null;
+	}
+	if($table!=='sessions' && $table!=='members'){
+		return null;
+	}
+	$target=mb_strtolower($nick, 'UTF-8');
+	$stmt=$db->query('SELECT nickname FROM ' . PREFIX . $table . ';');
+	while($row=$stmt->fetch(PDO::FETCH_NUM)){
+		$existing=(string) $row[0];
+		if($exclude_nick!=='' && $existing===$exclude_nick){
+			continue;
+		}
+		if(mb_strtolower($existing, 'UTF-8')===$target){
+			return $existing;
+		}
+	}
+	return null;
+}
+
 function write_new_session(string $password, bool $authenticated=false): void
 {
 	global $U, $db, $session;
@@ -5794,6 +5816,12 @@ function write_new_session(string $password, bool $authenticated=false): void
 			send_error(_('A user with this nickname is already logged in.')."<br>"._('Wrong Password!'));
 		}
 	}else{
+		if(nick_case_conflict('sessions', $U['nickname'], $U['nickname'])!==null){
+			send_error(_('A user with this nickname is already logged in.'));
+		}
+		if(nick_case_conflict('members', $U['nickname'], $U['nickname'])!==null){
+			send_error(_('This nickname is a registered member.'));
+		}
 		// create new session
 		$stmt=$db->prepare('SELECT null FROM ' . PREFIX . 'sessions WHERE session=?;');
 		do{
@@ -6231,6 +6259,9 @@ function register_guest(int $status, string $nick) : string {
 	$stmt->execute([$nick]);
 	if($tmp=$stmt->fetch(PDO::FETCH_NUM)){
 		return sprintf(_('%s is already registered.'), style_this(htmlspecialchars($nick), $tmp[0]));
+	}
+	if(nick_case_conflict('members', $nick)!==null){
+		return sprintf(_('%s is already registered.'), htmlspecialchars($nick));
 	}
 	$stmt=$db->prepare('SELECT * FROM ' . PREFIX . 'sessions WHERE nickname=? AND status=1;');
 	$stmt->execute([$nick]);
@@ -9201,6 +9232,7 @@ function init_chat(): void
 			['guestvotekick_votes', '3'],
 			['chatters_verbosity', '2'],
 			['chatters_limit', '0'],
+			['case_insensitive_nicks', '0'],
 			['namedoers', '1'],
 			['noignorestaff', '0'],
 			['disableignore', '0'],
@@ -9798,6 +9830,14 @@ function update_db(): void
 		$stmt->execute(['chatters_verbosity', '2']);
 		$stmt->execute(['chatters_limit', '0']);
 	}
+	if($dbversion<78){
+		$check=$db->prepare('SELECT value FROM ' . PREFIX . 'settings WHERE setting=?;');
+		$check->execute(['case_insensitive_nicks']);
+		if($check->fetch(PDO::FETCH_NUM)===false){
+			$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'settings (setting, value) VALUES (?, ?);');
+			$stmt->execute(['case_insensitive_nicks', '0']);
+		}
+	}
 	update_setting('dbversion', DBVERSION);
 	if((int) get_setting('dataencryptionversion')<2 && !migrate_encryption_format($msgencrypted)){
 		return;
@@ -10010,6 +10050,7 @@ function load_settings_options() : array {
 			'memkick' => _('Members can kick, if no moderator is present'),
 			'memkickalways' => _('Members can always kick'),
 			'guestvotekick' => _('Guests can vote to kick other guests, if no staff is present'),
+			'case_insensitive_nicks' => _('Disable nickname case sensitivity'),
 			'forceredirect' => _('Force redirection'),
 			'incognito' => _('Incognito mode'),
 			'sendmail' => _('Send mail on new public message'),
@@ -10186,7 +10227,7 @@ function load_lang(): void
 function load_config(): void
 {
 	define('VERSION', '2.0.7'); // Script version
-	define('DBVERSION', 77); // Database layout version
+	define('DBVERSION', 78); // Database layout version
 	define('MSGENCRYPTED', true); // (ENABLED BY DEFAULT) Store messages encrypted in the database to prevent other database users from reading them - true/false - visit the setup page after editing!
 	define('ENCRYPTKEY_PASS', 'MY_SECRET_KEY'); // Preserve this value to keep existing encrypted data readable
 	define('FILE_ENCRYPTKEY_PASS', 'MY_FILE_SECRET_KEY'); // Use a separate high-entropy secret and preserve it to decrypt uploaded files
