@@ -12,6 +12,9 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
