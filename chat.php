@@ -1605,6 +1605,23 @@ function send_setup(array $C): void
 	}
 	echo '</select></td></tr></table></td></tr>';
 	thr();
+	echo "<tr><td><table id=\"chatters_verbosity\"><tr><th>"._('Chatters list verbosity').'</th><td>';
+	echo "<select name=\"chatters_verbosity\">";
+	$value=(int) get_setting('chatters_verbosity');
+	$verbosity_options=[
+		2 => _('Distinguish admins, mods, members, and guests'),
+		1 => _('Distinguish members and guests only'),
+		0 => _('No distinguishing'),
+	];
+	foreach($verbosity_options as $mode => $label){
+		echo '<option value="'.$mode.'"';
+		if($value === $mode){
+			echo ' selected';
+		}
+		echo '>'.$label.'</option>';
+	}
+	echo '</select></td></tr></table></td></tr>';
+	thr();
 	echo '<tr><td><table id="sysmessages"><tr><th>'._('System messages').'</th><td>';
 	echo '<table>';
 	foreach($C['msg_settings'] as $setting => $title){
@@ -4918,41 +4935,89 @@ function print_chatters(): void
 		$stmt=$db->prepare('SELECT nickname, style, status, exiting, lastpost FROM ' . PREFIX . 'sessions WHERE entry!=0 AND status>0 AND incognito=0 AND nickname NOT IN (SELECT ign FROM '. PREFIX . 'ignored WHERE ignby=? OR ignby=\'*\') AND nickname NOT IN (SELECT ignby FROM '. PREFIX . 'ignored WHERE ign=?) ORDER BY status DESC, lastpost DESC;');
 		$stmt->execute([$U['nickname'], $U['nickname']]);
 		$nc=substr(time(), -6);
-		$G=$M=$S=$A=[];
+		$verbosity=(int) get_setting('chatters_verbosity');
+		$limit=max(0, (int) get_setting('chatters_limit'));
+		$G=$M=$S=$A=$all=[];
+		$total=0;
+		$shown=0;
 		$channellink="<a class=\"channellink\" href=\"$_SERVER[SCRIPT_NAME]?action=post&amp;session=$U[session]&amp;lang=$language&amp;nc=$nc&amp;sendto=";
 		$nicklink="<a class=\"nicklink\" href=\"$_SERVER[SCRIPT_NAME]?action=post&amp;session=$U[session]&amp;lang=$language&amp;nc=$nc&amp;sendto=";
 		while($user=$stmt->fetch(PDO::FETCH_NUM)){
+			++$total;
+			if($limit>0 && $shown>=$limit){
+				continue;
+			}
 			$link=$nicklink.urlencode($user[0]).'" target="post">'.style_this(htmlspecialchars($user[0]), $user[1]).'</a>';
 			if ($user[3]>0) {
 				$link .= '<span class="sysmsg" title="'._('logging out').'">'.get_setting('exitingtxt').'</span>';
 			}
 			$link.=session_afk_indicator((int) $user[4]);
-			if($user[2]<3){ // guest or superguest
-				$G[]=$link;
-			} elseif($user[2]>=7){ // admin or superadmin
-				$A[]=$link;
-			} elseif(($user[2]>=5) && ($user[2]<=6)){ // moderator or supermoderator
-				$S[]=$link;
-			} elseif($user[2]==3){ // member
-				$M[]=$link;
+			if($verbosity===0){
+				$all[]=$link;
+			}elseif($verbosity===1){
+				if($user[2]<3){ // guest or superguest
+					$G[]=$link;
+				}else{ // member, staff, or admin
+					$M[]=$link;
+				}
+			}else{
+				if($user[2]<3){ // guest or superguest
+					$G[]=$link;
+				} elseif($user[2]>=7){ // admin or superadmin
+					$A[]=$link;
+				} elseif(($user[2]>=5) && ($user[2]<=6)){ // moderator or supermoderator
+					$S[]=$link;
+				} elseif($user[2]==3){ // member
+					$M[]=$link;
+				}
+			}
+			++$shown;
+		}
+		$remaining=$total-$shown;
+		if($verbosity===0){
+			if(count($all)>0){
+				echo '<th>'._('Chatters:').'</th><td>&nbsp;</td><td class="chattername">'.implode(' &nbsp; ', $all).'</td>';
+			}
+		}elseif($verbosity===1){
+			if(count($M)>0){
+				if($U['status']>=3){ // can chat in member channel
+					echo '<th>' . $channellink . 's ?" target="post">' . _('Members') . ':</a></th><td>&nbsp;</td><td class="chattername">'.implode(' &nbsp; ', $M).'</td>';
+				} else {
+					echo '<th>'._('Members:').'</th><td>&nbsp;</td><td>'.implode(' &nbsp; ', $M).'</td>';
+				}
+			}
+			if(count($G)>0){
+				echo '<th>' . $channellink . 's *" target="post">' . _('Guests') . ':</a></th><td>&nbsp;</td><td class="chattername">'.implode(' &nbsp; ', $G).'</td>';
+			}
+		}else{
+			if(count($A)>0){
+				if($U['status']>5){ // can chat in admin channel
+					echo '<th>' . $channellink . 's _" target="post">' . _('Admin') . ':</a></th><td>&nbsp;</td><td>'.implode(' &nbsp; ', $A).'</td>';
+				} else {
+					echo '<th>'._('Admin:').'</th><td>&nbsp;</td><td>'.implode(' &nbsp; ', $A).'</td>';
+				}
+			}
+			if(count($S)>0){
+				if($U['status']>4){ // can chat in staff channel
+					echo '<th>' . $channellink . 's &#37;" target="post">' . _('Staff') . ':</a></th><td>&nbsp;</td><td>'.implode(' &nbsp; ', $S).'</td>';
+				} else {
+					echo '<th>'._('Staff:').'</th><td>&nbsp;</td><td>'.implode(' &nbsp; ', $S).'</td>';
+				}
+			}
+			if(count($M)>0){
+				if($U['status']>=3){ // can chat in member channel
+					echo '<th>' . $channellink . 's ?" target="post">' . _('Members') . ':</a></th><td>&nbsp;</td><td class="chattername">'.implode(' &nbsp; ', $M).'</td>';
+				} else {
+					echo '<th>'._('Members:').'</th><td>&nbsp;</td><td>'.implode(' &nbsp; ', $M).'</td>';
+				}
+			}
+			if(count($G)>0){
+				echo '<th>' . $channellink . 's *" target="post">' . _('Guests') . ':</a></th><td>&nbsp;</td><td class="chattername">'.implode(' &nbsp; ', $G).'</td>';
 			}
 		}
-		if($U['status']>5){ // can chat in admin channel
-				echo '<th>' . $channellink . 's _" target="post">' . _('Admin') . ':</a></th><td>&nbsp;</td><td>'.implode(' &nbsp; ', $A).'</td>';
-			} else {
-				echo '<th>'._('Admin:').'</th><td>&nbsp;</td><td>'.implode(' &nbsp; ', $A).'</td>';
+		if($remaining>0){
+			echo '<td>&nbsp;'.sprintf(_('...and %d more'), $remaining).'</td>';
 		}
-		if($U['status']>4){ // can chat in staff channel
-				echo '<th>' . $channellink . 's &#37;" target="post">' . _('Staff') . ':</a></th><td>&nbsp;</td><td>'.implode(' &nbsp; ', $S).'</td>';
-			} else {
-				echo '<th>'._('Staff:').'</th><td>&nbsp;</td><td>'.implode(' &nbsp; ', $S).'</td>';
-		}
-		if($U['status']>=3){ // can chat in member channel
-			echo '<th>' . $channellink . 's ?" target="post">' . _('Members') . ':</a></th><td>&nbsp;</td><td class="chattername">'.implode(' &nbsp; ', $M).'</td>';
-		} else {
-			echo '<th>'._('Members:').'</th><td>&nbsp;</td><td>'.implode(' &nbsp; ', $M).'</td>';
-		}
-		echo '<th>' . $channellink . 's *" target="post">' . _('Guests') . ':</a></th><td>&nbsp;</td><td class="chattername">'.implode(' &nbsp; ', $G).'</td>';
 		echo '</tr></table></div>';
 	}
 }
@@ -6071,11 +6136,23 @@ function get_nowchatting(): void
 	parse_sessions();
 	$stmt=$db->query('SELECT COUNT(*) FROM ' . PREFIX . 'sessions WHERE entry!=0 AND status>0 AND incognito=0;');
 	$count=$stmt->fetch(PDO::FETCH_NUM);
-	echo '<div id="chatters">'.sprintf(_('Currently %d chatter(s) in room:'), $count[0]).'<br>';
+	$total=(int) $count[0];
+	echo '<div id="chatters">'.sprintf(_('Currently %d chatter(s) in room:'), $total).'<br>';
 	if(!get_setting('hidechatters')){
-		$stmt=$db->query('SELECT nickname, style, lastpost FROM ' . PREFIX . 'sessions WHERE entry!=0 AND status>0 AND incognito=0 ORDER BY status DESC, lastpost DESC;');
+		$limit=max(0, (int) get_setting('chatters_limit'));
+		$sql='SELECT nickname, style, lastpost FROM ' . PREFIX . 'sessions WHERE entry!=0 AND status>0 AND incognito=0 ORDER BY status DESC, lastpost DESC';
+		if($limit>0){
+			$sql.=' LIMIT '.$limit;
+		}
+		$stmt=$db->query($sql.';');
+		$shown=0;
 		while($user=$stmt->fetch(PDO::FETCH_NUM)){
 			echo style_this(htmlspecialchars($user[0]), $user[1]).session_afk_indicator((int) $user[2]).' &nbsp; ';
+			++$shown;
+		}
+		$remaining=$total-$shown;
+		if($remaining>0){
+			echo sprintf(_('...and %d more'), $remaining);
 		}
 	}
 	echo '</div>';
@@ -8500,6 +8577,14 @@ function save_setup(array $C): void
 	settype($_POST['dismemcaptcha'], 'int');
 	settype($_POST['guestreg'], 'int');
 	settype($_POST['enfileupload'], 'int');
+	settype($_POST['chatters_verbosity'], 'int');
+	if($_POST['chatters_verbosity']<0 || $_POST['chatters_verbosity']>2){
+		$_POST['chatters_verbosity']=2;
+	}
+	settype($_POST['chatters_limit'], 'int');
+	if($_POST['chatters_limit']<0){
+		$_POST['chatters_limit']=0;
+	}
 	if(isset($_POST['defaulttz'])){
 		$tzs=timezone_identifiers_list();
 		if(!in_array($_POST['defaulttz'], $tzs)){
@@ -9114,6 +9199,8 @@ function init_chat(): void
 			['memkickalways', '0'],
 			['guestvotekick', '0'],
 			['guestvotekick_votes', '3'],
+			['chatters_verbosity', '2'],
+			['chatters_limit', '0'],
 			['namedoers', '1'],
 			['noignorestaff', '0'],
 			['disableignore', '0'],
@@ -9708,6 +9795,8 @@ function update_db(): void
 		$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'settings (setting, value) VALUES (?, ?);');
 		$stmt->execute(['guestvotekick', '0']);
 		$stmt->execute(['guestvotekick_votes', '3']);
+		$stmt->execute(['chatters_verbosity', '2']);
+		$stmt->execute(['chatters_limit', '0']);
 	}
 	update_setting('dbversion', DBVERSION);
 	if((int) get_setting('dataencryptionversion')<2 && !migrate_encryption_format($msgencrypted)){
@@ -9982,6 +10071,7 @@ function load_settings_options() : array {
 			'statsretentiondays' => _('Usage statistics retention (days; 0 keeps forever)'),
 			'kickpenalty' => _('Kick penalty (minutes)'),
 			'guestvotekick_votes' => _('Votes required for guests to kick another guest'),
+			'chatters_limit' => _('Max sessions shown in chatters list (0 shows all)'),
 			'entrywait' => _('Waiting room time (seconds)'),
 			'exitwait' => _('Logout delay (seconds)'),
 			'captchatime' => _('Captcha timeout (seconds)'),
@@ -10029,6 +10119,7 @@ function load_settings_options() : array {
 			'guestreg' => _('Let guests register themselves'),
 			'defaulttz' => _('Default time zone'),
 			'enfileupload' => _('Enable file uploads'),
+			'chatters_verbosity' => _('Chatters list verbosity'),
 		],
 		'translatable_settings' => [
 			'rulestxt',
