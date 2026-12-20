@@ -122,3 +122,13 @@ The following should be escaped by putting `\` in front of it, if you are trying
 I used `/` as delimiter, so you will have to escape that, too. The only options I used is `i` to make the regex case insensitive.
 If you want to test your regex, before applying you can use [this site](http://www.phpliveregex.com/) and enter your Regex and Replacement there and click on preg_replace.
 If you never used regex before, check out [this starting guide](http://docs.activestate.com/komodo/4.4/regex-intro.html) to begin with regular expressions.
+
+See it in action:
+-----------------
+There are multiple chats on Tor using this chat script in production, where you can jump right in and test this script yourself. You will need to use TorBrowser or anoter tor-enabled browser to open these links:
+
+- [Black Hat Chat](http://blkhatjxlrvc5aevqzz5t6kxldayog6jlx5h7glnu44euzongl4fh5ad.onion/)
+- [Abyss Cyber Chat](http://y435nn4wtk4ots4bj3m7fr3ey4tvwjeqnw4o2csvbnt4ayilrwdo77yd.onion/)
+
+- [Red Hat Chat](http://3bu5sy446zbvqugbomvulx4ev43s2tgqcilvsg5oqlvguuziutljzgad.onion/)
+- [可愛い](http://kawaiientmjfx4hjvwyjl2owa3pvrncsaotbws2ichnhh76uxd3yhbyd.onion)
