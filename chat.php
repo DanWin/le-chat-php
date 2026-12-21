@@ -922,12 +922,13 @@ function route_setup(): void
 {
 	global $U;
 	$C = load_settings_options();
+	$setup_errors=[];
 	if(!valid_admin()){
 		send_alogin();
 	}
 	if(!isset($_POST['do'])){
 	}elseif($_POST['do']==='save'){
-		save_setup($C);
+		$setup_errors=save_setup($C);
 	}elseif($_POST['do']==='backup' && $U['status']==8){
 		send_backup($C);
 	}elseif($_POST['do']==='restore' && $U['status']==8){
@@ -946,10 +947,562 @@ function route_setup(): void
 			send_renumber_ids();
 		}
 	}
-	send_setup($C);
+	send_setup($C, $setup_errors);
 }
 
 //  html output subs
+function get_saved_themes(): array
+{
+	$themes=json_decode(get_setting('themes'), true);
+	if(!is_array($themes)){
+		return [];
+	}
+	$valid_themes=[];
+	foreach($themes as $theme){
+		if(!is_array($theme) || !isset($theme['name'], $theme['background'], $theme['text'], $theme['css']) || !is_string($theme['name']) || !is_string($theme['background']) || !is_string($theme['text']) || !is_string($theme['css'])){
+			continue;
+		}
+		if(trim($theme['name'])==='' || !preg_match('/^[a-f0-9]{6}$/i', $theme['background']) || !preg_match('/^[a-f0-9]{6}$/i', $theme['text'])){
+			continue;
+		}
+		$valid_themes[]=[
+			'name'=>trim($theme['name']),
+			'background'=>strtoupper($theme['background']),
+			'text'=>strtoupper($theme['text']),
+			'css'=>$theme['css'],
+		];
+	}
+	return $valid_themes;
+}
+
+function get_builtin_themes(): array
+{
+	return [
+		'builtin:christmas'=>[
+			'name'=>_('Christmas'),
+			'background'=>'07170F',
+			'text'=>'F7F0DE',
+			'css'=>'
+				body {
+					background-color: #07170f;
+					background-image:
+						radial-gradient(circle at 18px 22px, rgba(255,255,255,.58) 1px, transparent 1.8px),
+						radial-gradient(circle at 73px 91px, rgba(255,255,255,.34) 1px, transparent 2px),
+						radial-gradient(ellipse at 50% 0%, rgba(52,112,65,.48), transparent 68%),
+						linear-gradient(155deg, #102c1c 0%, #07140e 72%, #12251a 100%);
+					background-size: 126px 142px, 188px 204px, 100% 100%, 100% 100%;
+					background-attachment: fixed;
+				}
+				body::before {
+					content: "";
+					position: fixed;
+					z-index: 5;
+					top: 0;
+					left: 0;
+					right: 0;
+					height: 5px;
+					pointer-events: none;
+					background: repeating-linear-gradient(115deg, #a32b34 0 12px, #f5eacb 12px 20px, #246a3f 20px 34px, #f5eacb 34px 42px);
+					box-shadow: 0 2px 10px rgba(0,0,0,.4);
+				}
+				body, .messages, .pm_messages { color: #f7f0de; }
+				a:link { color: #91d69d; }
+				a:visited { color: #e6b7cd; }
+				a:hover { color: #ffe28c; }
+				.msg, .staffitem, .roleitem, .roomitem {
+					border: 1px solid rgba(218,190,119,.48);
+					border-left: 3px solid #a93a3d;
+					border-radius: .7rem;
+					background: linear-gradient(135deg, rgba(24,67,42,.96), rgba(11,35,24,.96));
+					box-shadow: inset 0 1px rgba(255,255,255,.08), 0 4px 14px rgba(0,0,0,.24);
+				}
+				.msg:nth-child(even) { border-left-color: #d3b461; }
+				.messageid, th { color: #e6ca82; }
+				.roomnav, .staffnav {
+					padding: .55rem;
+					border: 1px solid rgba(218,190,119,.38);
+					border-radius: .65rem;
+					background: linear-gradient(100deg, rgba(35,79,49,.92), rgba(24,52,36,.92));
+				}
+				#chatters { border: 1px solid rgba(218,190,119,.38); border-radius: .55rem; }
+				#frameset-top, #frameset-bot { border-color: #b9944d; }
+				#manualrefresh { border-color: #e2bd65; background: rgba(99,28,33,.96); color: #fff3d7; }
+				input[type=text], input[type=search], input[type=password], select, textarea {
+					border-color: #55775d;
+					background-color: #10251a;
+					color: #f7f0de;
+				}
+				input[type=submit], button {
+					border-color: #c6a45b;
+					background: linear-gradient(135deg, #285238, #173522);
+					color: #fff2d1;
+					box-shadow: inset 0 1px rgba(255,255,255,.1), 0 2px 6px rgba(0,0,0,.25);
+				}
+				input[type=submit]:hover, button:hover { background: linear-gradient(135deg, #3b7049, #235132); }
+				input:focus, select:focus, textarea:focus, button:focus, a:focus { outline-color: #f0d27d; }
+			',
+		],
+		'builtin:easter'=>[
+			'name'=>_('Easter'),
+			'background'=>'FFF3F0',
+			'text'=>'3B3046',
+			'css'=>'
+				body {
+					background-color: #fff3f0;
+					background-image:
+						radial-gradient(ellipse at 0% 0%, rgba(239,131,169,.52), transparent 44%),
+						radial-gradient(ellipse at 100% 0%, rgba(153,130,207,.48), transparent 46%),
+						radial-gradient(ellipse at 50% 100%, rgba(139,192,127,.4), transparent 56%),
+						repeating-linear-gradient(135deg, rgba(255,255,255,.14) 0 3px, transparent 3px 18px),
+						linear-gradient(145deg, #fff7ed, #eee9fc);
+					background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px, 100% 100%;
+					background-attachment: fixed;
+				}
+				body::before {
+					content: "";
+					position: fixed;
+					z-index: 5;
+					top: 0;
+					left: 0;
+					right: 0;
+					height: 8px;
+					pointer-events: none;
+					background: linear-gradient(90deg, #ed91ae, #ffdf88, #92c98b, #a88bd0, #ed91ae);
+					box-shadow: 0 2px 10px rgba(80,57,90,.24);
+				}
+				body, .messages, .pm_messages { color: #3b3046; }
+				a:link { color: #376c55; }
+				a:visited { color: #80558b; }
+				a:hover { color: #a44f68; }
+				.msg, .staffitem, .roleitem, .roomitem {
+					position: relative;
+					padding-right: 2rem;
+					border: 1px solid #d7b8d7;
+					border-left: 4px solid #d982a7;
+					border-radius: .8rem;
+					background: linear-gradient(135deg, #fff0f4, #fff9eb);
+					box-shadow: inset 0 1px rgba(255,255,255,.9), 0 4px 14px rgba(87,63,100,.15);
+				}
+				.msg:nth-child(3n+2) { border-left-color: #93bf86; background: linear-gradient(135deg, #f1fae9, #fffbea); }
+				.msg:nth-child(3n) { border-left-color: #9c8acb; background: linear-gradient(135deg, #f3efff, #fff5f7); }
+				.msg::after {
+					content: "✿";
+					position: absolute;
+					top: .25rem;
+					right: .55rem;
+					color: #d982a7;
+					font-size: 1.1rem;
+					text-shadow: 0 1px 3px rgba(161,99,130,.25);
+					pointer-events: none;
+				}
+				.msg:nth-child(3n+2)::after { content: "❀"; color: #83aa77; }
+				.msg:nth-child(3n)::after { content: "✿"; color: #9c8acb; }
+				.messageid, th { color: #74527e; }
+				.roomnav, .staffnav {
+					padding: .55rem;
+					border: 1px solid #d7b8d7;
+					border-radius: .7rem;
+					background: linear-gradient(100deg, #fff0f4, #f2efff 56%, #f0f9e9);
+				}
+				#chatters { border: 1px solid #d7b8d7; border-radius: .55rem; }
+				#frameset-top, #frameset-bot { border-color: #d8a8bf; }
+				#manualrefresh { border-color: #d982a7; background: rgba(255,240,244,.96); color: #493547; }
+				input[type=text], input[type=search], input[type=password], select, textarea {
+					border-color: #cdb6d5;
+					background-color: rgba(255,253,248,.96);
+					color: #3b3046;
+				}
+				input[type=submit], button {
+					border-color: #c7a6ce;
+					background: linear-gradient(135deg, #f6dce7, #e6dcf6 55%, #deedd6);
+					color: #40344b;
+					box-shadow: inset 0 1px rgba(255,255,255,.8), 0 3px 8px rgba(87,63,100,.16);
+				}
+				input[type=submit]:hover, button:hover { background: linear-gradient(135deg, #edbfd1, #d6c9ed 55%, #cbe2c0); }
+				input[type=submit].delbutton, button.delbutton {
+					border-color: #76243e;
+					background: linear-gradient(135deg, #a93457, #842d4a);
+					color: #fffaf5;
+				}
+				input[type=submit].delbutton:hover, button.delbutton:hover { background: linear-gradient(135deg, #8f2847, #70243e); }
+				input:focus, select:focus, textarea:focus, button:focus, a:focus { outline-color: #9876a6; }
+			',
+		],
+		'builtin:ocean'=>[
+			'name'=>_('Ocean'),
+			'background'=>'071D2B',
+			'text'=>'E6FAF7',
+			'css'=>'
+				body {
+					background-color: #071d2b;
+					background-image:
+						radial-gradient(circle at 24px 36px, rgba(185,245,236,.36) 1px, transparent 3px),
+						radial-gradient(circle at 82px 104px, rgba(117,214,220,.25) 2px, transparent 4px),
+						radial-gradient(ellipse at 50% 100%, rgba(15,129,145,.48), transparent 62%),
+						linear-gradient(155deg, #0d3446, #071722 75%, #092e36);
+					background-size: 138px 154px, 196px 208px, 100% 100%, 100% 100%;
+					background-attachment: fixed;
+				}
+				body::before {
+					content: "";
+					position: fixed;
+					z-index: 5;
+					top: 0;
+					left: 0;
+					right: 0;
+					height: 6px;
+					pointer-events: none;
+					background: linear-gradient(90deg, #36c7c5, #247da5, #7be0ce, #247da5, #36c7c5);
+					box-shadow: 0 2px 12px rgba(35,196,196,.35);
+				}
+				body, .messages, .pm_messages { color: #e6faf7; }
+				a:link { color: #6de3dc; }
+				a:visited { color: #a9c7ff; }
+				a:hover { color: #ffe28e; }
+				.msg, .staffitem, .roleitem, .roomitem {
+					border: 1px solid rgba(93,201,204,.42);
+					border-left: 4px solid #35c2bd;
+					border-radius: .75rem;
+					background: linear-gradient(135deg, rgba(13,61,76,.97), rgba(8,38,53,.97));
+					box-shadow: inset 0 1px rgba(255,255,255,.08), 0 4px 14px rgba(0,0,0,.26);
+				}
+				.msg:nth-child(even) { border-left-color: #e2bd67; }
+				.messageid, th { color: #8fe1d9; }
+				.roomnav, .staffnav {
+					padding: .55rem;
+					border: 1px solid rgba(93,201,204,.4);
+					border-radius: .65rem;
+					background: linear-gradient(100deg, rgba(17,81,94,.95), rgba(12,50,67,.95));
+				}
+				#chatters { border: 1px solid rgba(93,201,204,.4); border-radius: .55rem; }
+				#frameset-top, #frameset-bot { border-color: #36aaa9; }
+				input[type=text], input[type=search], input[type=password], select, textarea {
+					border-color: #397f84;
+					background-color: #0a2937;
+					color: #e6faf7;
+				}
+				input[type=submit], button {
+					border-color: #55c5bf;
+					background: linear-gradient(135deg, #146777, #104650);
+					color: #effffd;
+					box-shadow: 0 2px 8px rgba(0,0,0,.25);
+				}
+				input[type=submit]:hover, button:hover { background: linear-gradient(135deg, #218e95, #176474); }
+				input:focus, select:focus, textarea:focus, button:focus, a:focus { outline-color: #79eee1; }
+			',
+		],
+		'builtin:cyberpunk'=>[
+			'name'=>_('Cyberpunk'),
+			'background'=>'0C0B20',
+			'text'=>'F4F0FF',
+			'css'=>'
+				body {
+					background-color: #0c0b20;
+					background-image:
+						linear-gradient(rgba(42,231,236,.1) 1px, transparent 1px),
+						linear-gradient(90deg, rgba(42,231,236,.1) 1px, transparent 1px),
+						radial-gradient(ellipse at 50% 0%, rgba(158,34,170,.4), transparent 58%),
+						linear-gradient(160deg, #19112d, #090a19 75%, #17102a);
+					background-size: 38px 38px, 38px 38px, 100% 100%, 100% 100%;
+					background-attachment: fixed;
+				}
+				body::before {
+					content: "";
+					position: fixed;
+					z-index: 5;
+					top: 0;
+					left: 0;
+					right: 0;
+					height: 5px;
+					pointer-events: none;
+					background: linear-gradient(90deg, #00f5d4, #ff3cac, #7b2cff, #00f5d4);
+					box-shadow: 0 0 14px rgba(255,60,172,.6);
+				}
+				body, .messages, .pm_messages { color: #f4f0ff; }
+				a:link { color: #58f6ea; }
+				a:visited { color: #f28ad8; }
+				a:hover { color: #fff18a; text-shadow: 0 0 8px rgba(255,241,138,.65); }
+				.msg, .staffitem, .roleitem, .roomitem {
+					border: 1px solid rgba(128,78,185,.75);
+					border-left: 3px solid #ff3cac;
+					border-radius: .35rem;
+					background: linear-gradient(115deg, rgba(33,22,55,.97), rgba(16,19,43,.97));
+					box-shadow: inset 0 0 14px rgba(50,224,220,.08), 0 0 10px rgba(196,45,177,.18);
+				}
+				.msg:nth-child(even) { border-left-color: #29e6df; box-shadow: inset 0 0 14px rgba(50,224,220,.1), 0 0 10px rgba(41,230,223,.15); }
+				.messageid, th { color: #ff79c8; }
+				.roomnav, .staffnav {
+					padding: .5rem;
+					border: 1px solid rgba(41,230,223,.55);
+					border-radius: .35rem;
+					background: rgba(18,20,45,.94);
+					box-shadow: 0 0 12px rgba(41,230,223,.12);
+				}
+				#chatters { border: 1px solid rgba(41,230,223,.5); }
+				#frameset-top, #frameset-bot { border-color: #ff3cac; }
+				input[type=text], input[type=search], input[type=password], select, textarea {
+					border-color: #804eb9;
+					background-color: #141127;
+					color: #f4f0ff;
+				}
+				input[type=submit], button {
+					border-color: #28e6df;
+					background: linear-gradient(120deg, #28163d, #142742);
+					color: #66fff1;
+					box-shadow: inset 0 0 8px rgba(41,230,223,.14), 0 0 8px rgba(255,60,172,.2);
+				}
+				input[type=submit]:hover, button:hover { background: linear-gradient(120deg, #4a1f57, #17465a); }
+				input:focus, select:focus, textarea:focus, button:focus, a:focus { outline-color: #ff55b8; }
+			',
+		],
+		'builtin:sunset'=>[
+			'name'=>_('Sunset'),
+			'background'=>'281936',
+			'text'=>'FFF1DD',
+			'css'=>'
+				body {
+					background-color: #281936;
+					background-image:
+						radial-gradient(ellipse at 50% 100%, rgba(255,126,87,.48), transparent 48%),
+						radial-gradient(ellipse at 12% 10%, rgba(190,79,132,.3), transparent 46%),
+						radial-gradient(ellipse at 88% 8%, rgba(111,82,160,.32), transparent 48%),
+						linear-gradient(165deg, #3c2344, #21152f 70%, #321b34);
+					background-attachment: fixed;
+				}
+				body::before {
+					content: "";
+					position: fixed;
+					z-index: 5;
+					top: 0;
+					left: 0;
+					right: 0;
+					height: 6px;
+					pointer-events: none;
+					background: linear-gradient(90deg, #f3a45e, #f27167, #b85b93, #f3a45e);
+					box-shadow: 0 2px 12px rgba(242,113,103,.36);
+				}
+				body, .messages, .pm_messages { color: #fff1dd; }
+				a:link { color: #ffc078; }
+				a:visited { color: #e6a8d1; }
+				a:hover { color: #fff0a8; }
+				.msg, .staffitem, .roleitem, .roomitem {
+					border: 1px solid rgba(242,166,119,.45);
+					border-left: 4px solid #ed806f;
+					border-radius: .8rem;
+					background: linear-gradient(135deg, rgba(83,43,73,.96), rgba(45,31,60,.97));
+					box-shadow: inset 0 1px rgba(255,235,214,.09), 0 4px 16px rgba(0,0,0,.24);
+				}
+				.msg:nth-child(even) { border-left-color: #e7b66f; }
+				.messageid, th { color: #ffc078; }
+				.roomnav, .staffnav {
+					padding: .55rem;
+					border: 1px solid rgba(242,166,119,.4);
+					border-radius: .7rem;
+					background: linear-gradient(100deg, rgba(89,48,77,.94), rgba(52,37,71,.94));
+				}
+				#chatters { border: 1px solid rgba(242,166,119,.4); border-radius: .55rem; }
+				#frameset-top, #frameset-bot { border-color: #d97770; }
+				input[type=text], input[type=search], input[type=password], select, textarea {
+					border-color: #90607f;
+					background-color: #30203d;
+					color: #fff1dd;
+				}
+				input[type=submit], button {
+					border-color: #e9a86f;
+					background: linear-gradient(130deg, #9d4f61, #633c68);
+					color: #fff3dc;
+					box-shadow: 0 3px 9px rgba(0,0,0,.24);
+				}
+				input[type=submit]:hover, button:hover { background: linear-gradient(130deg, #bf665f, #824970); }
+				input:focus, select:focus, textarea:focus, button:focus, a:focus { outline-color: #ffc078; }
+			',
+		],
+		'builtin:sakura'=>[
+			'name'=>_('Sakura'),
+			'background'=>'FFF3F7',
+			'text'=>'432D40',
+			'css'=>'
+				body {
+					background-color: #fff3f7;
+					background-image:
+						radial-gradient(ellipse at 0% 0%, rgba(244,145,180,.55), transparent 43%),
+						radial-gradient(ellipse at 100% 0%, rgba(255,211,219,.6), transparent 44%),
+						radial-gradient(ellipse at 50% 100%, rgba(195,184,229,.4), transparent 58%),
+						linear-gradient(145deg, #fff8f8, #f9eff5);
+					background-attachment: fixed;
+				}
+				body::before {
+					content: "";
+					position: fixed;
+					z-index: 5;
+					top: 0;
+					left: 0;
+					right: 0;
+					height: 7px;
+					pointer-events: none;
+					background: linear-gradient(90deg, #d96f98, #f3b3c5, #fff0d6, #c897b4, #d96f98);
+					box-shadow: 0 2px 10px rgba(171,84,124,.25);
+				}
+				body, .messages, .pm_messages { color: #432d40; }
+				a:link { color: #9c3d68; }
+				a:visited { color: #765184; }
+				a:hover { color: #ca567b; }
+				.msg, .staffitem, .roleitem, .roomitem {
+					border: 1px solid #e8bfd0;
+					border-left: 4px solid #d96f98;
+					border-radius: .85rem;
+					background: linear-gradient(135deg, rgba(255,255,255,.96), rgba(255,232,240,.96));
+					box-shadow: inset 0 1px rgba(255,255,255,.95), 0 4px 13px rgba(133,75,105,.13);
+				}
+				.msg:nth-child(even) { border-left-color: #9c83bd; background: linear-gradient(135deg, #fff, #f0eafa); }
+				.msg::after {
+					content: "✿";
+					float: right;
+					margin-left: .5rem;
+					color: #d96f98;
+					font-size: 1.1rem;
+				}
+				.messageid, th { color: #9c3d68; }
+				.roomnav, .staffnav {
+					padding: .55rem;
+					border: 1px solid #e8bfd0;
+					border-radius: .75rem;
+					background: linear-gradient(100deg, #fff0f4, #f5effb);
+				}
+				#chatters { border: 1px solid #e8bfd0; border-radius: .55rem; }
+				#frameset-top, #frameset-bot { border-color: #d99ab4; }
+				input[type=text], input[type=search], input[type=password], select, textarea {
+					border-color: #d9b1c5;
+					background-color: #fffdfc;
+					color: #432d40;
+				}
+				input[type=submit], button {
+					border-color: #d49ab4;
+					background: linear-gradient(135deg, #f5d5e0, #eee5f7);
+					color: #56374e;
+					box-shadow: 0 2px 7px rgba(133,75,105,.13);
+				}
+				input[type=submit]:hover, button:hover { background: linear-gradient(135deg, #edbfd1, #e1d3f0); }
+				input[type=submit].delbutton, button.delbutton {
+					border-color: #68243c;
+					background: linear-gradient(135deg, #9d3e60, #78314f);
+					color: #fffaf5;
+				}
+				input[type=submit].delbutton:hover, button.delbutton:hover { background: linear-gradient(135deg, #84314f, #632841); }
+				input:focus, select:focus, textarea:focus, button:focus, a:focus { outline-color: #bd6389; }
+			',
+		],
+		'builtin:vintage-paper'=>[
+			'name'=>_('Vintage Paper'),
+			'background'=>'F1E6CA',
+			'text'=>'392E22',
+			'css'=>'
+				body {
+					background-color: #f1e6ca;
+					background-image:
+						radial-gradient(rgba(103,75,43,.1) .8px, transparent 1px),
+						linear-gradient(135deg, rgba(255,255,255,.4), transparent 44%),
+						linear-gradient(160deg, #f8efd9, #e9d8b8);
+					background-size: 17px 17px, 100% 100%, 100% 100%;
+					background-attachment: fixed;
+					font-family: Georgia, "Times New Roman", serif;
+				}
+				body::before {
+					content: "";
+					position: fixed;
+					z-index: 5;
+					top: 0;
+					left: 0;
+					right: 0;
+					height: 6px;
+					pointer-events: none;
+					background: repeating-linear-gradient(90deg, #743d34 0 24%, #c69b58 24% 26%, #315744 26% 50%);
+					box-shadow: 0 2px 9px rgba(57,46,34,.24);
+				}
+				body, .messages, .pm_messages { color: #392e22; }
+				a:link { color: #744039; }
+				a:visited { color: #645078; }
+				a:hover { color: #9b5b39; }
+				.msg, .staffitem, .roleitem, .roomitem {
+					border: 1px solid #c8b58c;
+					border-left: 4px solid #8e4a3b;
+					border-radius: .3rem;
+					background: linear-gradient(135deg, rgba(255,250,235,.96), rgba(241,229,199,.96));
+					box-shadow: inset 0 0 0 1px rgba(255,255,255,.5), 0 3px 8px rgba(78,57,35,.14);
+				}
+				.msg:nth-child(even) { border-left-color: #597553; }
+				.messageid, th { color: #744039; }
+				.roomnav, .staffnav {
+					padding: .55rem;
+					border: 1px solid #c8b58c;
+					border-radius: .35rem;
+					background: linear-gradient(100deg, #f7eed9, #eadbbd);
+				}
+				#chatters { border: 1px solid #c8b58c; border-radius: .3rem; }
+				#frameset-top, #frameset-bot { border-color: #98734b; }
+				input[type=text], input[type=search], input[type=password], select, textarea {
+					border-color: #b6a17b;
+					background-color: #fff9e9;
+					color: #392e22;
+					font-family: inherit;
+				}
+				input[type=submit], button {
+					border-color: #a37c4b;
+					background: linear-gradient(135deg, #e2c99a, #c9d0ad);
+					color: #392e22;
+					font-family: inherit;
+					box-shadow: 0 2px 5px rgba(78,57,35,.16);
+				}
+				input[type=submit]:hover, button:hover { background: linear-gradient(135deg, #d4b77f, #b7c397); }
+				input[type=submit].delbutton, button.delbutton {
+					border-color: #54251f;
+					background: linear-gradient(135deg, #814137, #612e29);
+					color: #fff8e9;
+				}
+				input[type=submit].delbutton:hover, button.delbutton:hover { background: linear-gradient(135deg, #6d342d, #512521); }
+				input:focus, select:focus, textarea:focus, button:focus, a:focus { outline-color: #8e4a3b; }
+			',
+		],
+	];
+}
+
+function get_active_theme(): array
+{
+	$selected_theme=get_setting('theme');
+	$builtin_themes=get_builtin_themes();
+	$is_custom_theme=strncmp($selected_theme, 'custom:', 7)===0;
+	if($is_custom_theme){
+		$selected_theme=substr($selected_theme, 7);
+		foreach(get_saved_themes() as $theme){
+			if($theme['name']===$selected_theme){
+				return $theme;
+			}
+		}
+		return [];
+	}
+	if(isset($builtin_themes[$selected_theme])){
+		return $builtin_themes[$selected_theme];
+	}
+	foreach(get_saved_themes() as $theme){
+		if($theme['name']===$selected_theme){
+			return $theme;
+		}
+	}
+	return [];
+}
+
+function get_theme_background_color(): string
+{
+	$theme=get_active_theme();
+	return $theme['background'] ?? get_setting('colbg');
+}
+
+function get_theme_text_color(): string
+{
+	$theme=get_active_theme();
+	return $theme['text'] ?? get_setting('coltxt');
+}
+
 function prepare_stylesheets(string $class): void
 {
 	global $U, $db, $styles;
@@ -1042,13 +1595,17 @@ function prepare_stylesheets(string $class): void
 		$styles['messages'] .= '.msgactions form{display:inline}.msgactions input{font-size:smaller}.replyref{font-size:smaller}';
 	}
 	$css=get_setting('css');
-	$coltxt=get_setting('coltxt');
-	if(!empty($U['bgcolour'])){
+	$theme=get_active_theme();
+	$coltxt=get_theme_text_color();
+	if($theme){
+		$colbg=$theme['background'] ?? get_setting('colbg');
+	}elseif(!empty($U['bgcolour'])){
 		$colbg=$U['bgcolour'];
 	}else{
 		$colbg=get_setting('colbg');
 	}
-	$styles['custom'] = preg_replace("/(\r?\n|\r\n?)/u", '', "body,iframe{background-color:#$colbg;color:#$coltxt} $css");
+	$theme_css=$theme['css'] ?? '';
+	$styles['custom'] = preg_replace("/(\r?\n|\r\n?)/u", '', "body,iframe{background-color:#$colbg;color:#$coltxt} $css $theme_css");
 }
 
 function print_stylesheet(string $class): void
@@ -1080,11 +1637,14 @@ function meta_html() : string {
 	global $U, $db;
 	$colbg = '000000';
 	$description = '';
-	if(!empty($U['bgcolour'])){
+	$theme=get_active_theme();
+	if($theme){
+		$colbg=$theme['background'];
+	}elseif(!empty($U['bgcolour'])){
 		$colbg = $U['bgcolour'];
 	}else{
 		if($db instanceof PDO){
-			$colbg = get_setting('colbg');
+			$colbg = get_theme_background_color();
 			$description = '<meta name="description" content="'.htmlspecialchars(get_setting('metadescription')).'">';
 		}
 	}
@@ -1506,11 +2066,14 @@ function send_captcha(): void
 	echo '</td></tr><tr><td>'.hidden('challenge', $randid).'<input type="text" name="captcha" size="15" autocomplete="off" required></td></tr>';
 }
 
-function send_setup(array $C): void
+function send_setup(array $C, array $errors=[]): void
 {
 	global $U;
 	print_start('setup');
 	echo '<h2>'._('Chat Setup').'</h2>'.form('setup', 'save');
+	foreach($errors as $error){
+		echo '<p class="error">'.htmlspecialchars($error, ENT_QUOTES, 'UTF-8').'</p>';
+	}
 	echo '<table id="guestaccess">';
 	thr();
 	$ga=(int) get_setting('guestaccess');
@@ -1658,6 +2221,64 @@ function send_setup(array $C): void
 		echo "<input type=\"color\" name=\"$setting\" value=\"#".htmlspecialchars(get_setting($setting)).'">';
 		echo '</td></tr></table></td></tr>';
 	}
+	$themes=get_saved_themes();
+	$builtin_themes=get_builtin_themes();
+	$selected_theme=get_setting('theme');
+	thr();
+	echo '<tr><td><table id="theme"><tr><th>'._('Theme selector').'</th><td>';
+	echo '<select id="theme-select" name="theme"><option value="">'.htmlspecialchars(_('Default (existing colours and CSS)'), ENT_QUOTES, 'UTF-8').'</option>';
+	echo '<optgroup label="'.htmlspecialchars(_('Built-in themes'), ENT_QUOTES, 'UTF-8').'">';
+	foreach($builtin_themes as $theme_id => $theme){
+		echo '<option value="'.htmlspecialchars($theme_id, ENT_QUOTES, 'UTF-8').'"';
+		if($selected_theme===$theme_id && !in_array($selected_theme, array_column($themes, 'name'), true)){
+			echo ' selected';
+		}
+		echo '>'.htmlspecialchars($theme['name'], ENT_QUOTES, 'UTF-8').'</option>';
+	}
+	echo '</optgroup>';
+	if($themes){
+		echo '<optgroup label="'.htmlspecialchars(_('Custom themes'), ENT_QUOTES, 'UTF-8').'">';
+	}
+	foreach($themes as $theme){
+		$theme_id='custom:'.$theme['name'];
+		echo '<option value="'.htmlspecialchars($theme_id, ENT_QUOTES, 'UTF-8').'"';
+		if($selected_theme===$theme_id || $selected_theme===$theme['name']){
+			echo ' selected';
+		}
+		echo '>'.htmlspecialchars($theme['name'], ENT_QUOTES, 'UTF-8').'</option>';
+	}
+	if($themes){
+		echo '</optgroup>';
+	}
+	echo '</select></td></tr></table></td></tr>';
+	thr();
+	echo '<tr><td><table id="themes"><tr><th>'._('Additional themes').'</th><td>';
+	echo '<p>'._('Themes apply globally. The default option continues to use the background colour, font colour, and CSS settings above. Built-in themes are ready to use; save custom themes before selecting them.').'</p>';
+	echo '<table><thead><tr><th>'._('Name').'</th><th>'._('Background colour').'</th><th>'._('Font colour').'</th><th>'._('CSS').'</th><th>'._('Remove').'</th></tr></thead>';
+	echo '<tbody>';
+	$print_theme_row=static function(string $index, array $theme): void {
+		$name=htmlspecialchars($theme['name'], ENT_QUOTES, 'UTF-8');
+		$background=htmlspecialchars('#'.$theme['background'], ENT_QUOTES, 'UTF-8');
+		$text=htmlspecialchars('#'.$theme['text'], ENT_QUOTES, 'UTF-8');
+		$css=htmlspecialchars($theme['css'], ENT_QUOTES, 'UTF-8');
+		echo '<tr><td><input type="text" name="theme_entries['.$index.'][name]" value="'.$name.'" maxlength="40"></td>';
+		echo '<td><input type="color" name="theme_entries['.$index.'][background]" value="'.$background.'"></td>';
+		echo '<td><input type="color" name="theme_entries['.$index.'][text]" value="'.$text.'"></td>';
+		echo '<td><textarea name="theme_entries['.$index.'][css]" rows="3" cols="40">'.$css.'</textarea></td>';
+		echo '<td><input type="checkbox" name="theme_entries['.$index.'][remove]" value="1"></td></tr>';
+	};
+	foreach($themes as $index => $theme){
+		$print_theme_row((string) $index, $theme);
+	}
+	$print_theme_row((string) count($themes), [
+		'name'=>'',
+		'background'=>strtoupper(get_setting('colbg')),
+		'text'=>strtoupper(get_setting('coltxt')),
+		'css'=>'',
+	]);
+	echo '</tbody></table>';
+	echo '<button type="submit">'._('Save themes and add another').'</button>';
+	echo '</td></tr></table></td></tr>';
 	thr();
 	echo '<tr><td><table id="captcha"><tr><th>'._('Captcha').'</th><td>';
 	echo '<table>';
@@ -4801,7 +5422,7 @@ function send_login(): void
 	global $language;
 	$ga=(int) get_setting('guestaccess');
 	$allow_guest_registration=guest_registration_allowed();
-	$default_background=get_setting('colbg');
+	$default_background=get_theme_background_color();
 	$custom_colour_default=colour_contrast_ratio('FFFFFF', $default_background)>=colour_contrast_ratio('000000', $default_background) ? 'FFFFFF' : '000000';
 	if($ga===4){
 		send_chat_disabled();
@@ -6466,7 +7087,7 @@ function save_profile() : string {
 			return _('Invalid email address.');
 		}
 	}
-	if(isset($_POST['colour']) && is_string($_POST['colour']) && preg_match('/^#([a-f0-9]{6})$/i', $_POST['colour'], $colour_match) && preg_match('/#([a-f0-9]{6})/i', $U['style'], $current_colour_match) && strtolower($colour_match[1])!==strtolower($current_colour_match[1]) && colour_contrast_ratio($colour_match[1], get_setting('colbg'))<4.5){
+	if(isset($_POST['colour']) && is_string($_POST['colour']) && preg_match('/^#([a-f0-9]{6})$/i', $_POST['colour'], $colour_match) && preg_match('/#([a-f0-9]{6})/i', $U['style'], $current_colour_match) && strtolower($colour_match[1])!==strtolower($current_colour_match[1]) && colour_contrast_ratio($colour_match[1], get_theme_background_color())<4.5){
 		return _('The selected font colour is not readable on the default background colour.');
 	}
 	amend_profile();
@@ -6650,14 +7271,14 @@ function add_user_defaults(string $password): void
 	$selected_colour=$_POST['colour'] ?? null;
 	$custom_colour=$_POST['customcolour'] ?? null;
 	if($selected_colour==='custom' && is_string($custom_colour) && preg_match('/^#([a-f0-9]{6})$/i', $custom_colour, $matches)){
-		if(colour_contrast_ratio($matches[1], get_setting('colbg'))<4.5){
+		if(colour_contrast_ratio($matches[1], get_theme_background_color())<4.5){
 			send_error(_('The selected font colour is not readable on the default background colour.'));
 		}
 		$colour=$matches[1];
-	}elseif(!is_string($selected_colour) || !preg_match('/^[a-f0-9]{6}$/i', $selected_colour) || colour_contrast_ratio($selected_colour, get_setting('colbg'))<4.5){
+	}elseif(!is_string($selected_colour) || !preg_match('/^[a-f0-9]{6}$/i', $selected_colour) || colour_contrast_ratio($selected_colour, get_theme_background_color())<4.5){
 		do{
 			$colour=sprintf('%06X', mt_rand(0, 16581375));
-		}while(colour_contrast_ratio($colour, get_setting('colbg'))<4.5);
+		}while(colour_contrast_ratio($colour, get_theme_background_color())<4.5);
 	}else{
 		$colour=$selected_colour;
 	}
@@ -7254,7 +7875,7 @@ function write_message(array $message): int
 	if($message['poststatus']<9 && get_setting('sendmail')){
 		$subject='New Chat message';
 		$headers='From: '.get_setting('mailsender')."\r\nX-Mailer: PHP/".phpversion()."\r\nContent-Type: text/html; charset=UTF-8\r\n";
-		$body='<html><body style="background-color:#'.get_setting('colbg').';color:#'.get_setting('coltxt').";\">$message[text]</body></html>";
+		$body='<html><body style="background-color:#'.get_theme_background_color().';color:#'.get_theme_text_color().";\">$message[text]</body></html>";
 		mail(get_setting('mailreceiver'), $subject, $body, $headers);
 	}
 	return $message_id;
@@ -8575,10 +9196,71 @@ function send_headers(): void
 	}
 }
 
-function save_setup(array $C): void
+function save_setup(array $C): array
 {
 	global $db;
 	$C = load_settings_options();
+	if(isset($_POST['theme_entries'])){
+		if(!is_array($_POST['theme_entries'])){
+			return [_('Theme entries must be submitted as a list.')];
+		}
+		$themes=[];
+		$theme_names=[];
+		foreach($_POST['theme_entries'] as $entry){
+			if(!is_array($entry)){
+				return [_('Each theme entry must be a set of theme settings.')];
+			}
+			if(isset($entry['remove']) && $entry['remove']==='1'){
+				continue;
+			}
+			$name=isset($entry['name']) && is_string($entry['name']) ? trim($entry['name']) : '';
+			$css=isset($entry['css']) && is_string($entry['css']) ? $entry['css'] : '';
+			if($name===''){
+				if($css!==''){
+					return [_('A theme name is required when theme CSS is provided.')];
+				}
+				continue;
+			}
+			if(preg_match('/^.{1,40}$/us', $name)!==1){
+				return [_('Theme names must be between 1 and 40 characters.')];
+			}
+			$name_key=strtolower($name);
+			if(isset($theme_names[$name_key])){
+				return [_('Theme names must be unique.')];
+			}
+			if(!isset($entry['background'], $entry['text']) || !is_string($entry['background']) || !is_string($entry['text']) || !preg_match('/^#?([a-f0-9]{6})$/i', $entry['background'], $background_match) || !preg_match('/^#?([a-f0-9]{6})$/i', $entry['text'], $text_match) || !is_string($entry['css'] ?? '')){
+				return [_('Theme colours must be six-digit hexadecimal colours, and theme CSS must be text.')];
+			}
+			$themes[]=[
+				'name'=>$name,
+				'background'=>strtoupper($background_match[1]),
+				'text'=>strtoupper($text_match[1]),
+				'css'=>$css,
+			];
+			$theme_names[$name_key]=true;
+		}
+		$selected_theme=isset($_POST['theme']) && is_string($_POST['theme']) ? $_POST['theme'] : '';
+		$builtin_themes=get_builtin_themes();
+		if(!isset($builtin_themes[$selected_theme])){
+			$selected_name=$selected_theme;
+			if(strncmp($selected_name, 'custom:', 7)===0){
+				$selected_name=substr($selected_name, 7);
+			}
+			if(in_array($selected_name, array_column($themes, 'name'), true)){
+				$selected_theme='custom:'.$selected_name;
+			}else{
+				$selected_theme='';
+			}
+		}
+		$encoded_themes=json_encode($themes, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+		if($encoded_themes===false){
+			return [_('The theme settings could not be saved.')];
+		}
+		$_POST['themes']=$encoded_themes;
+		$_POST['theme']=$selected_theme;
+	}else{
+		unset($_POST['theme'], $_POST['themes']);
+	}
 	//sanity checks and escaping
 	foreach($C['msg_settings'] as $setting => $title){
 		$_POST[$setting]=htmlspecialchars($_POST[$setting]);
@@ -8691,6 +9373,7 @@ function save_setup(array $C): void
 			update_setting($setting, $_POST[$setting]);
 		}
 	}
+	return [];
 }
 
 function change_guest_access(int $guest_access) : void {
@@ -8881,7 +9564,7 @@ function print_colours(): void
 		'Yellow'=>['FFFF00', _('Yellow')],
 		'YellowGreen'=>['9ACD32', _('Yellow green')],
 	];
-	$background=get_setting('colbg');
+	$background=get_theme_background_color();
 	foreach($colours as $colour){
 		if(colour_contrast_ratio($colour[0], $background)>=4.5){
 			echo "<option value=\"$colour[0]\" style=\"color:#$colour[0];\">$colour[1]</option>";
@@ -9201,6 +9884,8 @@ function init_chat(): void
 			['dbversion', DBVERSION],
 			['dataencryptionversion', '2'],
 			['css', ''],
+			['themes', '[]'],
+			['theme', ''],
 			['memberexpire', '60'],
 			['guestexpire', '15'],
 			['afk_timeout', '0'],
@@ -10161,6 +10846,8 @@ function load_settings_options() : array {
 			'defaulttz' => _('Default time zone'),
 			'enfileupload' => _('Enable file uploads'),
 			'chatters_verbosity' => _('Chatters list verbosity'),
+			'theme'=> _('Theme selector'),
+			'themes'=> _('Additional themes'),
 		],
 		'translatable_settings' => [
 			'rulestxt',

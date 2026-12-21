@@ -53,6 +53,8 @@ Administration:
 
 After upgrading, visit the Setup page once to apply the database updates. Admins can create custom roles and assign them to members; custom permissions supplement the existing built-in roles. Staff with room-management permission can create rooms restricted by built-in role and, optionally, a custom role. Members can report messages for review in the staff inbox. PGP login and password recovery require a PGP public key; email login and password reset require a verified email address.
 
+Admins can select built-in seasonal themes or define custom named global themes in Setup, each with its own background colour, font colour, and CSS. The default option continues to use the existing global colour and CSS settings.
+
 The database update encrypts PGP public keys and replaces stored nicknames and account-name references with keyed lookup tokens. The encrypted identity mapping preserves names for the application; equality and case-insensitive lookup patterns remain visible to the database. Keep `ENCRYPTKEY_PASS` unchanged and backed up or the encrypted names and PGP keys cannot be recovered. The migration is automatic when visiting Setup; back up the database first.
 
 Staff with moderation access can kick reported users from the staff inbox; this applies the configured kick penalty. Staff-log entries, including usernames and deleted-message contents, are encrypted at rest with the database encryption key and decrypted for authorized viewers. Existing log entries are encrypted when you visit the Setup page after upgrading. Because the log can contain private message content, grant staff-log access only to trusted staff and keep `ENCRYPTKEY_PASS` backed up securely.
