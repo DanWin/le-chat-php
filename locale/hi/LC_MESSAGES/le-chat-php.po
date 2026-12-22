@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 17:30+0100\n"
-"PO-Revision-Date: 2026-11-30 16:37+0000\n"
+"PO-Revision-Date: 2026-12-22 17:23+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Hindi <https://weblate.danwin1210.de/projects/DanWin/le-chat-"
 "php/hi/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: chat.php:90 api/auth.php:23
 #, php-format
@@ -25,74 +25,68 @@ msgid "The %s extension of PHP is required, please install it first."
 msgstr "PHP का %s एक्सटेंशन आवश्यक है, कृपया इसे पहले इंस्टॉल करें।"
 
 #: chat.php:438
-#, fuzzy
 msgid "Invalid encrypted room data."
-msgstr "एन्क्रिप्ट किए गए डेटाबेस की सामग्री अमान्य है।"
+msgstr "अमान्य एन्क्रिप्टेड रूम डेटा।"
 
 #: chat.php:551
-#, fuzzy
 msgid "Invalid room name or expiration."
-msgstr "भूमिका का नाम या अनुमतियाँ अमान्य हैं।"
+msgstr "अमान्य रूम नाम या समाप्ति अवधि।"
 
 #: chat.php:554 chat.php:700
 msgid "A room with that name already exists."
 msgstr "इस नाम का कमरा पहले से मौजूद है।"
 
 #: chat.php:558
-#, fuzzy
 msgid "Invalid group chat members."
-msgstr "भूमिका का नाम या अनुमतियाँ अमान्य हैं।"
+msgstr "अमान्य समूह चैट सदस्य।"
 
 #: chat.php:572
 msgid "Choose at least one other member for the group chat."
-msgstr ""
+msgstr "समूह चैट के लिए कम-से-कम एक अन्य सदस्य चुनें।"
 
 #: chat.php:578
-#, fuzzy
 msgid "Group chat created."
-msgstr "रूम बनाया गया।"
+msgstr "समूह चैट बनाई गई।"
 
 #: chat.php:595 chat.php:9322
 msgid "Private group chat"
-msgstr ""
+msgstr "निजी समूह चैट"
 
 #: chat.php:643 chat.php:4031
-#, fuzzy
 msgid "Group chats"
-msgstr "चैट नष्ट करें"
+msgstr "समूह चैट"
 
 #: chat.php:647
 msgid "Create a private group chat"
-msgstr ""
+msgstr "निजी समूह चैट बनाएँ"
 
 #: chat.php:648
-#, fuzzy
 msgid "Group chat name"
-msgstr "चैट नाम"
+msgstr "समूह चैट का नाम"
 
 #: chat.php:649
 msgid "Expires after"
-msgstr ""
+msgstr "इतने समय बाद समाप्त होगा"
 
 #: chat.php:650 chat.php:758
 msgid "1 hour"
-msgstr ""
+msgstr "1 घंटा"
 
 #: chat.php:650 chat.php:758
 msgid "6 hours"
-msgstr ""
+msgstr "6 घंटे"
 
 #: chat.php:650 chat.php:758
 msgid "24 hours"
-msgstr ""
+msgstr "24 घंटे"
 
 #: chat.php:650 chat.php:758
 msgid "7 days"
-msgstr ""
+msgstr "7 दिन"
 
 #: chat.php:650 chat.php:758
 msgid "30 days"
-msgstr ""
+msgstr "30 दिन"
 
 #: chat.php:653 chat.php:2825 chat.php:2836 chat.php:3190 chat.php:4020
 #: chat.php:5792 chat.php:5817
@@ -100,18 +94,16 @@ msgid "Members"
 msgstr "सदस्य"
 
 #: chat.php:661
-#, fuzzy
 msgid "Create group chat"
-msgstr "बॉट बनाएँ"
+msgstr "समूह चैट बनाएँ"
 
 #: chat.php:664 chat.php:4037
-#, fuzzy
 msgid "Joinable group chats"
-msgstr "चैट अक्षम करें"
+msgstr "वे समूह चैट जिनमें शामिल हुआ जा सकता है"
 
 #: chat.php:666 chat.php:4039
 msgid "Join"
-msgstr ""
+msgstr "शामिल हों"
 
 #: chat.php:670 chat.php:779 chat.php:925 chat.php:9052 chat.php:9077
 #: chat.php:9524 chat.php:9655 chat.php:9704 bots.php:207
@@ -125,12 +117,11 @@ msgstr "रूम का नाम या पहुँच स्तर अमा
 
 #: chat.php:694
 msgid "Group chats must be restricted to members or staff."
-msgstr ""
+msgstr "समूह चैट केवल सदस्यों या कर्मचारियों तक सीमित होनी चाहिए।"
 
 #: chat.php:697
-#, fuzzy
 msgid "Invalid room expiration."
-msgstr "अमान्य बॉट कार्रवाई।"
+msgstr "अमान्य रूम समाप्ति अवधि।"
 
 #: chat.php:706 chat.php:843
 msgid "The selected role does not exist."
@@ -182,19 +173,19 @@ msgstr "कोई अतिरिक्त प्रतिबंध नहीं
 
 #: chat.php:756
 msgid "Create as a private group chat"
-msgstr ""
+msgstr "निजी समूह चैट के रूप में बनाएँ"
 
 #: chat.php:757
 msgid "Allow members to join this group chat"
-msgstr ""
+msgstr "सदस्यों को इस समूह चैट में शामिल होने दें"
 
 #: chat.php:758
 msgid "Expiration"
-msgstr ""
+msgstr "समाप्ति"
 
 #: chat.php:758
 msgid "Never"
-msgstr ""
+msgstr "कभी नहीं"
 
 #: chat.php:758
 msgid "Create room"
@@ -210,7 +201,7 @@ msgstr "कस्टम भूमिकाएँ"
 
 #: chat.php:775
 msgid "Expires"
-msgstr ""
+msgstr "समाप्त होता है"
 
 #: chat.php:796 chat.php:816
 msgid "Invalid role name or permissions."
@@ -306,31 +297,31 @@ msgstr "वर्तमान भूमिका असाइनमेंट"
 
 #: chat.php:990
 msgid "Christmas"
-msgstr ""
+msgstr "क्रिसमस"
 
 #: chat.php:1054
 msgid "Easter"
-msgstr ""
+msgstr "ईस्टर"
 
 #: chat.php:1140
 msgid "Ocean"
-msgstr ""
+msgstr "महासागर"
 
 #: chat.php:1203
 msgid "Cyberpunk"
-msgstr ""
+msgstr "साइबरपंक"
 
 #: chat.php:1267
 msgid "Sunset"
-msgstr ""
+msgstr "सूर्यास्त"
 
 #: chat.php:1329
 msgid "Sakura"
-msgstr ""
+msgstr "साकुरा"
 
 #: chat.php:1404
 msgid "Vintage Paper"
-msgstr ""
+msgstr "विंटेज कागज़"
 
 #: chat.php:1738 chat.php:2177 chat.php:2199 chat.php:2216 chat.php:2366
 #: chat.php:2487 chat.php:5369
@@ -340,12 +331,12 @@ msgstr "अक्षम"
 #: chat.php:1740
 #, php-format
 msgid "Sound %d"
-msgstr ""
+msgstr "ध्वनि %d"
 
 #: chat.php:1744
 #, php-format
 msgid "Preview sound %d"
-msgstr ""
+msgstr "ध्वनि का पूर्वावलोकन %d"
 
 #: chat.php:1765 chat.php:3012 chat.php:10347 chat.php:10590
 msgid "Initial Setup"
@@ -469,9 +460,8 @@ msgid "Members only"
 msgstr "केवल सदस्य"
 
 #: chat.php:2219
-#, fuzzy
 msgid "Moderators only"
-msgstr "मॉडरेटर"
+msgstr "केवल मॉडरेटर"
 
 #: chat.php:2220 chat.php:5072
 msgid "Admin only"
@@ -479,19 +469,19 @@ msgstr "केवल व्यवस्थापक"
 
 #: chat.php:2231 chat.php:11435
 msgid "Chatters list verbosity"
-msgstr ""
+msgstr "चैटर सूची का विवरण स्तर"
 
 #: chat.php:2235
 msgid "Distinguish admins, mods, members, and guests"
-msgstr ""
+msgstr "एडमिन, मॉडरेटर, सदस्य और अतिथि अलग-अलग दिखाएँ"
 
 #: chat.php:2236
 msgid "Distinguish members and guests only"
-msgstr ""
+msgstr "केवल सदस्यों और अतिथियों को अलग-अलग दिखाएँ"
 
 #: chat.php:2237
 msgid "No distinguishing"
-msgstr ""
+msgstr "कोई भेद नहीं"
 
 #: chat.php:2248
 msgid "System messages"
@@ -500,35 +490,35 @@ msgstr "सिस्टम संदेश"
 #: chat.php:2260 chat.php:2454 chat.php:3135
 msgid "Enter text for each language (leave blank to use default):"
 msgstr ""
+"हर भाषा के लिए टेक्स्ट दर्ज करें (डिफ़ॉल्ट इस्तेमाल करने के लिए खाली छोड़ें):"
 
 #: chat.php:2265 chat.php:2459 chat.php:3140
 msgid "Leave blank to use default value"
-msgstr ""
+msgstr "डिफ़ॉल्ट मान इस्तेमाल करने के लिए खाली छोड़ें"
 
 #: chat.php:2270 chat.php:2464 chat.php:3144
 msgid "Default (fallback):"
-msgstr ""
+msgstr "डिफ़ॉल्ट (फ़ॉलबैक):"
 
 #: chat.php:2288 chat.php:11436
 msgid "Theme selector"
-msgstr ""
+msgstr "थीम चयनकर्ता"
 
 #: chat.php:2289
 msgid "Default (existing colours and CSS)"
-msgstr ""
+msgstr "डिफ़ॉल्ट (मौजूदा रंग और CSS)"
 
 #: chat.php:2290
 msgid "Built-in themes"
-msgstr ""
+msgstr "अंतर्निर्मित थीम"
 
 #: chat.php:2300
-#, fuzzy
 msgid "Custom themes"
-msgstr "कस्टम भूमिकाएँ"
+msgstr "कस्टम थीम"
 
 #: chat.php:2315 chat.php:11437
 msgid "Additional themes"
-msgstr ""
+msgstr "अतिरिक्त थीम"
 
 #: chat.php:2316
 msgid ""
@@ -536,6 +526,9 @@ msgid ""
 "colour, font colour, and CSS settings above. Built-in themes are ready to "
 "use; save custom themes before selecting them."
 msgstr ""
+"थीम सभी जगह लागू होती हैं। डिफ़ॉल्ट विकल्प ऊपर दी गई बैकग्राउंड का रंग, फ़ॉन्ट का रंग और "
+"CSS सेटिंग का इस्तेमाल जारी रखता है। अंतर्निर्मित थीम इस्तेमाल के लिए तैयार हैं; कस्टम थीम "
+"चुनने से पहले उन्हें सहेजें।"
 
 #: chat.php:2317 bots.php:183
 msgid "Name"
@@ -551,16 +544,15 @@ msgstr "फ़ॉन्ट रंग"
 
 #: chat.php:2317
 msgid "CSS"
-msgstr ""
+msgstr "CSS"
 
 #: chat.php:2317 chat.php:3611
-#, fuzzy
 msgid "Remove"
-msgstr "भूमिका हटाएँ"
+msgstr "हटाएँ"
 
 #: chat.php:2340
 msgid "Save themes and add another"
-msgstr ""
+msgstr "थीम सहेजें और एक और जोड़ें"
 
 #: chat.php:2343 chat.php:11427
 msgid "Captcha"
@@ -623,12 +615,11 @@ msgstr "डिफ़ॉल्ट समय क्षेत्र"
 
 #: chat.php:2441 chat.php:11432
 msgid "Default sound for new room messages"
-msgstr ""
+msgstr "नए रूम संदेशों के लिए डिफ़ॉल्ट ध्वनि"
 
 #: chat.php:2442 chat.php:11433
-#, fuzzy
 msgid "Default sound for private messages"
-msgstr "निजी संदेश भेजें"
+msgstr "निजी संदेशों के लिए डिफ़ॉल्ट ध्वनि"
 
 #: chat.php:2497 chat.php:3602 chat.php:3637 chat.php:3699 chat.php:3741
 msgid "Apply"
@@ -643,9 +634,8 @@ msgid "Destroy chat"
 msgstr "चैट नष्ट करें"
 
 #: chat.php:2505
-#, fuzzy
 msgid "Renumber IDs"
-msgstr "सदस्य"
+msgstr "ID फिर से क्रमांकित करें"
 
 #: chat.php:2528
 msgid "The backup is invalid or could not be decrypted."
@@ -653,7 +643,7 @@ msgstr "बैकअप अमान्य है या उसे डिक्�
 
 #: chat.php:2561 chat.php:2568
 msgid "The nickname filter backup is invalid."
-msgstr ""
+msgstr "उपनाम फ़िल्टर का बैकअप अमान्य है।"
 
 #: chat.php:2822 chat.php:2833
 msgid "Settings"
@@ -665,9 +655,8 @@ msgid "Filter"
 msgstr "फ़िल्टर"
 
 #: chat.php:2824 chat.php:2835 chat.php:3124
-#, fuzzy
 msgid "Nickname filter"
-msgstr "उपनाम"
+msgstr "उपनाम फ़िल्टर"
 
 #: chat.php:2826 chat.php:2837 chat.php:5481 chat.php:5489
 msgid "Notes"
@@ -675,7 +664,7 @@ msgstr "नोटस"
 
 #: chat.php:2827 chat.php:2838
 msgid "Bots"
-msgstr ""
+msgstr "बॉट"
 
 #: chat.php:2828
 msgid "Backup"
@@ -695,6 +684,8 @@ msgid ""
 "counters? Message numbers, reply links, file links and room/role references "
 "will be updated accordingly."
 msgstr ""
+"क्या सभी टेबल ID को 1 से शुरू करके फिर से क्रमांकित करें और ऑटो-इन्क्रीमेंट काउंटर रीसेट करें? "
+"संदेश नंबर, जवाब लिंक, फ़ाइल लिंक और रूम/भूमिका संदर्भ तदनुसार अपडेट किए जाएंगे।"
 
 #: chat.php:2852 chat.php:2995 chat.php:3004 chat.php:3763 chat.php:3775
 #: chat.php:4197 chat.php:4999 chat.php:9431
@@ -707,13 +698,13 @@ msgid "No"
 msgstr "नहीं"
 
 #: chat.php:2955 chat.php:2982
-#, fuzzy, php-format
+#, php-format
 msgid "Could not renumber IDs: %s"
-msgstr "स्टाफ लॉग एन्क्रिप्ट नहीं किए जा सके: %s"
+msgstr "ID फिर से क्रमांकित नहीं किए जा सके: %s"
 
 #: chat.php:2988
 msgid "All IDs have been renumbered starting from 1."
-msgstr ""
+msgstr "सभी ID को 1 से शुरू करते हुए फिर से क्रमांकित किया गया है।"
 
 #: chat.php:2994 chat.php:3003 chat.php:4992 chat.php:9423
 msgid "Are you sure?"
@@ -849,13 +840,12 @@ msgid "Linkfilter"
 msgstr "लिंकफ़िल्टर"
 
 #: chat.php:3124 chat.php:3596
-#, fuzzy
 msgid "Global ignore"
-msgstr "ग्लोबल पासवर्ड:"
+msgstr "वैश्विक अनदेखी"
 
 #: chat.php:3124 chat.php:3343
 msgid "Usage statistics"
-msgstr ""
+msgstr "उपयोग के आँकड़े"
 
 #: chat.php:3129
 msgid "View"
@@ -952,50 +942,49 @@ msgid ""
 "Usage statistics collection is disabled. Enable it on the Setup page to "
 "collect statistics."
 msgstr ""
+"उपयोग के आँकड़ों का संग्रह बंद है। आँकड़े एकत्र करने के लिए सेटअप पृष्ठ पर इसे चालू करें।"
 
 #: chat.php:3351
 msgid "Grouping"
-msgstr ""
+msgstr "समूहीकरण"
 
 #: chat.php:3352
 msgid "Hourly"
-msgstr ""
+msgstr "प्रति घंटा"
 
 #: chat.php:3352
 msgid "Daily"
-msgstr ""
+msgstr "दैनिक"
 
 #: chat.php:3352
 msgid "Weekly"
-msgstr ""
+msgstr "साप्ताहिक"
 
 #: chat.php:3359
 msgid "Show"
-msgstr ""
+msgstr "दिखाएँ"
 
 #: chat.php:3362
 msgid "No statistics collected yet."
-msgstr ""
+msgstr "अभी तक कोई आँकड़ा एकत्र नहीं किया गया है।"
 
 #: chat.php:3366
 msgid "Day"
-msgstr ""
+msgstr "दिन"
 
 #: chat.php:3368
 msgid "Week starting"
-msgstr ""
+msgstr "सप्ताह की शुरुआत"
 
 #: chat.php:3370
 msgid "Hour"
-msgstr ""
+msgstr "घंटा"
 
 #: chat.php:3372
-#, fuzzy
 msgid "Logins"
-msgstr "लॉग इन करें"
+msgstr "लॉगिन"
 
 #: chat.php:3372
-#, fuzzy
 msgid "Messages"
 msgstr "संदेश"
 
@@ -1004,23 +993,20 @@ msgid "Private messages"
 msgstr "निजी संदेश"
 
 #: chat.php:3372
-#, fuzzy
 msgid "Registrations"
-msgstr "रिव्हीजन:"
+msgstr "पंजीकरण"
 
 #: chat.php:3372
-#, fuzzy
 msgid "Applicant registrations"
-msgstr "आवेदक पंजीकृत"
+msgstr "आवेदक पंजीकरण"
 
 #: chat.php:3372
-#, fuzzy
 msgid "Kicks"
-msgstr "बाहर निकाले"
+msgstr "किक"
 
 #: chat.php:3385
 msgid "Total"
-msgstr ""
+msgstr "कुल"
 
 #: chat.php:3396
 msgid "Incorrect regular expression!"
@@ -1041,29 +1027,28 @@ msgstr ""
 
 #: chat.php:3479
 msgid "Filter pattern cannot be empty."
-msgstr ""
+msgstr "फ़िल्टर पैटर्न खाली नहीं हो सकता।"
 
 #: chat.php:3482
-#, fuzzy
 msgid "Invalid filter type."
-msgstr "अमान्य ईमेल पता।"
+msgstr "अमान्य फ़िल्टर प्रकार।"
 
 #: chat.php:3485
 msgid "Filter pattern is too long (max 255 characters)."
-msgstr ""
+msgstr "फ़िल्टर पैटर्न बहुत लंबा है (अधिकतम 255 अक्षर)।"
 
 #: chat.php:3488
 msgid "Invalid regular expression for filter pattern."
-msgstr ""
+msgstr "फ़िल्टर पैटर्न के लिए नियमित अभिव्यक्ति अमान्य है।"
 
 #: chat.php:3574
 msgid "Nickname cannot be empty."
-msgstr ""
+msgstr "उपनाम खाली नहीं हो सकता।"
 
 #: chat.php:3582
-#, fuzzy, php-format
+#, php-format
 msgid "%s is already globally ignored."
-msgstr "%s पहले से ही पंजीकृत है."
+msgstr "%s पहले से ही वैश्विक रूप से अनदेखा है।"
 
 #: chat.php:3597
 msgid ""
@@ -1071,20 +1056,21 @@ msgid ""
 "treats them as ignored: their messages are hidden and they disappear from "
 "chatter and private-message recipient lists."
 msgstr ""
+"वैश्विक रूप से अनदेखे उपयोगकर्ता अपने संदेश अभी भी देख सकते हैं, लेकिन बाकी सभी उन्हें अनदेखा "
+"मानते हैं: उनके संदेश छिपे रहते हैं और वे चैट तथा निजी संदेशों के प्राप्तकर्ता सूची से गायब हो "
+"जाते हैं।"
 
 #: chat.php:3600 chat.php:3736
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #: chat.php:3609
-#, fuzzy
 msgid "Globally ignored"
-msgstr "ग्लोबल पासवर्ड:"
+msgstr "वैश्विक रूप से अनदेखा"
 
 #: chat.php:3615
-#, fuzzy
 msgid "New globally ignored nickname:"
-msgstr "निम्नलिखित उपनाम:"
+msgstr "नया वैश्विक रूप से अनदेखा उपनाम:"
 
 #: chat.php:3617 chat.php:3682 chat.php:3723 chat.php:3776
 msgid "Add"
@@ -1120,54 +1106,48 @@ msgid "New filter:"
 msgstr "नया फ़िल्टर:"
 
 #: chat.php:3733
-#, fuzzy
 msgid "Nickname Filter"
-msgstr "उपनाम"
+msgstr "उपनाम फ़िल्टर"
 
 #: chat.php:3737
 msgid "Pattern"
-msgstr ""
+msgstr "पैटर्न"
 
 #: chat.php:3738
-#, fuzzy
 msgid "Type"
-msgstr "टाइप करें "
+msgstr "प्रकार"
 
 #: chat.php:3739
-#, fuzzy
 msgid "Match Mode"
-msgstr "मिलान"
+msgstr "मिलान मोड"
 
 #: chat.php:3740
-#, fuzzy
 msgid "Case Sensitive"
-msgstr "केस सेन्सेटिव्ह"
+msgstr "अक्षर-आकार के प्रति संवेदनशील"
 
 #: chat.php:3745
 msgid "Exact match"
-msgstr ""
+msgstr "सटीक मिलान"
 
 #: chat.php:3746
 msgid "Partial match"
-msgstr ""
+msgstr "आंशिक मिलान"
 
 #: chat.php:3747
 msgid "Prefix match"
-msgstr ""
+msgstr "उपसर्ग मिलान"
 
 #: chat.php:3748
 msgid "Suffix match"
-msgstr ""
+msgstr "प्रत्यय मिलान"
 
 #: chat.php:3749
-#, fuzzy
 msgid "Regular Expression"
-msgstr "ग़लत रेगुलर एक्सप्रेशन!"
+msgstr "नियमित अभिव्यक्ति"
 
 #: chat.php:3836
-#, fuzzy
 msgid "Custom frame"
-msgstr "कस्टम भूमिकाएँ"
+msgstr "कस्टम फ़्रेम"
 
 #: chat.php:3897 chat.php:5137
 msgid "Send a private message"
@@ -1182,9 +1162,8 @@ msgid "No private messages yet."
 msgstr "अभी तक कोई निजी संदेश नहीं है।"
 
 #: chat.php:3978 chat.php:4085
-#, fuzzy
 msgid "New messages loaded."
-msgstr "अस्वीकृत को संदेश भेजें:"
+msgstr "नए संदेश लोड हो गए।"
 
 #: chat.php:3985
 msgid ""
@@ -1216,26 +1195,24 @@ msgid "Open room"
 msgstr "खुला कमरा"
 
 #: chat.php:4028 chat.php:9024
-#, fuzzy
 msgid "Search messages"
-msgstr "संदेश हटा दे"
+msgstr "संदेश खोजें"
 
 #: chat.php:4028 chat.php:9025
 msgid "Search"
-msgstr ""
+msgstr "खोजें"
 
 #: chat.php:4029
 msgid "My bookmarks"
-msgstr ""
+msgstr "मेरे बुकमार्क"
 
 #: chat.php:4046 chat.php:9502
 msgid "Staff inbox"
 msgstr "स्टाफ़ इनबॉक्स"
 
 #: chat.php:4049 chat.php:9643
-#, fuzzy
 msgid "Staff broadcast"
-msgstr "स्टाफ़ इनबॉक्स"
+msgstr "स्टाफ़ प्रसारण"
 
 #: chat.php:4052 chat.php:9695
 msgid "Staff log"
@@ -1259,16 +1236,15 @@ msgstr "उपर"
 
 #: chat.php:4110
 msgid "You were mentioned"
-msgstr ""
+msgstr "आपका उल्लेख किया गया"
 
 #: chat.php:4124
 msgid "Your session is about to expire due to inactivity."
-msgstr ""
+msgstr "निष्क्रियता के कारण आपका सत्र समाप्त होने वाला है।"
 
 #: chat.php:4125
-#, fuzzy
 msgid "Extend session"
-msgstr "सक्रिय सेशन"
+msgstr "सत्र बढ़ाएँ"
 
 #: chat.php:4143 chat.php:4149 chat.php:6890 chat.php:8589
 msgid "Invalid/expired session"
@@ -1279,18 +1255,16 @@ msgid "Delete selected messages"
 msgstr "चयनित संदेश हटाएँ"
 
 #: chat.php:4159
-#, fuzzy
 msgid "Clean inbox"
-msgstr "स्टाफ़ इनबॉक्स"
+msgstr "इनबॉक्स साफ़ करें"
 
 #: chat.php:4188 chat.php:4931 chat.php:5209 chat.php:5448
 msgid "Back to the chat."
 msgstr "चैट पर वापस जाएँ।"
 
 #: chat.php:4196
-#, fuzzy
 msgid "Are you sure you want to delete all messages in your inbox?"
-msgstr "अपने इनबॉक्स में %d संदेश पढ़ें"
+msgstr "क्या आप वाकई अपने इनबॉक्स के सभी संदेश हटाना चाहते हैं?"
 
 #: chat.php:4211 chat.php:4228
 msgid "Admin notes"
@@ -1364,22 +1338,25 @@ msgid "Newer"
 msgstr "नये"
 
 #: chat.php:4362
-#, fuzzy
 msgid "The sodium extension is required to encrypt uploaded files."
-msgstr "सहेजे गए नोट्स को एन्क्रिप्ट करने के लिए sodium एक्सटेंशन आवश्यक है।"
+msgstr ""
+"अपलोड की गई फ़ाइलों को एन्क्रिप्ट करने के लिए sodium एक्सटेंशन आवश्यक है।"
 
 #: chat.php:4376
 msgid ""
 "OpenSSL AES-256-GCM or libsodium XChaCha20-Poly1305 is required to encrypt "
 "uploaded files."
 msgstr ""
+"अपलोड की गई फ़ाइलों को एन्क्रिप्ट करने के लिए OpenSSL AES-256-GCM या libsodium "
+"XChaCha20-Poly1305 आवश्यक है।"
 
 #: chat.php:4382
-#, fuzzy
 msgid ""
 "The uploaded-file encryption password must be different from the database "
 "encryption password."
-msgstr "बूटस्ट्रैप पासवर्ड, दोनों नए DMS पासवर्ड से अलग होना चाहिए।"
+msgstr ""
+"अपलोड की गई फ़ाइलों के एन्क्रिप्शन का पासवर्ड, डेटाबेस एन्क्रिप्शन के पासवर्ड से अलग होना "
+"चाहिए।"
 
 #: chat.php:4390
 msgid "The sodium extension is required to encrypt database content."
@@ -1425,67 +1402,65 @@ msgstr "डेटाबेस एन्क्रिप्शन माइग्�
 
 #: chat.php:4550
 msgid "Could not determine uploaded file size."
-msgstr ""
+msgstr "अपलोड की गई फ़ाइल का आकार निर्धारित नहीं किया जा सका।"
 
 #: chat.php:4565 chat.php:7818
 msgid "Could not read uploaded file."
-msgstr ""
+msgstr "अपलोड की गई फ़ाइल पढ़ी नहीं जा सकी।"
 
 #: chat.php:4575
-#, fuzzy
 msgid "Could not encrypt uploaded file chunk."
-msgstr "स्टाफ लॉग एन्क्रिप्ट नहीं किए जा सके: %s"
+msgstr "अपलोड की गई फ़ाइल के हिस्से को एन्क्रिप्ट नहीं किया जा सका।"
 
 #: chat.php:4597 chat.php:4672 chat.php:4720
 msgid "Stored file data is incomplete."
-msgstr ""
+msgstr "संग्रहीत फ़ाइल का डेटा अधूरा है।"
 
 #: chat.php:4611 chat.php:4616 chat.php:4630 chat.php:4636 chat.php:4641
 #: chat.php:4650 chat.php:4689 chat.php:4693 chat.php:4778
 msgid "Invalid stored file data."
-msgstr ""
+msgstr "संग्रहीत फ़ाइल का डेटा अमान्य है।"
 
 #: chat.php:4620
 msgid "OpenSSL AES-256-GCM is required to decrypt this uploaded file."
 msgstr ""
+"इस अपलोड की गई फ़ाइल को डिक्रिप्ट करने के लिए OpenSSL AES-256-GCM आवश्यक है।"
 
 #: chat.php:4623
-#, fuzzy
 msgid "The sodium extension is required to decrypt this uploaded file."
-msgstr "सहेजे गए नोट्स को एन्क्रिप्ट करने के लिए sodium एक्सटेंशन आवश्यक है।"
+msgstr ""
+"इस अपलोड की गई फ़ाइल को डिक्रिप्ट करने के लिए sodium एक्सटेंशन आवश्यक है।"
 
 #: chat.php:4657 chat.php:4700
-#, fuzzy
 msgid "Could not authenticate stored file data."
-msgstr "एन्क्रिप्ट किए गए डेटाबेस की सामग्री को प्रमाणित नहीं किया जा सका।"
+msgstr "संग्रहीत फ़ाइल के डेटा को प्रमाणित नहीं किया जा सका।"
 
 #: chat.php:4661 chat.php:4705
 msgid "Could not write temporary file data."
-msgstr ""
+msgstr "अस्थायी फ़ाइल का डेटा नहीं लिखा जा सका।"
 
 #: chat.php:4679
-#, fuzzy
 msgid "The sodium extension is required to decrypt legacy uploaded files."
-msgstr "सहेजे गए नोट्स को एन्क्रिप्ट करने के लिए sodium एक्सटेंशन आवश्यक है।"
+msgstr ""
+"पुरानी अपलोड की गई फ़ाइलों को डिक्रिप्ट करने के लिए सोडियम एक्सटेंशन आवश्यक है।"
 
 #: chat.php:4741 chat.php:4783
 msgid "Could not create temporary stream."
-msgstr ""
+msgstr "अस्थायी स्ट्रीम नहीं बनाई जा सकी।"
 
 #: chat.php:4755
-#, fuzzy, php-format
+#, php-format
 msgid "Could not migrate uploaded-file encryption: %s"
-msgstr "संदेश एन्क्रिप्शन माइग्रेट नहीं किया जा सका: %s"
+msgstr "अपलोड की गई फ़ाइलों के एन्क्रिप्शन को माइग्रेट नहीं किया जा सका: %s"
 
 #: chat.php:4764
-#, fuzzy
 msgid "The sodium extension is required for file encryption."
-msgstr "संदेशों को एन्क्रिप्ट करने के लिए sodium एक्सटेंशन आवश्यक है।"
+msgstr "फ़ाइल एन्क्रिप्शन के लिए सोडियम एक्सटेंशन आवश्यक है।"
 
 #: chat.php:4797
-#, fuzzy, php-format
+#, php-format
 msgid "Could not encrypt uploaded files: %s"
-msgstr "स्टाफ लॉग एन्क्रिप्ट नहीं किए जा सके: %s"
+msgstr "अपलोड की गई फ़ाइलों को एन्क्रिप्ट नहीं किया जा सका: %s"
 
 #: chat.php:4806
 msgid "The sodium extension is required for message encryption."
@@ -1602,7 +1577,7 @@ msgstr "संदेशों को भी निकाल दे"
 
 #: chat.php:5109
 msgid "Vote to kick"
-msgstr ""
+msgstr "निष्कासित करने के लिए मतदान"
 
 #: chat.php:5116
 msgid "Delete last message"
@@ -1733,14 +1708,12 @@ msgid "Refresh rate (%1$d-%2$d seconds)"
 msgstr "रिफ्रेश दर (%1$d-%2$d सेकंड)"
 
 #: chat.php:5299
-#, fuzzy
 msgid "Sound for new room messages"
-msgstr "नए सार्वजनिक संदेश पर मेल भेजें"
+msgstr "नए रूम संदेशों के लिए ध्वनि"
 
 #: chat.php:5300
-#, fuzzy
 msgid "Sound for private messages"
-msgstr "निजी संदेश भेजें"
+msgstr "निजी संदेशों के लिए ध्वनि"
 
 #: chat.php:5307 chat.php:5310
 msgid "View examples"
@@ -1993,9 +1966,8 @@ msgid "Random Colour"
 msgstr "सांयोगिक रंग"
 
 #: chat.php:5626 chat.php:5628
-#, fuzzy
 msgid "Custom colour"
-msgstr "कस्टम भूमिकाएँ"
+msgstr "कस्टम रंग"
 
 #: chat.php:5630 chat.php:5647 chat.php:5863
 msgid "Sorry, currently members only!"
@@ -2036,9 +2008,9 @@ msgid "Failed login attempt(s)"
 msgstr "विफल लॉगिन प्रयास"
 
 #: chat.php:5723
-#, fuzzy, php-format
+#, php-format
 msgid "%1$d of %2$d unread messages in your inbox"
-msgstr "अपने इनबॉक्स में %d संदेश पढ़ें"
+msgstr "%1$d में से %2$d अपठित संदेश आपके इनबॉक्स में"
 
 #: chat.php:5732
 #, php-format
@@ -2050,9 +2022,8 @@ msgid "logging out"
 msgstr "लॉगआउट हो रहा है"
 
 #: chat.php:5787
-#, fuzzy
 msgid "Chatters:"
-msgstr "सभी ज्यादा बाते करणे वाले"
+msgstr "चैट करने वाले:"
 
 #: chat.php:5794 chat.php:5819
 msgid "Members:"
@@ -2077,7 +2048,7 @@ msgstr "कर्मचारी:"
 #: chat.php:5827 chat.php:6991
 #, php-format
 msgid "...and %d more"
-msgstr ""
+msgstr "...और %d अन्य"
 
 #: chat.php:5868 chat.php:6034 chat.php:6229 chat.php:6746
 msgid "Wrong global Password!"
@@ -2269,16 +2240,16 @@ msgstr "किकमैसेज:"
 
 #: chat.php:6940
 msgid "kicked by guest vote"
-msgstr ""
+msgstr "अतिथि मतदान द्वारा निष्कासित"
 
 #: chat.php:6941 chat.php:6947
 msgid "guest vote"
-msgstr ""
+msgstr "अतिथि मतदान"
 
 #: chat.php:6954
 #, php-format
 msgid "%1$s voted to kick %2$s (%3$d/%4$d votes)"
-msgstr ""
+msgstr "%1$s ने %2$s को निष्कासित करने के लिए मतदान किया (%3$d/%4$d वोट)"
 
 #: chat.php:6965 chat.php:8034
 msgid "You have been kicked!"
@@ -2330,9 +2301,8 @@ msgid "Can't reset password for %s"
 msgstr "%s का लिए पासवर्ड रीसेट नहीं किया जा सकता"
 
 #: chat.php:7274 chat.php:9757
-#, fuzzy
 msgid "Invalid notification sound selection."
-msgstr "अमान्य बॉट कार्रवाई।"
+msgstr "अमान्य सूचना ध्वनि चयन।"
 
 #: chat.php:7280 chat.php:7284
 msgid "Invalid email address."
@@ -2341,7 +2311,7 @@ msgstr "अमान्य ईमेल पता।"
 #: chat.php:7288 chat.php:7472
 msgid ""
 "The selected font colour is not readable on the default background colour."
-msgstr ""
+msgstr "चुने गए फ़ॉन्ट का रंग डिफ़ॉल्ट पृष्ठभूमि रंग पर पढ़ने योग्य नहीं है।"
 
 #: chat.php:7356
 msgid "Could not load your account email settings."
@@ -2401,48 +2371,47 @@ msgstr "उपनाम पहले ही लिया जा चुका ह
 msgid ""
 "Encrypted private message. Decryption is unavailable in this browser session."
 msgstr ""
+"एन्क्रिप्ट किया गया निजी संदेश। इस ब्राउज़र सत्र में डिक्रिप्शन उपलब्ध नहीं है।"
 
 #: chat.php:7519
 msgid "This encrypted message could not be authenticated or decrypted."
-msgstr ""
+msgstr "इस एन्क्रिप्ट किए गए संदेश को प्रमाणित या डिक्रिप्ट नहीं किया जा सका।"
 
 #: chat.php:8029
 msgid "Message rejected by filter."
-msgstr ""
+msgstr "फ़िल्टर ने संदेश अस्वीकार कर दिया।"
 
 #: chat.php:8529
 msgid "system message"
 msgstr "सिस्टम संदेश"
 
 #: chat.php:8533
-#, fuzzy
 msgid "Pinned message"
-msgstr "निजी संदेश"
+msgstr "पिन किया गया संदेश"
 
 #: chat.php:8537
 msgid "edited"
-msgstr ""
+msgstr "संपादित"
 
 #: chat.php:8650
-#, fuzzy
 msgid "Remove bookmark"
-msgstr "संदेश हटाएँ"
+msgstr "बुकमार्क हटाएँ"
 
 #: chat.php:8650
 msgid "Bookmark"
-msgstr ""
+msgstr "बुकमार्क"
 
 #: chat.php:8655
 msgid "Unpin"
-msgstr ""
+msgstr "पिन हटाएँ"
 
 #: chat.php:8655
 msgid "Pin"
-msgstr ""
+msgstr "पिन करें"
 
 #: chat.php:8659
 msgid "Edit"
-msgstr ""
+msgstr "संपादित करें"
 
 #: chat.php:8672
 msgid "Report message"
@@ -2453,52 +2422,47 @@ msgid "Reply"
 msgstr "जवाब दें"
 
 #: chat.php:8701
-#, fuzzy
 msgid "Delete"
-msgstr "खाता हटाये"
+msgstr "हटाएँ"
 
 #: chat.php:8723
-#, fuzzy
 msgid "End-to-end encrypted private message"
-msgstr "निजी संदेश भेजें"
+msgstr "एंड-टू-एंड एन्क्रिप्ट किया गया निजी संदेश"
 
 #: chat.php:8952
-#, fuzzy
 msgid "Edit message"
-msgstr "निजी संदेश"
+msgstr "संदेश संपादित करें"
 
 #: chat.php:8963
-#, fuzzy
 msgid "Invalid message edit request."
-msgstr "आवेदकों को सक्षम करें"
+msgstr "संदेश संपादन का अनुरोध अमान्य है।"
 
 #: chat.php:8982
 msgid ""
 "The edited message must be non-empty and within the configured maximum "
 "length."
 msgstr ""
+"संपादित संदेश खाली नहीं होना चाहिए और निर्धारित अधिकतम लंबाई के भीतर होना चाहिए।"
 
 #: chat.php:9013
 msgid "The message changed before your edit could be saved."
-msgstr ""
+msgstr "आपका संपादन सहेजे जाने से पहले संदेश बदल गया।"
 
 #: chat.php:9025
 msgid "Search terms"
-msgstr ""
+msgstr "खोज शब्द"
 
 #: chat.php:9049
-#, fuzzy
 msgid "No matching messages found."
-msgstr "अभी तक कोई निजी संदेश नहीं है।"
+msgstr "कोई मिलते-जुलते संदेश नहीं मिले।"
 
 #: chat.php:9060
-#, fuzzy
 msgid "Bookmarked messages"
-msgstr "संदेश फिर से लोड करें"
+msgstr "बुकमार्क किए गए संदेश"
 
 #: chat.php:9063
 msgid "You have no bookmarked messages."
-msgstr ""
+msgstr "आपके पास कोई बुकमार्क किया गया संदेश नहीं है।"
 
 #: chat.php:9097
 msgid "Unknown bot"
@@ -2506,22 +2470,22 @@ msgstr "अज्ञात बॉट"
 
 #: chat.php:9374 chat.php:9381 chat.php:9408
 msgid "This message is no longer available."
-msgstr ""
+msgstr "यह संदेश अब उपलब्ध नहीं है।"
 
 #: chat.php:9402
-#, fuzzy, php-format
+#, php-format
 msgid "Kicked for message #%d"
-msgstr "संदेश #%d का जवाब दे रहे हैं"
+msgstr "संदेश #%d के कारण बाहर किया गया"
 
 #: chat.php:9425
 #, php-format
 msgid "Are you sure you want to kick %1$s for message #%2$d?"
-msgstr ""
+msgstr "क्या आप %1$s को संदेश #%2$d के लिए हटाना चाहते हैं?"
 
 #: chat.php:9427
 #, php-format
 msgid "Are you sure you want to delete message #%d?"
-msgstr ""
+msgstr "क्या आप संदेश #%d को हटाना चाहते हैं?"
 
 #: chat.php:9453
 msgid ""
@@ -2584,57 +2548,56 @@ msgstr "बॉट टोकन प्रबंधित करें"
 #: chat.php:9542
 #, php-format
 msgid "Enter a message no longer than %d characters."
-msgstr ""
+msgstr "ऐसा संदेश लिखें जिसमें %d से अधिक अक्षर न हों।"
 
 #: chat.php:9544
-#, fuzzy
 msgid "Choose at least one recipient group."
-msgstr "प्राप्तकर्ता चुनें"
+msgstr "कम से कम एक प्राप्तकर्ता समूह चुनें।"
 
 #: chat.php:9546
-#, fuzzy
 msgid "The offline inbox is disabled."
-msgstr "ऑफ़लाइन इनबॉक्स सक्षम करें"
+msgstr "ऑफ़लाइन इनबॉक्स अक्षम है।"
 
 #: chat.php:9578
 msgid "No recipients matched the selected groups."
-msgstr ""
+msgstr "चयनित समूहों में कोई प्राप्तकर्ता नहीं मिला।"
 
 #: chat.php:9590
 msgid "inboxes"
-msgstr ""
+msgstr "इनबॉक्स"
 
 #: chat.php:9593
-#, fuzzy
 msgid "logged-in users"
-msgstr "लॉगआउट हो रहा है"
+msgstr "लॉग इन किए हुए उपयोगकर्ता"
 
 #: chat.php:9633
 msgid "Unable to send the broadcast message."
-msgstr ""
+msgstr "प्रसारण संदेश भेजने में असमर्थ।"
 
 #: chat.php:9635
 #, php-format
 msgid "Broadcast sent to %d user(s)."
-msgstr ""
+msgstr "प्रसारण %d उपयोगकर्ताओं को भेजा गया।"
 
 #: chat.php:9644
 msgid ""
 "Send a private broadcast to members who have enabled their offline inbox, to "
 "everyone currently logged in, or both."
 msgstr ""
+"उन सदस्यों को निजी प्रसारण भेजें जिन्होंने अपना ऑफ़लाइन इनबॉक्स सक्षम किया है, वर्तमान में "
+"लॉग इन सभी लोगों को, या दोनों को।"
 
 #: chat.php:9650
 msgid "Deliver to enabled inboxes"
-msgstr ""
+msgstr "सक्षम इनबॉक्स में भेजें"
 
 #: chat.php:9652
 msgid "Send to everyone currently logged in"
-msgstr ""
+msgstr "वर्तमान में लॉग इन सभी लोगों को भेजें"
 
 #: chat.php:9654
 msgid "Send broadcast"
-msgstr ""
+msgstr "प्रसारण भेजें"
 
 #: chat.php:9662
 msgid "System"
@@ -2662,37 +2625,38 @@ msgstr "विवरण"
 
 #: chat.php:9764 chat.php:9767
 msgid "Custom frame URL must be a valid HTTP(S) URL."
-msgstr ""
+msgstr "कस्टम फ़्रेम URL एक मान्य HTTP(S) URL होना चाहिए।"
 
 #: chat.php:9772
 msgid "Theme entries must be submitted as a list."
-msgstr ""
+msgstr "थीम प्रविष्टियाँ एक सूची के रूप में सबमिट की जानी चाहिए।"
 
 #: chat.php:9778
 msgid "Each theme entry must be a set of theme settings."
-msgstr ""
+msgstr "हर थीम प्रविष्टि थीम सेटिंग्स का एक सेट होनी चाहिए।"
 
 #: chat.php:9787
 msgid "A theme name is required when theme CSS is provided."
-msgstr ""
+msgstr "थीम CSS दिए जाने पर थीम का नाम आवश्यक है।"
 
 #: chat.php:9792
 msgid "Theme names must be between 1 and 40 characters."
-msgstr ""
+msgstr "थीम के नाम 1 से 40 अक्षरों के बीच होने चाहिए।"
 
 #: chat.php:9796
 msgid "Theme names must be unique."
-msgstr ""
+msgstr "थीम के नाम अद्वितीय होने चाहिए।"
 
 #: chat.php:9799
 msgid ""
 "Theme colours must be six-digit hexadecimal colours, and theme CSS must be "
 "text."
 msgstr ""
+"थीम के रंग छह अंकों वाले हेक्साडेसिमल रंग होने चाहिए, और थीम CSS टेक्स्ट होना चाहिए।"
 
 #: chat.php:9824
 msgid "The theme settings could not be saved."
-msgstr ""
+msgstr "थीम सेटिंग सेव नहीं की जा सकीं।"
 
 #: chat.php:9986 chat.php:10361 bots.php:53
 #, php-format
@@ -2711,11 +2675,11 @@ msgstr ""
 
 #: chat.php:10092
 msgid "Away from keyboard"
-msgstr ""
+msgstr "कीबोर्ड से दूर"
 
 #: chat.php:10092
 msgid "AFK"
-msgstr ""
+msgstr "AFK"
 
 #: chat.php:10099
 msgid "Beige"
@@ -2998,10 +2962,11 @@ msgstr "सदस्य हमेशा बाहर निकाल सकत�
 #: chat.php:11320
 msgid "Guests can vote to kick other guests, if no staff is present"
 msgstr ""
+"अगर कोई स्टाफ़ सदस्य मौजूद न हो, तो मेहमान दूसरे मेहमानों को हटाने के लिए वोट कर सकते हैं"
 
 #: chat.php:11321
 msgid "Disable nickname case sensitivity"
-msgstr ""
+msgstr "निकनेम में बड़े और छोटे अक्षरों की संवेदनशीलता बंद करें"
 
 #: chat.php:11322
 msgid "Force redirection"
@@ -3018,7 +2983,7 @@ msgstr ""
 
 #: chat.php:11326
 msgid "Allow guest registration when chat is members only"
-msgstr ""
+msgstr "जब चैट केवल सदस्यों के लिए हो, तब मेहमानों का पंजीकरण स्वीकार करें"
 
 #: chat.php:11327
 msgid "Disable Guests private messages"
@@ -3049,9 +3014,8 @@ msgid "Hide reload messages button"
 msgstr "संदेश रिलोड बटन छिपाएँ"
 
 #: chat.php:11339
-#, fuzzy
 msgid "Hide manual refresh button"
-msgstr "नोट्स बटन छिपाएँ"
+msgstr "मैन्युअल रीफ़्रेश बटन छिपाएँ"
 
 #: chat.php:11340
 msgid "Hide profile button"
@@ -3067,30 +3031,27 @@ msgstr "नोट्स बटन छिपाएँ"
 
 #: chat.php:11343
 msgid "Prevent ignoring staff members"
-msgstr ""
+msgstr "स्टाफ़ सदस्यों को अनदेखा करने से रोकें"
 
 #: chat.php:11344
 msgid "Disable the ignore option"
-msgstr ""
+msgstr "अनदेखा करने का विकल्प बंद करें"
 
 #: chat.php:11345
 msgid "Show moderation actions on every message"
-msgstr ""
+msgstr "हर संदेश पर मॉडरेशन कार्रवाइयाँ दिखाएँ"
 
 #: chat.php:11346
-#, fuzzy
 msgid "Enable message reporting"
-msgstr "अधिकतम संदेश लंबाई"
+msgstr "संदेशों की रिपोर्ट करने की सुविधा सक्षम करें"
 
 #: chat.php:11347
-#, fuzzy
 msgid "Enable message replies"
-msgstr "आवेदकों को सक्षम करें"
+msgstr "संदेशों के जवाब देने की सुविधा सक्षम करें"
 
 #: chat.php:11348
-#, fuzzy
 msgid "Enable message reactions"
-msgstr "डिफ़ॉल्ट संदेश रिलोड समय (सेकंड)"
+msgstr "संदेशों पर प्रतिक्रियाएँ देने की सुविधा सक्षम करें"
 
 #: chat.php:11349
 msgid "Hide clone button"
@@ -3109,13 +3070,12 @@ msgid "Apply postbox delete button globally"
 msgstr "ग्लोबल स्तर पर पोस्टबॉक्स डिलीट बटन लागू करें"
 
 #: chat.php:11353
-#, fuzzy
 msgid "Enable JavaScript message refresh"
-msgstr "आवेदकों को सक्षम करें"
+msgstr "JavaScript से संदेशों को रीफ़्रेश करने की सुविधा सक्षम करें"
 
 #: chat.php:11354
 msgid "Collect usage statistics"
-msgstr ""
+msgstr "उपयोग के आँकड़े एकत्र करें"
 
 #: chat.php:11361
 msgid "Entrance"
@@ -3184,14 +3144,16 @@ msgstr "अतिथि टाईमआउट (मिनट)"
 #: chat.php:11379
 msgid "Mark sessions AFK after inactivity (minutes; 0 disables)"
 msgstr ""
+"निष्क्रियता के बाद सत्रों को AFK चिह्नित करें (मिनट; 0 से यह बंद हो जाता है)"
 
 #: chat.php:11380
 msgid "Prune accounts after inactivity (days; 0 disables)"
-msgstr ""
+msgstr "निष्क्रियता के बाद खाते हटाएँ (दिन; 0 से यह बंद हो जाता है)"
 
 #: chat.php:11381
 msgid "Usage statistics retention (days; 0 keeps forever)"
 msgstr ""
+"उपयोग के आँकड़े कितने समय तक रखें (दिन; 0 से वे हमेशा के लिए रखे जाएँगे)"
 
 #: chat.php:11382
 msgid "Kick penalty (minutes)"
@@ -3199,11 +3161,11 @@ msgstr "किक पेनल्टी (मिनट)"
 
 #: chat.php:11383
 msgid "Votes required for guests to kick another guest"
-msgstr ""
+msgstr "किसी दूसरे मेहमान को हटाने के लिए मेहमानों के आवश्यक वोटों की संख्या"
 
 #: chat.php:11384
 msgid "Max sessions shown in chatters list (0 shows all)"
-msgstr ""
+msgstr "चैटर्स सूची में दिखाए जाने वाले अधिकतम सत्र (0 से सभी दिखेंगे)"
 
 #: chat.php:11385
 msgid "Waiting room time (seconds)"
@@ -3270,14 +3232,13 @@ msgid "Chat disabled message (html)"
 msgstr "चैट अक्षम संदेश (HTML)"
 
 #: chat.php:11405
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "<a target=\"_blank\" href=\"%s\" rel=\"noopener noreferrer\">Date formating</"
 "a>"
 msgstr ""
-"<a target='_blank' href='https://php.net/manual/en/"
-"function.date.php#refsect1-function.date-parameters' rel='noopener "
-"noreferrer'>दिनांक फोर्माटिंग</a>"
+"<a target=\"_blank\" href=\"%s\" rel=\"noopener noreferrer\">तारीख़ का प्रारूप</"
+"a>"
 
 #: chat.php:11406
 msgid "Characters used in Captcha"
@@ -3297,7 +3258,7 @@ msgstr "कस्टम पुनर्निर्देशन स्क्र�
 
 #: chat.php:11410
 msgid "Custom frame URL (placeholders: {session}, {language})"
-msgstr ""
+msgstr "कस्टम फ़्रेम URL (प्लेसहोल्डर: {session}, {language})"
 
 #: chat.php:11411
 msgid "Chat name"
@@ -3325,6 +3286,7 @@ msgid ""
 "Custom nickname error message (empty = default; %1$d = max length, %2$s = "
 "regex)"
 msgstr ""
+"उपनाम के लिए कस्टम त्रुटि संदेश (खाली = डिफ़ॉल्ट; %1$d = अधिकतम लंबाई, %2$s = रेगेक्स)"
 
 #: chat.php:11417
 #, php-format
@@ -3332,6 +3294,7 @@ msgid ""
 "Custom password error message (empty = default; %1$d = min length, %2$s = "
 "regex)"
 msgstr ""
+"पासवर्ड के लिए कस्टम त्रुटि संदेश (खाली = डिफ़ॉल्ट; %1$d = न्यूनतम लंबाई, %2$s = रेगेक्स)"
 
 #: chat.php:11418
 msgid "Link to external CSS file (on your own server)"
@@ -3461,16 +3424,15 @@ msgstr "स्थिति"
 
 #: bots.php:183
 msgid "Last activity"
-msgstr ""
+msgstr "अंतिम गतिविधि"
 
 #: bots.php:183
 msgid "Last read"
-msgstr ""
+msgstr "अंतिम बार पढ़ा"
 
 #: bots.php:183
-#, fuzzy
 msgid "Last sent"
-msgstr "केस सेन्सेटिव्ह"
+msgstr "अंतिम बार भेजा"
 
 #: bots.php:193
 msgid "Active"
@@ -3724,35 +3686,34 @@ msgid "Save DMS settings"
 msgstr "DMS सेटिंग्स सहेजें"
 
 #: includes/cache.php:31
-#, fuzzy
 msgid ""
 "The PHP memcached extension is required for the selected cache backend. "
 "Install it or set CACHE_BACKEND to \"none\"."
 msgstr ""
-"चयनित डेटाबेस ड्राइवर के लिए PHP का %s एक्सटेंशन आवश्यक है। कृपया पहले इसे इंस्टॉल करें."
+"चुने गए कैश बैकएंड के लिए PHP memcached एक्सटेंशन आवश्यक है। इसे इंस्टॉल करें या "
+"CACHE_BACKEND को \"none\" पर सेट करें।"
 
 #: includes/cache.php:35
 msgid "Could not configure the memcached cache backend."
-msgstr ""
+msgstr "memcached कैश बैकएंड कॉन्फ़िगर नहीं किया जा सका।"
 
 #: includes/cache.php:41
 msgid ""
 "The APCu extension must be installed and enabled for the APCu cache backend."
-msgstr ""
+msgstr "APCu कैश बैकएंड के लिए APCu एक्सटेंशन इंस्टॉल और सक्षम होना चाहिए।"
 
 #: includes/cache.php:47
-#, fuzzy
 msgid "The PHP Redis extension is required for the Redis cache backend."
-msgstr "संदेशों को एन्क्रिप्ट करने के लिए sodium एक्सटेंशन आवश्यक है।"
+msgstr "Redis कैश बैकएंड के लिए PHP Redis एक्सटेंशन आवश्यक है।"
 
 #: includes/cache.php:54
 msgid "Could not configure serialization for the Redis cache backend."
-msgstr ""
+msgstr "Redis कैश बैकएंड के लिए सीरियलाइज़ेशन कॉन्फ़िगर नहीं किया जा सका।"
 
 #: includes/cache.php:58
 #, php-format
 msgid "Unknown cache backend: %s"
-msgstr ""
+msgstr "अज्ञात कैश बैकएंड: %s"
 
 #: includes/identity.php:522
 msgid "Identity data migration failed. Check the server log before retrying."

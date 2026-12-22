@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 17:30+0100\n"
-"PO-Revision-Date: 2026-12-01 00:47+0000\n"
-"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"PO-Revision-Date: 2026-12-22 17:23+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Azerbaijani <https://weblate.danwin1210.de/projects/DanWin/le-"
 "chat-php/az/>\n"
 "Language: az\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: chat.php:90 api/auth.php:23
 #, php-format
@@ -26,74 +26,68 @@ msgstr ""
 "PHP-nin %s genişlənməsi tələb olunur. Zəhmət olmasa, əvvəlcə onu quraşdırın."
 
 #: chat.php:438
-#, fuzzy
 msgid "Invalid encrypted room data."
-msgstr "Şifrələnmiş verilənlər bazasının məzmunu yanlışdır."
+msgstr "Şifrələnmiş otaq məlumatları etibarsızdır."
 
 #: chat.php:551
-#, fuzzy
 msgid "Invalid room name or expiration."
-msgstr "Yanlış rol adı və ya icazələr."
+msgstr "Otağın adı və ya bitmə müddəti etibarsızdır."
 
 #: chat.php:554 chat.php:700
 msgid "A room with that name already exists."
 msgstr "Bu adda otaq artıq mövcuddur."
 
 #: chat.php:558
-#, fuzzy
 msgid "Invalid group chat members."
-msgstr "Yanlış rol adı və ya icazələr."
+msgstr "Qrup söhbətinin üzvləri etibarsızdır."
 
 #: chat.php:572
 msgid "Choose at least one other member for the group chat."
-msgstr ""
+msgstr "Qrup söhbətinə ən azı bir başqa üzv seçin."
 
 #: chat.php:578
-#, fuzzy
 msgid "Group chat created."
-msgstr "Otaq yaradıldı."
+msgstr "Qrup söhbəti yaradıldı."
 
 #: chat.php:595 chat.php:9322
 msgid "Private group chat"
-msgstr ""
+msgstr "Şəxsi qrup söhbəti"
 
 #: chat.php:643 chat.php:4031
-#, fuzzy
 msgid "Group chats"
-msgstr "Söhbəti məhv et"
+msgstr "Qrup söhbətləri"
 
 #: chat.php:647
 msgid "Create a private group chat"
-msgstr ""
+msgstr "Şəxsi qrup söhbəti yaradın"
 
 #: chat.php:648
-#, fuzzy
 msgid "Group chat name"
-msgstr "Söhbət adı"
+msgstr "Qrup söhbətinin adı"
 
 #: chat.php:649
 msgid "Expires after"
-msgstr ""
+msgstr "Bitmə müddəti"
 
 #: chat.php:650 chat.php:758
 msgid "1 hour"
-msgstr ""
+msgstr "1 saat"
 
 #: chat.php:650 chat.php:758
 msgid "6 hours"
-msgstr ""
+msgstr "6 saat"
 
 #: chat.php:650 chat.php:758
 msgid "24 hours"
-msgstr ""
+msgstr "24 saat"
 
 #: chat.php:650 chat.php:758
 msgid "7 days"
-msgstr ""
+msgstr "7 gün"
 
 #: chat.php:650 chat.php:758
 msgid "30 days"
-msgstr ""
+msgstr "30 gün"
 
 #: chat.php:653 chat.php:2825 chat.php:2836 chat.php:3190 chat.php:4020
 #: chat.php:5792 chat.php:5817
@@ -101,18 +95,16 @@ msgid "Members"
 msgstr "Üzvlər"
 
 #: chat.php:661
-#, fuzzy
 msgid "Create group chat"
-msgstr "Bot yarat"
+msgstr "Qrup söhbəti yaradın"
 
 #: chat.php:664 chat.php:4037
-#, fuzzy
 msgid "Joinable group chats"
-msgstr "Çatı deaktiv et"
+msgstr "Qoşulmaq mümkün olan qrup söhbətləri"
 
 #: chat.php:666 chat.php:4039
 msgid "Join"
-msgstr ""
+msgstr "Qoşul"
 
 #: chat.php:670 chat.php:779 chat.php:925 chat.php:9052 chat.php:9077
 #: chat.php:9524 chat.php:9655 chat.php:9704 bots.php:207
@@ -126,12 +118,11 @@ msgstr "Yanlış otaq adı və ya giriş səviyyəsi."
 
 #: chat.php:694
 msgid "Group chats must be restricted to members or staff."
-msgstr ""
+msgstr "Qrup söhbətlərinə yalnız üzvlər və ya əməkdaşlar qoşula bilməlidir."
 
 #: chat.php:697
-#, fuzzy
 msgid "Invalid room expiration."
-msgstr "Yanlış bot əməliyyatı."
+msgstr "Otağın bitmə müddəti etibarsızdır."
 
 #: chat.php:706 chat.php:843
 msgid "The selected role does not exist."
@@ -183,19 +174,19 @@ msgstr "Əlavə məhdudiyyət yoxdur"
 
 #: chat.php:756
 msgid "Create as a private group chat"
-msgstr ""
+msgstr "Şəxsi qrup söhbəti kimi yaradın"
 
 #: chat.php:757
 msgid "Allow members to join this group chat"
-msgstr ""
+msgstr "Üzvlərin bu qrup söhbətinə qoşulmasına icazə verin"
 
 #: chat.php:758
 msgid "Expiration"
-msgstr ""
+msgstr "Bitmə müddəti"
 
 #: chat.php:758
 msgid "Never"
-msgstr ""
+msgstr "Heç vaxt"
 
 #: chat.php:758
 msgid "Create room"
@@ -211,7 +202,7 @@ msgstr "Fərdi rollar"
 
 #: chat.php:775
 msgid "Expires"
-msgstr ""
+msgstr "Müddəti bitir"
 
 #: chat.php:796 chat.php:816
 msgid "Invalid role name or permissions."
@@ -307,31 +298,31 @@ msgstr "Cari rol təyinatları"
 
 #: chat.php:990
 msgid "Christmas"
-msgstr ""
+msgstr "Milad"
 
 #: chat.php:1054
 msgid "Easter"
-msgstr ""
+msgstr "Pasxa"
 
 #: chat.php:1140
 msgid "Ocean"
-msgstr ""
+msgstr "Okean"
 
 #: chat.php:1203
 msgid "Cyberpunk"
-msgstr ""
+msgstr "Kiberpank"
 
 #: chat.php:1267
 msgid "Sunset"
-msgstr ""
+msgstr "Günbatımı"
 
 #: chat.php:1329
 msgid "Sakura"
-msgstr ""
+msgstr "Sakura"
 
 #: chat.php:1404
 msgid "Vintage Paper"
-msgstr ""
+msgstr "Vintage kağız"
 
 #: chat.php:1738 chat.php:2177 chat.php:2199 chat.php:2216 chat.php:2366
 #: chat.php:2487 chat.php:5369
@@ -341,12 +332,12 @@ msgstr "Əlil"
 #: chat.php:1740
 #, php-format
 msgid "Sound %d"
-msgstr ""
+msgstr "Səs %d"
 
 #: chat.php:1744
 #, php-format
 msgid "Preview sound %d"
-msgstr ""
+msgstr "Səsin önizləməsi %d"
 
 #: chat.php:1765 chat.php:3012 chat.php:10347 chat.php:10590
 msgid "Initial Setup"
@@ -471,9 +462,8 @@ msgid "Members only"
 msgstr "Yalnız üzvlər"
 
 #: chat.php:2219
-#, fuzzy
 msgid "Moderators only"
-msgstr "Moderator"
+msgstr "Yalnız moderatorlar"
 
 #: chat.php:2220 chat.php:5072
 msgid "Admin only"
@@ -481,19 +471,19 @@ msgstr "Yalnız administratorlar"
 
 #: chat.php:2231 chat.php:11435
 msgid "Chatters list verbosity"
-msgstr ""
+msgstr "Söhbət iştirakçılarının siyahısının təfərrüat səviyyəsi"
 
 #: chat.php:2235
 msgid "Distinguish admins, mods, members, and guests"
-msgstr ""
+msgstr "Administratorları, moderatorları, üzvləri və qonaqları fərqləndir"
 
 #: chat.php:2236
 msgid "Distinguish members and guests only"
-msgstr ""
+msgstr "Yalnız üzvləri və qonaqları fərqləndir"
 
 #: chat.php:2237
 msgid "No distinguishing"
-msgstr ""
+msgstr "Fərqləndirmə yoxdur"
 
 #: chat.php:2248
 msgid "System messages"
@@ -502,35 +492,36 @@ msgstr "Sistem mesajları"
 #: chat.php:2260 chat.php:2454 chat.php:3135
 msgid "Enter text for each language (leave blank to use default):"
 msgstr ""
+"Hər dil üçün mətn daxil edin (standart mətndən istifadə etmək üçün boş "
+"saxlayın):"
 
 #: chat.php:2265 chat.php:2459 chat.php:3140
 msgid "Leave blank to use default value"
-msgstr ""
+msgstr "Standart dəyərdən istifadə etmək üçün boş saxlayın"
 
 #: chat.php:2270 chat.php:2464 chat.php:3144
 msgid "Default (fallback):"
-msgstr ""
+msgstr "Standart (ehtiyat):"
 
 #: chat.php:2288 chat.php:11436
 msgid "Theme selector"
-msgstr ""
+msgstr "Mövzu seçicisi"
 
 #: chat.php:2289
 msgid "Default (existing colours and CSS)"
-msgstr ""
+msgstr "Standart (mövcud rənglər və CSS)"
 
 #: chat.php:2290
 msgid "Built-in themes"
-msgstr ""
+msgstr "Daxili mövzular"
 
 #: chat.php:2300
-#, fuzzy
 msgid "Custom themes"
-msgstr "Fərdi rollar"
+msgstr "Fərdi mövzular"
 
 #: chat.php:2315 chat.php:11437
 msgid "Additional themes"
-msgstr ""
+msgstr "Əlavə mövzular"
 
 #: chat.php:2316
 msgid ""
@@ -538,6 +529,9 @@ msgid ""
 "colour, font colour, and CSS settings above. Built-in themes are ready to "
 "use; save custom themes before selecting them."
 msgstr ""
+"Mövzular qlobal şəkildə tətbiq olunur. Standart seçim yuxarıdakı fon rəngi, "
+"şrift rəngi və CSS ayarlarından istifadə etməyə davam edir. Daxili mövzular "
+"istifadəyə hazırdır; fərdi mövzuları seçməzdən əvvəl yadda saxlayın."
 
 #: chat.php:2317 bots.php:183
 msgid "Name"
@@ -553,16 +547,15 @@ msgstr "Şrift rəngi"
 
 #: chat.php:2317
 msgid "CSS"
-msgstr ""
+msgstr "CSS"
 
 #: chat.php:2317 chat.php:3611
-#, fuzzy
 msgid "Remove"
-msgstr "Rolu sil"
+msgstr "Sil"
 
 #: chat.php:2340
 msgid "Save themes and add another"
-msgstr ""
+msgstr "Mövzuları yadda saxla və başqa birini əlavə et"
 
 #: chat.php:2343 chat.php:11427
 msgid "Captcha"
@@ -627,12 +620,11 @@ msgstr "Standart saat qurşağı"
 
 #: chat.php:2441 chat.php:11432
 msgid "Default sound for new room messages"
-msgstr ""
+msgstr "Yeni otaq mesajları üçün standart səs"
 
 #: chat.php:2442 chat.php:11433
-#, fuzzy
 msgid "Default sound for private messages"
-msgstr "Şəxsi mesaj göndər"
+msgstr "Şəxsi mesajlar üçün standart səs"
 
 #: chat.php:2497 chat.php:3602 chat.php:3637 chat.php:3699 chat.php:3741
 msgid "Apply"
@@ -647,9 +639,8 @@ msgid "Destroy chat"
 msgstr "Söhbəti məhv et"
 
 #: chat.php:2505
-#, fuzzy
 msgid "Renumber IDs"
-msgstr "Üzvlər"
+msgstr "ID-ləri yenidən nömrələyin"
 
 #: chat.php:2528
 msgid "The backup is invalid or could not be decrypted."
@@ -657,7 +648,7 @@ msgstr "Ehtiyat nüsxə etibarsızdır və ya onun şifrəsini açmaq mümkün o
 
 #: chat.php:2561 chat.php:2568
 msgid "The nickname filter backup is invalid."
-msgstr ""
+msgstr "Ləqəb filtrinin ehtiyat nüsxəsi etibarsızdır."
 
 #: chat.php:2822 chat.php:2833
 msgid "Settings"
@@ -669,9 +660,8 @@ msgid "Filter"
 msgstr "Filtr"
 
 #: chat.php:2824 chat.php:2835 chat.php:3124
-#, fuzzy
 msgid "Nickname filter"
-msgstr "Ləqəb"
+msgstr "Ləqəb filtri"
 
 #: chat.php:2826 chat.php:2837 chat.php:5481 chat.php:5489
 msgid "Notes"
@@ -679,7 +669,7 @@ msgstr "Qeydlər"
 
 #: chat.php:2827 chat.php:2838
 msgid "Bots"
-msgstr ""
+msgstr "Botlar"
 
 #: chat.php:2828
 msgid "Backup"
@@ -699,6 +689,9 @@ msgid ""
 "counters? Message numbers, reply links, file links and room/role references "
 "will be updated accordingly."
 msgstr ""
+"Bütün cədvəl ID-ləri 1-dən başlayaraq yenidən nömrələnsin və avtomatik artım "
+"sayğacları sıfırlansın? Mesaj nömrələri, cavab keçidləri, fayl keçidləri və "
+"otaq/rol istinadları müvafiq olaraq yenilənəcək."
 
 #: chat.php:2852 chat.php:2995 chat.php:3004 chat.php:3763 chat.php:3775
 #: chat.php:4197 chat.php:4999 chat.php:9431
@@ -711,13 +704,13 @@ msgid "No"
 msgstr "Xeyr"
 
 #: chat.php:2955 chat.php:2982
-#, fuzzy, php-format
+#, php-format
 msgid "Could not renumber IDs: %s"
-msgstr "İşçi heyətinin qeydlərini şifrələmək mümkün olmadı: %s"
+msgstr "ID-ləri yenidən nömrələmək mümkün olmadı: %s"
 
 #: chat.php:2988
 msgid "All IDs have been renumbered starting from 1."
-msgstr ""
+msgstr "Bütün ID-lər 1-dən başlayaraq yenidən nömrələndi."
 
 #: chat.php:2994 chat.php:3003 chat.php:4992 chat.php:9423
 msgid "Are you sure?"
@@ -854,13 +847,12 @@ msgid "Linkfilter"
 msgstr "Link filtri"
 
 #: chat.php:3124 chat.php:3596
-#, fuzzy
 msgid "Global ignore"
-msgstr "Ümumi parol:"
+msgstr "Qlobal istisna"
 
 #: chat.php:3124 chat.php:3343
 msgid "Usage statistics"
-msgstr ""
+msgstr "İstifadə statistikası"
 
 #: chat.php:3129
 msgid "View"
@@ -957,75 +949,72 @@ msgid ""
 "Usage statistics collection is disabled. Enable it on the Setup page to "
 "collect statistics."
 msgstr ""
+"İstifadə statistikasının toplanması deaktiv edilib. Statistikaları toplamaq "
+"üçün Quraşdırma səhifəsində onu aktivləşdirin."
 
 #: chat.php:3351
 msgid "Grouping"
-msgstr ""
+msgstr "Qruplaşdırma"
 
 #: chat.php:3352
 msgid "Hourly"
-msgstr ""
+msgstr "Saatlıq"
 
 #: chat.php:3352
 msgid "Daily"
-msgstr ""
+msgstr "Gündəlik"
 
 #: chat.php:3352
 msgid "Weekly"
-msgstr ""
+msgstr "Həftəlik"
 
 #: chat.php:3359
 msgid "Show"
-msgstr ""
+msgstr "Göstər"
 
 #: chat.php:3362
 msgid "No statistics collected yet."
-msgstr ""
+msgstr "Hələ heç bir statistika toplanmayıb."
 
 #: chat.php:3366
 msgid "Day"
-msgstr ""
+msgstr "Gün"
 
 #: chat.php:3368
 msgid "Week starting"
-msgstr ""
+msgstr "Həftənin başlanğıcı"
 
 #: chat.php:3370
 msgid "Hour"
-msgstr ""
+msgstr "Saat"
 
 #: chat.php:3372
-#, fuzzy
 msgid "Logins"
-msgstr "Daxil ol"
+msgstr "Girişlər"
 
 #: chat.php:3372
-#, fuzzy
 msgid "Messages"
-msgstr "Mesaj"
+msgstr "Mesajlar"
 
 #: chat.php:3372 chat.php:3895 chat.php:3896 chat.php:3928
 msgid "Private messages"
 msgstr "Şəxsi mesajlar"
 
 #: chat.php:3372
-#, fuzzy
 msgid "Registrations"
-msgstr "Versiyalar:"
+msgstr "Qeydiyyatlar"
 
 #: chat.php:3372
-#, fuzzy
 msgid "Applicant registrations"
-msgstr "Namizəd qeydiyyatdan keçdi"
+msgstr "Müraciət edənlərin qeydiyyatları"
 
 #: chat.php:3372
-#, fuzzy
 msgid "Kicks"
-msgstr "Çıxar"
+msgstr "Qovulmalar"
 
 #: chat.php:3385
 msgid "Total"
-msgstr ""
+msgstr "Cəmi"
 
 #: chat.php:3396
 msgid "Incorrect regular expression!"
@@ -1046,29 +1035,28 @@ msgstr ""
 
 #: chat.php:3479
 msgid "Filter pattern cannot be empty."
-msgstr ""
+msgstr "Filtr nümunəsi boş ola bilməz."
 
 #: chat.php:3482
-#, fuzzy
 msgid "Invalid filter type."
-msgstr "Etibarsız e-poçt ünvanı."
+msgstr "Yanlış filtr növü."
 
 #: chat.php:3485
 msgid "Filter pattern is too long (max 255 characters)."
-msgstr ""
+msgstr "Filtr nümunəsi çox uzundur (maksimum 255 simvol)."
 
 #: chat.php:3488
 msgid "Invalid regular expression for filter pattern."
-msgstr ""
+msgstr "Filtr nümunəsi üçün müntəzəm ifadə yanlışdır."
 
 #: chat.php:3574
 msgid "Nickname cannot be empty."
-msgstr ""
+msgstr "Ləqəb boş ola bilməz."
 
 #: chat.php:3582
-#, fuzzy, php-format
+#, php-format
 msgid "%s is already globally ignored."
-msgstr "%s artıq qeydiyyatdan keçib."
+msgstr "%s artıq qlobal olaraq nəzərə alınmır."
 
 #: chat.php:3597
 msgid ""
@@ -1076,20 +1064,21 @@ msgid ""
 "treats them as ignored: their messages are hidden and they disappear from "
 "chatter and private-message recipient lists."
 msgstr ""
+"Qlobal olaraq nəzərə alınmayan istifadəçilər öz mesajlarını görə bilərlər, "
+"lakin başqaları onları nəzərə almır: mesajları gizlədilir və onlar çat və "
+"şəxsi mesaj alanlarının siyahılarında görünmürlər."
 
 #: chat.php:3600 chat.php:3736
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #: chat.php:3609
-#, fuzzy
 msgid "Globally ignored"
-msgstr "Ümumi parol:"
+msgstr "Qlobal olaraq nəzərə alınmayan"
 
 #: chat.php:3615
-#, fuzzy
 msgid "New globally ignored nickname:"
-msgstr "Bu ləqəbdən sonra:"
+msgstr "Yeni qlobal olaraq nəzərə alınmayan ləqəb:"
 
 #: chat.php:3617 chat.php:3682 chat.php:3723 chat.php:3776
 msgid "Add"
@@ -1125,54 +1114,48 @@ msgid "New filter:"
 msgstr "Yeni filtr:"
 
 #: chat.php:3733
-#, fuzzy
 msgid "Nickname Filter"
-msgstr "Ləqəb"
+msgstr "Ləqəb filtri"
 
 #: chat.php:3737
 msgid "Pattern"
-msgstr ""
+msgstr "Nümunə"
 
 #: chat.php:3738
-#, fuzzy
 msgid "Type"
-msgstr "Yazın "
+msgstr "Növ"
 
 #: chat.php:3739
-#, fuzzy
 msgid "Match Mode"
-msgstr "Uyğunluq"
+msgstr "Uyğunluq rejimi"
 
 #: chat.php:3740
-#, fuzzy
 msgid "Case Sensitive"
 msgstr "Böyük-kiçik hərflərə həssas"
 
 #: chat.php:3745
 msgid "Exact match"
-msgstr ""
+msgstr "Dəqiq uyğunluq"
 
 #: chat.php:3746
 msgid "Partial match"
-msgstr ""
+msgstr "Qismən uyğunluq"
 
 #: chat.php:3747
 msgid "Prefix match"
-msgstr ""
+msgstr "Prefiks uyğunluğu"
 
 #: chat.php:3748
 msgid "Suffix match"
-msgstr ""
+msgstr "Suffiks uyğunluğu"
 
 #: chat.php:3749
-#, fuzzy
 msgid "Regular Expression"
-msgstr "Yanlış müntəzəm ifadə!"
+msgstr "Müntəzəm ifadə"
 
 #: chat.php:3836
-#, fuzzy
 msgid "Custom frame"
-msgstr "Fərdi rollar"
+msgstr "Fərdi çərçivə"
 
 #: chat.php:3897 chat.php:5137
 msgid "Send a private message"
@@ -1187,9 +1170,8 @@ msgid "No private messages yet."
 msgstr "Hələlik şəxsi mesaj yoxdur."
 
 #: chat.php:3978 chat.php:4085
-#, fuzzy
 msgid "New messages loaded."
-msgstr "Rədd edilənlərə mesaj göndər:"
+msgstr "Yeni mesajlar yükləndi."
 
 #: chat.php:3985
 msgid ""
@@ -1221,26 +1203,24 @@ msgid "Open room"
 msgstr "Açıq otaq"
 
 #: chat.php:4028 chat.php:9024
-#, fuzzy
 msgid "Search messages"
-msgstr "Mesajları təmizlə"
+msgstr "Mesajlarda axtar"
 
 #: chat.php:4028 chat.php:9025
 msgid "Search"
-msgstr ""
+msgstr "Axtar"
 
 #: chat.php:4029
 msgid "My bookmarks"
-msgstr ""
+msgstr "Əlfəcinlərim"
 
 #: chat.php:4046 chat.php:9502
 msgid "Staff inbox"
 msgstr "Heyət üçün gələnlər qutusu"
 
 #: chat.php:4049 chat.php:9643
-#, fuzzy
 msgid "Staff broadcast"
-msgstr "Heyət üçün gələnlər qutusu"
+msgstr "Heyətə elan"
 
 #: chat.php:4052 chat.php:9695
 msgid "Staff log"
@@ -1264,16 +1244,15 @@ msgstr "Yuxarı"
 
 #: chat.php:4110
 msgid "You were mentioned"
-msgstr ""
+msgstr "Siz qeyd olundunuz"
 
 #: chat.php:4124
 msgid "Your session is about to expire due to inactivity."
-msgstr ""
+msgstr "Fəaliyyətsizlik səbəbindən sessiyanızın müddəti bitmək üzrədir."
 
 #: chat.php:4125
-#, fuzzy
 msgid "Extend session"
-msgstr "Aktiv sessiyalar"
+msgstr "Sessiyanı uzat"
 
 #: chat.php:4143 chat.php:4149 chat.php:6890 chat.php:8589
 msgid "Invalid/expired session"
@@ -1284,18 +1263,16 @@ msgid "Delete selected messages"
 msgstr "Seçilmiş mesajları sil"
 
 #: chat.php:4159
-#, fuzzy
 msgid "Clean inbox"
-msgstr "Heyət üçün gələnlər qutusu"
+msgstr "Gələnlər qutusunu təmizlə"
 
 #: chat.php:4188 chat.php:4931 chat.php:5209 chat.php:5448
 msgid "Back to the chat."
 msgstr "Çata qayıt."
 
 #: chat.php:4196
-#, fuzzy
 msgid "Are you sure you want to delete all messages in your inbox?"
-msgstr "Gələnlər qutunuzda %d mesajı oxuyun"
+msgstr "Gələnlər qutunuzdakı bütün mesajları silmək istədiyinizə əminsiniz?"
 
 #: chat.php:4211 chat.php:4228
 msgid "Admin notes"
@@ -1370,22 +1347,24 @@ msgid "Newer"
 msgstr "Daha yeni"
 
 #: chat.php:4362
-#, fuzzy
 msgid "The sodium extension is required to encrypt uploaded files."
-msgstr "Saxlanmış qeydləri şifrələmək üçün sodium genişlənməsi tələb olunur."
+msgstr "Yüklənmiş faylları şifrələmək üçün sodium genişlənməsi tələb olunur."
 
 #: chat.php:4376
 msgid ""
 "OpenSSL AES-256-GCM or libsodium XChaCha20-Poly1305 is required to encrypt "
 "uploaded files."
 msgstr ""
+"Yüklənmiş faylları şifrələmək üçün OpenSSL AES-256-GCM və ya libsodium "
+"XChaCha20-Poly1305 tələb olunur."
 
 #: chat.php:4382
-#, fuzzy
 msgid ""
 "The uploaded-file encryption password must be different from the database "
 "encryption password."
-msgstr "İlkin quraşdırma parolu hər iki yeni DMS parolundan fərqli olmalıdır."
+msgstr ""
+"Yüklənmiş faylların şifrələnməsi üçün parol verilənlər bazasının "
+"şifrələnməsi üçün istifadə olunan paroldan fərqli olmalıdır."
 
 #: chat.php:4390
 msgid "The sodium extension is required to encrypt database content."
@@ -1436,68 +1415,65 @@ msgstr "Verilənlər bazasının şifrələnməsini köçürmək mümkün olmad�
 
 #: chat.php:4550
 msgid "Could not determine uploaded file size."
-msgstr ""
+msgstr "Yüklənmiş faylın ölçüsünü müəyyən etmək mümkün olmadı."
 
 #: chat.php:4565 chat.php:7818
 msgid "Could not read uploaded file."
-msgstr ""
+msgstr "Yüklənmiş faylı oxumaq mümkün olmadı."
 
 #: chat.php:4575
-#, fuzzy
 msgid "Could not encrypt uploaded file chunk."
-msgstr "İşçi heyətinin qeydlərini şifrələmək mümkün olmadı: %s"
+msgstr "Yüklənmiş faylın bir hissəsini şifrələmək mümkün olmadı."
 
 #: chat.php:4597 chat.php:4672 chat.php:4720
 msgid "Stored file data is incomplete."
-msgstr ""
+msgstr "Saxlanılan fayl məlumatları natamamdır."
 
 #: chat.php:4611 chat.php:4616 chat.php:4630 chat.php:4636 chat.php:4641
 #: chat.php:4650 chat.php:4689 chat.php:4693 chat.php:4778
 msgid "Invalid stored file data."
-msgstr ""
+msgstr "Saxlanılan fayl məlumatları etibarsızdır."
 
 #: chat.php:4620
 msgid "OpenSSL AES-256-GCM is required to decrypt this uploaded file."
 msgstr ""
+"Bu yüklənmiş faylın şifrəsini açmaq üçün OpenSSL AES-256-GCM tələb olunur."
 
 #: chat.php:4623
-#, fuzzy
 msgid "The sodium extension is required to decrypt this uploaded file."
-msgstr "Saxlanmış qeydləri şifrələmək üçün sodium genişlənməsi tələb olunur."
+msgstr ""
+"Bu yüklənmiş faylın şifrəsini açmaq üçün sodium genişlənməsi tələb olunur."
 
 #: chat.php:4657 chat.php:4700
-#, fuzzy
 msgid "Could not authenticate stored file data."
-msgstr ""
-"Şifrələnmiş verilənlər bazasının məzmununun autentifikasiyası mümkün olmadı."
+msgstr "Saxlanılan fayl məlumatlarının həqiqiliyini təsdiqləmək mümkün olmadı."
 
 #: chat.php:4661 chat.php:4705
 msgid "Could not write temporary file data."
-msgstr ""
+msgstr "Müvəqqəti fayl məlumatlarını yazmaq mümkün olmadı."
 
 #: chat.php:4679
-#, fuzzy
 msgid "The sodium extension is required to decrypt legacy uploaded files."
-msgstr "Saxlanmış qeydləri şifrələmək üçün sodium genişlənməsi tələb olunur."
+msgstr ""
+"Köhnə yüklənmiş faylların şifrəsini açmaq üçün sodium uzantısı tələb olunur."
 
 #: chat.php:4741 chat.php:4783
 msgid "Could not create temporary stream."
-msgstr ""
+msgstr "Müvəqqəti axın yaratmaq mümkün olmadı."
 
 #: chat.php:4755
-#, fuzzy, php-format
+#, php-format
 msgid "Could not migrate uploaded-file encryption: %s"
-msgstr "Mesaj şifrələməsini köçürmək mümkün olmadı: %s"
+msgstr "Yüklənmiş faylların şifrələnməsini köçürmək mümkün olmadı: %s"
 
 #: chat.php:4764
-#, fuzzy
 msgid "The sodium extension is required for file encryption."
-msgstr "Mesajların şifrələnməsi üçün sodium genişlənməsi tələb olunur."
+msgstr "Faylların şifrələnməsi üçün sodium uzantısı tələb olunur."
 
 #: chat.php:4797
-#, fuzzy, php-format
+#, php-format
 msgid "Could not encrypt uploaded files: %s"
-msgstr "İşçi heyətinin qeydlərini şifrələmək mümkün olmadı: %s"
+msgstr "Yüklənmiş faylları şifrələmək mümkün olmadı: %s"
 
 #: chat.php:4806
 msgid "The sodium extension is required for message encryption."
@@ -1615,7 +1591,7 @@ msgstr "Mesajları da təmizlə"
 
 #: chat.php:5109
 msgid "Vote to kick"
-msgstr ""
+msgstr "Qovulma üçün səsvermə"
 
 #: chat.php:5116
 msgid "Delete last message"
@@ -1748,14 +1724,12 @@ msgid "Refresh rate (%1$d-%2$d seconds)"
 msgstr "Yenilənmə intervalı (%1$d-%2$d saniyə)"
 
 #: chat.php:5299
-#, fuzzy
 msgid "Sound for new room messages"
-msgstr "Yeni açıq mesaj olduqda e-poçt göndər"
+msgstr "Otaqdakı yeni mesajlar üçün səs"
 
 #: chat.php:5300
-#, fuzzy
 msgid "Sound for private messages"
-msgstr "Şəxsi mesaj göndər"
+msgstr "Şəxsi mesajlar üçün səs"
 
 #: chat.php:5307 chat.php:5310
 msgid "View examples"
@@ -2016,9 +1990,8 @@ msgid "Random Colour"
 msgstr "Təsadüfi rəng"
 
 #: chat.php:5626 chat.php:5628
-#, fuzzy
 msgid "Custom colour"
-msgstr "Fərdi rollar"
+msgstr "Fərdi rəng"
 
 #: chat.php:5630 chat.php:5647 chat.php:5863
 msgid "Sorry, currently members only!"
@@ -2059,9 +2032,9 @@ msgid "Failed login attempt(s)"
 msgstr "Uğursuz giriş cəhdləri"
 
 #: chat.php:5723
-#, fuzzy, php-format
+#, php-format
 msgid "%1$d of %2$d unread messages in your inbox"
-msgstr "Gələnlər qutunuzda %d mesajı oxuyun"
+msgstr "%1$d / %2$d oxunmamış mesaj — gələnlər qutunuzda"
 
 #: chat.php:5732
 #, php-format
@@ -2073,9 +2046,8 @@ msgid "logging out"
 msgstr "Çıxış edilir"
 
 #: chat.php:5787
-#, fuzzy
 msgid "Chatters:"
-msgstr "Bütün çat iştirakçıları"
+msgstr "Söhbət iştirakçıları:"
 
 #: chat.php:5794 chat.php:5819
 msgid "Members:"
@@ -2100,7 +2072,7 @@ msgstr "Heyət:"
 #: chat.php:5827 chat.php:6991
 #, php-format
 msgid "...and %d more"
-msgstr ""
+msgstr "...və %d nəfər də"
 
 #: chat.php:5868 chat.php:6034 chat.php:6229 chat.php:6746
 msgid "Wrong global Password!"
@@ -2303,16 +2275,16 @@ msgstr "Qovulma mesajı yoxdur"
 
 #: chat.php:6940
 msgid "kicked by guest vote"
-msgstr ""
+msgstr "qonaqların səsverməsi ilə qovuldu"
 
 #: chat.php:6941 chat.php:6947
 msgid "guest vote"
-msgstr ""
+msgstr "qonaqların səsverməsi"
 
 #: chat.php:6954
 #, php-format
 msgid "%1$s voted to kick %2$s (%3$d/%4$d votes)"
-msgstr ""
+msgstr "%1$s %2$s-u qovmaq üçün səs verdi (%3$d/%4$d səs)"
 
 #: chat.php:6965 chat.php:8034
 msgid "You have been kicked!"
@@ -2364,9 +2336,8 @@ msgid "Can't reset password for %s"
 msgstr "%s üçün parolu sıfırlamaq mümkün deyil."
 
 #: chat.php:7274 chat.php:9757
-#, fuzzy
 msgid "Invalid notification sound selection."
-msgstr "Yanlış bot əməliyyatı."
+msgstr "Yanlış bildiriş səsi seçimi."
 
 #: chat.php:7280 chat.php:7284
 msgid "Invalid email address."
@@ -2375,7 +2346,7 @@ msgstr "Etibarsız e-poçt ünvanı."
 #: chat.php:7288 chat.php:7472
 msgid ""
 "The selected font colour is not readable on the default background colour."
-msgstr ""
+msgstr "Seçilmiş şrift rəngi standart fon rəngində oxunaqlı deyil."
 
 #: chat.php:7356
 msgid "Could not load your account email settings."
@@ -2436,48 +2407,49 @@ msgstr "Ləqəb artıq istifadə olunur"
 msgid ""
 "Encrypted private message. Decryption is unavailable in this browser session."
 msgstr ""
+"Şifrələnmiş şəxsi mesaj. Bu brauzer sessiyasında şifrəsini açmaq mümkün "
+"deyil."
 
 #: chat.php:7519
 msgid "This encrypted message could not be authenticated or decrypted."
 msgstr ""
+"Bu şifrələnmiş mesajın həqiqiliyi təsdiqlənə və ya şifrəsi açıla bilmədi."
 
 #: chat.php:8029
 msgid "Message rejected by filter."
-msgstr ""
+msgstr "Mesaj filtr tərəfindən rədd edildi."
 
 #: chat.php:8529
 msgid "system message"
 msgstr "sistem mesajı"
 
 #: chat.php:8533
-#, fuzzy
 msgid "Pinned message"
-msgstr "Şəxsi mesaj"
+msgstr "Sabitlənmiş mesaj"
 
 #: chat.php:8537
 msgid "edited"
-msgstr ""
+msgstr "redaktə edilib"
 
 #: chat.php:8650
-#, fuzzy
 msgid "Remove bookmark"
-msgstr "Mesajı sil"
+msgstr "Əlfəcini sil"
 
 #: chat.php:8650
 msgid "Bookmark"
-msgstr ""
+msgstr "Əlfəcin"
 
 #: chat.php:8655
 msgid "Unpin"
-msgstr ""
+msgstr "Sabitləməni ləğv et"
 
 #: chat.php:8655
 msgid "Pin"
-msgstr ""
+msgstr "Sabitlə"
 
 #: chat.php:8659
 msgid "Edit"
-msgstr ""
+msgstr "Redaktə et"
 
 #: chat.php:8672
 msgid "Report message"
@@ -2488,52 +2460,48 @@ msgid "Reply"
 msgstr "Cavab ver"
 
 #: chat.php:8701
-#, fuzzy
 msgid "Delete"
-msgstr "Hesabı sil"
+msgstr "Sil"
 
 #: chat.php:8723
-#, fuzzy
 msgid "End-to-end encrypted private message"
-msgstr "Şəxsi mesaj göndər"
+msgstr "Ucdan-uca şifrələnmiş şəxsi mesaj"
 
 #: chat.php:8952
-#, fuzzy
 msgid "Edit message"
-msgstr "Şəxsi mesaj"
+msgstr "Mesajı redaktə et"
 
 #: chat.php:8963
-#, fuzzy
 msgid "Invalid message edit request."
-msgstr "Namizədləri aktivləşdir"
+msgstr "Yanlış mesaj redaktəsi sorğusu."
 
 #: chat.php:8982
 msgid ""
 "The edited message must be non-empty and within the configured maximum "
 "length."
 msgstr ""
+"Redaktə edilmiş mesaj boş olmamalı və konfiqurasiya edilmiş maksimum uzunluq "
+"həddini aşmamalıdır."
 
 #: chat.php:9013
 msgid "The message changed before your edit could be saved."
-msgstr ""
+msgstr "Redaktəniz yadda saxlanmazdan əvvəl mesaj dəyişdi."
 
 #: chat.php:9025
 msgid "Search terms"
-msgstr ""
+msgstr "Axtarış sözləri"
 
 #: chat.php:9049
-#, fuzzy
 msgid "No matching messages found."
-msgstr "Hələlik şəxsi mesaj yoxdur."
+msgstr "Uyğun mesaj tapılmadı."
 
 #: chat.php:9060
-#, fuzzy
 msgid "Bookmarked messages"
-msgstr "Mesajları yenilə"
+msgstr "Əlfəcinlənmiş mesajlar"
 
 #: chat.php:9063
 msgid "You have no bookmarked messages."
-msgstr ""
+msgstr "Əlfəcinlənmiş mesajınız yoxdur."
 
 #: chat.php:9097
 msgid "Unknown bot"
@@ -2541,22 +2509,24 @@ msgstr "Naməlum bot"
 
 #: chat.php:9374 chat.php:9381 chat.php:9408
 msgid "This message is no longer available."
-msgstr ""
+msgstr "Bu mesaj artıq əlçatan deyil."
 
 #: chat.php:9402
-#, fuzzy, php-format
+#, php-format
 msgid "Kicked for message #%d"
-msgstr "#%d nömrəli mesaja cavab"
+msgstr "Mesaj #%d səbəbindən qovuldunuz"
 
 #: chat.php:9425
 #, php-format
 msgid "Are you sure you want to kick %1$s for message #%2$d?"
 msgstr ""
+"Mesaj #%2$d səbəbindən %1$s istifadəçisini söhbətdən çıxarmaq istədiyinizə "
+"əminsiniz?"
 
 #: chat.php:9427
 #, php-format
 msgid "Are you sure you want to delete message #%d?"
-msgstr ""
+msgstr "#%d nömrəli mesajı silmək istədiyinizə əminsiniz?"
 
 #: chat.php:9453
 msgid ""
@@ -2623,57 +2593,56 @@ msgstr "Bot tokenlərini idarə et"
 #: chat.php:9542
 #, php-format
 msgid "Enter a message no longer than %d characters."
-msgstr ""
+msgstr "Uzunluğu %d simvoldan çox olmayan mesaj daxil edin."
 
 #: chat.php:9544
-#, fuzzy
 msgid "Choose at least one recipient group."
-msgstr "Alıcı seçin"
+msgstr "Ən azı bir alıcı qrupu seçin."
 
 #: chat.php:9546
-#, fuzzy
 msgid "The offline inbox is disabled."
-msgstr "Oflayn gələnlər qutusunu aktivləşdir"
+msgstr "Oflayn gələnlər qutusu deaktiv edilib."
 
 #: chat.php:9578
 msgid "No recipients matched the selected groups."
-msgstr ""
+msgstr "Seçilmiş qruplara uyğun alıcı tapılmadı."
 
 #: chat.php:9590
 msgid "inboxes"
-msgstr ""
+msgstr "gələnlər qutuları"
 
 #: chat.php:9593
-#, fuzzy
 msgid "logged-in users"
-msgstr "Çıxış edilir"
+msgstr "daxil olmuş istifadəçilər"
 
 #: chat.php:9633
 msgid "Unable to send the broadcast message."
-msgstr ""
+msgstr "Kütləvi mesajı göndərmək mümkün olmadı."
 
 #: chat.php:9635
 #, php-format
 msgid "Broadcast sent to %d user(s)."
-msgstr ""
+msgstr "Kütləvi mesaj %d istifadəçiyə göndərildi."
 
 #: chat.php:9644
 msgid ""
 "Send a private broadcast to members who have enabled their offline inbox, to "
 "everyone currently logged in, or both."
 msgstr ""
+"Oflayn gələnlər qutusunu aktivləşdirmiş üzvlərə, hazırda sistemə daxil olmuş "
+"bütün istifadəçilərə və ya hər iki qrupa şəxsi kütləvi mesaj göndərin."
 
 #: chat.php:9650
 msgid "Deliver to enabled inboxes"
-msgstr ""
+msgstr "Aktivləşdirilmiş gələnlər qutularına çatdır"
 
 #: chat.php:9652
 msgid "Send to everyone currently logged in"
-msgstr ""
+msgstr "Hazırda sistemə daxil olmuş hər kəsə göndər"
 
 #: chat.php:9654
 msgid "Send broadcast"
-msgstr ""
+msgstr "Kütləvi mesaj göndər"
 
 #: chat.php:9662
 msgid "System"
@@ -2701,37 +2670,39 @@ msgstr "Təfərrüatlar"
 
 #: chat.php:9764 chat.php:9767
 msgid "Custom frame URL must be a valid HTTP(S) URL."
-msgstr ""
+msgstr "Fərdi çərçivə URL-i etibarlı HTTP(S) URL-i olmalıdır."
 
 #: chat.php:9772
 msgid "Theme entries must be submitted as a list."
-msgstr ""
+msgstr "Mövzu qeydləri siyahı şəklində təqdim edilməlidir."
 
 #: chat.php:9778
 msgid "Each theme entry must be a set of theme settings."
-msgstr ""
+msgstr "Hər mövzu qeydi mövzu parametrləri dəsti olmalıdır."
 
 #: chat.php:9787
 msgid "A theme name is required when theme CSS is provided."
-msgstr ""
+msgstr "Mövzu CSS-i təqdim edildikdə mövzu adı tələb olunur."
 
 #: chat.php:9792
 msgid "Theme names must be between 1 and 40 characters."
-msgstr ""
+msgstr "Mövzu adları 1–40 simvol arasında olmalıdır."
 
 #: chat.php:9796
 msgid "Theme names must be unique."
-msgstr ""
+msgstr "Mövzu adları unikal olmalıdır."
 
 #: chat.php:9799
 msgid ""
 "Theme colours must be six-digit hexadecimal colours, and theme CSS must be "
 "text."
 msgstr ""
+"Mövzu rəngləri altı rəqəmli onaltılıq rənglər, mövzu CSS-i isə mətn "
+"olmalıdır."
 
 #: chat.php:9824
 msgid "The theme settings could not be saved."
-msgstr ""
+msgstr "Mövzu parametrlərini saxlamaq mümkün olmadı."
 
 #: chat.php:9986 chat.php:10361 bots.php:53
 #, php-format
@@ -2753,11 +2724,11 @@ msgstr ""
 
 #: chat.php:10092
 msgid "Away from keyboard"
-msgstr ""
+msgstr "Klaviaturadan uzaqda"
 
 #: chat.php:10092
 msgid "AFK"
-msgstr ""
+msgstr "AFK"
 
 #: chat.php:10099
 msgid "Beige"
@@ -3046,10 +3017,11 @@ msgstr "Üzvlər hər zaman istifadəçiləri qova bilər"
 #: chat.php:11320
 msgid "Guests can vote to kick other guests, if no staff is present"
 msgstr ""
+"Heyət üzvləri olmadıqda qonaqlar digər qonaqları qovmaq üçün səs verə bilər"
 
 #: chat.php:11321
 msgid "Disable nickname case sensitivity"
-msgstr ""
+msgstr "Ləqəblərdə hərf registrinə həssaslığı söndür"
 
 #: chat.php:11322
 msgid "Force redirection"
@@ -3067,6 +3039,7 @@ msgstr ""
 #: chat.php:11326
 msgid "Allow guest registration when chat is members only"
 msgstr ""
+"Söhbət yalnız üzvlər üçün olduqda qonaqların qeydiyyatdan keçməsinə icazə ver"
 
 #: chat.php:11327
 msgid "Disable Guests private messages"
@@ -3098,9 +3071,8 @@ msgid "Hide reload messages button"
 msgstr "Mesajları yenidən yükləmə düyməsini gizlət"
 
 #: chat.php:11339
-#, fuzzy
 msgid "Hide manual refresh button"
-msgstr "Qeydlər düyməsini gizlət"
+msgstr "Əl ilə yeniləmə düyməsini gizlət"
 
 #: chat.php:11340
 msgid "Hide profile button"
@@ -3116,30 +3088,27 @@ msgstr "Qeydlər düyməsini gizlət"
 
 #: chat.php:11343
 msgid "Prevent ignoring staff members"
-msgstr ""
+msgstr "Heyət üzvlərinin nəzərə alınmamasının qarşısını al"
 
 #: chat.php:11344
 msgid "Disable the ignore option"
-msgstr ""
+msgstr "Nəzərə almama seçimini söndür"
 
 #: chat.php:11345
 msgid "Show moderation actions on every message"
-msgstr ""
+msgstr "Moderasiya əməliyyatlarını hər mesajda göstər"
 
 #: chat.php:11346
-#, fuzzy
 msgid "Enable message reporting"
-msgstr "Maksimum mesaj uzunluğu"
+msgstr "Mesajlar barədə şikayət etməyi aktivləşdir"
 
 #: chat.php:11347
-#, fuzzy
 msgid "Enable message replies"
-msgstr "Namizədləri aktivləşdir"
+msgstr "Mesajlara cavab verməyi aktivləşdir"
 
 #: chat.php:11348
-#, fuzzy
 msgid "Enable message reactions"
-msgstr "Mesajların yenilənməsi üçün standart müddət (saniyə)"
+msgstr "Mesaj reaksiyalarını aktivləşdir"
 
 #: chat.php:11349
 msgid "Hide clone button"
@@ -3158,13 +3127,12 @@ msgid "Apply postbox delete button globally"
 msgstr "Postbox silmə düyməsini qlobal olaraq tətbiq et"
 
 #: chat.php:11353
-#, fuzzy
 msgid "Enable JavaScript message refresh"
-msgstr "Namizədləri aktivləşdir"
+msgstr "Mesajların JavaScript vasitəsilə yenilənməsini aktivləşdir"
 
 #: chat.php:11354
 msgid "Collect usage statistics"
-msgstr ""
+msgstr "İstifadə statistikasını topla"
 
 #: chat.php:11361
 msgid "Entrance"
@@ -3233,14 +3201,15 @@ msgstr "Qonaq üçün vaxt məhdudiyyəti (dəqiqə)"
 #: chat.php:11379
 msgid "Mark sessions AFK after inactivity (minutes; 0 disables)"
 msgstr ""
+"Fəaliyyətsizlikdən sonra sessiyaları AFK kimi işarələ (dəqiqə; 0 — söndürür)"
 
 #: chat.php:11380
 msgid "Prune accounts after inactivity (days; 0 disables)"
-msgstr ""
+msgstr "Fəaliyyətsizlikdən sonra hesabları sil (gün; 0 — söndürür)"
 
 #: chat.php:11381
 msgid "Usage statistics retention (days; 0 keeps forever)"
-msgstr ""
+msgstr "İstifadə statistikasının saxlanma müddəti (gün; 0 — həmişəlik saxlayır)"
 
 #: chat.php:11382
 msgid "Kick penalty (minutes)"
@@ -3248,11 +3217,13 @@ msgstr "Qovulma cəzası (dəqiqə)"
 
 #: chat.php:11383
 msgid "Votes required for guests to kick another guest"
-msgstr ""
+msgstr "Qonaqların başqa bir qonağı qovması üçün tələb olunan səs sayı"
 
 #: chat.php:11384
 msgid "Max sessions shown in chatters list (0 shows all)"
 msgstr ""
+"Söhbətçilər siyahısında göstərilən maksimum sessiya sayı (0 hamısını "
+"göstərir)"
 
 #: chat.php:11385
 msgid "Waiting room time (seconds)"
@@ -3319,14 +3290,13 @@ msgid "Chat disabled message (html)"
 msgstr "Söhbət deaktiv edildikdə göstərilən mesaj (HTML)"
 
 #: chat.php:11405
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "<a target=\"_blank\" href=\"%s\" rel=\"noopener noreferrer\">Date formating</"
 "a>"
 msgstr ""
-"<a target=\"_blank\" href=\"https://php.net/manual/en/"
-"function.date.php#refsect1-function.date-parameters\" rel=\"noopener "
-"noreferrer\">Tarix formatı</a>"
+"<a target=\"_blank\" href=\"%s\" rel=\"noopener noreferrer\">Tarix formatı</"
+"a>"
 
 #: chat.php:11406
 msgid "Characters used in Captcha"
@@ -3348,7 +3318,7 @@ msgstr "Fərdi yönləndirmə skripti"
 
 #: chat.php:11410
 msgid "Custom frame URL (placeholders: {session}, {language})"
-msgstr ""
+msgstr "Fərdi çərçivə URL-i (yer tutucular: {session}, {language})"
 
 #: chat.php:11411
 msgid "Chat name"
@@ -3376,6 +3346,8 @@ msgid ""
 "Custom nickname error message (empty = default; %1$d = max length, %2$s = "
 "regex)"
 msgstr ""
+"Fərdi ləqəb xəta mesajı (boş = standart; %1$d = maksimum uzunluq, %2$s = "
+"regex)"
 
 #: chat.php:11417
 #, php-format
@@ -3383,6 +3355,8 @@ msgid ""
 "Custom password error message (empty = default; %1$d = min length, %2$s = "
 "regex)"
 msgstr ""
+"Fərdi parol xəta mesajı (boş = standart; %1$d = minimum uzunluq, %2$s = "
+"regex)"
 
 #: chat.php:11418
 msgid "Link to external CSS file (on your own server)"
@@ -3519,16 +3493,15 @@ msgstr "Status"
 
 #: bots.php:183
 msgid "Last activity"
-msgstr ""
+msgstr "Son fəaliyyət"
 
 #: bots.php:183
 msgid "Last read"
-msgstr ""
+msgstr "Son oxunma"
 
 #: bots.php:183
-#, fuzzy
 msgid "Last sent"
-msgstr "Böyük-kiçik hərflərə həssas"
+msgstr "Son göndərilmə"
 
 #: bots.php:193
 msgid "Active"
@@ -3792,36 +3765,37 @@ msgid "Save DMS settings"
 msgstr "DMS parametrlərini yadda saxla"
 
 #: includes/cache.php:31
-#, fuzzy
 msgid ""
 "The PHP memcached extension is required for the selected cache backend. "
 "Install it or set CACHE_BACKEND to \"none\"."
 msgstr ""
-"Seçilmiş verilənlər bazası drayveri üçün PHP-nin %s genişlənməsi tələb "
-"olunur. Əvvəlcə onu quraşdırın."
+"Seçilmiş keş backend-i üçün PHP memcached genişlənməsi tələb olunur. Onu "
+"quraşdırın və ya CACHE_BACKEND parametrini \"none\" olaraq təyin edin."
 
 #: includes/cache.php:35
 msgid "Could not configure the memcached cache backend."
-msgstr ""
+msgstr "memcached keş backend-ini konfiqurasiya etmək mümkün olmadı."
 
 #: includes/cache.php:41
 msgid ""
 "The APCu extension must be installed and enabled for the APCu cache backend."
 msgstr ""
+"APCu keş backend-i üçün APCu genişlənməsi quraşdırılmalı və "
+"aktivləşdirilməlidir."
 
 #: includes/cache.php:47
-#, fuzzy
 msgid "The PHP Redis extension is required for the Redis cache backend."
-msgstr "Mesajların şifrələnməsi üçün sodium genişlənməsi tələb olunur."
+msgstr "Redis keş backend-i üçün PHP Redis genişlənməsi tələb olunur."
 
 #: includes/cache.php:54
 msgid "Could not configure serialization for the Redis cache backend."
 msgstr ""
+"Redis keş backend-i üçün seriallaşdırmanı konfiqurasiya etmək mümkün olmadı."
 
 #: includes/cache.php:58
 #, php-format
 msgid "Unknown cache backend: %s"
-msgstr ""
+msgstr "Naməlum keş backend-i: %s"
 
 #: includes/identity.php:522
 msgid "Identity data migration failed. Check the server log before retrying."

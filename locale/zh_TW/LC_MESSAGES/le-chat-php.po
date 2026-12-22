@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-22 17:30+0100\n"
-"PO-Revision-Date: 2026-11-30 16:38+0000\n"
+"PO-Revision-Date: 2026-12-22 17:23+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://"
 "weblate.danwin1210.de/projects/DanWin/le-chat-php/zh_Hant/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: chat.php:90 api/auth.php:23
 #, php-format
@@ -25,74 +25,68 @@ msgid "The %s extension of PHP is required, please install it first."
 msgstr "需要 PHP 的 %s 擴充功能，請先安裝。"
 
 #: chat.php:438
-#, fuzzy
 msgid "Invalid encrypted room data."
-msgstr "加密的資料庫內容無效。"
+msgstr "加密聊天室資料無效。"
 
 #: chat.php:551
-#, fuzzy
 msgid "Invalid room name or expiration."
-msgstr "角色名稱或權限無效。"
+msgstr "聊天室名稱或到期時間無效。"
 
 #: chat.php:554 chat.php:700
 msgid "A room with that name already exists."
 msgstr "已存在同名聊天室。"
 
 #: chat.php:558
-#, fuzzy
 msgid "Invalid group chat members."
-msgstr "角色名稱或權限無效。"
+msgstr "群組聊天室成員無效。"
 
 #: chat.php:572
 msgid "Choose at least one other member for the group chat."
-msgstr ""
+msgstr "請至少選擇另一位成員加入群組聊天室。"
 
 #: chat.php:578
-#, fuzzy
 msgid "Group chat created."
-msgstr "聊天室已建立。"
+msgstr "已建立群組聊天室。"
 
 #: chat.php:595 chat.php:9322
 msgid "Private group chat"
-msgstr ""
+msgstr "私人群組聊天室"
 
 #: chat.php:643 chat.php:4031
-#, fuzzy
 msgid "Group chats"
-msgstr "摧毀聊天"
+msgstr "群組聊天室"
 
 #: chat.php:647
 msgid "Create a private group chat"
-msgstr ""
+msgstr "建立私人群組聊天室"
 
 #: chat.php:648
-#, fuzzy
 msgid "Group chat name"
-msgstr "聊天名稱"
+msgstr "群組聊天室名稱"
 
 #: chat.php:649
 msgid "Expires after"
-msgstr ""
+msgstr "到期時間"
 
 #: chat.php:650 chat.php:758
 msgid "1 hour"
-msgstr ""
+msgstr "1 小時"
 
 #: chat.php:650 chat.php:758
 msgid "6 hours"
-msgstr ""
+msgstr "6 小時"
 
 #: chat.php:650 chat.php:758
 msgid "24 hours"
-msgstr ""
+msgstr "24 小時"
 
 #: chat.php:650 chat.php:758
 msgid "7 days"
-msgstr ""
+msgstr "7 天"
 
 #: chat.php:650 chat.php:758
 msgid "30 days"
-msgstr ""
+msgstr "30 天"
 
 #: chat.php:653 chat.php:2825 chat.php:2836 chat.php:3190 chat.php:4020
 #: chat.php:5792 chat.php:5817
@@ -100,18 +94,16 @@ msgid "Members"
 msgstr "正式成員"
 
 #: chat.php:661
-#, fuzzy
 msgid "Create group chat"
-msgstr "建立 Bot"
+msgstr "建立群組聊天室"
 
 #: chat.php:664 chat.php:4037
-#, fuzzy
 msgid "Joinable group chats"
-msgstr "禁用聊天"
+msgstr "可加入的群組聊天室"
 
 #: chat.php:666 chat.php:4039
 msgid "Join"
-msgstr ""
+msgstr "加入"
 
 #: chat.php:670 chat.php:779 chat.php:925 chat.php:9052 chat.php:9077
 #: chat.php:9524 chat.php:9655 chat.php:9704 bots.php:207
@@ -125,12 +117,11 @@ msgstr "聊天室名稱或存取層級無效。"
 
 #: chat.php:694
 msgid "Group chats must be restricted to members or staff."
-msgstr ""
+msgstr "群組聊天僅限成員或工作人員參與。"
 
 #: chat.php:697
-#, fuzzy
 msgid "Invalid room expiration."
-msgstr "Bot 操作無效。"
+msgstr "聊天室到期時間無效。"
 
 #: chat.php:706 chat.php:843
 msgid "The selected role does not exist."
@@ -182,19 +173,19 @@ msgstr "沒有其他限制"
 
 #: chat.php:756
 msgid "Create as a private group chat"
-msgstr ""
+msgstr "建立為私人群組聊天"
 
 #: chat.php:757
 msgid "Allow members to join this group chat"
-msgstr ""
+msgstr "允許成員加入此群組聊天"
 
 #: chat.php:758
 msgid "Expiration"
-msgstr ""
+msgstr "到期時間"
 
 #: chat.php:758
 msgid "Never"
-msgstr ""
+msgstr "永不"
 
 #: chat.php:758
 msgid "Create room"
@@ -210,7 +201,7 @@ msgstr "自訂角色"
 
 #: chat.php:775
 msgid "Expires"
-msgstr ""
+msgstr "到期時間"
 
 #: chat.php:796 chat.php:816
 msgid "Invalid role name or permissions."
@@ -306,31 +297,31 @@ msgstr "目前的角色指派"
 
 #: chat.php:990
 msgid "Christmas"
-msgstr ""
+msgstr "聖誕節"
 
 #: chat.php:1054
 msgid "Easter"
-msgstr ""
+msgstr "復活節"
 
 #: chat.php:1140
 msgid "Ocean"
-msgstr ""
+msgstr "海洋"
 
 #: chat.php:1203
 msgid "Cyberpunk"
-msgstr ""
+msgstr "賽博龐克"
 
 #: chat.php:1267
 msgid "Sunset"
-msgstr ""
+msgstr "日落"
 
 #: chat.php:1329
 msgid "Sakura"
-msgstr ""
+msgstr "櫻花"
 
 #: chat.php:1404
 msgid "Vintage Paper"
-msgstr ""
+msgstr "復古紙張"
 
 #: chat.php:1738 chat.php:2177 chat.php:2199 chat.php:2216 chat.php:2366
 #: chat.php:2487 chat.php:5369
@@ -340,12 +331,12 @@ msgstr "禁用"
 #: chat.php:1740
 #, php-format
 msgid "Sound %d"
-msgstr ""
+msgstr "音效 %d"
 
 #: chat.php:1744
 #, php-format
 msgid "Preview sound %d"
-msgstr ""
+msgstr "預覽音效 %d"
 
 #: chat.php:1765 chat.php:3012 chat.php:10347 chat.php:10590
 msgid "Initial Setup"
@@ -467,9 +458,8 @@ msgid "Members only"
 msgstr "內部使用"
 
 #: chat.php:2219
-#, fuzzy
 msgid "Moderators only"
-msgstr "版主"
+msgstr "僅限版主"
 
 #: chat.php:2220 chat.php:5072
 msgid "Admin only"
@@ -477,19 +467,19 @@ msgstr "僅限管理員"
 
 #: chat.php:2231 chat.php:11435
 msgid "Chatters list verbosity"
-msgstr ""
+msgstr "聊天者清單詳細程度"
 
 #: chat.php:2235
 msgid "Distinguish admins, mods, members, and guests"
-msgstr ""
+msgstr "區分管理員、版主、成員和訪客"
 
 #: chat.php:2236
 msgid "Distinguish members and guests only"
-msgstr ""
+msgstr "僅區分會員與訪客"
 
 #: chat.php:2237
 msgid "No distinguishing"
-msgstr ""
+msgstr "不區分"
 
 #: chat.php:2248
 msgid "System messages"
@@ -497,36 +487,35 @@ msgstr "系統信息"
 
 #: chat.php:2260 chat.php:2454 chat.php:3135
 msgid "Enter text for each language (leave blank to use default):"
-msgstr ""
+msgstr "輸入各語言的文字（留空則使用預設值）："
 
 #: chat.php:2265 chat.php:2459 chat.php:3140
 msgid "Leave blank to use default value"
-msgstr ""
+msgstr "留空則使用預設值"
 
 #: chat.php:2270 chat.php:2464 chat.php:3144
 msgid "Default (fallback):"
-msgstr ""
+msgstr "預設（備用）："
 
 #: chat.php:2288 chat.php:11436
 msgid "Theme selector"
-msgstr ""
+msgstr "佈景主題選擇器"
 
 #: chat.php:2289
 msgid "Default (existing colours and CSS)"
-msgstr ""
+msgstr "預設（現有色彩與 CSS）"
 
 #: chat.php:2290
 msgid "Built-in themes"
-msgstr ""
+msgstr "內建佈景主題"
 
 #: chat.php:2300
-#, fuzzy
 msgid "Custom themes"
-msgstr "自訂角色"
+msgstr "自訂佈景主題"
 
 #: chat.php:2315 chat.php:11437
 msgid "Additional themes"
-msgstr ""
+msgstr "其他佈景主題"
 
 #: chat.php:2316
 msgid ""
@@ -534,6 +523,8 @@ msgid ""
 "colour, font colour, and CSS settings above. Built-in themes are ready to "
 "use; save custom themes before selecting them."
 msgstr ""
+"佈景主題會套用至全域。預設選項會繼續使用上方的背景色、字型顏色和 CSS 設定。內"
+"建佈景主題可立即使用；請先儲存自訂佈景主題，再選取它們。"
 
 #: chat.php:2317 bots.php:183
 msgid "Name"
@@ -549,16 +540,15 @@ msgstr "字體顏色"
 
 #: chat.php:2317
 msgid "CSS"
-msgstr ""
+msgstr "CSS"
 
 #: chat.php:2317 chat.php:3611
-#, fuzzy
 msgid "Remove"
-msgstr "移除角色"
+msgstr "移除"
 
 #: chat.php:2340
 msgid "Save themes and add another"
-msgstr ""
+msgstr "儲存佈景主題並新增另一個"
 
 #: chat.php:2343 chat.php:11427
 msgid "Captcha"
@@ -621,12 +611,11 @@ msgstr "默認時區"
 
 #: chat.php:2441 chat.php:11432
 msgid "Default sound for new room messages"
-msgstr ""
+msgstr "新聊天室訊息的預設音效"
 
 #: chat.php:2442 chat.php:11433
-#, fuzzy
 msgid "Default sound for private messages"
-msgstr "傳送私人訊息"
+msgstr "私人訊息的預設音效"
 
 #: chat.php:2497 chat.php:3602 chat.php:3637 chat.php:3699 chat.php:3741
 msgid "Apply"
@@ -641,9 +630,8 @@ msgid "Destroy chat"
 msgstr "摧毀聊天"
 
 #: chat.php:2505
-#, fuzzy
 msgid "Renumber IDs"
-msgstr "正式成員"
+msgstr "重新編排 ID 編號"
 
 #: chat.php:2528
 msgid "The backup is invalid or could not be decrypted."
@@ -651,7 +639,7 @@ msgstr "備份無效或無法解密。"
 
 #: chat.php:2561 chat.php:2568
 msgid "The nickname filter backup is invalid."
-msgstr ""
+msgstr "暱稱篩選器備份無效。"
 
 #: chat.php:2822 chat.php:2833
 msgid "Settings"
@@ -663,9 +651,8 @@ msgid "Filter"
 msgstr "過濾"
 
 #: chat.php:2824 chat.php:2835 chat.php:3124
-#, fuzzy
 msgid "Nickname filter"
-msgstr "用戶名"
+msgstr "暱稱篩選器"
 
 #: chat.php:2826 chat.php:2837 chat.php:5481 chat.php:5489
 msgid "Notes"
@@ -673,7 +660,7 @@ msgstr "公告"
 
 #: chat.php:2827 chat.php:2838
 msgid "Bots"
-msgstr ""
+msgstr "機器人"
 
 #: chat.php:2828
 msgid "Backup"
@@ -693,6 +680,8 @@ msgid ""
 "counters? Message numbers, reply links, file links and room/role references "
 "will be updated accordingly."
 msgstr ""
+"要將所有資料表 ID 從 1 開始重新編號，並重設自動遞增計數器嗎？訊息編號、回覆連"
+"結、檔案連結及聊天室／角色參照都會一併更新。"
 
 #: chat.php:2852 chat.php:2995 chat.php:3004 chat.php:3763 chat.php:3775
 #: chat.php:4197 chat.php:4999 chat.php:9431
@@ -705,13 +694,13 @@ msgid "No"
 msgstr "否"
 
 #: chat.php:2955 chat.php:2982
-#, fuzzy, php-format
+#, php-format
 msgid "Could not renumber IDs: %s"
-msgstr "無法加密工作人員日誌：%s"
+msgstr "無法重新編號 ID：%s"
 
 #: chat.php:2988
 msgid "All IDs have been renumbered starting from 1."
-msgstr ""
+msgstr "所有 ID 已從 1 開始重新編號。"
 
 #: chat.php:2994 chat.php:3003 chat.php:4992 chat.php:9423
 msgid "Are you sure?"
@@ -845,13 +834,12 @@ msgid "Linkfilter"
 msgstr "鏈接過濾器"
 
 #: chat.php:3124 chat.php:3596
-#, fuzzy
 msgid "Global ignore"
-msgstr "全局密碼:"
+msgstr "全域忽略"
 
 #: chat.php:3124 chat.php:3343
 msgid "Usage statistics"
-msgstr ""
+msgstr "使用統計資料"
 
 #: chat.php:3129
 msgid "View"
@@ -947,51 +935,49 @@ msgstr "取消禁止"
 msgid ""
 "Usage statistics collection is disabled. Enable it on the Setup page to "
 "collect statistics."
-msgstr ""
+msgstr "使用統計資料收集功能已停用。請在「設定」頁面啟用此功能以收集統計資料。"
 
 #: chat.php:3351
 msgid "Grouping"
-msgstr ""
+msgstr "分組"
 
 #: chat.php:3352
 msgid "Hourly"
-msgstr ""
+msgstr "每小時"
 
 #: chat.php:3352
 msgid "Daily"
-msgstr ""
+msgstr "每日"
 
 #: chat.php:3352
 msgid "Weekly"
-msgstr ""
+msgstr "每週"
 
 #: chat.php:3359
 msgid "Show"
-msgstr ""
+msgstr "顯示"
 
 #: chat.php:3362
 msgid "No statistics collected yet."
-msgstr ""
+msgstr "尚未收集任何統計資料。"
 
 #: chat.php:3366
 msgid "Day"
-msgstr ""
+msgstr "日"
 
 #: chat.php:3368
 msgid "Week starting"
-msgstr ""
+msgstr "週起始日"
 
 #: chat.php:3370
 msgid "Hour"
-msgstr ""
+msgstr "小時"
 
 #: chat.php:3372
-#, fuzzy
 msgid "Logins"
-msgstr "登錄"
+msgstr "登入次數"
 
 #: chat.php:3372
-#, fuzzy
 msgid "Messages"
 msgstr "訊息"
 
@@ -1000,23 +986,20 @@ msgid "Private messages"
 msgstr "私人訊息"
 
 #: chat.php:3372
-#, fuzzy
 msgid "Registrations"
-msgstr "修訂:"
+msgstr "註冊"
 
 #: chat.php:3372
-#, fuzzy
 msgid "Applicant registrations"
-msgstr "邀請人註冊"
+msgstr "申請者註冊"
 
 #: chat.php:3372
-#, fuzzy
 msgid "Kicks"
 msgstr "踢出"
 
 #: chat.php:3385
 msgid "Total"
-msgstr ""
+msgstr "總計"
 
 #: chat.php:3396
 msgid "Incorrect regular expression!"
@@ -1035,29 +1018,28 @@ msgstr "你的申請太長了。 你可以用max。  255個字符。 嘗試拆�
 
 #: chat.php:3479
 msgid "Filter pattern cannot be empty."
-msgstr ""
+msgstr "篩選模式不可為空。"
 
 #: chat.php:3482
-#, fuzzy
 msgid "Invalid filter type."
-msgstr "電子郵件地址無效。"
+msgstr "無效的篩選器類型。"
 
 #: chat.php:3485
 msgid "Filter pattern is too long (max 255 characters)."
-msgstr ""
+msgstr "篩選模式過長（最多 255 個字元）。"
 
 #: chat.php:3488
 msgid "Invalid regular expression for filter pattern."
-msgstr ""
+msgstr "篩選模式的正規表示式無效。"
 
 #: chat.php:3574
 msgid "Nickname cannot be empty."
-msgstr ""
+msgstr "暱稱不可為空。"
 
 #: chat.php:3582
-#, fuzzy, php-format
+#, php-format
 msgid "%s is already globally ignored."
-msgstr "%s已經註冊。"
+msgstr "%s已在全域忽略清單中。"
 
 #: chat.php:3597
 msgid ""
@@ -1065,20 +1047,20 @@ msgid ""
 "treats them as ignored: their messages are hidden and they disappear from "
 "chatter and private-message recipient lists."
 msgstr ""
+"全域忽略的使用者仍可看見自己的訊息，但其他人都會將他們視為已忽略：他們的訊息"
+"會被隱藏，且他們會從聊天名單和私人訊息收件者清單中消失。"
 
 #: chat.php:3600 chat.php:3736
 msgid "ID"
-msgstr ""
+msgstr "識別碼"
 
 #: chat.php:3609
-#, fuzzy
 msgid "Globally ignored"
-msgstr "全局密碼:"
+msgstr "全域忽略"
 
 #: chat.php:3615
-#, fuzzy
 msgid "New globally ignored nickname:"
-msgstr "下面的名稱:"
+msgstr "新增全域忽略的暱稱："
 
 #: chat.php:3617 chat.php:3682 chat.php:3723 chat.php:3776
 msgid "Add"
@@ -1114,54 +1096,48 @@ msgid "New filter:"
 msgstr "新過濾器:"
 
 #: chat.php:3733
-#, fuzzy
 msgid "Nickname Filter"
-msgstr "用戶名"
+msgstr "暱稱篩選器"
 
 #: chat.php:3737
 msgid "Pattern"
-msgstr ""
+msgstr "模式"
 
 #: chat.php:3738
-#, fuzzy
 msgid "Type"
-msgstr "類型 "
+msgstr "類型"
 
 #: chat.php:3739
-#, fuzzy
 msgid "Match Mode"
-msgstr "匹配"
+msgstr "比對模式"
 
 #: chat.php:3740
-#, fuzzy
 msgid "Case Sensitive"
-msgstr "大小寫"
+msgstr "區分大小寫"
 
 #: chat.php:3745
 msgid "Exact match"
-msgstr ""
+msgstr "完全符合"
 
 #: chat.php:3746
 msgid "Partial match"
-msgstr ""
+msgstr "部分符合"
 
 #: chat.php:3747
 msgid "Prefix match"
-msgstr ""
+msgstr "前綴符合"
 
 #: chat.php:3748
 msgid "Suffix match"
-msgstr ""
+msgstr "後綴符合"
 
 #: chat.php:3749
-#, fuzzy
 msgid "Regular Expression"
-msgstr "正則表達式錯誤!"
+msgstr "正規表示式"
 
 #: chat.php:3836
-#, fuzzy
 msgid "Custom frame"
-msgstr "自訂角色"
+msgstr "自訂框架"
 
 #: chat.php:3897 chat.php:5137
 msgid "Send a private message"
@@ -1176,9 +1152,8 @@ msgid "No private messages yet."
 msgstr "目前還沒有私人訊息。"
 
 #: chat.php:3978 chat.php:4085
-#, fuzzy
 msgid "New messages loaded."
-msgstr "發送消息給拒絕:"
+msgstr "新訊息已載入。"
 
 #: chat.php:3985
 msgid ""
@@ -1210,26 +1185,24 @@ msgid "Open room"
 msgstr "開放聊天室"
 
 #: chat.php:4028 chat.php:9024
-#, fuzzy
 msgid "Search messages"
-msgstr "清理消息"
+msgstr "搜尋訊息"
 
 #: chat.php:4028 chat.php:9025
 msgid "Search"
-msgstr ""
+msgstr "搜尋"
 
 #: chat.php:4029
 msgid "My bookmarks"
-msgstr ""
+msgstr "我的書籤"
 
 #: chat.php:4046 chat.php:9502
 msgid "Staff inbox"
 msgstr "工作人員收件匣"
 
 #: chat.php:4049 chat.php:9643
-#, fuzzy
 msgid "Staff broadcast"
-msgstr "工作人員收件匣"
+msgstr "員工公告"
 
 #: chat.php:4052 chat.php:9695
 msgid "Staff log"
@@ -1253,16 +1226,15 @@ msgstr "頂部"
 
 #: chat.php:4110
 msgid "You were mentioned"
-msgstr ""
+msgstr "有人提及你"
 
 #: chat.php:4124
 msgid "Your session is about to expire due to inactivity."
-msgstr ""
+msgstr "由於閒置，你的工作階段即將到期。"
 
 #: chat.php:4125
-#, fuzzy
 msgid "Extend session"
-msgstr "活動會話"
+msgstr "延長工作階段"
 
 #: chat.php:4143 chat.php:4149 chat.php:6890 chat.php:8589
 msgid "Invalid/expired session"
@@ -1273,18 +1245,16 @@ msgid "Delete selected messages"
 msgstr "刪除所選信息"
 
 #: chat.php:4159
-#, fuzzy
 msgid "Clean inbox"
-msgstr "工作人員收件匣"
+msgstr "清理收件匣"
 
 #: chat.php:4188 chat.php:4931 chat.php:5209 chat.php:5448
 msgid "Back to the chat."
 msgstr "回到聊天室."
 
 #: chat.php:4196
-#, fuzzy
 msgid "Are you sure you want to delete all messages in your inbox?"
-msgstr "閱讀收件箱中的%d條消息"
+msgstr "確定要刪除收件匣中的所有訊息嗎？"
 
 #: chat.php:4211 chat.php:4228
 msgid "Admin notes"
@@ -1357,22 +1327,20 @@ msgid "Newer"
 msgstr "較新"
 
 #: chat.php:4362
-#, fuzzy
 msgid "The sodium extension is required to encrypt uploaded files."
-msgstr "加密已儲存的備註需要 sodium 擴充功能。"
+msgstr "加密上傳檔案需要 sodium 擴充功能。"
 
 #: chat.php:4376
 msgid ""
 "OpenSSL AES-256-GCM or libsodium XChaCha20-Poly1305 is required to encrypt "
 "uploaded files."
-msgstr ""
+msgstr "加密上傳檔案需要 OpenSSL AES-256-GCM 或 libsodium XChaCha20-Poly1305。"
 
 #: chat.php:4382
-#, fuzzy
 msgid ""
 "The uploaded-file encryption password must be different from the database "
 "encryption password."
-msgstr "啟動密碼必須與兩個新的 DMS 密碼都不同。"
+msgstr "上傳檔案的加密密碼必須與資料庫加密密碼不同。"
 
 #: chat.php:4390
 msgid "The sodium extension is required to encrypt database content."
@@ -1418,67 +1386,62 @@ msgstr "無法遷移資料庫加密：%s"
 
 #: chat.php:4550
 msgid "Could not determine uploaded file size."
-msgstr ""
+msgstr "無法判斷上傳檔案的大小。"
 
 #: chat.php:4565 chat.php:7818
 msgid "Could not read uploaded file."
-msgstr ""
+msgstr "無法讀取上傳的檔案。"
 
 #: chat.php:4575
-#, fuzzy
 msgid "Could not encrypt uploaded file chunk."
-msgstr "無法加密工作人員日誌：%s"
+msgstr "無法加密上傳檔案的區塊。"
 
 #: chat.php:4597 chat.php:4672 chat.php:4720
 msgid "Stored file data is incomplete."
-msgstr ""
+msgstr "儲存的檔案資料不完整。"
 
 #: chat.php:4611 chat.php:4616 chat.php:4630 chat.php:4636 chat.php:4641
 #: chat.php:4650 chat.php:4689 chat.php:4693 chat.php:4778
 msgid "Invalid stored file data."
-msgstr ""
+msgstr "儲存的檔案資料無效。"
 
 #: chat.php:4620
 msgid "OpenSSL AES-256-GCM is required to decrypt this uploaded file."
-msgstr ""
+msgstr "解密此上傳檔案需要 OpenSSL AES-256-GCM。"
 
 #: chat.php:4623
-#, fuzzy
 msgid "The sodium extension is required to decrypt this uploaded file."
-msgstr "加密已儲存的備註需要 sodium 擴充功能。"
+msgstr "解密此上傳檔案需要 sodium 擴充功能。"
 
 #: chat.php:4657 chat.php:4700
-#, fuzzy
 msgid "Could not authenticate stored file data."
-msgstr "無法驗證加密的資料庫內容。"
+msgstr "無法驗證儲存的檔案資料。"
 
 #: chat.php:4661 chat.php:4705
 msgid "Could not write temporary file data."
-msgstr ""
+msgstr "無法寫入暫存檔案資料。"
 
 #: chat.php:4679
-#, fuzzy
 msgid "The sodium extension is required to decrypt legacy uploaded files."
-msgstr "加密已儲存的備註需要 sodium 擴充功能。"
+msgstr "解密舊版上傳檔案需要 sodium 擴充功能。"
 
 #: chat.php:4741 chat.php:4783
 msgid "Could not create temporary stream."
-msgstr ""
+msgstr "無法建立暫存串流。"
 
 #: chat.php:4755
-#, fuzzy, php-format
+#, php-format
 msgid "Could not migrate uploaded-file encryption: %s"
-msgstr "無法遷移訊息加密：%s"
+msgstr "無法遷移上傳檔案的加密方式：%s"
 
 #: chat.php:4764
-#, fuzzy
 msgid "The sodium extension is required for file encryption."
-msgstr "加密訊息需要 sodium 擴充功能。"
+msgstr "檔案加密需要 sodium 擴充功能。"
 
 #: chat.php:4797
-#, fuzzy, php-format
+#, php-format
 msgid "Could not encrypt uploaded files: %s"
-msgstr "無法加密工作人員日誌：%s"
+msgstr "無法加密上傳的檔案：%s"
 
 #: chat.php:4806
 msgid "The sodium extension is required for message encryption."
@@ -1589,7 +1552,7 @@ msgstr "同時清除消息"
 
 #: chat.php:5109
 msgid "Vote to kick"
-msgstr ""
+msgstr "投票踢除"
 
 #: chat.php:5116
 msgid "Delete last message"
@@ -1713,14 +1676,12 @@ msgid "Refresh rate (%1$d-%2$d seconds)"
 msgstr "刷新時間(%1$d秒-%2$d秒)"
 
 #: chat.php:5299
-#, fuzzy
 msgid "Sound for new room messages"
-msgstr "發送新公共郵件的郵件"
+msgstr "新聊天室訊息音效"
 
 #: chat.php:5300
-#, fuzzy
 msgid "Sound for private messages"
-msgstr "傳送私人訊息"
+msgstr "私人訊息音效"
 
 #: chat.php:5307 chat.php:5310
 msgid "View examples"
@@ -1968,9 +1929,8 @@ msgid "Random Colour"
 msgstr "隨機顏色"
 
 #: chat.php:5626 chat.php:5628
-#, fuzzy
 msgid "Custom colour"
-msgstr "自訂角色"
+msgstr "自訂顏色"
 
 #: chat.php:5630 chat.php:5647 chat.php:5863
 msgid "Sorry, currently members only!"
@@ -2011,9 +1971,9 @@ msgid "Failed login attempt(s)"
 msgstr "登錄嘗試失敗"
 
 #: chat.php:5723
-#, fuzzy, php-format
+#, php-format
 msgid "%1$d of %2$d unread messages in your inbox"
-msgstr "閱讀收件箱中的%d條消息"
+msgstr "收件匣中有 %1$d / %2$d 則未讀訊息"
 
 #: chat.php:5732
 #, php-format
@@ -2025,9 +1985,8 @@ msgid "logging out"
 msgstr "正在登出"
 
 #: chat.php:5787
-#, fuzzy
 msgid "Chatters:"
-msgstr "所有的聊天者"
+msgstr "聊天者:"
 
 #: chat.php:5794 chat.php:5819
 msgid "Members:"
@@ -2052,7 +2011,7 @@ msgstr "工作人員:"
 #: chat.php:5827 chat.php:6991
 #, php-format
 msgid "...and %d more"
-msgstr ""
+msgstr "...還有 %d 位"
 
 #: chat.php:5868 chat.php:6034 chat.php:6229 chat.php:6746
 msgid "Wrong global Password!"
@@ -2239,16 +2198,16 @@ msgstr "踢出信息:"
 
 #: chat.php:6940
 msgid "kicked by guest vote"
-msgstr ""
+msgstr "經訪客投票後遭到踢除"
 
 #: chat.php:6941 chat.php:6947
 msgid "guest vote"
-msgstr ""
+msgstr "訪客投票"
 
 #: chat.php:6954
 #, php-format
 msgid "%1$s voted to kick %2$s (%3$d/%4$d votes)"
-msgstr ""
+msgstr "%1$s 投票踢除 %2$s（%3$d/%4$d 票）"
 
 #: chat.php:6965 chat.php:8034
 msgid "You have been kicked!"
@@ -2300,9 +2259,8 @@ msgid "Can't reset password for %s"
 msgstr "無法重設 %s 的密碼"
 
 #: chat.php:7274 chat.php:9757
-#, fuzzy
 msgid "Invalid notification sound selection."
-msgstr "Bot 操作無效。"
+msgstr "通知音效選擇無效。"
 
 #: chat.php:7280 chat.php:7284
 msgid "Invalid email address."
@@ -2311,7 +2269,7 @@ msgstr "電子郵件地址無效。"
 #: chat.php:7288 chat.php:7472
 msgid ""
 "The selected font colour is not readable on the default background colour."
-msgstr ""
+msgstr "所選字體顏色在預設背景顏色上無法清楚辨識。"
 
 #: chat.php:7356
 msgid "Could not load your account email settings."
@@ -2365,49 +2323,47 @@ msgstr "暱稱已被取消"
 #: chat.php:7518 chat.php:8724
 msgid ""
 "Encrypted private message. Decryption is unavailable in this browser session."
-msgstr ""
+msgstr "加密的私人訊息。此瀏覽器工作階段無法解密。"
 
 #: chat.php:7519
 msgid "This encrypted message could not be authenticated or decrypted."
-msgstr ""
+msgstr "此加密訊息無法通過驗證或解密。"
 
 #: chat.php:8029
 msgid "Message rejected by filter."
-msgstr ""
+msgstr "訊息遭篩選器拒絕。"
 
 #: chat.php:8529
 msgid "system message"
 msgstr "系統信息"
 
 #: chat.php:8533
-#, fuzzy
 msgid "Pinned message"
-msgstr "私人信息"
+msgstr "已釘選的訊息"
 
 #: chat.php:8537
 msgid "edited"
-msgstr ""
+msgstr "已編輯"
 
 #: chat.php:8650
-#, fuzzy
 msgid "Remove bookmark"
-msgstr "刪除訊息"
+msgstr "移除書籤"
 
 #: chat.php:8650
 msgid "Bookmark"
-msgstr ""
+msgstr "加入書籤"
 
 #: chat.php:8655
 msgid "Unpin"
-msgstr ""
+msgstr "取消釘選"
 
 #: chat.php:8655
 msgid "Pin"
-msgstr ""
+msgstr "釘選"
 
 #: chat.php:8659
 msgid "Edit"
-msgstr ""
+msgstr "編輯"
 
 #: chat.php:8672
 msgid "Report message"
@@ -2418,52 +2374,46 @@ msgid "Reply"
 msgstr "回覆"
 
 #: chat.php:8701
-#, fuzzy
 msgid "Delete"
-msgstr "刪除帳戶"
+msgstr "刪除"
 
 #: chat.php:8723
-#, fuzzy
 msgid "End-to-end encrypted private message"
-msgstr "傳送私人訊息"
+msgstr "端對端加密的私人訊息"
 
 #: chat.php:8952
-#, fuzzy
 msgid "Edit message"
-msgstr "私人信息"
+msgstr "編輯訊息"
 
 #: chat.php:8963
-#, fuzzy
 msgid "Invalid message edit request."
-msgstr "啓用申請人"
+msgstr "無效的訊息編輯請求。"
 
 #: chat.php:8982
 msgid ""
 "The edited message must be non-empty and within the configured maximum "
 "length."
-msgstr ""
+msgstr "編輯後的訊息不得為空，且長度不得超過設定的上限。"
 
 #: chat.php:9013
 msgid "The message changed before your edit could be saved."
-msgstr ""
+msgstr "訊息在編輯內容儲存前已變更。"
 
 #: chat.php:9025
 msgid "Search terms"
-msgstr ""
+msgstr "搜尋詞"
 
 #: chat.php:9049
-#, fuzzy
 msgid "No matching messages found."
-msgstr "目前還沒有私人訊息。"
+msgstr "找不到符合條件的訊息。"
 
 #: chat.php:9060
-#, fuzzy
 msgid "Bookmarked messages"
-msgstr "重新載入訊息"
+msgstr "已加入書籤的訊息"
 
 #: chat.php:9063
 msgid "You have no bookmarked messages."
-msgstr ""
+msgstr "您沒有已加入書籤的訊息。"
 
 #: chat.php:9097
 msgid "Unknown bot"
@@ -2471,22 +2421,22 @@ msgstr "未知的機器人"
 
 #: chat.php:9374 chat.php:9381 chat.php:9408
 msgid "This message is no longer available."
-msgstr ""
+msgstr "此訊息已無法使用。"
 
 #: chat.php:9402
-#, fuzzy, php-format
+#, php-format
 msgid "Kicked for message #%d"
-msgstr "正在回覆訊息 #%d"
+msgstr "因訊息 #%d"
 
 #: chat.php:9425
 #, php-format
 msgid "Are you sure you want to kick %1$s for message #%2$d?"
-msgstr ""
+msgstr "確定要將 %1$s踢出，原因是訊息 #%2$d嗎？"
 
 #: chat.php:9427
 #, php-format
 msgid "Are you sure you want to delete message #%d?"
-msgstr ""
+msgstr "確定要刪除訊息 #%d嗎？"
 
 #: chat.php:9453
 msgid ""
@@ -2547,57 +2497,54 @@ msgstr "管理機器人權杖"
 #: chat.php:9542
 #, php-format
 msgid "Enter a message no longer than %d characters."
-msgstr ""
+msgstr "請輸入不超過 %d 個字元的訊息。"
 
 #: chat.php:9544
-#, fuzzy
 msgid "Choose at least one recipient group."
-msgstr "選擇收件者"
+msgstr "請至少選擇一個收件者群組。"
 
 #: chat.php:9546
-#, fuzzy
 msgid "The offline inbox is disabled."
-msgstr "啓用離線收件箱"
+msgstr "離線收件匣已停用。"
 
 #: chat.php:9578
 msgid "No recipients matched the selected groups."
-msgstr ""
+msgstr "沒有符合所選群組的收件者。"
 
 #: chat.php:9590
 msgid "inboxes"
-msgstr ""
+msgstr "收件匣"
 
 #: chat.php:9593
-#, fuzzy
 msgid "logged-in users"
-msgstr "正在登出"
+msgstr "已登入的使用者"
 
 #: chat.php:9633
 msgid "Unable to send the broadcast message."
-msgstr ""
+msgstr "無法傳送群發訊息。"
 
 #: chat.php:9635
 #, php-format
 msgid "Broadcast sent to %d user(s)."
-msgstr ""
+msgstr "群發訊息已傳送給 %d 位使用者。"
 
 #: chat.php:9644
 msgid ""
 "Send a private broadcast to members who have enabled their offline inbox, to "
 "everyone currently logged in, or both."
-msgstr ""
+msgstr "傳送私人群發訊息給已啟用離線收件匣的成員、目前所有已登入的使用者，或兩者。"
 
 #: chat.php:9650
 msgid "Deliver to enabled inboxes"
-msgstr ""
+msgstr "傳送至已啟用的收件匣"
 
 #: chat.php:9652
 msgid "Send to everyone currently logged in"
-msgstr ""
+msgstr "傳送給目前所有已登入的使用者"
 
 #: chat.php:9654
 msgid "Send broadcast"
-msgstr ""
+msgstr "傳送群發訊息"
 
 #: chat.php:9662
 msgid "System"
@@ -2625,37 +2572,37 @@ msgstr "詳細資料"
 
 #: chat.php:9764 chat.php:9767
 msgid "Custom frame URL must be a valid HTTP(S) URL."
-msgstr ""
+msgstr "自訂框架 URL 必須是有效的 HTTP(S) URL。"
 
 #: chat.php:9772
 msgid "Theme entries must be submitted as a list."
-msgstr ""
+msgstr "主題項目必須以清單形式提交。"
 
 #: chat.php:9778
 msgid "Each theme entry must be a set of theme settings."
-msgstr ""
+msgstr "每個主題項目都必須是一組主題設定。"
 
 #: chat.php:9787
 msgid "A theme name is required when theme CSS is provided."
-msgstr ""
+msgstr "提供主題 CSS 時，必須指定主題名稱。"
 
 #: chat.php:9792
 msgid "Theme names must be between 1 and 40 characters."
-msgstr ""
+msgstr "主題名稱長度必須介於 1 到 40 個字元之間。"
 
 #: chat.php:9796
 msgid "Theme names must be unique."
-msgstr ""
+msgstr "主題名稱必須是唯一的。"
 
 #: chat.php:9799
 msgid ""
 "Theme colours must be six-digit hexadecimal colours, and theme CSS must be "
 "text."
-msgstr ""
+msgstr "佈景主題色彩必須是六位數的十六進位色碼，佈景主題 CSS 必須是文字。"
 
 #: chat.php:9824
 msgid "The theme settings could not be saved."
-msgstr ""
+msgstr "無法儲存佈景主題設定。"
 
 #: chat.php:9986 chat.php:10361 bots.php:53
 #, php-format
@@ -2673,11 +2620,11 @@ msgstr "無效的密碼 (至少包含%1$d個字符，並且必須與正則表達
 
 #: chat.php:10092
 msgid "Away from keyboard"
-msgstr ""
+msgstr "離開鍵盤"
 
 #: chat.php:10092
 msgid "AFK"
-msgstr ""
+msgstr "AFK"
 
 #: chat.php:10099
 msgid "Beige"
@@ -2955,11 +2902,11 @@ msgstr "會員總是可以驅逐客人"
 
 #: chat.php:11320
 msgid "Guests can vote to kick other guests, if no staff is present"
-msgstr ""
+msgstr "如果沒有管理人員在場，訪客可以投票將其他訪客踢出"
 
 #: chat.php:11321
 msgid "Disable nickname case sensitivity"
-msgstr ""
+msgstr "停用暱稱大小寫區分"
 
 #: chat.php:11322
 msgid "Force redirection"
@@ -2975,7 +2922,7 @@ msgstr "如果沒有主持人來批准客人，請回到候診室"
 
 #: chat.php:11326
 msgid "Allow guest registration when chat is members only"
-msgstr ""
+msgstr "聊天室僅限會員時，允許訪客註冊"
 
 #: chat.php:11327
 msgid "Disable Guests private messages"
@@ -3006,9 +2953,8 @@ msgid "Hide reload messages button"
 msgstr "隱藏重新載入訊息按鈕"
 
 #: chat.php:11339
-#, fuzzy
 msgid "Hide manual refresh button"
-msgstr "隱藏備註按鈕"
+msgstr "隱藏手動重新整理按鈕"
 
 #: chat.php:11340
 msgid "Hide profile button"
@@ -3024,30 +2970,27 @@ msgstr "隱藏備註按鈕"
 
 #: chat.php:11343
 msgid "Prevent ignoring staff members"
-msgstr ""
+msgstr "禁止忽略管理人員"
 
 #: chat.php:11344
 msgid "Disable the ignore option"
-msgstr ""
+msgstr "停用忽略選項"
 
 #: chat.php:11345
 msgid "Show moderation actions on every message"
-msgstr ""
+msgstr "在每則訊息上顯示管理操作"
 
 #: chat.php:11346
-#, fuzzy
 msgid "Enable message reporting"
-msgstr "最大消息長度"
+msgstr "啟用訊息檢舉"
 
 #: chat.php:11347
-#, fuzzy
 msgid "Enable message replies"
-msgstr "啓用申請人"
+msgstr "啟用訊息回覆"
 
 #: chat.php:11348
-#, fuzzy
 msgid "Enable message reactions"
-msgstr "默認消息重新加載時間（秒）"
+msgstr "啟用訊息表情回應"
 
 #: chat.php:11349
 msgid "Hide clone button"
@@ -3066,13 +3009,12 @@ msgid "Apply postbox delete button globally"
 msgstr "全域套用發文框刪除按鈕"
 
 #: chat.php:11353
-#, fuzzy
 msgid "Enable JavaScript message refresh"
-msgstr "啓用申請人"
+msgstr "啟用 JavaScript 訊息重新整理"
 
 #: chat.php:11354
 msgid "Collect usage statistics"
-msgstr ""
+msgstr "收集使用統計資料"
 
 #: chat.php:11361
 msgid "Entrance"
@@ -3140,15 +3082,15 @@ msgstr "訪客超時（分鐘）"
 
 #: chat.php:11379
 msgid "Mark sessions AFK after inactivity (minutes; 0 disables)"
-msgstr ""
+msgstr "閒置一段時間後將工作階段標記為 AFK（分鐘；0 表示停用）"
 
 #: chat.php:11380
 msgid "Prune accounts after inactivity (days; 0 disables)"
-msgstr ""
+msgstr "閒置一段時間後清除帳戶（天；0 表示停用）"
 
 #: chat.php:11381
 msgid "Usage statistics retention (days; 0 keeps forever)"
-msgstr ""
+msgstr "使用統計資料保留期限（天；0 表示永久保留）"
 
 #: chat.php:11382
 msgid "Kick penalty (minutes)"
@@ -3156,11 +3098,11 @@ msgstr "踢罰（分鐘）"
 
 #: chat.php:11383
 msgid "Votes required for guests to kick another guest"
-msgstr ""
+msgstr "訪客踢出另一位訪客所需的票數"
 
 #: chat.php:11384
 msgid "Max sessions shown in chatters list (0 shows all)"
-msgstr ""
+msgstr "聊天者清單中顯示的最多工作階段數（0 表示全部）"
 
 #: chat.php:11385
 msgid "Waiting room time (seconds)"
@@ -3227,14 +3169,11 @@ msgid "Chat disabled message (html)"
 msgstr "聊天禁用消息（html）"
 
 #: chat.php:11405
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "<a target=\"_blank\" href=\"%s\" rel=\"noopener noreferrer\">Date formating</"
 "a>"
-msgstr ""
-"<a target=\"_blank\" href=\"https://php.net/manual/zh/"
-"function.date.php#refsect1-function.date-parameters\" rel=\"noopener "
-"noreferrer\">日期格式</a>"
+msgstr "<a target=\"_blank\" href=\"%s\" rel=\"noopener noreferrer\">日期格式</a>"
 
 #: chat.php:11406
 msgid "Characters used in Captcha"
@@ -3254,7 +3193,7 @@ msgstr "自定義重定向腳本"
 
 #: chat.php:11410
 msgid "Custom frame URL (placeholders: {session}, {language})"
-msgstr ""
+msgstr "自訂框架 URL（佔位符：{session}、{language}）"
 
 #: chat.php:11411
 msgid "Chat name"
@@ -3281,14 +3220,14 @@ msgstr "密碼正則表達式"
 msgid ""
 "Custom nickname error message (empty = default; %1$d = max length, %2$s = "
 "regex)"
-msgstr ""
+msgstr "自訂暱稱錯誤訊息（留空＝使用預設值；%1$d = 最大長度，%2$s = 正規表示式）"
 
 #: chat.php:11417
 #, php-format
 msgid ""
 "Custom password error message (empty = default; %1$d = min length, %2$s = "
 "regex)"
-msgstr ""
+msgstr "自訂密碼錯誤訊息（留空＝使用預設值；%1$d = 最小長度，%2$s = 正規表示式）"
 
 #: chat.php:11418
 msgid "Link to external CSS file (on your own server)"
@@ -3416,16 +3355,15 @@ msgstr "狀態"
 
 #: bots.php:183
 msgid "Last activity"
-msgstr ""
+msgstr "最近活動"
 
 #: bots.php:183
 msgid "Last read"
-msgstr ""
+msgstr "最近讀取"
 
 #: bots.php:183
-#, fuzzy
 msgid "Last sent"
-msgstr "大小寫"
+msgstr "最近傳送"
 
 #: bots.php:193
 msgid "Active"
@@ -3668,34 +3606,34 @@ msgid "Save DMS settings"
 msgstr "儲存 DMS 設定"
 
 #: includes/cache.php:31
-#, fuzzy
 msgid ""
 "The PHP memcached extension is required for the selected cache backend. "
 "Install it or set CACHE_BACKEND to \"none\"."
-msgstr "所選數據庫驅動程序需要PHP的%s擴展名。 請先安裝它."
+msgstr ""
+"所選的快取後端需要 PHP memcached 擴充功能。請安裝該擴充功能，或將 "
+"CACHE_BACKEND 設為 \"none\"。"
 
 #: includes/cache.php:35
 msgid "Could not configure the memcached cache backend."
-msgstr ""
+msgstr "無法設定 memcached 快取後端。"
 
 #: includes/cache.php:41
 msgid ""
 "The APCu extension must be installed and enabled for the APCu cache backend."
-msgstr ""
+msgstr "APCu 快取後端需要安裝並啟用 APCu 擴充功能。"
 
 #: includes/cache.php:47
-#, fuzzy
 msgid "The PHP Redis extension is required for the Redis cache backend."
-msgstr "加密訊息需要 sodium 擴充功能。"
+msgstr "Redis 快取後端需要 PHP Redis 擴充功能。"
 
 #: includes/cache.php:54
 msgid "Could not configure serialization for the Redis cache backend."
-msgstr ""
+msgstr "無法設定 Redis 快取後端的序列化。"
 
 #: includes/cache.php:58
 #, php-format
 msgid "Unknown cache backend: %s"
-msgstr ""
+msgstr "未知的快取後端：%s"
 
 #: includes/identity.php:522
 msgid "Identity data migration failed. Check the server log before retrying."
