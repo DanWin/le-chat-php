@@ -106,6 +106,7 @@ function route(): void
 		check_session();
 		send_pm_window();
 	}elseif($_REQUEST['action']==='view'){
+		if(is_message_delta_request()) check_delta_session();
 		check_session();
 		send_messages();
 	}elseif($_REQUEST['action']==='extend_session'){
@@ -114,6 +115,7 @@ function route(): void
 			extend_current_session();
 		}
 	}elseif($_REQUEST['action']==='pm_view'){
+		if(is_message_delta_request()) check_delta_session();
 		check_session();
 		send_pm_messages();
 	}elseif($_REQUEST['action']==='pm_post'){
@@ -1525,6 +1527,7 @@ function prepare_stylesheets(string $class): void
 	$styles['default'] .= 'input,select,textarea,button{box-sizing:border-box;border:1px solid #536274;border-radius:0.45rem;padding:0.45rem 0.65rem;font:inherit} ';
 	$styles['default'] .= '#guest-custom-colour{display:none;margin-left:0.5rem} #guest-colour:has(option[value="custom"]:checked)+#guest-custom-colour{display:inline-flex;align-items:center;gap:0.4rem} ';
 	$styles['default'] .= 'input[type=submit],button{cursor:pointer;background:#24364a;color:inherit} input[type=submit]:hover,button:hover{background:#34516d} ';
+	$styles['default'] .= '.controls input[type=submit],.controls button{font-size:.875rem;padding:.25rem .5rem;min-height:2rem} ';
 	$styles['default'] .= 'input[type=submit].delbutton{background:#660000} input[type=submit].backbutton{background:#004400} ';
 	$styles['default'] .= 'input:focus,select:focus,textarea:focus,button:focus,a:focus{outline:2px solid #68b7ff;outline-offset:2px} ';
 	$styles['default'] .= 'table{border-collapse:separate;border-spacing:0 0.35rem} th,td{padding:0.35rem 0.5rem} ';
@@ -1589,6 +1592,7 @@ function prepare_stylesheets(string $class): void
 		$styles['messages'] .= $U['refresh']+20;
 		$styles['messages'] .= 's forwards;z-index:2;background-color:#500000;border:2px solid #ff0000} ';
 		$styles['messages'] .= '@keyframes timeout_messages{0%{top:-200%} 99%{top:-200%} 100%{top:0%}} ';
+		$styles['messages'] .= '.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0} .js-refresh-enabled #manualrefresh{display:none}';
 		$styles['messages'] .= '.msg{max-height:180px;overflow-y:auto} #bottom_link{position:fixed;top:0.5em;right:0.5em} #top_link{position:fixed;bottom:0.5em;right:0.5em} ';
 		$styles['messages'] .= '#chatters th,#chatters td{vertical-align:top} a img{width:15%} a:hover img{width:35%}';
 		$styles['messages'] .= '#messages{word-wrap:break-word}';
@@ -1693,12 +1697,13 @@ function print_start(string $class='', int $ref=0, string $url=''): void
 	global $language, $dir;
 	prepare_stylesheets($class);
 	send_headers();
-	if(!empty($url)){
+	$js_refresh=isset($_REQUEST['js_refresh']) && $_REQUEST['js_refresh']==='1' && in_array($class, ['messages', 'pm_messages'], true);
+	if(!empty($url) && !$js_refresh){
 		$url=str_replace('&amp;', '&', $url);// Don't escape "&" in URLs here, it breaks some (older) browsers and js refresh!
 		header("Refresh: $ref; URL=$url");
 	}
 	echo '<!DOCTYPE html><html lang="'.$language.'" dir="'.$dir.'"><head>'.meta_html();
-	if(!empty($url)){
+	if(!empty($url) && !$js_refresh){
 		echo "<meta http-equiv=\"Refresh\" content=\"$ref; URL=$url\">";
 	}
 	if($class==='init'){
@@ -3794,38 +3799,69 @@ function send_pm_messages(): void
 {
 	global $U, $db, $language;
 	$room_id=selected_room_id();
+
 	$dateformat=get_setting('dateformat');
 	$timestamps=$U['timestamps'] && !empty($dateformat);
 	$remove_embed=!$U['embed'] && get_setting('imgembed');
 	$direction=$U['sortupdown'] ? 'ASC' : 'DESC';
 	$entry=$U['status']>1 ? 0 : $U['entry'];
 	$refresh=(int) $U['refresh'];
+	$delta_mode=($_REQUEST['js_delta'] ?? '')==='1' && ($_POST['js_refresh'] ?? '')==='1';
+	$after_id=max(0, (int) ($_REQUEST['after_id'] ?? 0));
 	$nocache=$U['nocache'] ? '&nc='.substr(time(), -6) : '';
 	$sort=$U['sortupdown'] ? '#bottom' : '';
 	$url=$_SERVER['SCRIPT_NAME'].'?action=pm_view&session='.rawurlencode($U['session']).'&lang='.rawurlencode($language).'&room_id='.$room_id.$nocache.$sort;
-	print_start('pm_messages', $refresh, $url);
-	echo '<h2>'._('Private messages').'</h2>';
-	if(!(bool) get_setting('hide_manual_refresh')){
-		echo '<div id="manualrefresh">'.form('pm_view').hidden('room_id', (string) $room_id).submit(_('Reload messages')).'</form></div>';
+	if($delta_mode){
+		ob_start();
+		print_session_expiry_banner($room_id);
+		$expiry_notice_html=ob_get_clean();
+		ob_start();
+	}else{
+		print_start('pm_messages', $refresh, $url);
+		print_session_expiry_banner($room_id);
+		echo '<h2>'._('Private messages').'</h2>';
+		if(!(bool) get_setting('hide_manual_refresh')){
+			echo '<div id="manualrefresh">'.form('pm_view').hidden('room_id', (string) $room_id).submit(_('Reload messages')).'</form></div>';
+		}
 	}
+	$cursor=$after_id;
 	echo '<div id="messages">';
-	$stmt=$db->prepare('SELECT id, postdate, poster, recipient, text FROM ' . PREFIX . 'messages WHERE poststatus=9 AND ((poster=? AND recipient NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=? OR ignby=\'*\')) OR recipient=?) AND postdate>=? AND poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?) AND (poster=? OR poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=\'*\')) ORDER BY id '.$direction.';');
-	$stmt->execute([$U['nickname'], $U['nickname'], $U['nickname'], $entry, $U['nickname'], $U['nickname']]);
+	$stmt=$db->prepare('SELECT id, postdate, poster, recipient, text FROM ' . PREFIX . 'messages WHERE poststatus=9 AND ((poster=? AND recipient NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=? OR ignby=\'*\')) OR recipient=?) AND postdate>=? AND poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?) AND (poster=? OR poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=\'*\'))'.($delta_mode ? ' AND id>? ' : '').' ORDER BY id '.$direction.';');
+	$params=[$U['nickname'], $U['nickname'], $U['nickname'], $entry, $U['nickname'], $U['nickname']];
+	if($delta_mode){
+		$params[]=$after_id;
+	}
+	$stmt->execute($params);
 	$found=false;
 	while($message=$stmt->fetch(PDO::FETCH_ASSOC)){
 		$found=true;
+		$message_id=(int) $message['id'];
+		$cursor=max($cursor, $message_id);
 		prepare_message_print($message, (bool) $remove_embed);
-		echo '<div class="msg" id="message-'.(int) $message['id'].'">';
-		echo '<span class="messageid">['.(int) $message['id'].']</span> ';
+		echo '<div class="msg" id="message-'.$message_id.'">';
+		echo '<span class="messageid">['.$message_id.']</span> ';
 		if($timestamps){
 			echo '<small>'.date($dateformat, $message['postdate']).' - </small>';
 		}
 		echo $message['text'].'</div>';
 	}
-	if(!$found){
+	$rendered_ids=get_active_message_ids($room_id, true);
+	$refresh_state=['cursor'=>$cursor, 'active_ids'=>$rendered_ids];
+	if($delta_mode){
+		echo '</div>';
+		$messages_html=ob_get_clean();
+		send_message_delta_response($messages_html, $expiry_notice_html, $refresh_state);
+		return;
+	}
+	if(!$found && !$delta_mode){
 		echo '<p>'._('No private messages yet.').'</p>';
 	}
-	echo '</div><a id="bottom"></a>';
+	$active_json=htmlspecialchars(json_encode($rendered_ids, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+	echo '</div><div id="message-refresh-state" data-cursor="'.$cursor.'" data-active-ids="'.$active_json.'"></div><a id="bottom"></a>';
+	echo '<p id="refresh-announcement" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>';
+	if(get_setting('enable_js_refresh')){
+		echo '<script src="includes/chat-refresh.js" defer data-interval="'.max(5, (int) $U['refresh']).'" data-ascending="'.($U['sortupdown'] ? '1' : '0').'"></script>';
+	}
 	print_end();
 }
 
@@ -3837,6 +3873,11 @@ function send_messages(): void
 {
 	global $U, $language, $db;
 	$room_id=selected_room_id();
+	if(($_REQUEST['js_delta'] ?? '')==='1' && ($_POST['js_refresh'] ?? '')==='1'){
+		$after_id=max(0, (int) ($_REQUEST['after_id'] ?? 0));
+		send_message_delta($room_id, $after_id);
+		return;
+	}
 	if($U['nocache']){
 		$nocache='&nc='.substr(time(), -6);
 	}else{
@@ -3852,6 +3893,7 @@ function send_messages(): void
 	echo '<a id="top"></a>';
 	echo '<a id="bottom_link" href="#bottom">'._('Bottom').'</a>';
 	echo '<div id="manualrefresh"><br>'._('Manual refresh required').'<br>'.form('view').hidden('room_id', (string) $room_id).submit(_('Reload')).'</form><br></div>';
+	echo '<p id="refresh-announcement" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>';
 	echo '<div class="roomnav"><strong>'.htmlspecialchars(get_room_name($room_id)).'</strong> ';
 	if(is_private_room($room_id)){
 		$members=get_group_room_members($room_id);
@@ -3920,6 +3962,9 @@ function send_messages(): void
 		echo '</div>';
 	}
 	echo '<a id="bottom"></a><a id="top_link" href="#top">'._('Top').'</a>';
+	if(get_setting('enable_js_refresh')){
+		echo '<script src="includes/chat-refresh.js" defer data-interval="'.max(5, (int) $U['refresh']).'" data-ascending="'.($U['sortupdown'] ? '1' : '0').'"></script>';
+	}
 	print_end();
 }
 
@@ -3954,11 +3999,12 @@ function print_session_expiry_banner(int $room_id): void
 	global $U;
 	$expire_setting=$U['status']<=2 ? 'guestexpire' : 'memberexpire';
 	$seconds_remaining=(int) $U['lastpost']+60*(int) get_setting($expire_setting)-time();
-	if($seconds_remaining<=0 || $seconds_remaining>300){
-		return;
+	echo '<div id="session-expiry-notice">';
+	if($seconds_remaining>0 && $seconds_remaining<=300){
+		echo '<div class="session-expiry-banner" role="alert">'._('Your session is about to expire due to inactivity.').' ';
+		echo form_target('_parent', 'extend_session').hidden('room_id', (string) $room_id).submit(_('Extend session')).'</form></div>';
 	}
-	echo '<div class="session-expiry-banner" role="alert">'._('Your session is about to expire due to inactivity.').' ';
-	echo form_target('_parent', 'extend_session').hidden('room_id', (string) $room_id).submit(_('Extend session')).'</form></div>';
+	echo '</div>';
 }
 
 function extend_current_session(): void
@@ -5490,6 +5536,16 @@ function guest_registration_allowed(): bool
 {
 	return in_array((int) get_setting('guestreg'), [1, 2], true)
 		&& ((int) get_setting('guestaccess')!==0 || (bool) get_setting('guestreg_members_only'));
+}
+
+function error_document(string $err): string
+{
+	global $language, $dir;
+	prepare_stylesheets('error');
+	ob_start();
+	print_stylesheet('error');
+	$stylesheet=ob_get_clean();
+	return '<!DOCTYPE html><html lang="'.$language.'" dir="'.$dir.'"><head>'.meta_html().'<title>'.get_setting('chatname').'</title>'.$stylesheet.'</head><body class="error"><h2>'.sprintf(_('Error: %s'), $err).'</h2>'.form_target('_parent', '').submit(_('Back to the login page.'), 'class="backbutton"').'</form></body></html>';
 }
 
 function send_error(string $err): void
@@ -8043,9 +8099,10 @@ function del_last_message(): void
 	}
 }
 
-function print_messages(int $delstatus=0): void
+function print_messages(int $delstatus=0, ?int $after_id=null): array
 {
 	global $U, $db;
+	$delta_mode=$after_id!==null;
 	$room_id=selected_room_id();
 	$dateformat=get_setting('dateformat');
 	if(!$U['embed'] && get_setting('imgembed')){
@@ -8068,6 +8125,7 @@ function print_messages(int $delstatus=0): void
 	}else{
 		$entry=$U['entry'];
 	}
+	$cursor=(int) ($after_id ?? 0);
 	echo '<div id="messages">';
 	if($delstatus>0){
 		$stmt=$db->prepare('SELECT postdate, id, text, reply_to, poster FROM ' . PREFIX . 'messages WHERE '.
@@ -8082,14 +8140,25 @@ function print_messages(int $delstatus=0): void
 			echo " $message[text]</label></div>";
 		}
 	}else{
-		$stmt=$db->prepare('SELECT id, postdate, poststatus, poster, recipient, text, reply_to, room_id, edited_at FROM ' . PREFIX . 'messages WHERE (poststatus<=? OR poststatus=4 OR '.
-		'(poststatus=9 AND ( (poster=? AND recipient NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=? OR ignby=\'*\') ) OR recipient=?) AND postdate>=?)'.
-		') AND poster NOT IN (SELECT ign FROM ' . PREFIX . "ignored WHERE ignby=?) AND (poster=? OR poster NOT IN (SELECT ign FROM " . PREFIX . "ignored WHERE ignby='*')) AND (room_id=? OR poststatus=9) ORDER BY id $direction;");
-		$stmt->execute([$U['status'], $U['nickname'], $U['nickname'], $U['nickname'], $entry, $U['nickname'], $U['nickname'], $room_id]);
+		$sql='SELECT id, postdate, poststatus, poster, recipient, text, reply_to, room_id, edited_at FROM ' . PREFIX . 'messages WHERE (poststatus<=? OR poststatus=4 OR '.
+			'(poststatus=9 AND ((poster=? AND recipient NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=? OR ignby=\'*\') ) OR recipient=?) AND postdate>=?)'.
+			') AND poster NOT IN (SELECT ign FROM ' . PREFIX . "ignored WHERE ignby=?) AND (poster=? OR poster NOT IN (SELECT ign FROM " . PREFIX . "ignored WHERE ignby='*')) AND (room_id=? OR poststatus=9)";
+		if($delta_mode){
+			$sql.=' AND id>?';
+		}
+		$sql.=" ORDER BY id $direction;";
+		$stmt=$db->prepare($sql);
+		$params=[$U['status'], $U['nickname'], $U['nickname'], $U['nickname'], $entry, $U['nickname'], $U['nickname'], $room_id];
+		if($delta_mode){
+			$params[]=$after_id;
+		}
+		$stmt->execute($params);
 		while($message=$stmt->fetch(PDO::FETCH_ASSOC)){
+			$message_id=(int) $message['id'];
+			$cursor=max($cursor, $message_id);
 			prepare_message_print($message, $removeEmbed);
-			echo '<div class="msg" id="message-'.(int) $message['id'].'">';
-			echo '<span class="messageid">['.(int) $message['id'].']</span> ';
+			echo '<div class="msg" id="message-'.$message_id.'">';
+			echo '<span class="messageid">['.$message_id.']</span> ';
 			if($timestamps){
 				echo '<small>'.date($dateformat, $message['postdate']).' - </small>';
 			}
@@ -8109,7 +8178,78 @@ function print_messages(int $delstatus=0): void
 			}
 		}
 	}
+	$active_ids=get_active_message_ids($room_id);
 	echo '</div>';
+	if(!$delta_mode){
+		$active_ids_json=htmlspecialchars(json_encode($active_ids, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+		echo '<div id="message-refresh-state" data-cursor="'.$cursor.'" data-active-ids="'.$active_ids_json.'"></div>';
+	}
+	return ['cursor'=>$cursor, 'active_ids'=>$active_ids];
+}
+
+function get_active_message_ids(int $room_id, bool $private_only=false): array
+{
+	global $U, $db;
+	$entry=$U['status']>1 ? 0 : (int) $U['entry'];
+	if($private_only){
+		$stmt=$db->prepare('SELECT id FROM ' . PREFIX . 'messages WHERE poststatus=9 AND ((poster=? AND recipient NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=? OR ignby=\'*\')) OR recipient=?) AND postdate>=? AND poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?) AND (poster=? OR poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=\'*\')) ORDER BY id;');
+		$stmt->execute([$U['nickname'], $U['nickname'], $U['nickname'], $entry, $U['nickname'], $U['nickname']]);
+		return array_map('intval', $stmt->fetchAll(PDO::FETCH_COLUMN));
+	}
+	$stmt=$db->prepare('SELECT id, poststatus, room_id FROM ' . PREFIX . 'messages WHERE (room_id=? OR poststatus=9) AND (poststatus<=? OR poststatus=4 OR (poststatus=9 AND ((poster=? AND recipient NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=? OR ignby=\'*\')) OR recipient=?) AND postdate>=?)) AND poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?) AND (poster=? OR poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=\'*\')) ORDER BY id;');
+	$stmt->execute([$room_id, $U['status'], $U['nickname'], $U['nickname'], $U['nickname'], $entry, $U['nickname'], $U['nickname']]);
+	$message_ids=[];
+	while($row=$stmt->fetch(PDO::FETCH_ASSOC)){
+		if((int) $row['poststatus']===9 || can_access_room((int) $row['room_id'])){
+			$message_ids[]=(int) $row['id'];
+		}
+	}
+	return $message_ids;
+}
+
+function is_message_delta_request(): bool
+{
+	return ($_REQUEST['js_delta'] ?? '')==='1' && ($_POST['js_refresh'] ?? '')==='1';
+}
+
+function check_delta_session(): void
+{
+	global $U;
+	parse_sessions();
+	if(!isset($U['session'])){
+		http_response_code(401);
+		header('Content-Type: application/json; charset=UTF-8');
+		header('Cache-Control: no-store');
+		echo json_encode(['error'=>error_document(_('Invalid/expired session'))], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+		exit;
+	}
+}
+
+function send_message_delta(int $room_id, int $after_id): void
+{
+	ob_start();
+	print_session_expiry_banner($room_id);
+	$expiry_notice_html=ob_get_clean();
+	ob_start();
+	$refresh_state=print_messages(0, max(0, $after_id));
+	$messages_html=ob_get_clean();
+	send_message_delta_response($messages_html, $expiry_notice_html, $refresh_state);
+}
+
+function send_message_delta_response(string $messages_html, string $expiry_notice_html, array $refresh_state): void
+{
+	header('Content-Type: application/json; charset=UTF-8');
+	header('Cache-Control: no-store');
+	$response=json_encode([
+		'messages_html'=>$messages_html,
+		'active_ids'=>$refresh_state['active_ids'],
+		'cursor'=>$refresh_state['cursor'],
+		'session_expiry_notice_html'=>$expiry_notice_html
+	], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+	if($response===false){
+		throw new RuntimeException('Unable to encode message refresh response: '.json_last_error_msg());
+	}
+	echo $response;
 }
 
 function print_reply_reference(int $reply_to): void
@@ -9187,7 +9327,7 @@ function send_headers(): void
 	foreach($styles as $style) {
 		$style_hashes .= " 'sha256-".base64_encode(hash('sha256', $style, true))."'";
 	}
-	header("Content-Security-Policy: base-uri 'self'; default-src 'none'; script-src 'none'; font-src 'self'; form-action 'self'; frame-ancestors 'self'; frame-src 'self'; img-src * data:; media-src * data:; style-src 'self' 'unsafe-inline';");
+	header("Content-Security-Policy: base-uri 'self'; default-src 'none'; script-src '".(get_setting('enable_js_refresh') ? 'self' : 'none')."'; connect-src '".(get_setting('enable_js_refresh') ? 'self' : 'none')."'; font-src 'self'; form-action 'self'; frame-ancestors 'self'; frame-src 'self'; img-src * data:; media-src * data:; style-src 'self' 'unsafe-inline';");
 	header('X-Content-Type-Options: nosniff');
 	header('X-Frame-Options: sameorigin');
 	header('X-XSS-Protection: 1; mode=block');
@@ -9285,6 +9425,7 @@ function save_setup(array $C): array
 	}
 	$_POST['noignorestaff']=(isset($_POST['noignorestaff']) && $_POST['noignorestaff']==='1') ? '1' : '0';
 	$_POST['disableignore']=(isset($_POST['disableignore']) && $_POST['disableignore']==='1') ? '1' : '0';
+	$_POST['enable_js_refresh']=(isset($_POST['enable_js_refresh']) && $_POST['enable_js_refresh']==='1') ? '1' : '0';
 	settype($_POST['englobalpass'], 'int');
 	settype($_POST['captcha'], 'int');
 	settype($_POST['dismemcaptcha'], 'int');
@@ -10767,6 +10908,7 @@ function load_settings_options() : array {
 			'hide_rearrange' => _('Hide rearrange button'),
 			'hide_help' => _('Hide help button'),
 			'postbox_delete_globally' => _('Apply postbox delete button globally'),
+			'enable_js_refresh' => _('Enable JavaScript message refresh'),
 			'collectstats' => _('Collect usage statistics'),
 		],
 		'colour_settings' => [

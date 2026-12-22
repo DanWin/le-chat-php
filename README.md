@@ -14,7 +14,7 @@ Features:
 ---------
 
 * Optimized for Tor
-* No JavaScript required or emitted; works with Tor Browser's Safest security level
+* No JavaScript required; optional JavaScript message refresh can be enabled in Setup and is disabled by default
 * Cookies supported, but not needed
 * CAPTCHA
 * Multiple languages (20+ languages)
