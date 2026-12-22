@@ -11502,7 +11502,7 @@ function load_lang(): void
 
 function load_config(): void
 {
-	define('VERSION', '2.0.7'); // Script version
+	define('VERSION', '2.0.8'); // Script version
 	define('DBVERSION', 80); // Database layout version
 	define('MSGENCRYPTED', true); // (ENABLED BY DEFAULT) Store messages encrypted in the database to prevent other database users from reading them - true/false - visit the setup page after editing!
 	define('ENCRYPTKEY_PASS', 'MY_SECRET_KEY'); // Preserve this value to keep existing encrypted data readable

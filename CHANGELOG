@@ -1,3 +1,16 @@
+Version 2.0.8 by [Daniel Winzen](danwin.dev)
+Add end-to-end encryption for private messages when JavaScript and Web Crypto are available
+Add sound notifications for room and private messages
+Add a configurable custom frame alongside chat messages
+Add dynamic message loading with optional JavaScript refresh
+Add selectable built-in and custom global themes
+Add an option to disable nickname case sensitivity
+Add chatter list verbosity settings
+Add vote-to-kick for guests
+Update the translation template and existing translations
+Catch errors during JavaScript chat refresh and return HTTP 500 for fatal errors
+Fix the release workflow by checking out the repository
+
 Version 2.0.7 by [Nix Hartogh](nixie.online) and [Daniel Winzen](danwin.dev)
 Add message editing, encrypted mentions, message search, pinned messages, private bookmarks, and group chats
 Add expiring rooms with encrypted metadata and encrypted private-group memberships
