@@ -6,6 +6,14 @@
 	const announcement = document.getElementById('refresh-announcement');
 	let requestInProgress = false;
 
+	function playNotificationSound(type) {
+		const soundId = Number(script.dataset[`${type}Sound`]);
+		if (!Number.isInteger(soundId) || soundId < 1 || soundId > 24) return;
+		new Audio(`sounds/${soundId}.mp3`).play().catch(error => {
+			console.warn('Unable to play message notification sound', error);
+		});
+	}
+
 	function applyDelta(delta) {
 		const currentMessages = document.getElementById('messages');
 		const currentState = document.getElementById('message-refresh-state');
@@ -21,6 +29,9 @@
 		const activeIds = delta.active_ids;
 		const existingNodes = new Map(Array.from(currentMessages.querySelectorAll('.msg[id]'), message => [message.id, message]));
 		const newNodes = Array.from(deltaMessages.querySelectorAll('.msg[id]')).filter(message => !existingNodes.has(message.id));
+		const notificationTypes = new Set(newNodes.map(message => message.dataset.notificationType)
+			.filter(type => type === 'room' || type === 'private'));
+		for (const type of notificationTypes) playNotificationSound(type);
 		const deltaCursor = Number(delta.cursor);
 		const container = currentMessages.closest('.messages, .pm_messages') || document.scrollingElement;
 		const previousScrollTop = container.scrollTop;

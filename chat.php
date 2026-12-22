@@ -1539,6 +1539,12 @@ function prepare_stylesheets(string $class): void
 	if($class === 'init' || ! $db instanceof PDO){
 		return;
 	}
+	if($class==='profile' || $class==='setup'){
+		$styles[$class]='.sound-preview-group{display:inline-flex;align-items:center;gap:.5rem;flex-wrap:wrap}.sound-preview{display:none;width:14rem;max-width:100%;vertical-align:middle} ';
+		for($sound_id=1; $sound_id<=24; ++$sound_id){
+			$styles[$class].='.sound-preview-group:has(select option[value="'.$sound_id.'"]:checked) .sound-preview[data-sound="'.$sound_id.'"]{display:inline-block} ';
+		}
+	}
 	if($class === 'frameset'){
 		if(($U['status']>=5 || ($U['status']>2 && get_count_mods()==0)) && get_setting('enfileupload')>0 && get_setting('enfileupload')<=$U['status']){
 			$postheight='200px';
@@ -1691,6 +1697,45 @@ function submit(string $value='', string $extra_attribute='') : string {
 function thr(): void
 {
 	echo '<tr><td><hr></td></tr>';
+}
+
+function get_message_sound_id($sound_id): int
+{
+	$sound_id=filter_var($sound_id, FILTER_VALIDATE_INT);
+	return $sound_id!==false && $sound_id>=0 && $sound_id<=24 ? $sound_id : 0;
+}
+
+function print_message_notification_sounds(array $types): void
+{
+	global $U;
+	foreach(array_unique($types) as $type){
+		if($type==='room'){
+			$sound_id=get_message_sound_id($U['room_sound'] ?? 0);
+		}elseif($type==='private'){
+			$sound_id=get_message_sound_id($U['private_sound'] ?? 0);
+		}else{
+			continue;
+		}
+		if($sound_id>0){
+			echo '<audio autoplay><source src="sounds/'.$sound_id.'.mp3" type="audio/mpeg"></audio>';
+		}
+	}
+}
+
+function print_sound_setting(string $setting, string $title, int $selected_sound): void
+{
+	$selected_sound=get_message_sound_id($selected_sound);
+	echo '<tr><td><table id="'.htmlspecialchars($setting, ENT_QUOTES, 'UTF-8').'"><tr><th>'.htmlspecialchars($title, ENT_QUOTES, 'UTF-8').'</th><td><span class="sound-preview-group"><select name="'.htmlspecialchars($setting, ENT_QUOTES, 'UTF-8').'" id="'.htmlspecialchars($setting, ENT_QUOTES, 'UTF-8').'">';
+	echo '<option value="0"'.($selected_sound===0 ? ' selected' : '').'>'._('Disabled').'</option>';
+	for($sound_id=1; $sound_id<=24; ++$sound_id){
+		echo '<option value="'.$sound_id.'"'.($selected_sound===$sound_id ? ' selected' : '').'>'.sprintf(_('Sound %d'), $sound_id).'</option>';
+	}
+	echo '</select>';
+	for($sound_id=1; $sound_id<=24; ++$sound_id){
+		$preview_label=htmlspecialchars(sprintf(_('Preview sound %d'), $sound_id), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+		echo '<audio class="sound-preview" data-sound="'.$sound_id.'" controls preload="none" aria-label="'.$preview_label.'"><source src="sounds/'.$sound_id.'.mp3" type="audio/mpeg"></audio>';
+	}
+	echo '</span></td></tr></table></td></tr>';
 }
 
 function print_start(string $class='', int $ref=0, string $url=''): void
@@ -2382,6 +2427,15 @@ function send_setup(array $C, array $errors=[]): void
 	}
 	echo '</select>';
 	echo '</td></tr></table></td></tr>';
+	thr();
+	$default_sound_settings=[
+		'default_room_sound'=>_('Default sound for new room messages'),
+		'default_private_sound'=>_('Default sound for private messages'),
+	];
+	foreach($default_sound_settings as $setting=>$title){
+		print_sound_setting($setting, $title, get_message_sound_id(get_setting($setting)));
+		thr();
+	}
 	foreach($C['textarea_settings'] as $setting => $title){
 		thr();
 		echo "<tr><td><table id=\"$setting\"><tr><th>".$title.'</th><td>';
@@ -2535,7 +2589,7 @@ function restore_backup(array $C): void
 				}
 			}
 		}
-		$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'members (nickname, passhash, status, refresh, bgcolour, regedby, lastlogin, loginfails, timestamps, embed, incognito, style, nocache, tz, eninbox, sortupdown, hidechatters, nocache_old, pgpkey, email, emailverified, email2fa) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);');
+		$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'members (nickname, passhash, status, refresh, bgcolour, regedby, lastlogin, loginfails, timestamps, embed, incognito, style, nocache, tz, eninbox, sortupdown, hidechatters, nocache_old, room_sound, private_sound, pgpkey, email, emailverified, email2fa) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);');
 		foreach($code['members'] as $member){
 			$new_settings=['nocache', 'tz', 'eninbox', 'sortupdown', 'hidechatters', 'nocache_old'];
 			foreach($new_settings as $setting){
@@ -2559,7 +2613,7 @@ function restore_backup(array $C): void
 				$email_verified=false;
 				$email_2fa=false;
 			}
-			$stmt->execute([$member['nickname'], $member['passhash'], $member['status'], $member['refresh'], $member['bgcolour'], $member['regedby'], $member['lastlogin'], $member['loginfails'], $member['timestamps'], $member['embed'], $member['incognito'], $member['style'], $member['nocache'], $member['tz'], $member['eninbox'], $member['sortupdown'], $member['hidechatters'], $member['nocache_old'], $member['pgpkey'], $email, (int) $email_verified, (int) ($email_verified && $email_2fa)]);
+			$stmt->execute([$member['nickname'], $member['passhash'], $member['status'], $member['refresh'], $member['bgcolour'], $member['regedby'], $member['lastlogin'], $member['loginfails'], $member['timestamps'], $member['embed'], $member['incognito'], $member['style'], $member['nocache'], $member['tz'], $member['eninbox'], $member['sortupdown'], $member['hidechatters'], $member['nocache_old'], get_message_sound_id($member['room_sound'] ?? 0), get_message_sound_id($member['private_sound'] ?? 0), $member['pgpkey'], $email, (int) $email_verified, (int) ($email_verified && $email_2fa)]);
 		}
 		if(isset($code['member_roles']) && is_array($code['member_roles'])){
 			$member_check=$db->prepare('SELECT null FROM ' . PREFIX . 'members WHERE nickname=?;');
@@ -3848,9 +3902,12 @@ function send_pm_messages(): void
 	$refresh=(int) $U['refresh'];
 	$delta_mode=($_REQUEST['js_delta'] ?? '')==='1' && ($_POST['js_refresh'] ?? '')==='1';
 	$after_id=max(0, (int) ($_REQUEST['after_id'] ?? 0));
+	$requested_after_id=isset($_REQUEST['after_id']) ? $after_id : null;
+	$active_ids=get_active_message_ids($room_id, true);
+	$refresh_cursor=$active_ids ? (int) $active_ids[count($active_ids)-1] : 0;
 	$nocache=$U['nocache'] ? '&nc='.substr(time(), -6) : '';
 	$sort=$U['sortupdown'] ? '#bottom' : '';
-	$url=$_SERVER['SCRIPT_NAME'].'?action=pm_view&session='.rawurlencode($U['session']).'&lang='.rawurlencode($language).'&room_id='.$room_id.$nocache.$sort;
+	$url=$_SERVER['SCRIPT_NAME'].'?action=pm_view&session='.rawurlencode($U['session']).'&lang='.rawurlencode($language).'&room_id='.$room_id.'&after_id='.$refresh_cursor.$nocache.$sort;
 	if($delta_mode){
 		ob_start();
 		print_session_expiry_banner($room_id);
@@ -3861,10 +3918,11 @@ function send_pm_messages(): void
 		print_session_expiry_banner($room_id);
 		echo '<h2>'._('Private messages').'</h2>';
 		if(!(bool) get_setting('hide_manual_refresh')){
-			echo '<div id="manualrefresh">'.form('pm_view').hidden('room_id', (string) $room_id).submit(_('Reload messages')).'</form></div>';
+			echo '<div id="manualrefresh">'.form('pm_view').hidden('room_id', (string) $room_id).hidden('after_id', (string) $refresh_cursor).submit(_('Reload messages')).'</form></div>';
 		}
 	}
 	$cursor=$after_id;
+	$notification_types=[];
 	echo '<div id="messages">';
 	$stmt=$db->prepare('SELECT id, postdate, poster, recipient, text FROM ' . PREFIX . 'messages WHERE poststatus=9 AND ((poster=? AND recipient NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=? OR ignby=\'*\')) OR recipient=?) AND postdate>=? AND poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=?) AND (poster=? OR poster NOT IN (SELECT ign FROM ' . PREFIX . 'ignored WHERE ignby=\'*\'))'.($delta_mode ? ' AND id>? ' : '').' ORDER BY id '.$direction.';');
 	$params=[$U['nickname'], $U['nickname'], $U['nickname'], $entry, $U['nickname'], $U['nickname']];
@@ -3877,8 +3935,12 @@ function send_pm_messages(): void
 		$found=true;
 		$message_id=(int) $message['id'];
 		$cursor=max($cursor, $message_id);
+		$notification_type=$message['poster']===$U['nickname'] ? 'none' : 'private';
+		if($requested_after_id!==null && $message_id>$requested_after_id && $notification_type!=='none'){
+			$notification_types[]=$notification_type;
+		}
 		prepare_message_print($message, (bool) $remove_embed);
-		echo '<div class="msg" id="message-'.$message_id.'">';
+		echo '<div class="msg" id="message-'.$message_id.'" data-notification-type="'.$notification_type.'">';
 		echo '<span class="messageid">['.$message_id.']</span> ';
 		if($timestamps){
 			echo '<small>'.date($dateformat, $message['postdate']).' - </small>';
@@ -3896,11 +3958,15 @@ function send_pm_messages(): void
 	if(!$found && !$delta_mode){
 		echo '<p>'._('No private messages yet.').'</p>';
 	}
+	echo '</div>';
+	if(!$delta_mode){
+		print_message_notification_sounds($notification_types);
+	}
 	$active_json=htmlspecialchars(json_encode($rendered_ids, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-	echo '</div><div id="message-refresh-state" data-cursor="'.$cursor.'" data-active-ids="'.$active_json.'"></div><a id="bottom"></a>';
+	echo '<div id="message-refresh-state" data-cursor="'.$cursor.'" data-active-ids="'.$active_json.'"></div><a id="bottom"></a>';
 	echo '<p id="refresh-announcement" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>';
 	if(get_setting('enable_js_refresh')){
-		echo '<script src="includes/chat-refresh.js" defer data-interval="'.max(5, (int) $U['refresh']).'" data-ascending="'.($U['sortupdown'] ? '1' : '0').'"></script>';
+		echo '<script src="includes/chat-refresh.js" defer data-interval="'.max(5, (int) $U['refresh']).'" data-ascending="'.($U['sortupdown'] ? '1' : '0').'" data-room-sound="'.get_message_sound_id($U['room_sound'] ?? 0).'" data-private-sound="'.get_message_sound_id($U['private_sound'] ?? 0).'"></script>';
 	}
 	print_end();
 }
@@ -3928,11 +3994,14 @@ function send_messages(): void
 	}else{
 		$sort='';
 	}
-	print_start('messages', (int) $U['refresh'], "$_SERVER[SCRIPT_NAME]?action=view&session=$U[session]&lang=$language&room_id=$room_id$nocache$sort");
+	$active_ids=get_active_message_ids($room_id);
+	$refresh_cursor=$active_ids ? (int) $active_ids[count($active_ids)-1] : 0;
+	$refresh_url="$_SERVER[SCRIPT_NAME]?action=view&session=$U[session]&lang=$language&room_id=$room_id&after_id=$refresh_cursor$nocache$sort";
+	print_start('messages', (int) $U['refresh'], $refresh_url);
 	print_session_expiry_banner($room_id);
 	echo '<a id="top"></a>';
 	echo '<a id="bottom_link" href="#bottom">'._('Bottom').'</a>';
-	echo '<div id="manualrefresh"><br>'._('Manual refresh required').'<br>'.form('view').hidden('room_id', (string) $room_id).submit(_('Reload')).'</form><br></div>';
+	echo '<div id="manualrefresh"><br>'._('Manual refresh required').'<br>'.form('view').hidden('room_id', (string) $room_id).hidden('after_id', (string) $refresh_cursor).submit(_('Reload')).'</form><br></div>';
 	echo '<p id="refresh-announcement" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>';
 	echo '<div class="roomnav"><strong>'.htmlspecialchars(get_room_name($room_id)).'</strong> ';
 	if(is_private_room($room_id)){
@@ -4003,7 +4072,7 @@ function send_messages(): void
 	}
 	echo '<a id="bottom"></a><a id="top_link" href="#top">'._('Top').'</a>';
 	if(get_setting('enable_js_refresh')){
-		echo '<script src="includes/chat-refresh.js" defer data-interval="'.max(5, (int) $U['refresh']).'" data-ascending="'.($U['sortupdown'] ? '1' : '0').'"></script>';
+		echo '<script src="includes/chat-refresh.js" defer data-interval="'.max(5, (int) $U['refresh']).'" data-ascending="'.($U['sortupdown'] ? '1' : '0').'" data-room-sound="'.get_message_sound_id($U['room_sound'] ?? 0).'" data-private-sound="'.get_message_sound_id($U['private_sound'] ?? 0).'"></script>';
 	}
 	print_end();
 }
@@ -5212,6 +5281,14 @@ function send_profile(string $arg=''): void
 	echo '<tr><td><table id="refresh"><tr><th>'.sprintf(_('Refresh rate (%1$d-%2$d seconds)'), $min_refresh_rate, $max_refresh_rate).'</th><td>';
 	echo '<input type="number" name="refresh" size="3" min="'.$min_refresh_rate.'" max="'.$max_refresh_rate.'" value="'.$U['refresh'].'"></td></tr></table></td></tr>';
 	thr();
+	$sound_settings=[
+		'room_sound'=>_('Sound for new room messages'),
+		'private_sound'=>_('Sound for private messages'),
+	];
+	foreach($sound_settings as $setting=>$title){
+		print_sound_setting($setting, $title, get_message_sound_id($U[$setting] ?? 0));
+		thr();
+	}
 	preg_match('/#([0-9a-f]{6})/i', $U['style'], $matches);
 	echo '<tr><td><table id="colour"><tr><th>'._('Font colour')." (<a href=\"$_SERVER[SCRIPT_NAME]?action=colours&amp;session=$U[session]&amp;lang=$language\" target=\"view\">"._('View examples').'</a>)</th><td>';
 	echo "<input type=\"color\" value=\"#$matches[1]\" name=\"colour\"></td></tr></table></td></tr>";
@@ -6559,8 +6636,8 @@ function write_new_session(string $password, bool $authenticated=false): void
 		}else{
 			$ip='';
 		}
-		$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'sessions (session, nickname, status, refresh, style, lastpost, passhash, useragent, bgcolour, entry, exiting, timestamps, embed, incognito, ip, nocache, tz, eninbox, sortupdown, hidechatters, nocache_old, postid) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);');
-		$stmt->execute([$U['session'], $U['nickname'], $U['status'], $U['refresh'], $U['style'], $U['lastpost'], $U['passhash'], $useragent, $U['bgcolour'], $U['entry'], $U['exiting'], $U['timestamps'], $U['embed'], $U['incognito'], $ip, $U['nocache'], $U['tz'], $U['eninbox'], $U['sortupdown'], $U['hidechatters'], $U['nocache_old'], $U['postid']]);
+		$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'sessions (session, nickname, status, refresh, style, lastpost, passhash, useragent, bgcolour, entry, exiting, timestamps, embed, incognito, ip, nocache, tz, eninbox, sortupdown, hidechatters, nocache_old, room_sound, private_sound, postid) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);');
+		$stmt->execute([$U['session'], $U['nickname'], $U['status'], $U['refresh'], $U['style'], $U['lastpost'], $U['passhash'], $useragent, $U['bgcolour'], $U['entry'], $U['exiting'], $U['timestamps'], $U['embed'], $U['incognito'], $ip, $U['nocache'], $U['tz'], $U['eninbox'], $U['sortupdown'], $U['hidechatters'], $U['nocache_old'], get_message_sound_id($U['room_sound'] ?? 0), get_message_sound_id($U['private_sound'] ?? 0), $U['postid']]);
 		$session = $U['session'];
 		set_secure_cookie(COOKIENAME, $U['session']);
 		record_stat('logins');
@@ -6989,8 +7066,8 @@ function register_guest(int $status, string $nick) : string {
 	}else{
 		return sprintf(_("Can't register %s"), htmlspecialchars($nick));
 	}
-	$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'members (nickname, passhash, status, refresh, bgcolour, regedby, lastlogin, timestamps, embed, style, incognito, nocache, tz, eninbox, sortupdown, hidechatters, nocache_old) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);');
-	$stmt->execute([$reg['nickname'], $reg['passhash'], $reg['status'], $reg['refresh'], $reg['bgcolour'], $U['nickname'], time(), $reg['timestamps'], $reg['embed'], $reg['style'], $reg['incognito'], $reg['nocache'], $reg['tz'], $reg['eninbox'], $reg['sortupdown'], $reg['hidechatters'], $reg['nocache_old']]);
+	$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'members (nickname, passhash, status, refresh, bgcolour, regedby, lastlogin, timestamps, embed, style, incognito, nocache, tz, eninbox, sortupdown, hidechatters, nocache_old, room_sound, private_sound) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);');
+	$stmt->execute([$reg['nickname'], $reg['passhash'], $reg['status'], $reg['refresh'], $reg['bgcolour'], $U['nickname'], time(), $reg['timestamps'], $reg['embed'], $reg['style'], $reg['incognito'], $reg['nocache'], $reg['tz'], $reg['eninbox'], $reg['sortupdown'], $reg['hidechatters'], $reg['nocache_old'], get_message_sound_id($reg['room_sound'] ?? 0), get_message_sound_id($reg['private_sound'] ?? 0)]);
 	record_stat($reg['status']==3 ? 'registrations' : 'registrations_applicant');
 	if($reg['status']==3){
 		add_system_message(sprintf(get_setting('msgmemreg'), style_this(htmlspecialchars($reg['nickname']), $reg['style'])), $U['nickname']);
@@ -7040,9 +7117,11 @@ function register_new(string $nick, string $pass) : string {
 		'eninbox'	=>0,
 		'sortupdown'	=>get_setting('sortupdown'),
 		'hidechatters'	=>get_setting('hidechatters'),
+		'room_sound'	=>get_message_sound_id(get_setting('default_room_sound')),
+		'private_sound'	=>get_message_sound_id(get_setting('default_private_sound')),
 	];
-	$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'members (nickname, passhash, status, refresh, bgcolour, regedby, lastlogin, timestamps, style, embed, incognito, nocache, tz, eninbox, sortupdown, hidechatters, nocache_old) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);');
-	$stmt->execute([$reg['nickname'], $reg['passhash'], $reg['status'], $reg['refresh'], $reg['bgcolour'], $reg['regedby'], time(), $reg['timestamps'], $reg['style'], $reg['embed'], $reg['incognito'], $reg['nocache'], $reg['tz'], $reg['eninbox'], $reg['sortupdown'], $reg['hidechatters'], $reg['nocache_old']]);
+	$stmt=$db->prepare('INSERT INTO ' . PREFIX . 'members (nickname, passhash, status, refresh, bgcolour, regedby, lastlogin, timestamps, style, embed, incognito, nocache, tz, eninbox, sortupdown, hidechatters, nocache_old, room_sound, private_sound) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);');
+	$stmt->execute([$reg['nickname'], $reg['passhash'], $reg['status'], $reg['refresh'], $reg['bgcolour'], $reg['regedby'], time(), $reg['timestamps'], $reg['style'], $reg['embed'], $reg['incognito'], $reg['nocache'], $reg['tz'], $reg['eninbox'], $reg['sortupdown'], $reg['hidechatters'], $reg['nocache_old'], $reg['room_sound'], $reg['private_sound']]);
 	record_stat('registrations');
 	write_staff_log('member_registered', $reg['nickname'], 'Registered by '.$U['nickname']);
 	return sprintf(_('%s successfully registered.'), htmlspecialchars($reg['nickname']));
@@ -7113,6 +7192,8 @@ function passreset(string $nick, string $pass) : string {
 function amend_profile(): void
 {
 	global $U;
+	$U['room_sound']=get_message_sound_id($_POST['room_sound'] ?? null);
+	$U['private_sound']=get_message_sound_id($_POST['private_sound'] ?? null);
 	if(isset($_POST['refresh'])){
 		$U['refresh']=$_POST['refresh'];
 	}
@@ -7173,6 +7254,12 @@ function amend_profile(): void
 function save_profile() : string {
 	global $U, $db;
 	$email='';
+	foreach(['room_sound', 'private_sound'] as $setting){
+		$sound_id=filter_var($_POST[$setting] ?? null, FILTER_VALIDATE_INT);
+		if($sound_id===false || $sound_id<0 || $sound_id>24){
+			return _('Invalid notification sound selection.');
+		}
+	}
 	if($U['status']>=2){
 		$email_input=$_POST['email'] ?? '';
 		if(!is_string($email_input)){
@@ -7187,8 +7274,8 @@ function save_profile() : string {
 		return _('The selected font colour is not readable on the default background colour.');
 	}
 	amend_profile();
-	$stmt=$db->prepare('UPDATE ' . PREFIX . 'sessions SET refresh=?, style=?, bgcolour=?, timestamps=?, embed=?, incognito=?, nocache=?, tz=?, eninbox=?, sortupdown=?, hidechatters=? WHERE session=?;');
-	$stmt->execute([$U['refresh'], $U['style'], $U['bgcolour'], $U['timestamps'], $U['embed'], $U['incognito'], $U['nocache'], $U['tz'], $U['eninbox'], $U['sortupdown'], $U['hidechatters'], $U['session']]);
+	$stmt=$db->prepare('UPDATE ' . PREFIX . 'sessions SET refresh=?, style=?, bgcolour=?, timestamps=?, embed=?, incognito=?, nocache=?, tz=?, eninbox=?, sortupdown=?, hidechatters=?, room_sound=?, private_sound=? WHERE session=?;');
+	$stmt->execute([$U['refresh'], $U['style'], $U['bgcolour'], $U['timestamps'], $U['embed'], $U['incognito'], $U['nocache'], $U['tz'], $U['eninbox'], $U['sortupdown'], $U['hidechatters'], $U['room_sound'], $U['private_sound'], $U['session']]);
 	if($U['status']>=2){
 		$pgpkey=trim($_POST['pgpkey'] ?? '');
 		if(isset($_POST['clearpgpkey'])){
@@ -7200,8 +7287,8 @@ function save_profile() : string {
 				return $e->getMessage();
 			}
 		}
-		$stmt=$db->prepare('UPDATE ' . PREFIX . 'members SET refresh=?, bgcolour=?, timestamps=?, embed=?, incognito=?, style=?, nocache=?, tz=?, eninbox=?, sortupdown=?, hidechatters=?, pgpkey=?, pgpchallengehash=?, pgpchallengeexpires=?, pgpchallengepurpose=? WHERE nickname=?;');
-		$stmt->execute([$U['refresh'], $U['bgcolour'], $U['timestamps'], $U['embed'], $U['incognito'], $U['style'], $U['nocache'], $U['tz'], $U['eninbox'], $U['sortupdown'], $U['hidechatters'], $pgpkey, '', 0, '', $U['nickname']]);
+		$stmt=$db->prepare('UPDATE ' . PREFIX . 'members SET refresh=?, bgcolour=?, timestamps=?, embed=?, incognito=?, style=?, nocache=?, tz=?, eninbox=?, sortupdown=?, hidechatters=?, room_sound=?, private_sound=?, pgpkey=?, pgpchallengehash=?, pgpchallengeexpires=?, pgpchallengepurpose=? WHERE nickname=?;');
+		$stmt->execute([$U['refresh'], $U['bgcolour'], $U['timestamps'], $U['embed'], $U['incognito'], $U['style'], $U['nocache'], $U['tz'], $U['eninbox'], $U['sortupdown'], $U['hidechatters'], $U['room_sound'], $U['private_sound'], $pgpkey, '', 0, '', $U['nickname']]);
 	}
 	if(!empty($_POST['unignore'])){
 		if((int) get_setting('disableignore')!==1){
@@ -7394,6 +7481,8 @@ function add_user_defaults(string $password): void
 	$U['eninbox']=0;
 	$U['sortupdown']=get_setting('sortupdown');
 	$U['hidechatters']=get_setting('hidechatters');
+	$U['room_sound']=get_message_sound_id(get_setting('default_room_sound'));
+	$U['private_sound']=get_message_sound_id(get_setting('default_private_sound'));
 	$U['passhash']=hash_account_password($password);
 	$U['entry']=$U['lastpost']=time();
 	$U['exiting']=0;
@@ -8143,6 +8232,8 @@ function print_messages(int $delstatus=0, ?int $after_id=null): array
 {
 	global $U, $db;
 	$delta_mode=$after_id!==null;
+	$requested_after_id=isset($_REQUEST['after_id']) ? max(0, (int) $_REQUEST['after_id']) : null;
+	$notification_types=[];
 	$room_id=selected_room_id();
 	$dateformat=get_setting('dateformat');
 	if(!$U['embed'] && get_setting('imgembed')){
@@ -8196,8 +8287,12 @@ function print_messages(int $delstatus=0, ?int $after_id=null): array
 		while($message=$stmt->fetch(PDO::FETCH_ASSOC)){
 			$message_id=(int) $message['id'];
 			$cursor=max($cursor, $message_id);
+			$notification_type=(int) $message['poststatus']===4 || $message['poster']===$U['nickname'] ? 'none' : ((int) $message['poststatus']===9 ? 'private' : 'room');
+			if($requested_after_id!==null && $message_id>$requested_after_id && $notification_type!=='none'){
+				$notification_types[]=$notification_type;
+			}
 			prepare_message_print($message, $removeEmbed);
-			echo '<div class="msg" id="message-'.$message_id.'">';
+			echo '<div class="msg" id="message-'.$message_id.'" data-notification-type="'.$notification_type.'">';
 			echo '<span class="messageid">['.$message_id.']</span> ';
 			if($timestamps){
 				echo '<small>'.date($dateformat, $message['postdate']).' - </small>';
@@ -8220,6 +8315,9 @@ function print_messages(int $delstatus=0, ?int $after_id=null): array
 	}
 	$active_ids=get_active_message_ids($room_id);
 	echo '</div>';
+	if(!$delta_mode && $delstatus===0){
+		print_message_notification_sounds($notification_types);
+	}
 	if(!$delta_mode){
 		$active_ids_json=htmlspecialchars(json_encode($active_ids, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 		echo '<div id="message-refresh-state" data-cursor="'.$cursor.'" data-active-ids="'.$active_ids_json.'"></div>';
@@ -9393,6 +9491,13 @@ function save_setup(array $C): array
 {
 	global $db;
 	$C = load_settings_options();
+	foreach(['default_room_sound', 'default_private_sound'] as $setting){
+		$sound_id=filter_var($_POST[$setting] ?? null, FILTER_VALIDATE_INT);
+		if($sound_id===false || $sound_id<0 || $sound_id>24){
+			return [_('Invalid notification sound selection.')];
+		}
+		$_POST[$setting]=$sound_id;
+	}
 	if(isset($_POST['customframeurl'])){
 		$custom_frame_template=$_POST['customframeurl'];
 		if(!is_string($custom_frame_template)){
@@ -10030,7 +10135,7 @@ function init_chat(): void
 		$db->exec('CREATE TABLE ' . PREFIX . "ignored (id $primary, ign varchar(50) NOT NULL, ignby varchar(50) NOT NULL)$diskengine$charset;");
 		$db->exec('CREATE INDEX ' . PREFIX . 'ign ON ' . PREFIX . 'ignored(ign);');
 		$db->exec('CREATE INDEX ' . PREFIX . 'ignby ON ' . PREFIX . 'ignored(ignby);');
-		$db->exec('CREATE TABLE ' . PREFIX . "members (id $primary, nickname varchar(50) NOT NULL UNIQUE, passhash varchar(255) NOT NULL, status smallint NOT NULL, refresh smallint NOT NULL, bgcolour char(6) NOT NULL, regedby varchar(50) DEFAULT '', lastlogin integer DEFAULT 0, loginfails integer unsigned NOT NULL DEFAULT 0, timestamps smallint NOT NULL, embed smallint NOT NULL, incognito smallint NOT NULL, style varchar(255) NOT NULL, nocache smallint NOT NULL, tz varchar(255) NOT NULL, eninbox smallint NOT NULL, sortupdown smallint NOT NULL, hidechatters smallint NOT NULL, nocache_old smallint NOT NULL, pgpkey text, pgpchallengehash varchar(64) NOT NULL DEFAULT '', pgpchallengeexpires integer NOT NULL DEFAULT 0, pgpchallengepurpose varchar(32) NOT NULL DEFAULT '', email text, emailverified smallint NOT NULL DEFAULT 0, email2fa smallint NOT NULL DEFAULT 0, emailchallengehash varchar(64) NOT NULL DEFAULT '', emailchallengeexpires integer NOT NULL DEFAULT 0, emailchallengepurpose varchar(32) NOT NULL DEFAULT '')$diskengine$charset;");
+		$db->exec('CREATE TABLE ' . PREFIX . "members (id $primary, nickname varchar(50) NOT NULL UNIQUE, passhash varchar(255) NOT NULL, status smallint NOT NULL, refresh smallint NOT NULL, bgcolour char(6) NOT NULL, regedby varchar(50) DEFAULT '', lastlogin integer DEFAULT 0, loginfails integer unsigned NOT NULL DEFAULT 0, timestamps smallint NOT NULL, embed smallint NOT NULL, incognito smallint NOT NULL, style varchar(255) NOT NULL, nocache smallint NOT NULL, tz varchar(255) NOT NULL, eninbox smallint NOT NULL, sortupdown smallint NOT NULL, hidechatters smallint NOT NULL, nocache_old smallint NOT NULL, room_sound smallint NOT NULL DEFAULT 0, private_sound smallint NOT NULL DEFAULT 0, pgpkey text, pgpchallengehash varchar(64) NOT NULL DEFAULT '', pgpchallengeexpires integer NOT NULL DEFAULT 0, pgpchallengepurpose varchar(32) NOT NULL DEFAULT '', email text, emailverified smallint NOT NULL DEFAULT 0, email2fa smallint NOT NULL DEFAULT 0, emailchallengehash varchar(64) NOT NULL DEFAULT '', emailchallengeexpires integer NOT NULL DEFAULT 0, emailchallengepurpose varchar(32) NOT NULL DEFAULT '')$diskengine$charset;");
 		$db->exec('CREATE TABLE ' . PREFIX . "inbox (id $primary, postdate integer NOT NULL, postid integer NOT NULL UNIQUE, poster varchar(50) NOT NULL, recipient varchar(50) NOT NULL, text text NOT NULL, `read` smallint NOT NULL DEFAULT 0, FOREIGN KEY (recipient) REFERENCES " . PREFIX . "members(nickname) ON DELETE CASCADE ON UPDATE CASCADE)$diskengine$charset;");
 		$db->exec('CREATE INDEX ' . PREFIX . 'inbox_poster ON ' . PREFIX . 'inbox(poster);');
 		$db->exec('CREATE INDEX ' . PREFIX . 'inbox_recipient ON ' . PREFIX . 'inbox(recipient);');
@@ -10070,7 +10175,7 @@ function init_chat(): void
 		$db->exec('CREATE TABLE ' . PREFIX . "notes (id $primary, type smallint NOT NULL, lastedited integer NOT NULL, editedby varchar(50) NOT NULL, text $longtext NOT NULL)$diskengine$charset;");
 		$db->exec('CREATE INDEX ' . PREFIX . 'notes_type ON ' . PREFIX . 'notes(type);');
 		$db->exec('CREATE INDEX ' . PREFIX . 'notes_editedby ON ' . PREFIX . 'notes(editedby);');
-		$db->exec('CREATE TABLE ' . PREFIX . "sessions (id $primary, session char(32) NOT NULL UNIQUE, nickname varchar(50) NOT NULL UNIQUE, status smallint NOT NULL, refresh smallint NOT NULL, style varchar(255) NOT NULL, lastpost integer NOT NULL, passhash varchar(255) NOT NULL, postid char(6) NOT NULL DEFAULT '000000', useragent varchar(255) NOT NULL, kickmessage varchar(255) DEFAULT '', bgcolour char(6) NOT NULL, entry integer NOT NULL, exiting smallint NOT NULL, timestamps smallint NOT NULL, embed smallint NOT NULL, incognito smallint NOT NULL, ip varchar(45) NOT NULL, nocache smallint NOT NULL, tz varchar(255) NOT NULL, eninbox smallint NOT NULL, sortupdown smallint NOT NULL, hidechatters smallint NOT NULL, nocache_old smallint NOT NULL)$memengine$charset;");
+		$db->exec('CREATE TABLE ' . PREFIX . "sessions (id $primary, session char(32) NOT NULL UNIQUE, nickname varchar(50) NOT NULL UNIQUE, status smallint NOT NULL, refresh smallint NOT NULL, style varchar(255) NOT NULL, lastpost integer NOT NULL, passhash varchar(255) NOT NULL, postid char(6) NOT NULL DEFAULT '000000', useragent varchar(255) NOT NULL, kickmessage varchar(255) DEFAULT '', bgcolour char(6) NOT NULL, entry integer NOT NULL, exiting smallint NOT NULL, timestamps smallint NOT NULL, embed smallint NOT NULL, incognito smallint NOT NULL, ip varchar(45) NOT NULL, nocache smallint NOT NULL, tz varchar(255) NOT NULL, eninbox smallint NOT NULL, sortupdown smallint NOT NULL, hidechatters smallint NOT NULL, nocache_old smallint NOT NULL, room_sound smallint NOT NULL DEFAULT 0, private_sound smallint NOT NULL DEFAULT 0)$memengine$charset;");
 		$db->exec('CREATE INDEX ' . PREFIX . 'status ON ' . PREFIX . 'sessions(status);');
 		$db->exec('CREATE INDEX ' . PREFIX . 'lastpost ON ' . PREFIX . 'sessions(lastpost);');
 		$db->exec('CREATE INDEX ' . PREFIX . 'incognito ON ' . PREFIX . 'sessions(incognito);');
@@ -10107,6 +10212,8 @@ function init_chat(): void
 			['maxname', '20'],
 			['minpass', '5'],
 			['defaultrefresh', '20'],
+			['default_room_sound', '0'],
+			['default_private_sound', '0'],
 			['dismemcaptcha', '0'],
 			['suguests', '0'],
 			['noguestpm', '0'],
@@ -10727,6 +10834,12 @@ function update_db(): void
 			$stmt->execute(['case_insensitive_nicks', '0']);
 		}
 	}
+	if($dbversion<79){
+		$db->exec('ALTER TABLE ' . PREFIX . 'members ADD COLUMN room_sound smallint NOT NULL DEFAULT 0;');
+		$db->exec('ALTER TABLE ' . PREFIX . 'members ADD COLUMN private_sound smallint NOT NULL DEFAULT 0;');
+		$db->exec('ALTER TABLE ' . PREFIX . 'sessions ADD COLUMN room_sound smallint NOT NULL DEFAULT 0;');
+		$db->exec('ALTER TABLE ' . PREFIX . 'sessions ADD COLUMN private_sound smallint NOT NULL DEFAULT 0;');
+	}
 	update_setting('dbversion', DBVERSION);
 	if((int) get_setting('dataencryptionversion')<2 && !migrate_encryption_format($msgencrypted)){
 		return;
@@ -11050,6 +11163,8 @@ function load_settings_options() : array {
 			'topic' => _('Topic'),
 			'guestreg' => _('Let guests register themselves'),
 			'defaulttz' => _('Default time zone'),
+			'default_room_sound' => _('Default sound for new room messages'),
+			'default_private_sound' => _('Default sound for private messages'),
 			'enfileupload' => _('Enable file uploads'),
 			'chatters_verbosity' => _('Chatters list verbosity'),
 			'theme'=> _('Theme selector'),
@@ -11120,7 +11235,7 @@ function load_lang(): void
 function load_config(): void
 {
 	define('VERSION', '2.0.7'); // Script version
-	define('DBVERSION', 78); // Database layout version
+	define('DBVERSION', 79); // Database layout version
 	define('MSGENCRYPTED', true); // (ENABLED BY DEFAULT) Store messages encrypted in the database to prevent other database users from reading them - true/false - visit the setup page after editing!
 	define('ENCRYPTKEY_PASS', 'MY_SECRET_KEY'); // Preserve this value to keep existing encrypted data readable
 	define('FILE_ENCRYPTKEY_PASS', 'MY_FILE_SECRET_KEY'); // Use a separate high-entropy secret and preserve it to decrypt uploaded files
