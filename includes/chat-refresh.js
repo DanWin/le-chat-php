@@ -82,6 +82,9 @@
 					const error = await response.json();
 					const errorDocument = new DOMParser().parseFromString(error.error, 'text/html');
 					document.documentElement.replaceWith(errorDocument.documentElement);
+				} else {
+					const errorDocument = new DOMParser().parseFromString(await response.text(), 'text/html');
+					document.documentElement.replaceWith(errorDocument.documentElement);
 				}
 				return;
 			}

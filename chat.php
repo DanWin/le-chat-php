@@ -35,6 +35,7 @@
 if (!extension_loaded('gettext')) {
 	prepare_stylesheets('fatal_error');
 	send_headers();
+	http_response_code(500);
 	echo '<!DOCTYPE html><html lang="en" dir="ltr"><head>'.meta_html();
 	echo '<title>Fatal error</title>';
 	echo "<style>$styles[fatal_error]</style>";
@@ -5697,6 +5698,7 @@ function send_fatal_error(string $err): void
 	global $language, $styles, $dir;
 	prepare_stylesheets('fatal_error');
 	send_headers();
+	http_response_code(500);
 	echo '<!DOCTYPE html><html lang="'.$language.'" dir="'.$dir.'"><head>'.meta_html();
 	echo '<title>'._('Fatal error').'</title>';
 	echo "<style>$styles[fatal_error]</style>";
