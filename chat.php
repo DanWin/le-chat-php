@@ -1522,7 +1522,7 @@ function prepare_stylesheets(string $class): void
 	$styles['default'] .= '.init td,.backup #restorecheck td,.admin #clean td,.admin #regnew td,.session td,.messages,.inbox,.approve_waiting td,.choose_messages,.greeting,.help,.login td,.alogin td{text-align:left} ';
 	$styles['default'] .= '.approve_waiting #action td:only-child,.help #backcredit,.login td:only-child,.alogin td:only-child,.init td:only-child{text-align:center} .sessions td,.sessions th,.stats td,.stats th,.approve_waiting td,.approve_waiting th{padding: 5px} ';
 	$styles['default'] .= '.sessions td td{padding: 1px} .notes textarea{height:80vh;width:80%} ';
-	$styles['default'] .= '.post table,.controls table,.login table{border-spacing:0px;margin-left:auto;margin-right:auto} .login table{border:2px solid} .controls{overflow-y:none} ';
+	$styles['default'] .= '.post table,.controls table,.login table{border-spacing:0px;margin-left:auto;margin-right:auto} .login table{border:2px solid} .controls{overflow-y:none;padding-bottom:0} ';
 	$styles['default'] .= 'body{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;padding:0.6rem} ';
 	$styles['default'] .= 'input,select,textarea,button{box-sizing:border-box;border:1px solid #536274;border-radius:0.45rem;padding:0.45rem 0.65rem;font:inherit} ';
 	$styles['default'] .= '#guest-custom-colour{display:none;margin-left:0.5rem} #guest-colour:has(option[value="custom"]:checked)+#guest-custom-colour{display:inline-flex;align-items:center;gap:0.4rem} ';
@@ -1541,19 +1541,20 @@ function prepare_stylesheets(string $class): void
 	}
 	if($class === 'frameset'){
 		if(($U['status']>=5 || ($U['status']>2 && get_count_mods()==0)) && get_setting('enfileupload')>0 && get_setting('enfileupload')<=$U['status']){
-			$postheight='120px';
+			$postheight='200px';
 		}else{
-			$postheight='100px';
+			$postheight='150px';
 		}
 		if((!isset($_REQUEST['sort']) && !$U['sortupdown']) || (isset($_REQUEST['sort']) && $_REQUEST['sort']==0)) {
-			$styles[ 'frameset' ] = "#frameset-mid{position:fixed;top:$postheight;bottom:45px;left:0;right:0;margin:0;padding:0;overflow:hidden}";
+			$styles[ 'frameset' ] = "#frameset-mid{position:fixed;top:$postheight;bottom:55px;left:0;right:0;margin:0;padding:0;overflow:hidden}";
 			$styles[ 'frameset' ] .= "#frameset-top{position:fixed;top:0;left:0;right:0;height:$postheight;margin:0;padding:0;overflow:hidden;border-bottom: 1px solid}";
-			$styles[ 'frameset' ] .= "#frameset-bot{position:fixed;bottom:0;left:0;right:0;height:45px;margin:0;padding:0;overflow:hidden;border-top:1px solid}";
+			$styles[ 'frameset' ] .= "#frameset-bot{position:fixed;bottom:0;left:0;right:0;height:55px;margin:0;padding:0;overflow:hidden;border-top:1px solid}";
 		} else{
-			$styles[ 'frameset' ] =" #frameset-mid{position:fixed;top:45px;bottom:$postheight;left:0;right:0;margin:0;padding:0;overflow:hidden}";
-			$styles[ 'frameset' ] .= "#frameset-top{position:fixed;top:0;left:0;right:0;height:45px;margin:0;padding:0;overflow:hidden;border-bottom:1px solid}";
+			$styles[ 'frameset' ] =" #frameset-mid{position:fixed;top:55px;bottom:$postheight;left:0;right:0;margin:0;padding:0;overflow:hidden}";
+			$styles[ 'frameset' ] .= "#frameset-top{position:fixed;top:0;left:0;right:0;height:55px;margin:0;padding:0;overflow:hidden;border-bottom:1px solid}";
 			$styles[ 'frameset' ] .= "#frameset-bot{position:fixed;bottom:0;left:0;right:0;height:$postheight;margin:0;padding:0;overflow:hidden;border-top:1px solid}";
 		}
+		$styles['frameset'] .= '#frameset-mid.with-custom-frame{display:flex}#frameset-mid.with-custom-frame #messages-view{width:70%;height:100%}#frameset-mid.with-custom-frame #custom-frame{width:30%;height:100%}';
 	}
 	if($class==='pm_window'){
 		$styles['pm_window']='body{height:100vh;overflow:hidden}#pmview{display:block;width:100%;height:65vh;border:0}#pmpost{display:block;width:100%;height:25vh;border:0;border-top:1px solid #536274}';
@@ -3718,8 +3719,9 @@ function send_nicknamefilter(string $arg=''): void
 function send_frameset(): void
 {
 	global $U, $db, $language, $dir;
+	$custom_frame_url=custom_frame_url((string) $U['session'], $language);
 	prepare_stylesheets('frameset');
-	send_headers();
+	send_headers($custom_frame_url);
 	echo '<!DOCTYPE html><html lang="'.$language.'" dir="'.$dir.'"><head>'.meta_html();
 	echo '<title>'.get_setting('chatname').'</title>';
 	print_stylesheet('frameset');
@@ -3765,11 +3767,49 @@ function send_frameset(): void
 		$action_bot='post';
 		$sort_bot='';
 		}
-	echo "<div id=\"frameset-mid\"><iframe name=\"view\" src=\"$_SERVER[SCRIPT_NAME]?action=$action_mid&session=$U[session]&lang=$language$room_query$bottom\">".noframe_html()."</iframe></div>";
+	$custom_frame_class=$custom_frame_url!==null ? ' class="with-custom-frame"' : '';
+	echo "<div id=\"frameset-mid\"$custom_frame_class><iframe id=\"messages-view\" name=\"view\" src=\"$_SERVER[SCRIPT_NAME]?action=$action_mid&session=$U[session]&lang=$language$room_query$bottom\">".noframe_html()."</iframe>";
+	if($custom_frame_url!==null){
+		echo '<iframe id="custom-frame" name="custom" title="'._('Custom frame').'" src="'.htmlspecialchars($custom_frame_url, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'">'.noframe_html().'</iframe>';
+	}
+	echo '</div>';
 	echo "<div id=\"frameset-top\"><iframe name=\"$action_top\" src=\"$_SERVER[SCRIPT_NAME]?action=$action_top&session=$U[session]&lang=$language$room_query\">".noframe_html()."</iframe></div>";
 	echo "<div id=\"frameset-bot\"><iframe name=\"$action_bot\" src=\"$_SERVER[SCRIPT_NAME]?action=$action_bot&session=$U[session]&lang=$language$room_query$sort_bot\">".noframe_html()."</iframe></div>";
 	echo '</body></html>';
 	exit;
+}
+
+function custom_frame_url(string $session, string $language): ?string
+{
+	return custom_frame_url_from_template(get_setting('customframeurl'), $session, $language);
+}
+
+function custom_frame_url_from_template(string $template, string $session, string $language): ?string
+{
+	$template=trim($template);
+	if($template==='' || strlen($template)>2048){
+		return null;
+	}
+	$url=strtr($template, [
+		'{session}' => rawurlencode($session),
+		'{language}' => rawurlencode($language),
+	]);
+	if(preg_match('/[\x00-\x20\x7f\\\\]/', $url)){
+		return null;
+	}
+	$parts=parse_url($url);
+	if(!is_array($parts) || !isset($parts['scheme'], $parts['host']) || !in_array(strtolower($parts['scheme']), ['http', 'https'], true) || isset($parts['user']) || isset($parts['pass'])){
+		return null;
+	}
+	if(isset($parts['port']) && ($parts['port']<1 || $parts['port']>65535)){
+		return null;
+	}
+	$host=$parts['host'];
+	$ipv6_host=str_starts_with($host, '[') && str_ends_with($host, ']') ? substr($host, 1, -1) : $host;
+	if(filter_var($ipv6_host, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)===false && filter_var($host, FILTER_VALIDATE_IP)===false && !preg_match('/\A(?=.{1,253}\z)(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)(?:\.(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?))*\z/D', $host)){
+		return null;
+	}
+	return $url;
 }
 
 function send_pm_window(): void
@@ -9309,7 +9349,7 @@ function send_staff_log(): void
 
 // this and that
 
-function send_headers(): void
+function send_headers(?string $custom_frame_url = null): void
 {
 	global $U, $styles;
 	header('Content-Type: text/html; charset=UTF-8');
@@ -9318,7 +9358,7 @@ function send_headers(): void
 	header('Expires: 0');
 	header('Referrer-Policy: no-referrer');
 	header("Permissions-Policy: accelerometer=(), ambient-light-sensor=(), autoplay=(), battery=(), camera=(), cross-origin-isolated=(), display-capture=(), document-domain=(), encrypted-media=(), execution-while-not-rendered=(), execution-while-out-of-viewport=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), navigation-override=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), sync-xhr=(), usb=(), web-share=(), xr-spatial-tracking=(), clipboard-read=(), clipboard-write=(), gamepad=(), speaker-selection=(), conversion-measurement=(), focus-without-user-activation=(), hid=(), idle-detection=(), sync-script=(), vertical-scroll=(), serial=(), trust-token-redemption=(), interest-cohort=(), otp-credentials=()");
-	if(!get_setting('imgembed') || !($U['embed'] ?? false)){
+	if((!get_setting('imgembed') || !($U['embed'] ?? false)) && $custom_frame_url===null){
 		header("Cross-Origin-Embedder-Policy: require-corp");
 	}
 	header("Cross-Origin-Opener-Policy: same-origin");
@@ -9327,7 +9367,20 @@ function send_headers(): void
 	foreach($styles as $style) {
 		$style_hashes .= " 'sha256-".base64_encode(hash('sha256', $style, true))."'";
 	}
-	header("Content-Security-Policy: base-uri 'self'; default-src 'none'; script-src '".(get_setting('enable_js_refresh') ? 'self' : 'none')."'; connect-src '".(get_setting('enable_js_refresh') ? 'self' : 'none')."'; font-src 'self'; form-action 'self'; frame-ancestors 'self'; frame-src 'self'; img-src * data:; media-src * data:; style-src 'self' 'unsafe-inline';");
+	$frame_sources="'self'";
+	if($custom_frame_url!==null){
+		$parts=parse_url($custom_frame_url);
+		$origin=strtolower($parts['scheme']).'://'.$parts['host'];
+		if(isset($parts['port'])){
+			$origin.=':'.$parts['port'];
+		}
+		$frame_sources.=' '.$origin;
+	}
+	$connect_sources = $script_sources = "'none'";
+	if(get_setting('enable_js_refresh')){
+		$connect_sources = $script_sources = "'self'";
+	}
+	header("Content-Security-Policy: base-uri 'self'; default-src 'none'; script-src $script_sources; connect-src $connect_sources; font-src 'self'; form-action 'self'; frame-ancestors 'self'; frame-src $frame_sources; img-src * data:; media-src * data:; style-src 'self' 'unsafe-inline';");
 	header('X-Content-Type-Options: nosniff');
 	header('X-Frame-Options: sameorigin');
 	header('X-XSS-Protection: 1; mode=block');
@@ -9340,6 +9393,15 @@ function save_setup(array $C): array
 {
 	global $db;
 	$C = load_settings_options();
+	if(isset($_POST['customframeurl'])){
+		$custom_frame_template=$_POST['customframeurl'];
+		if(!is_string($custom_frame_template)){
+			return [_('Custom frame URL must be a valid HTTP(S) URL.')];
+		}
+		if(trim($custom_frame_template)!=='' && custom_frame_url_from_template($custom_frame_template, 'session', 'en')===null){
+			return [_('Custom frame URL must be a valid HTTP(S) URL.')];
+		}
+	}
 	if(isset($_POST['theme_entries'])){
 		if(!is_array($_POST['theme_entries'])){
 			return [_('Theme entries must be submitted as a list.')];
@@ -10068,6 +10130,7 @@ function init_chat(): void
 			['msgreactions', '1'],
 			['forceredirect', '0'],
 			['redirect', ''],
+			['customframeurl', ''],
 			['incognito', '1'],
 			['chatname', 'My Chat'],
 			['topic', ''],
@@ -10965,6 +11028,7 @@ function load_settings_options() : array {
 			'captchagdfont' => _('File name or path and file name for optional GD font for captcha'),
 			'captchattfont' => _('Font name or path and filename for TrueType font used in some captchas'),
 			'redirect' => _('Custom redirection script'),
+			'customframeurl' => _('Custom frame URL (placeholders: {session}, {language})'),
 			'chatname' => _('Chat name'),
 			'mailsender' => _('Send mail using this address'),
 			'mailreceiver' => _('Send mail to this address'),
