@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 23:30+0100\n"
+"POT-Creation-Date: 2026-12-22 17:30+0100\n"
 "PO-Revision-Date: 2026-11-30 16:38+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Japanese <https://weblate.danwin1210.de/projects/DanWin/le-"
@@ -24,554 +24,339 @@ msgstr ""
 msgid "The %s extension of PHP is required, please install it first."
 msgstr "PHPの%s拡張機能が必要です。先にインストールしてください。"
 
-#: chat.php:366
-msgid "Invalid room name or access level."
-msgstr "無効なルーム名またはアクセスレベルです。"
+#: chat.php:438
+#, fuzzy
+msgid "Invalid encrypted room data."
+msgstr "暗号化されたデータベースの内容が無効です。"
 
-#: chat.php:371
+#: chat.php:551
+#, fuzzy
+msgid "Invalid room name or expiration."
+msgstr "無効なロール名または権限です。"
+
+#: chat.php:554 chat.php:700
 msgid "A room with that name already exists."
 msgstr "その名前のルームはすでに存在します。"
 
-#: chat.php:377 chat.php:489
-msgid "The selected role does not exist."
-msgstr "選択したロールは存在しません。"
+#: chat.php:558
+#, fuzzy
+msgid "Invalid group chat members."
+msgstr "無効なロール名または権限です。"
 
-#: chat.php:390
-msgid "Room created."
+#: chat.php:572
+msgid "Choose at least one other member for the group chat."
+msgstr ""
+
+#: chat.php:578
+#, fuzzy
+msgid "Group chat created."
 msgstr "ルームを作成しました。"
 
-#: chat.php:400
-msgid "Manage chatrooms"
-msgstr "チャットルームを管理"
+#: chat.php:595 chat.php:9322
+msgid "Private group chat"
+msgstr ""
 
-#: chat.php:404
-msgid "Create a room"
-msgstr "ルームを作成"
+#: chat.php:643 chat.php:4031
+#, fuzzy
+msgid "Group chats"
+msgstr "チャットを破壊"
 
-#: chat.php:405
-msgid "Room name"
-msgstr "ルーム名"
+#: chat.php:647
+msgid "Create a private group chat"
+msgstr ""
 
-#: chat.php:406 chat.php:419
-msgid "Minimum built-in role"
-msgstr "最低限の組み込みロール"
+#: chat.php:648
+#, fuzzy
+msgid "Group chat name"
+msgstr "チャット名"
 
-#: chat.php:406
-msgid "Guest"
-msgstr "ゲスト"
+#: chat.php:649
+msgid "Expires after"
+msgstr ""
 
-#: chat.php:406 chat.php:543 chat.php:554 chat.php:565
-msgid "Member"
+#: chat.php:650 chat.php:758
+msgid "1 hour"
+msgstr ""
+
+#: chat.php:650 chat.php:758
+msgid "6 hours"
+msgstr ""
+
+#: chat.php:650 chat.php:758
+msgid "24 hours"
+msgstr ""
+
+#: chat.php:650 chat.php:758
+msgid "7 days"
+msgstr ""
+
+#: chat.php:650 chat.php:758
+msgid "30 days"
+msgstr ""
+
+#: chat.php:653 chat.php:2825 chat.php:2836 chat.php:3190 chat.php:4020
+#: chat.php:5792 chat.php:5817
+msgid "Members"
 msgstr "メンバー"
 
-#: chat.php:406
-msgid "Moderator"
-msgstr "モデレーター"
+#: chat.php:661
+#, fuzzy
+msgid "Create group chat"
+msgstr "ボットを作成"
 
-#: chat.php:406 chat.php:3437 chat.php:3687
-msgid "Admin"
-msgstr "管理者"
+#: chat.php:664 chat.php:4037
+#, fuzzy
+msgid "Joinable group chats"
+msgstr "チャットを無効にする"
 
-#: chat.php:407
-msgid "Restrict to custom role"
-msgstr "カスタムロールに制限"
+#: chat.php:666 chat.php:4039
+msgid "Join"
+msgstr ""
 
-#: chat.php:407
-msgid "No additional restriction"
-msgstr "追加の制限なし"
-
-#: chat.php:412
-msgid "Create room"
-msgstr "ルームを作成"
-
-#: chat.php:413
-msgid "Existing rooms"
-msgstr "既存のルーム"
-
-#: chat.php:421
-msgid "Custom roles"
-msgstr "カスタムロール"
-
-#: chat.php:425 chat.php:571 chat.php:6314 chat.php:6363 bots.php:199
-#: admin/dms/checkin.php:287
+#: chat.php:670 chat.php:779 chat.php:925 chat.php:9052 chat.php:9077
+#: chat.php:9524 chat.php:9655 chat.php:9704 bots.php:207
+#: admin/dms/checkin.php:286
 msgid "Return to chat"
 msgstr "チャットに戻る"
 
-#: chat.php:442 chat.php:462
+#: chat.php:691
+msgid "Invalid room name or access level."
+msgstr "無効なルーム名またはアクセスレベルです。"
+
+#: chat.php:694
+msgid "Group chats must be restricted to members or staff."
+msgstr ""
+
+#: chat.php:697
+#, fuzzy
+msgid "Invalid room expiration."
+msgstr "無効なボット操作です。"
+
+#: chat.php:706 chat.php:843
+msgid "The selected role does not exist."
+msgstr "選択したロールは存在しません。"
+
+#: chat.php:733
+msgid "Room created."
+msgstr "ルームを作成しました。"
+
+#: chat.php:743
+msgid "Manage chatrooms"
+msgstr "チャットルームを管理"
+
+#: chat.php:747
+msgid "Create a room"
+msgstr "ルームを作成"
+
+#: chat.php:748
+msgid "Room name"
+msgstr "ルーム名"
+
+#: chat.php:749 chat.php:765
+msgid "Minimum built-in role"
+msgstr "最低限の組み込みロール"
+
+#: chat.php:749
+msgid "Guest"
+msgstr "ゲスト"
+
+#: chat.php:749 chat.php:897 chat.php:908 chat.php:919
+msgid "Member"
+msgstr "メンバー"
+
+#: chat.php:749
+msgid "Moderator"
+msgstr "モデレーター"
+
+#: chat.php:749 chat.php:5478 chat.php:5803
+msgid "Admin"
+msgstr "管理者"
+
+#: chat.php:750
+msgid "Restrict to custom role"
+msgstr "カスタムロールに制限"
+
+#: chat.php:750
+msgid "No additional restriction"
+msgstr "追加の制限なし"
+
+#: chat.php:756
+msgid "Create as a private group chat"
+msgstr ""
+
+#: chat.php:757
+msgid "Allow members to join this group chat"
+msgstr ""
+
+#: chat.php:758
+msgid "Expiration"
+msgstr ""
+
+#: chat.php:758
+msgid "Never"
+msgstr ""
+
+#: chat.php:758
+msgid "Create room"
+msgstr "ルームを作成"
+
+#: chat.php:759
+msgid "Existing rooms"
+msgstr "既存のルーム"
+
+#: chat.php:767
+msgid "Custom roles"
+msgstr "カスタムロール"
+
+#: chat.php:775
+msgid "Expires"
+msgstr ""
+
+#: chat.php:796 chat.php:816
 msgid "Invalid role name or permissions."
 msgstr "無効なロール名または権限です。"
 
-#: chat.php:449 chat.php:469
+#: chat.php:803 chat.php:823
 msgid "A role with that name already exists."
 msgstr "その名前のロールはすでに存在します。"
 
-#: chat.php:454
+#: chat.php:808
 msgid "Role created."
 msgstr "ロールを作成しました。"
 
-#: chat.php:474
+#: chat.php:828
 msgid "Role updated."
 msgstr "ロールを更新しました。"
 
-#: chat.php:483
+#: chat.php:837
 msgid "Choose an existing member and role."
 msgstr "既存のメンバーとロールを選択してください。"
 
-#: chat.php:503
+#: chat.php:857
 msgid "Role assigned."
 msgstr "ロールを割り当てました。"
 
-#: chat.php:503
+#: chat.php:857
 msgid "Role removed."
 msgstr "ロールを削除しました。"
 
-#: chat.php:515
+#: chat.php:869
 msgid "Review reported messages"
 msgstr "報告されたメッセージを確認"
 
-#: chat.php:516
+#: chat.php:870
 msgid "View the staff log"
 msgstr "スタッフログを表示"
 
-#: chat.php:517
+#: chat.php:871
 msgid "Create restricted chatrooms"
 msgstr "制限付きチャットルームを作成"
 
-#: chat.php:518 chat.php:2426 bots.php:162
+#: chat.php:872 chat.php:4058 bots.php:163
 msgid "Manage bots"
 msgstr "ボットを管理"
 
-#: chat.php:521
+#: chat.php:875
 msgid "Manage custom roles"
 msgstr "カスタムロールを管理"
 
-#: chat.php:525
+#: chat.php:879
 msgid "Create a role"
 msgstr "ロールを作成"
 
-#: chat.php:526 chat.php:535
+#: chat.php:880 chat.php:889
 msgid "Role name"
 msgstr "ロール名"
 
-#: chat.php:526 chat.php:535
+#: chat.php:880 chat.php:889
 msgid "Permissions"
 msgstr "権限"
 
-#: chat.php:530
+#: chat.php:884
 msgid "Create role"
 msgstr "ロールを作成"
 
-#: chat.php:531
+#: chat.php:885
 msgid "Existing roles"
 msgstr "既存のロール"
 
-#: chat.php:540
+#: chat.php:894
 msgid "Save role"
 msgstr "ロールを保存"
 
-#: chat.php:542
+#: chat.php:896
 msgid "Assign a role"
 msgstr "ロールを割り当てる"
 
-#: chat.php:548 chat.php:559 chat.php:565
+#: chat.php:902 chat.php:913 chat.php:919
 msgid "Role"
 msgstr "ロール"
 
-#: chat.php:553
+#: chat.php:907
 msgid "Assign"
 msgstr "割り当てる"
 
-#: chat.php:564
+#: chat.php:918
 msgid "Remove role"
 msgstr "ロールを削除"
 
-#: chat.php:565
+#: chat.php:919
 msgid "Current role assignments"
 msgstr "現在のロール割り当て"
 
-#: chat.php:582
-msgid "Enable applicants"
-msgstr "応募者を有効にする"
-
-#: chat.php:583 chat.php:3307
-msgid "Embed images"
-msgstr "画像を埋め込む"
-
-#: chat.php:584 chat.php:3301
-msgid "Show Timestamps"
-msgstr "タイムスタンプを表示する"
-
-#: chat.php:585
-msgid "Show session-IP"
-msgstr "セッションIPを表示する"
-
-#: chat.php:586
-msgid "Members can kick, if no moderator is present"
-msgstr "モデレーターがいない場合、メンバーはキックできます"
-
-#: chat.php:587
-msgid "Members can always kick"
-msgstr "メンバーは常にキックできます"
-
-#: chat.php:588
-msgid "Force redirection"
-msgstr "リダイレクトを強制する"
-
-#: chat.php:589 chat.php:3310
-msgid "Incognito mode"
-msgstr "シークレットモード"
-
-#: chat.php:590
-msgid "Send mail on new public message"
-msgstr "新しい公開メッセージがあるときにメールを送信する"
-
-#: chat.php:591
-msgid "Fallback to waiting room, if no moderator is present to approve guests"
-msgstr "モデレーターがいない場合、ゲストを承認するために待機室に戻る"
-
-#: chat.php:592
-msgid "Disable Guests private messages"
-msgstr "ゲストのプライベートメッセージを無効にする"
-
-#: chat.php:593
-msgid "Disable private messages"
-msgstr "プライベートメッセージを無効にする"
-
-#: chat.php:594 chat.php:3322
-msgid "Enable offline inbox"
-msgstr "オフライン受信箱を有効にする"
-
-#: chat.php:595
-msgid "Show a greeting message before showing the messages"
-msgstr "メッセージを表示する前に挨拶メッセージを表示する"
-
-#: chat.php:596 chat.php:3303
-msgid "Sort messages from top to bottom"
-msgstr "メッセージを上から下に並べ替える"
-
-#: chat.php:597 chat.php:3304
-msgid "Hide list of chatters"
-msgstr "チャッターのリストを非表示にする"
-
-#: chat.php:598 chat.php:2505 chat.php:2519
-msgid "Personal notes"
-msgstr "個人的なメモ"
-
-#: chat.php:599 chat.php:2508 chat.php:2522 chat.php:3190
-msgid "Public notes"
-msgstr "公開ノート"
-
-#: chat.php:600
-msgid "Apply kick filter on moderators"
-msgstr "モデレーターにキックフィルターを適用する"
-
-#: chat.php:601
-msgid "Show who kicks people or purges all messages."
-msgstr "誰が人をキックしたか、またはすべてのメッセージを削除したかを表示する"
-
-#: chat.php:602
-msgid "Hide reload post box button"
-msgstr "投稿ボックスの再読み込みボタンを隠す"
-
-#: chat.php:603
-msgid "Hide reload messages button"
-msgstr "メッセージの再読み込みボタンを隠す"
-
-#: chat.php:604
-msgid "Hide profile button"
-msgstr "プロフィールボタンを隠す"
-
-#: chat.php:605
-msgid "Hide admin button"
-msgstr "管理者ボタンを隠す"
-
-#: chat.php:606
-msgid "Hide notes button"
-msgstr "ノートボタンを隠す"
-
-#: chat.php:607
-msgid "Prevent ignoring staff members"
+#: chat.php:990
+msgid "Christmas"
 msgstr ""
 
-#: chat.php:608
-#, fuzzy
-msgid "Enable message reporting"
-msgstr "最大メッセージ長"
-
-#: chat.php:609
-#, fuzzy
-msgid "Enable message replies"
-msgstr "応募者を有効にする"
-
-#: chat.php:610
-#, fuzzy
-msgid "Enable message reactions"
-msgstr "デフォルトのメッセージ再読み込み時間（秒）"
-
-#: chat.php:611
-msgid "Hide clone button"
-msgstr "クローンボタンを隠す"
-
-#: chat.php:612
-msgid "Hide rearrange button"
-msgstr "並べ替えボタンを隠す"
-
-#: chat.php:613
-msgid "Hide help button"
-msgstr "ヘルプボタンを隠す"
-
-#: chat.php:614
-msgid "Apply postbox delete button globally"
-msgstr "投稿ボックスの削除ボタンを全体に適用する"
-
-#: chat.php:617 chat.php:3269
-msgid "Background colour"
-msgstr "背景色"
-
-#: chat.php:618 chat.php:3266
-msgid "Font colour"
-msgstr "フォント色"
-
-#: chat.php:621
-msgid "Entrance"
-msgstr "入場"
-
-#: chat.php:622
-msgid "Leaving"
-msgstr "退出"
-
-#: chat.php:623
-msgid "Member registered"
-msgstr "メンバーが登録されました"
-
-#: chat.php:624
-msgid "Applicant registered"
-msgstr "応募者が登録されました"
-
-#: chat.php:625
-msgid "Kicked"
-msgstr "キックされました"
-
-#: chat.php:626
-msgid "Multiple kicked"
-msgstr "複数がキックされました"
-
-#: chat.php:627
-msgid "All kicked"
-msgstr "全員がキックされました"
-
-#: chat.php:628
-msgid "Room cleaned"
-msgstr "部屋が清掃されました"
-
-#: chat.php:629
-msgid "Message to all"
-msgstr "全員へのメッセージ"
-
-#: chat.php:630
-msgid "Message to members only"
-msgstr "メンバーのみへのメッセージ"
-
-#: chat.php:631
-msgid "Message to staff only"
-msgstr "スタッフのみへのメッセージ"
-
-#: chat.php:632
-msgid "Message to admins only"
-msgstr "管理者のみへのメッセージ"
-
-#: chat.php:633
-msgid "Private message"
-msgstr "プライベートメッセージ"
-
-#: chat.php:634
-msgid "Attachement"
-msgstr "添付ファイル"
-
-#: chat.php:637
-msgid "Member timeout (minutes)"
-msgstr "メンバータイムアウト（分）"
-
-#: chat.php:638
-msgid "Guest timeout (minutes)"
-msgstr "ゲストタイムアウト（分）"
-
-#: chat.php:639
-msgid "Kick penalty (minutes)"
-msgstr "キックペナルティ（分）"
-
-#: chat.php:640
-msgid "Waiting room time (seconds)"
-msgstr "待機室の時間（秒）"
-
-#: chat.php:641
-msgid "Logout delay (seconds)"
-msgstr "ログアウト遅延（秒）"
-
-#: chat.php:642
-msgid "Captcha timeout (seconds)"
-msgstr "キャプチャタイムアウト（秒）"
-
-#: chat.php:643
-msgid "Message timeout (minutes)"
-msgstr "メッセージタイムアウト（分）"
-
-#: chat.php:644
-msgid "Message limit (public)"
-msgstr "メッセージ制限（公開）"
-
-#: chat.php:645
-msgid "Maximal message length"
-msgstr "最大メッセージ長"
-
-#: chat.php:646
-msgid "Maximal nickname length"
-msgstr "最大ニックネーム長"
-
-#: chat.php:647
-msgid "Minimal password length"
-msgstr "最小パスワード長"
-
-#: chat.php:648
-msgid "Default message reload time (seconds)"
-msgstr "デフォルトのメッセージ再読み込み時間（秒）"
-
-#: chat.php:649
-msgid "Number of notes revisions to keep"
-msgstr "保持するノートのバージョン数"
-
-#: chat.php:650
-msgid "Maximum upload size in KB"
-msgstr "最大アップロードサイズ（KB）"
-
-#: chat.php:651
-msgid "Enable file uploads"
-msgstr "ファイルアップロードを有効にする"
-
-#: chat.php:652
-msgid "Lowest refresh rate"
-msgstr "最低更新レート"
-
-#: chat.php:653
-msgid "Highest refresh rate"
-msgstr "最高更新レート"
-
-#: chat.php:656
-msgid "Rules (html)"
-msgstr "ルール（html）"
-
-#: chat.php:657
-msgid "CSS Style"
-msgstr "CSSスタイル"
-
-#: chat.php:658
-msgid "Chat disabled message (html)"
-msgstr "チャット無効メッセージ（html）"
-
-#: chat.php:661
-#, fuzzy, php-format
-msgid ""
-"<a target=\"_blank\" href=\"%s\" rel=\"noopener noreferrer\">Date formating</"
-"a>"
+#: chat.php:1054
+msgid "Easter"
 msgstr ""
-"<a target=\"_blank\" href=\"https://php.net/manual/ja/"
-"function.date.php#refsect1-function.date-parameters\" rel=\"noopener "
-"noreferrer\">日付フォーマット</a>"
 
-#: chat.php:662
-msgid "Characters used in Captcha"
-msgstr "キャプチャに使用される文字"
+#: chat.php:1140
+msgid "Ocean"
+msgstr ""
 
-#: chat.php:663
-msgid "File name or path and file name for optional GD font for captcha"
-msgstr "CAPTCHA用のオプションのGDフォントのファイル名、またはパスとファイル名"
+#: chat.php:1203
+msgid "Cyberpunk"
+msgstr ""
 
-#: chat.php:664
-msgid "Font name or path and filename for TrueType font used in some captchas"
-msgstr "一部のCAPTCHAで使用するTrueTypeフォントの名前、またはパスとファイル名"
+#: chat.php:1267
+msgid "Sunset"
+msgstr ""
 
-#: chat.php:665
-msgid "Custom redirection script"
-msgstr "カスタムリダイレクトスクリプト"
+#: chat.php:1329
+msgid "Sakura"
+msgstr ""
 
-#: chat.php:666
-msgid "Chat name"
-msgstr "チャット名"
+#: chat.php:1404
+msgid "Vintage Paper"
+msgstr ""
 
-#: chat.php:667
-msgid "Send mail using this address"
-msgstr "このアドレスを使用してメールを送信"
+#: chat.php:1738 chat.php:2177 chat.php:2199 chat.php:2216 chat.php:2366
+#: chat.php:2487 chat.php:5369
+msgid "Disabled"
+msgstr "無効"
 
-#: chat.php:668
-msgid "Send mail to this address"
-msgstr "このアドレスにメールを送信"
+#: chat.php:1740
+#, php-format
+msgid "Sound %d"
+msgstr ""
 
-#: chat.php:669
-msgid "Nickname regex"
-msgstr "ニックネーム正規表現"
+#: chat.php:1744
+#, php-format
+msgid "Preview sound %d"
+msgstr ""
 
-#: chat.php:670
-msgid "Password regex"
-msgstr "パスワードの正規表現"
-
-#: chat.php:671
-msgid "Link to external CSS file (on your own server)"
-msgstr "外部CSSファイルへのリンク（自サーバー上）"
-
-#: chat.php:672
-msgid "Meta description (best 50 - 160 characters for SEO)"
-msgstr "メタディスクリプション（SEOに最適な50〜160文字）"
-
-#: chat.php:673
-msgid "Show this text when a user's logout is delayed"
-msgstr "ユーザーのログアウトが遅延しているときに、このテキストを表示します"
-
-#: chat.php:674
-msgid "Prepend this text to system messages"
-msgstr "このテキストをシステムメッセージの前に追加"
-
-#: chat.php:677 chat.php:1259 chat.php:1875
-msgid "Change Guestaccess"
-msgstr "ゲストアクセスを変更"
-
-#: chat.php:678
-msgid "Enable global Password"
-msgstr "グローバルパスワードを有効にする"
-
-#: chat.php:679 chat.php:1289 chat.php:3562 chat.php:3583
-msgid "Global Password:"
-msgstr "グローバルパスワード："
-
-#: chat.php:680 chat.php:1350
-msgid "Captcha"
-msgstr "キャプチャ"
-
-#: chat.php:681 chat.php:1306 chat.php:1366
-msgid "Only for guests"
-msgstr "ゲストのみ"
-
-#: chat.php:682 chat.php:1870
-msgid "Topic"
-msgstr "トピック"
-
-#: chat.php:683 chat.php:1312
-msgid "Let guests register themselves"
-msgstr "ゲストが自分で登録できるようにする"
-
-#: chat.php:684 chat.php:1433
-msgid "Default time zone"
-msgstr "デフォルトのタイムゾーン"
-
-#: chat.php:887 chat.php:1750 chat.php:6745 chat.php:6957
+#: chat.php:1765 chat.php:3012 chat.php:10347 chat.php:10590
 msgid "Initial Setup"
 msgstr "初期設定"
 
-#: chat.php:907
+#: chat.php:1785
 #, php-format
 msgid "Redirecting to: %s"
 msgstr "リダイレクト中: %s"
 
-#: chat.php:914
+#: chat.php:1792
 #, php-format
 msgid ""
 "Dangerous non-http link requested, copy paste this link if you are really "
@@ -580,90 +365,208 @@ msgstr ""
 "危険な非HTTPリンクが要求されました。本当に確信がある場合は、このリンクをコ"
 "ピーして貼り付けてください: %s"
 
-#: chat.php:916
+#: chat.php:1794
 #, php-format
 msgid "Non-http link requested: %s"
 msgstr "非HTTPリンクが要求されました: %s"
 
-#: chat.php:918
+#: chat.php:1796
 #, php-format
 msgid "If it's not working, try this one: %s"
 msgstr "動作しない場合は、こちらを試してみてください: %s"
 
-#: chat.php:928
+#: chat.php:1806
 msgid "Access denied"
 msgstr "アクセス拒否"
 
-#: chat.php:928
+#: chat.php:1806
 #, php-format
 msgid "You are logged in as %s and don't have access to this section."
 msgstr "あなたは%sとしてログインしており、このセクションにアクセスできません。"
 
-#: chat.php:930 chat.php:1486 chat.php:1861 chat.php:2043
+#: chat.php:1808 chat.php:2508 chat.php:3123 chat.php:3317
 msgid "Logout"
 msgstr "ログアウト"
 
-#: chat.php:962
+#: chat.php:1840
 msgid "Type the characters connected by dotted lines:"
 msgstr "点線でつながった文字を入力してください："
 
-#: chat.php:964
+#: chat.php:1842
 msgid "Type the five largest characters:"
 msgstr "最も大きい5文字を入力してください："
 
-#: chat.php:966
+#: chat.php:1844
 msgid "Type "
 msgstr "入力 "
 
-#: chat.php:967
+#: chat.php:1845
 msgid "Type the characters in the image:"
 msgstr "画像内の文字を入力してください："
 
-#: chat.php:1255
+#: chat.php:2133
 msgid "Chat Setup"
 msgstr "チャット設定"
 
-#: chat.php:1265 chat.php:1883
+#: chat.php:2140 chat.php:3148 chat.php:11424
+msgid "Change Guestaccess"
+msgstr "ゲストアクセスを変更"
+
+#: chat.php:2146 chat.php:3156
 msgid "Allow"
 msgstr "許可"
 
-#: chat.php:1270 chat.php:1888
+#: chat.php:2151 chat.php:3161
 msgid "Allow with waitingroom"
 msgstr "待機室を使用して許可"
 
-#: chat.php:1275 chat.php:1893
+#: chat.php:2156 chat.php:3166
 msgid "Require moderator approval"
 msgstr "モデレーターの承認が必要"
 
-#: chat.php:1280 chat.php:1898
+#: chat.php:2161 chat.php:3171
 msgid "Only members"
 msgstr "メンバーのみ"
 
-#: chat.php:1285 chat.php:1901
+#: chat.php:2166 chat.php:3174
 msgid "Disable chat"
 msgstr "チャットを無効にする"
 
-#: chat.php:1296 chat.php:1318 chat.php:1373 chat.php:1467 chat.php:3328
-msgid "Disabled"
-msgstr "無効"
+#: chat.php:2170 chat.php:5624 chat.php:5645 chat.php:11426
+msgid "Global Password:"
+msgstr "グローバルパスワード："
 
-#: chat.php:1301 chat.php:1361 chat.php:1472 chat.php:3318
+#: chat.php:2182 chat.php:2354 chat.php:2492 chat.php:5359
 msgid "Enabled"
 msgstr "有効"
 
-#: chat.php:1323
+#: chat.php:2187 chat.php:2359 chat.php:11428
+msgid "Only for guests"
+msgstr "ゲストのみ"
+
+#: chat.php:2193 chat.php:11430
+msgid "Let guests register themselves"
+msgstr "ゲストが自分で登録できるようにする"
+
+#: chat.php:2204
 msgid "As applicant"
 msgstr "応募者として"
 
-#: chat.php:1328
+#: chat.php:2209
 msgid "As member"
 msgstr "メンバーとして"
 
-#: chat.php:1331
+#: chat.php:2212 chat.php:11434
+msgid "Enable file uploads"
+msgstr "ファイルアップロードを有効にする"
+
+#: chat.php:2217 chat.php:5374
+msgid "For everyone"
+msgstr "誰でも"
+
+#: chat.php:2218 chat.php:5058
+msgid "Members only"
+msgstr "メンバーのみ"
+
+#: chat.php:2219
+#, fuzzy
+msgid "Moderators only"
+msgstr "モデレーター"
+
+#: chat.php:2220 chat.php:5072
+msgid "Admin only"
+msgstr "管理者専用"
+
+#: chat.php:2231 chat.php:11435
+msgid "Chatters list verbosity"
+msgstr ""
+
+#: chat.php:2235
+msgid "Distinguish admins, mods, members, and guests"
+msgstr ""
+
+#: chat.php:2236
+msgid "Distinguish members and guests only"
+msgstr ""
+
+#: chat.php:2237
+msgid "No distinguishing"
+msgstr ""
+
+#: chat.php:2248
 msgid "System messages"
 msgstr "システムメッセージ"
 
-#: chat.php:1353 chat.php:1703
+#: chat.php:2260 chat.php:2454 chat.php:3135
+msgid "Enter text for each language (leave blank to use default):"
+msgstr ""
+
+#: chat.php:2265 chat.php:2459 chat.php:3140
+msgid "Leave blank to use default value"
+msgstr ""
+
+#: chat.php:2270 chat.php:2464 chat.php:3144
+msgid "Default (fallback):"
+msgstr ""
+
+#: chat.php:2288 chat.php:11436
+msgid "Theme selector"
+msgstr ""
+
+#: chat.php:2289
+msgid "Default (existing colours and CSS)"
+msgstr ""
+
+#: chat.php:2290
+msgid "Built-in themes"
+msgstr ""
+
+#: chat.php:2300
+#, fuzzy
+msgid "Custom themes"
+msgstr "カスタムロール"
+
+#: chat.php:2315 chat.php:11437
+msgid "Additional themes"
+msgstr ""
+
+#: chat.php:2316
+msgid ""
+"Themes apply globally. The default option continues to use the background "
+"colour, font colour, and CSS settings above. Built-in themes are ready to "
+"use; save custom themes before selecting them."
+msgstr ""
+
+#: chat.php:2317 bots.php:183
+msgid "Name"
+msgstr "名前"
+
+#: chat.php:2317 chat.php:5310 chat.php:11357
+msgid "Background colour"
+msgstr "背景色"
+
+#: chat.php:2317 chat.php:5307 chat.php:11358
+msgid "Font colour"
+msgstr "フォント色"
+
+#: chat.php:2317
+msgid "CSS"
+msgstr ""
+
+#: chat.php:2317 chat.php:3611
+#, fuzzy
+msgid "Remove"
+msgstr "ロールを削除"
+
+#: chat.php:2340
+msgid "Save themes and add another"
+msgstr ""
+
+#: chat.php:2343 chat.php:11427
+msgid "Captcha"
+msgstr "キャプチャ"
+
+#: chat.php:2346 chat.php:2818
 #, php-format
 msgid ""
 "The %s extension of PHP is required for this feature. Please install it "
@@ -671,156 +574,201 @@ msgid ""
 msgstr ""
 "この機能には%sのPHP拡張が必要です。まずそれをインストールしてください。"
 
-#: chat.php:1378
+#: chat.php:2371
 msgid "Accessible"
 msgstr "アクセス可能"
 
-#: chat.php:1383
+#: chat.php:2376
 msgid "Simple"
 msgstr "シンプル"
 
-#: chat.php:1388
+#: chat.php:2381
 msgid "Moderate"
 msgstr "中程度"
 
-#: chat.php:1393
+#: chat.php:2386
 msgid "Hard"
 msgstr "ハード"
 
-#: chat.php:1398
+#: chat.php:2391
 msgid "Extreme"
 msgstr "エクストリーム"
 
-#: chat.php:1403
+#: chat.php:2396
 msgid "TrueType with solid shapes"
 msgstr "塗りつぶし図形のTrueType"
 
-#: chat.php:1408
+#: chat.php:2401
 msgid "TrueType with hollow shapes"
 msgstr "中抜き図形のTrueType"
 
-#: chat.php:1413
+#: chat.php:2406
 msgid "TrueType with spurious characters"
 msgstr "ノイズ文字入りのTrueType"
 
-#: chat.php:1418
+#: chat.php:2411
 msgid "TrueType with spurious characters, monochrome"
 msgstr "余分な文字を含むTrueType、モノクロ"
 
-#: chat.php:1423
+#: chat.php:2416
 msgid "TrueType on plaid background"
 msgstr "格子柄の背景にTrueType"
 
-#: chat.php:1428
+#: chat.php:2421
 msgid "TrueType on plaid background with spurious characters"
 msgstr "格子柄の背景にTrueTypeとノイズ文字"
 
-#: chat.php:1477 chat.php:2184 chat.php:2246
+#: chat.php:2426 chat.php:11431
+msgid "Default time zone"
+msgstr "デフォルトのタイムゾーン"
+
+#: chat.php:2441 chat.php:11432
+msgid "Default sound for new room messages"
+msgstr ""
+
+#: chat.php:2442 chat.php:11433
+#, fuzzy
+msgid "Default sound for private messages"
+msgstr "プライベートメッセージを送信"
+
+#: chat.php:2497 chat.php:3602 chat.php:3637 chat.php:3699 chat.php:3741
 msgid "Apply"
 msgstr "適用"
 
-#: chat.php:1481 chat.php:1700
+#: chat.php:2501 chat.php:2815
 msgid "Backup and restore"
 msgstr "バックアップと復元"
 
-#: chat.php:1483
+#: chat.php:2503
 msgid "Destroy chat"
 msgstr "チャットを破壊"
 
-#: chat.php:1506
+#: chat.php:2505
+#, fuzzy
+msgid "Renumber IDs"
+msgstr "メンバー"
+
+#: chat.php:2528
 msgid "The backup is invalid or could not be decrypted."
 msgstr "バックアップが無効であるか、復号できませんでした。"
 
-#: chat.php:1707 chat.php:1716
+#: chat.php:2561 chat.php:2568
+msgid "The nickname filter backup is invalid."
+msgstr ""
+
+#: chat.php:2822 chat.php:2833
 msgid "Settings"
 msgstr "設定"
 
-#: chat.php:1708 chat.php:1717 chat.php:1862 chat.php:2174 chat.php:2211
-#: chat.php:2258
+#: chat.php:2823 chat.php:2834 chat.php:3124 chat.php:3627 chat.php:3664
+#: chat.php:3711 chat.php:3755
 msgid "Filter"
 msgstr "フィルター"
 
-#: chat.php:1709 chat.php:1718 chat.php:1918 chat.php:3697
-msgid "Members"
-msgstr "メンバー"
+#: chat.php:2824 chat.php:2835 chat.php:3124
+#, fuzzy
+msgid "Nickname filter"
+msgstr "ニックネーム"
 
-#: chat.php:1710 chat.php:1719 chat.php:3440 chat.php:3448
+#: chat.php:2826 chat.php:2837 chat.php:5481 chat.php:5489
 msgid "Notes"
 msgstr "ノート"
 
-#: chat.php:1711
+#: chat.php:2827 chat.php:2838
+msgid "Bots"
+msgstr ""
+
+#: chat.php:2828
 msgid "Backup"
 msgstr "バックアップ"
 
-#: chat.php:1720
+#: chat.php:2839
 msgid "Restore"
 msgstr "復元"
 
-#: chat.php:1724 chat.php:1767 chat.php:1805 chat.php:1835 chat.php:6958
+#: chat.php:2843 chat.php:3029 chat.php:3067 chat.php:3097 chat.php:10591
 msgid "Go to the Setup-Page"
 msgstr "設定ページに移動"
 
-#: chat.php:1732 chat.php:1741 chat.php:2968
-msgid "Are you sure?"
-msgstr "本当によろしいですか？"
+#: chat.php:2851
+msgid ""
+"Renumber all table IDs starting from 1 and reset the auto-increment "
+"counters? Message numbers, reply links, file links and room/role references "
+"will be updated accordingly."
+msgstr ""
 
-#: chat.php:1733 chat.php:1742 chat.php:2975
+#: chat.php:2852 chat.php:2995 chat.php:3004 chat.php:3763 chat.php:3775
+#: chat.php:4197 chat.php:4999 chat.php:9431
 msgid "Yes"
 msgstr "はい"
 
-#: chat.php:1734 chat.php:1743 chat.php:2982
+#: chat.php:2853 chat.php:2996 chat.php:3005 chat.php:4198 chat.php:5006
+#: chat.php:9432
 msgid "No"
 msgstr "いいえ"
 
-#: chat.php:1751 chat.php:6957
+#: chat.php:2955 chat.php:2982
+#, fuzzy, php-format
+msgid "Could not renumber IDs: %s"
+msgstr "スタッフログを暗号化できませんでした: %s"
+
+#: chat.php:2988
+msgid "All IDs have been renumbered starting from 1."
+msgstr ""
+
+#: chat.php:2994 chat.php:3003 chat.php:4992 chat.php:9423
+msgid "Are you sure?"
+msgstr "本当によろしいですか？"
+
+#: chat.php:3013 chat.php:10590
 msgid "Superadmin Login"
 msgstr "スーパ管理者ログイン"
 
-#: chat.php:1752
+#: chat.php:3014
 msgid "Superadmin Nickname:"
 msgstr "スーパ管理者のニックネーム："
 
-#: chat.php:1753
+#: chat.php:3015
 msgid "Superadmin Password:"
 msgstr "スーパ管理者のパスワード："
 
-#: chat.php:1754
+#: chat.php:3016
 msgid "Confirm Password:"
 msgstr "パスワードを確認："
 
-#: chat.php:1755
+#: chat.php:3017
 msgid "Initialise Chat"
 msgstr "チャットを初期化"
 
-#: chat.php:1756 chat.php:1780 chat.php:1806 chat.php:3403 chat.php:3589
+#: chat.php:3018 chat.php:3042 chat.php:3068 chat.php:5444 chat.php:5651
 msgid "Change language:"
 msgstr "言語を変更："
 
-#: chat.php:1767
+#: chat.php:3029
 msgid "Database successfully updated!"
 msgstr "データベースが正常に更新されました！"
 
-#: chat.php:1775 chat.php:1976 chat.php:3554
+#: chat.php:3037 chat.php:3248 chat.php:5616
 msgid "Nickname:"
 msgstr "ニックネーム："
 
-#: chat.php:1776 chat.php:1977 chat.php:3555
+#: chat.php:3038 chat.php:3249 chat.php:5617
 msgid "Password:"
 msgstr "パスワード："
 
-#: chat.php:1778
+#: chat.php:3040
 msgid "Login"
 msgstr "ログイン"
 
-#: chat.php:1779
+#: chat.php:3041
 msgid "Forgot login?"
 msgstr "ログイン情報を忘れましたか？"
 
-#: chat.php:1792 chat.php:1956 chat.php:4312 chat.php:4323 chat.php:4330
+#: chat.php:3054 chat.php:3228 chat.php:6442 chat.php:6453 chat.php:6460
 msgid "Reset password"
 msgstr "パスワードをリセット"
 
-#: chat.php:1800
+#: chat.php:3062
 #, php-format
 msgid ""
 "Successfully reset password for username %s. Please remove the password "
@@ -829,7 +777,7 @@ msgstr ""
 "ユーザー名%sのパスワードを正常にリセットしました。スクリプトからパスワードリ"
 "セットの定義を再度削除してください。"
 
-#: chat.php:1803
+#: chat.php:3065
 msgid ""
 "Please modify the script and put the following at the bottom of it (change "
 "the password). Then refresh this page: define('RESET_SUPERADMIN_PASSWORD', "
@@ -839,165 +787,253 @@ msgstr ""
 "を変更）。その後、このページを更新してください："
 "define('RESET_SUPERADMIN_PASSWORD', 'changeme');"
 
-#: chat.php:1819 chat.php:1843 chat.php:1908 chat.php:1920 chat.php:1944
-#: chat.php:1958 chat.php:1966 chat.php:3244 chat.php:3252
+#: chat.php:3081 chat.php:3105 chat.php:3181 chat.php:3192 chat.php:3216
+#: chat.php:3230 chat.php:3238 chat.php:5275 chat.php:5284
 msgid "(choose)"
 msgstr "(選択)"
 
-#: chat.php:1820
+#: chat.php:3082
 msgid "All guests"
 msgstr "すべてのゲスト"
 
-#: chat.php:1832
+#: chat.php:3094
 msgid "Administrative functions"
 msgstr "管理機能"
 
-#: chat.php:1838
+#: chat.php:3100
 msgid "Clean messages"
 msgstr "メッセージをクリア"
 
-#: chat.php:1841
+#: chat.php:3103
 msgid "Whole room"
 msgstr "全体の部屋"
 
-#: chat.php:1842
+#: chat.php:3104
 msgid "Selection"
 msgstr "選択"
 
-#: chat.php:1843
+#: chat.php:3105
 msgid "Following nickname:"
 msgstr "以下のニックネーム："
 
-#: chat.php:1850
+#: chat.php:3112
 msgid "Clean"
 msgstr "クリーン"
 
-#: chat.php:1852
+#: chat.php:3114
 #, php-format
 msgid "Kick Chatter (%d minutes)"
 msgstr "チャッターをキック (%d 分)"
 
-#: chat.php:1854
+#: chat.php:3116
 msgid "Kickmessage:"
 msgstr "キックメッセージ："
 
-#: chat.php:1855
+#: chat.php:3117
 msgid "Purge messages"
 msgstr "メッセージを削除"
 
-#: chat.php:1856 chat.php:2038 chat.php:2182 chat.php:2216 chat.php:2227
-#: chat.php:3082
+#: chat.php:3118 chat.php:3312 chat.php:3635 chat.php:3669 chat.php:3680
+#: chat.php:5106 chat.php:8697
 msgid "Kick"
 msgstr "キック"
 
-#: chat.php:1858
+#: chat.php:3120
 msgid "Logout inactive Chatter"
 msgstr "非アクティブなチャッターをログアウト"
 
-#: chat.php:1862
+#: chat.php:3124
 msgid "View active sessions"
 msgstr "アクティブなセッションを表示"
 
-#: chat.php:1862 chat.php:2239
+#: chat.php:3124 chat.php:3692
 msgid "Linkfilter"
 msgstr "リンクフィルター"
 
-#: chat.php:1867
+#: chat.php:3124 chat.php:3596
+#, fuzzy
+msgid "Global ignore"
+msgstr "グローバルパスワード："
+
+#: chat.php:3124 chat.php:3343
+msgid "Usage statistics"
+msgstr ""
+
+#: chat.php:3129
 msgid "View"
 msgstr "表示"
 
-#: chat.php:1873 chat.php:1903 chat.php:1954 chat.php:1962 chat.php:2218
-#: chat.php:2262
+#: chat.php:3132 chat.php:11429
+msgid "Topic"
+msgstr "トピック"
+
+#: chat.php:3146 chat.php:3176 chat.php:3226 chat.php:3234 chat.php:3671
+#: chat.php:3715 chat.php:3764
 msgid "Change"
 msgstr "変更"
 
-#: chat.php:1906
+#: chat.php:3179
 msgid "Register applicant"
 msgstr "申請者を登録"
 
-#: chat.php:1914 chat.php:1972 chat.php:1978
+#: chat.php:3187 chat.php:3244 chat.php:3250
 msgid "Register"
 msgstr "登録"
 
-#: chat.php:1944
+#: chat.php:3216
 msgid "Delete from database"
 msgstr "データベースから削除"
 
-#: chat.php:1944
+#: chat.php:3216
 msgid "Deny access (!)"
 msgstr "アクセスを拒否 (!)"
 
-#: chat.php:1946
+#: chat.php:3218
 msgid "Set to applicant (SG)"
 msgstr "申請者に設定 (SG)"
 
-#: chat.php:1948
+#: chat.php:3220
 msgid "Set to regular member"
 msgstr "一般会員に設定"
 
-#: chat.php:1949
+#: chat.php:3221
 msgid "Set to moderator (M)"
 msgstr "モデレーターに設定 (M)"
 
-#: chat.php:1950
+#: chat.php:3222
 msgid "Set to supermod (SM)"
 msgstr "スーパーモデレーターに設定 (SM)"
 
-#: chat.php:1952
+#: chat.php:3224
 msgid "Set to admin (A)"
 msgstr "管理者に設定 (A)"
 
-#: chat.php:1964
+#: chat.php:3236
 msgid "Register Guest"
 msgstr "ゲストを登録"
 
-#: chat.php:1974
+#: chat.php:3246
 msgid "Register new Member"
 msgstr "新しいメンバーを登録"
 
-#: chat.php:1982 chat.php:2058 chat.php:2231 chat.php:2272 chat.php:2407
-#: chat.php:2943
+#: chat.php:3253 chat.php:3332 chat.php:3346 chat.php:3388 chat.php:3619
+#: chat.php:3684 chat.php:3725 chat.php:3778 chat.php:4014 chat.php:4967
 msgid "Reload"
 msgstr "リロード"
 
-#: chat.php:1995
+#: chat.php:3266
 msgid "Active Sessions"
 msgstr "アクティブセッション"
 
-#: chat.php:1996 chat.php:2892 chat.php:4316 chat.php:4317
+#: chat.php:3267 chat.php:3601 chat.php:4916 chat.php:6446 chat.php:6447
 msgid "Nickname"
 msgstr "ニックネーム"
 
-#: chat.php:1996
+#: chat.php:3267
 msgid "Timeout in"
 msgstr "タイムアウトまで"
 
-#: chat.php:1996 chat.php:2892
+#: chat.php:3267 chat.php:4916
 msgid "User-Agent"
 msgstr "ユーザーエージェント"
 
-#: chat.php:2000
+#: chat.php:3271
 msgid "IP-Address"
 msgstr "IPアドレス"
 
-#: chat.php:2001 bots.php:182
+#: chat.php:3272 bots.php:183
 msgid "Actions"
 msgstr "アクション"
 
-#: chat.php:2043
+#: chat.php:3317
 msgid "Unban"
 msgstr "禁止解除"
 
-#: chat.php:2066
+#: chat.php:3345
+msgid ""
+"Usage statistics collection is disabled. Enable it on the Setup page to "
+"collect statistics."
+msgstr ""
+
+#: chat.php:3351
+msgid "Grouping"
+msgstr ""
+
+#: chat.php:3352
+msgid "Hourly"
+msgstr ""
+
+#: chat.php:3352
+msgid "Daily"
+msgstr ""
+
+#: chat.php:3352
+msgid "Weekly"
+msgstr ""
+
+#: chat.php:3359
+msgid "Show"
+msgstr ""
+
+#: chat.php:3362
+msgid "No statistics collected yet."
+msgstr ""
+
+#: chat.php:3366
+msgid "Day"
+msgstr ""
+
+#: chat.php:3368
+msgid "Week starting"
+msgstr ""
+
+#: chat.php:3370
+msgid "Hour"
+msgstr ""
+
+#: chat.php:3372
+#, fuzzy
+msgid "Logins"
+msgstr "ログイン"
+
+#: chat.php:3372
+#, fuzzy
+msgid "Messages"
+msgstr "メッセージ"
+
+#: chat.php:3372 chat.php:3895 chat.php:3896 chat.php:3928
+msgid "Private messages"
+msgstr "プライベートメッセージ"
+
+#: chat.php:3372
+#, fuzzy
+msgid "Registrations"
+msgstr "リビジョン:"
+
+#: chat.php:3372
+#, fuzzy
+msgid "Applicant registrations"
+msgstr "応募者が登録されました"
+
+#: chat.php:3372
+#, fuzzy
+msgid "Kicks"
+msgstr "キック"
+
+#: chat.php:3385
+msgid "Total"
+msgstr ""
+
+#: chat.php:3396
 msgid "Incorrect regular expression!"
 msgstr "無効な正規表現です！"
 
-#: chat.php:2066 chat.php:2074
+#: chat.php:3396 chat.php:3404
 #, php-format
 msgid "Your match was as follows: %s"
 msgstr "あなたの一致は次のとおりです: %s"
 
-#: chat.php:2074
+#: chat.php:3404
 msgid ""
 "Your match was too long. You can use max. 255 characters. Try splitting it "
 "up."
@@ -1005,56 +1041,154 @@ msgstr ""
 "あなたの一致が長すぎました。最大255文字まで使用できます。分割して試してくださ"
 "い。"
 
-#: chat.php:2177 chat.php:2242
-msgid "Filter ID:"
-msgstr "フィルターID:"
+#: chat.php:3479
+msgid "Filter pattern cannot be empty."
+msgstr ""
 
-#: chat.php:2178 chat.php:2243
-msgid "Match"
-msgstr "一致"
+#: chat.php:3482
+#, fuzzy
+msgid "Invalid filter type."
+msgstr "メールアドレスが無効です。"
 
-#: chat.php:2179 chat.php:2244
-msgid "Replace"
-msgstr "置き換え"
+#: chat.php:3485
+msgid "Filter pattern is too long (max 255 characters)."
+msgstr ""
 
-#: chat.php:2180 chat.php:2214 chat.php:2225
-msgid "Allow in PM"
-msgstr "PMで許可"
+#: chat.php:3488
+msgid "Invalid regular expression for filter pattern."
+msgstr ""
 
-#: chat.php:2181 chat.php:2215 chat.php:2226 chat.php:2245 chat.php:2261
-#: chat.php:2269
-msgid "Regex"
-msgstr "正規表現"
+#: chat.php:3574
+msgid "Nickname cannot be empty."
+msgstr ""
 
-#: chat.php:2183 chat.php:2217 chat.php:2228
-msgid "Case sensitive"
-msgstr "大文字と小文字を区別"
+#: chat.php:3582
+#, fuzzy, php-format
+msgid "%s is already globally ignored."
+msgstr "%sは既に登録されています。"
 
-#: chat.php:2222 chat.php:2266
-msgid "New filter:"
-msgstr "新しいフィルター:"
+#: chat.php:3597
+msgid ""
+"Globally ignored users can still see their own messages, but everyone else "
+"treats them as ignored: their messages are hidden and they disappear from "
+"chatter and private-message recipient lists."
+msgstr ""
 
-#: chat.php:2229 chat.php:2270
+#: chat.php:3600 chat.php:3736
+msgid "ID"
+msgstr ""
+
+#: chat.php:3609
+#, fuzzy
+msgid "Globally ignored"
+msgstr "グローバルパスワード："
+
+#: chat.php:3615
+#, fuzzy
+msgid "New globally ignored nickname:"
+msgstr "以下のニックネーム："
+
+#: chat.php:3617 chat.php:3682 chat.php:3723 chat.php:3776
 msgid "Add"
 msgstr "追加"
 
-#: chat.php:2343 chat.php:2344 chat.php:2363
-msgid "Private messages"
-msgstr "プライベートメッセージ"
+#: chat.php:3630 chat.php:3695
+msgid "Filter ID:"
+msgstr "フィルターID:"
 
-#: chat.php:2345 chat.php:3110
+#: chat.php:3631 chat.php:3696
+msgid "Match"
+msgstr "一致"
+
+#: chat.php:3632 chat.php:3697
+msgid "Replace"
+msgstr "置き換え"
+
+#: chat.php:3633 chat.php:3667 chat.php:3678
+msgid "Allow in PM"
+msgstr "PMで許可"
+
+#: chat.php:3634 chat.php:3668 chat.php:3679 chat.php:3698 chat.php:3714
+#: chat.php:3722
+msgid "Regex"
+msgstr "正規表現"
+
+#: chat.php:3636 chat.php:3670 chat.php:3681
+msgid "Case sensitive"
+msgstr "大文字と小文字を区別"
+
+#: chat.php:3675 chat.php:3719 chat.php:3768
+msgid "New filter:"
+msgstr "新しいフィルター:"
+
+#: chat.php:3733
+#, fuzzy
+msgid "Nickname Filter"
+msgstr "ニックネーム"
+
+#: chat.php:3737
+msgid "Pattern"
+msgstr ""
+
+#: chat.php:3738
+#, fuzzy
+msgid "Type"
+msgstr "入力 "
+
+#: chat.php:3739
+#, fuzzy
+msgid "Match Mode"
+msgstr "一致"
+
+#: chat.php:3740
+#, fuzzy
+msgid "Case Sensitive"
+msgstr "大文字と小文字を区別"
+
+#: chat.php:3745
+msgid "Exact match"
+msgstr ""
+
+#: chat.php:3746
+msgid "Partial match"
+msgstr ""
+
+#: chat.php:3747
+msgid "Prefix match"
+msgstr ""
+
+#: chat.php:3748
+msgid "Suffix match"
+msgstr ""
+
+#: chat.php:3749
+#, fuzzy
+msgid "Regular Expression"
+msgstr "無効な正規表現です！"
+
+#: chat.php:3836
+#, fuzzy
+msgid "Custom frame"
+msgstr "カスタムロール"
+
+#: chat.php:3897 chat.php:5137
 msgid "Send a private message"
 msgstr "プライベートメッセージを送信"
 
-#: chat.php:2364
+#: chat.php:3930
 msgid "Reload messages"
 msgstr "メッセージを再読み込み"
 
-#: chat.php:2380
+#: chat.php:3968
 msgid "No private messages yet."
 msgstr "プライベートメッセージはまだありません。"
 
-#: chat.php:2387
+#: chat.php:3978 chat.php:4085
+#, fuzzy
+msgid "New messages loaded."
+msgstr "拒否されたユーザーにメッセージを送信:"
+
+#: chat.php:3985
 msgid ""
 "This chat uses <b>frames</b>. Please enable frames in your browser or use a "
 "suitable one!"
@@ -1062,174 +1196,312 @@ msgstr ""
 "このチャットは <b>frames</b> を使用しています。ブラウザで <b>frames</b> を有"
 "効にするか、適切なものを使用してください！"
 
-#: chat.php:2387 chat.php:3500 chat.php:3534 chat.php:3610 chat.php:4088
+#: chat.php:3985 chat.php:5559 chat.php:5593 chat.php:5679 chat.php:5688
+#: chat.php:6218
 msgid "Back to the login page."
 msgstr "ログインページに戻る。"
 
-#: chat.php:2406
+#: chat.php:4013
 msgid "Bottom"
 msgstr "下部"
 
-#: chat.php:2407
+#: chat.php:4014
 msgid "Manual refresh required"
 msgstr "手動でのリフレッシュが必要"
 
-#: chat.php:2409 chat.php:3019 chat.php:6197
+#: chat.php:4023 chat.php:5043 chat.php:9318
 msgid "Chatroom"
 msgstr "チャットルーム"
 
-#: chat.php:2413
+#: chat.php:4027
 msgid "Open room"
 msgstr "オープンルーム"
 
-#: chat.php:2417 chat.php:6292
+#: chat.php:4028 chat.php:9024
+#, fuzzy
+msgid "Search messages"
+msgstr "メッセージをクリア"
+
+#: chat.php:4028 chat.php:9025
+msgid "Search"
+msgstr ""
+
+#: chat.php:4029
+msgid "My bookmarks"
+msgstr ""
+
+#: chat.php:4046 chat.php:9502
 msgid "Staff inbox"
 msgstr "スタッフの受信箱"
 
-#: chat.php:2420 chat.php:6354
+#: chat.php:4049 chat.php:9643
+#, fuzzy
+msgid "Staff broadcast"
+msgstr "スタッフの受信箱"
+
+#: chat.php:4052 chat.php:9695
 msgid "Staff log"
 msgstr "スタッフログ"
 
-#: chat.php:2423
+#: chat.php:4055
 msgid "Manage rooms"
 msgstr "ルームを管理"
 
-#: chat.php:2429
+#: chat.php:4061
 msgid "Manage roles"
 msgstr "ロールを管理"
 
-#: chat.php:2432 admin/dms/checkin.php:234
+#: chat.php:4064 admin/dms/checkin.php:233
 msgid "Dead man's switch"
 msgstr "デッドマンスイッチ"
 
-#: chat.php:2451
+#: chat.php:4083
 msgid "Top"
 msgstr "上部"
 
-#: chat.php:2459 chat.php:2959 chat.php:2961
+#: chat.php:4110
+msgid "You were mentioned"
+msgstr ""
+
+#: chat.php:4124
+msgid "Your session is about to expire due to inactivity."
+msgstr ""
+
+#: chat.php:4125
+#, fuzzy
+msgid "Extend session"
+msgstr "アクティブセッション"
+
+#: chat.php:4143 chat.php:4149 chat.php:6890 chat.php:8589
+msgid "Invalid/expired session"
+msgstr "無効または期限切れのセッション"
+
+#: chat.php:4159 chat.php:4983 chat.php:4985
 msgid "Delete selected messages"
 msgstr "選択したメッセージを削除"
 
-#: chat.php:2486 chat.php:2907 chat.php:3181 chat.php:3407
+#: chat.php:4159
+#, fuzzy
+msgid "Clean inbox"
+msgstr "スタッフの受信箱"
+
+#: chat.php:4188 chat.php:4931 chat.php:5209 chat.php:5448
 msgid "Back to the chat."
 msgstr "チャットに戻る。"
 
-#: chat.php:2499 chat.php:2516
+#: chat.php:4196
+#, fuzzy
+msgid "Are you sure you want to delete all messages in your inbox?"
+msgstr "受信トレイの%d件のメッセージを読む"
+
+#: chat.php:4211 chat.php:4228
 msgid "Admin notes"
 msgstr "管理者ノート"
 
-#: chat.php:2502 chat.php:2513
+#: chat.php:4214 chat.php:4225
 msgid "Staff notes"
 msgstr "スタッフノート"
 
-#: chat.php:2532
+#: chat.php:4217 chat.php:4231 chat.php:11333
+msgid "Personal notes"
+msgstr "個人的なメモ"
+
+#: chat.php:4220 chat.php:4234 chat.php:5218 chat.php:11334
+msgid "Public notes"
+msgstr "公開ノート"
+
+#: chat.php:4244
 msgid "Please enter a note password."
 msgstr "メモ用パスワードを入力してください。"
 
-#: chat.php:2535 chat.php:4270 chat.php:4296 chat.php:4530 chat.php:5016
-#: chat.php:6763
+#: chat.php:4247 chat.php:6400 chat.php:6426 chat.php:6754 chat.php:7332
+#: chat.php:10365
 msgid "Password confirmation does not match!"
 msgstr "パスワード確認が一致しません！"
 
-#: chat.php:2550
+#: chat.php:4262
 msgid "Notes saved!"
 msgstr "ノートが保存されました！"
 
-#: chat.php:2576 chat.php:3200
+#: chat.php:4288 chat.php:5228
 #, php-format
 msgid "Last edited by %1$s at %2$s"
 msgstr "%1$s によって %2$s に最終編集されました"
 
-#: chat.php:2592
+#: chat.php:4304
 msgid "Wrong note password."
 msgstr "メモのパスワードが正しくありません。"
 
-#: chat.php:2598
+#: chat.php:4310
 msgid "Enter your note password to view or edit encrypted personal notes."
 msgstr ""
 "暗号化された個人メモを表示または編集するには、メモのパスワードを入力してくだ"
 "さい。"
 
-#: chat.php:2606
+#: chat.php:4318
 msgid "Note password"
 msgstr "メモ用パスワード"
 
-#: chat.php:2607
+#: chat.php:4319
 msgid "Confirm password"
 msgstr "パスワードを確認"
 
-#: chat.php:2608
+#: chat.php:4320
 msgid "View notes"
 msgstr "メモを表示"
 
-#: chat.php:2610
+#: chat.php:4322
 msgid "Save notes"
 msgstr "ノートを保存"
 
-#: chat.php:2612
+#: chat.php:4324
 msgid "Revisions:"
 msgstr "リビジョン:"
 
-#: chat.php:2615
+#: chat.php:4327
 msgid "Older"
 msgstr "古い"
 
-#: chat.php:2619
+#: chat.php:4331
 msgid "Newer"
 msgstr "新しい"
 
-#: chat.php:2650
+#: chat.php:4362
+#, fuzzy
+msgid "The sodium extension is required to encrypt uploaded files."
+msgstr "保存されたメモを暗号化するには、sodium拡張機能が必要です。"
+
+#: chat.php:4376
+msgid ""
+"OpenSSL AES-256-GCM or libsodium XChaCha20-Poly1305 is required to encrypt "
+"uploaded files."
+msgstr ""
+
+#: chat.php:4382
+#, fuzzy
+msgid ""
+"The uploaded-file encryption password must be different from the database "
+"encryption password."
+msgstr ""
+"ブートストラップパスワードは、2つの新しいDMSパスワードのどちらとも異なる必要"
+"があります。"
+
+#: chat.php:4390
 msgid "The sodium extension is required to encrypt database content."
 msgstr "データベースの内容を暗号化するには、sodium拡張機能が必要です。"
 
-#: chat.php:2661
+#: chat.php:4401
 msgid "Argon2id support is required for account passwords."
 msgstr "アカウントのパスワードにはArgon2idのサポートが必要です。"
 
-#: chat.php:2681
+#: chat.php:4421
 msgid "The sodium extension is required to decrypt database content."
 msgstr "データベースの内容を復号するには、sodium拡張機能が必要です。"
 
-#: chat.php:2687 chat.php:2692 chat.php:2700
+#: chat.php:4427 chat.php:4432 chat.php:4440
 msgid "Invalid encrypted database content."
 msgstr "暗号化されたデータベースの内容が無効です。"
 
-#: chat.php:2709
+#: chat.php:4449
 msgid "This PHP installation cannot decrypt legacy AES-GCM data."
 msgstr "このPHP環境では、従来のAES-GCMデータを復号できません。"
 
-#: chat.php:2713
+#: chat.php:4453
 msgid "Could not authenticate encrypted database content."
 msgstr "暗号化されたデータベースの内容を認証できませんでした。"
 
-#: chat.php:2742
+#: chat.php:4482
 msgid "The sodium extension is required to encrypt staff logs."
 msgstr "スタッフログを暗号化するには、sodium拡張機能が必要です。"
 
-#: chat.php:2763
+#: chat.php:4503
 #, php-format
 msgid "Could not encrypt staff logs: %s"
 msgstr "スタッフログを暗号化できませんでした: %s"
 
-#: chat.php:2772
+#: chat.php:4512
 msgid "The sodium extension is required to encrypt stored notes."
 msgstr "保存されたメモを暗号化するには、sodium拡張機能が必要です。"
 
-#: chat.php:2800
+#: chat.php:4540
 #, php-format
 msgid "Could not migrate database encryption: %s"
 msgstr "データベースの暗号化を移行できませんでした: %s"
 
-#: chat.php:2809
+#: chat.php:4550
+msgid "Could not determine uploaded file size."
+msgstr ""
+
+#: chat.php:4565 chat.php:7818
+msgid "Could not read uploaded file."
+msgstr ""
+
+#: chat.php:4575
+#, fuzzy
+msgid "Could not encrypt uploaded file chunk."
+msgstr "スタッフログを暗号化できませんでした: %s"
+
+#: chat.php:4597 chat.php:4672 chat.php:4720
+msgid "Stored file data is incomplete."
+msgstr ""
+
+#: chat.php:4611 chat.php:4616 chat.php:4630 chat.php:4636 chat.php:4641
+#: chat.php:4650 chat.php:4689 chat.php:4693 chat.php:4778
+msgid "Invalid stored file data."
+msgstr ""
+
+#: chat.php:4620
+msgid "OpenSSL AES-256-GCM is required to decrypt this uploaded file."
+msgstr ""
+
+#: chat.php:4623
+#, fuzzy
+msgid "The sodium extension is required to decrypt this uploaded file."
+msgstr "保存されたメモを暗号化するには、sodium拡張機能が必要です。"
+
+#: chat.php:4657 chat.php:4700
+#, fuzzy
+msgid "Could not authenticate stored file data."
+msgstr "暗号化されたデータベースの内容を認証できませんでした。"
+
+#: chat.php:4661 chat.php:4705
+msgid "Could not write temporary file data."
+msgstr ""
+
+#: chat.php:4679
+#, fuzzy
+msgid "The sodium extension is required to decrypt legacy uploaded files."
+msgstr "保存されたメモを暗号化するには、sodium拡張機能が必要です。"
+
+#: chat.php:4741 chat.php:4783
+msgid "Could not create temporary stream."
+msgstr ""
+
+#: chat.php:4755
+#, fuzzy, php-format
+msgid "Could not migrate uploaded-file encryption: %s"
+msgstr "メッセージの暗号化を移行できませんでした: %s"
+
+#: chat.php:4764
+#, fuzzy
+msgid "The sodium extension is required for file encryption."
+msgstr "メッセージの暗号化には、sodium拡張機能が必要です。"
+
+#: chat.php:4797
+#, fuzzy, php-format
+msgid "Could not encrypt uploaded files: %s"
+msgstr "スタッフログを暗号化できませんでした: %s"
+
+#: chat.php:4806
 msgid "The sodium extension is required for message encryption."
 msgstr "メッセージの暗号化には、sodium拡張機能が必要です。"
 
-#: chat.php:2827
+#: chat.php:4851
 #, php-format
 msgid "Could not migrate message encryption: %s"
 msgstr "メッセージの暗号化を移行できませんでした: %s"
 
-#: chat.php:2835 chat.php:2859
+#: chat.php:4859 chat.php:4883
 #, php-format
 msgid ""
 "The %s extension of PHP is required for encrypted personal notes. Please "
@@ -1238,39 +1510,39 @@ msgstr ""
 "暗号化された個人メモには、PHPの%s拡張機能が必要です。先にインストールしてくだ"
 "さい。"
 
-#: chat.php:2887 chat.php:2933
+#: chat.php:4911 chat.php:4957
 msgid "Waiting room"
 msgstr "待機室"
 
-#: chat.php:2899
+#: chat.php:4923
 msgid "Allow checked"
 msgstr "選択したものを許可"
 
-#: chat.php:2900
+#: chat.php:4924
 msgid "Allow all"
 msgstr "すべてを許可"
 
-#: chat.php:2901
+#: chat.php:4925
 msgid "Deny checked"
 msgstr "選択したものを拒否"
 
-#: chat.php:2902
+#: chat.php:4926
 msgid "Deny all"
 msgstr "すべてを拒否"
 
-#: chat.php:2902
+#: chat.php:4926
 msgid "Send message to denied:"
 msgstr "拒否されたユーザーにメッセージを送信:"
 
-#: chat.php:2903
+#: chat.php:4927
 msgid "Submit"
 msgstr "送信"
 
-#: chat.php:2905
+#: chat.php:4929
 msgid "No more entry requests to approve."
 msgstr "承認する入場リクエストはありません。"
 
-#: chat.php:2935
+#: chat.php:4959
 #, php-format
 msgid ""
 "Welcome %1$s, your login has been delayed, you can access the chat in %2$d "
@@ -1279,7 +1551,7 @@ msgstr ""
 "ようこそ %1$s、ログインが遅れています。%2$d 秒後にチャットにアクセスできま"
 "す。"
 
-#: chat.php:2937
+#: chat.php:4961
 #, php-format
 msgid ""
 "Welcome %1$s, your login has been delayed, you can access the chat as soon, "
@@ -1288,7 +1560,7 @@ msgstr ""
 "ようこそ %1$s、ログインが遅れています。モデレーターがあなたを入れたら、すぐに"
 "チャットにアクセスできます。"
 
-#: chat.php:2940
+#: chat.php:4964
 #, php-format
 msgid ""
 "If this page doesn't refresh every %d seconds, use the button below to "
@@ -1297,93 +1569,89 @@ msgstr ""
 "このページが%d秒ごとに更新されない場合は、下のボタンを使って手動で再読み込み"
 "してください！"
 
-#: chat.php:2945 chat.php:3469
+#: chat.php:4969 chat.php:5509
 msgid "Exit Chat"
 msgstr "チャットを退出"
 
-#: chat.php:2948 chat.php:3154 chat.php:3165 chat.php:3580
+#: chat.php:4972 chat.php:5182 chat.php:5193 chat.php:5642
 msgid "Rules"
 msgstr "ルール"
 
-#: chat.php:3008 chat.php:3124
+#: chat.php:5032 chat.php:5151
 #, php-format
 msgid "Replying to message #%d"
 msgstr "メッセージ #%d に返信"
 
-#: chat.php:3019
+#: chat.php:5043
 msgid "Send to"
 msgstr "送信先"
 
-#: chat.php:3028
+#: chat.php:5052
 msgid "All chatters"
 msgstr "すべての参加者"
 
-#: chat.php:3034
-msgid "Members only"
-msgstr "メンバーのみ"
-
-#: chat.php:3041
+#: chat.php:5065
 msgid "Staff only"
 msgstr "スタッフ専用"
 
-#: chat.php:3048
-msgid "Admin only"
-msgstr "管理者専用"
-
-#: chat.php:3057 chat.php:3135
+#: chat.php:5081 chat.php:5162
 msgid "(offline)"
 msgstr "(オフライン)"
 
-#: chat.php:3059 chat.php:3137
+#: chat.php:5083 chat.php:5164
 msgid "(logging out)"
 msgstr "（ログアウト中）"
 
-#: chat.php:3083
+#: chat.php:5107
 msgid "Also purge messages"
 msgstr "メッセージも削除する"
 
-#: chat.php:3090
+#: chat.php:5109
+msgid "Vote to kick"
+msgstr ""
+
+#: chat.php:5116
 msgid "Delete last message"
 msgstr "最後のメッセージを削除"
 
-#: chat.php:3095
+#: chat.php:5121
 msgid "Delete all messages"
 msgstr "すべてのメッセージを削除"
 
-#: chat.php:3097
+#: chat.php:5123
 msgid "Switch to single-line"
 msgstr "シングルラインに切り替え"
 
-#: chat.php:3099
+#: chat.php:5125
 msgid "Switch to multi-line"
 msgstr "複数行に切り替え"
 
-#: chat.php:3112
+#: chat.php:5139
 msgid "Private messages are disabled for your account."
 msgstr "このアカウントではプライベートメッセージが無効になっています。"
 
-#: chat.php:3126
+#: chat.php:5153
 msgid "To"
 msgstr "宛先"
 
-#: chat.php:3126
+#: chat.php:5153
 msgid "Choose a recipient"
 msgstr "受信者を選択"
 
-#: chat.php:3141 chat.php:6301
+#: chat.php:5168 chat.php:8954 chat.php:9511 chat.php:9653
 msgid "Message"
 msgstr "メッセージ"
 
-#: chat.php:3142
+#: chat.php:5169
 msgid "Send private message"
 msgstr "プライベートメッセージを送信"
 
-#: chat.php:3150
+#: chat.php:5178
 #, php-format
 msgid "Welcome %s!"
 msgstr "ようこそ %s!"
 
-#: chat.php:3151
+#: chat.php:5179
 #, php-format
 msgid ""
 "If this frame does not reload in %d seconds, you'll have to enable automatic "
@@ -1400,11 +1668,11 @@ msgstr ""
 "代替手段として (またはサーバー/ プロキシリロードエラーの場合)、下のボタンを"
 "使って手動でリフレッシュできます。"
 
-#: chat.php:3167
+#: chat.php:5195
 msgid "Help"
 msgstr "ヘルプ"
 
-#: chat.php:3168
+#: chat.php:5196
 msgid ""
 "All functions should be pretty much self-explaining, just use the buttons. "
 "In your profile you can adjust the refresh rate and font colour, as well as "
@@ -1416,7 +1684,7 @@ msgstr ""
 "きます。<br><u>注意：</u> これはチャットですので、話し続けないとしばらく後に"
 "自動的に ログアウトされます。"
 
-#: chat.php:3170
+#: chat.php:5198
 msgid ""
 "If you want to embed an image in your post, simply put [img] in front of "
 "your image URL. Example: [img]http://example.com/images/file.jpg will embed "
@@ -1426,7 +1694,7 @@ msgstr ""
 "例：[img]http://example.com/images/file.jpg とすると、画像が投稿に埋め込まれ"
 "ます。"
 
-#: chat.php:3173
+#: chat.php:5201
 msgid ""
 "Members: You'll have some more options in your profile. You can adjust your "
 "font face, change your password anytime and of course you can delete your "
@@ -1436,7 +1704,7 @@ msgstr ""
 "類を調整したり、パスワードをいつでも変更したり、もちろんアカウントを 削除する"
 "こともできます。"
 
-#: chat.php:3175
+#: chat.php:5203
 msgid ""
 "Moderators: Notice the Admin-button at the bottom. It'll bring up a page "
 "where you can clean the room, kick chatters, view all active sessions and "
@@ -1446,7 +1714,7 @@ msgstr ""
 "たり、 チャッターを追い出したり、すべてのアクティブセッションを表示したり、必"
 "要に応じて ゲストアクセスを完全に無効にすることができるページが表示されます。"
 
-#: chat.php:3177
+#: chat.php:5205
 msgid ""
 "Admins: You'll be furthermore able to register guests, edit members and "
 "register new nicknames."
@@ -1454,139 +1722,169 @@ msgstr ""
 "管理者：さらに、ゲストを登録したり、メンバーを編集したり、新しいニックネーム"
 "を 登録することができるようになります。"
 
-#: chat.php:3213
+#: chat.php:5241
 msgid "Your Profile"
 msgstr "あなたのプロフィール"
 
-#: chat.php:3243
+#: chat.php:5274
 msgid "Don't ignore anymore"
 msgstr "無視しない"
 
-#: chat.php:3251
+#: chat.php:5283
 msgid "Ignore"
 msgstr "無視する"
 
-#: chat.php:3262
+#: chat.php:5295
 #, php-format
 msgid "Refresh rate (%1$d-%2$d seconds)"
 msgstr "リフレッシュレート (%1$d-%2$d 秒)"
 
-#: chat.php:3266 chat.php:3269
+#: chat.php:5299
+#, fuzzy
+msgid "Sound for new room messages"
+msgstr "新しい公開メッセージがあるときにメールを送信する"
+
+#: chat.php:5300
+#, fuzzy
+msgid "Sound for private messages"
+msgstr "プライベートメッセージを送信"
+
+#: chat.php:5307 chat.php:5310
 msgid "View examples"
 msgstr "例を表示"
 
-#: chat.php:3273
+#: chat.php:5314
 msgid "Fontface"
 msgstr "フォント"
 
-#: chat.php:3274
+#: chat.php:5315
 msgid "Room Default"
 msgstr "部屋のデフォルト"
 
-#: chat.php:3287
+#: chat.php:5328
 msgid "Bold"
 msgstr "太字"
 
-#: chat.php:3291
+#: chat.php:5332
 msgid "Italic"
 msgstr "斜体"
 
-#: chat.php:3295
+#: chat.php:5336
 msgid "Small"
 msgstr "小さい"
 
-#: chat.php:3298
+#: chat.php:5339
 msgid "Example for your chosen font"
 msgstr "選択したフォントの例"
 
-#: chat.php:3302
+#: chat.php:5342 chat.php:11316
+msgid "Show Timestamps"
+msgstr "タイムスタンプを表示する"
+
+#: chat.php:5343
 msgid "Autoscroll (for old browsers or top-to-bottom sort)."
 msgstr "自動スクロール（古いブラウザや上から下へのソート用）"
 
-#: chat.php:3333
-msgid "For everyone"
-msgstr "誰でも"
+#: chat.php:5344 chat.php:11331
+msgid "Sort messages from top to bottom"
+msgstr "メッセージを上から下に並べ替える"
 
-#: chat.php:3338
+#: chat.php:5345 chat.php:11332
+msgid "Hide list of chatters"
+msgstr "チャッターのリストを非表示にする"
+
+#: chat.php:5348 chat.php:11315
+msgid "Embed images"
+msgstr "画像を埋め込む"
+
+#: chat.php:5351 chat.php:11323
+msgid "Incognito mode"
+msgstr "シークレットモード"
+
+#: chat.php:5363 chat.php:11329
+msgid "Enable offline inbox"
+msgstr "オフライン受信箱を有効にする"
+
+#: chat.php:5379
 msgid "For members only"
 msgstr "メンバーのみ"
 
-#: chat.php:3343
+#: chat.php:5384
 msgid "For staff only"
 msgstr "スタッフのみ"
 
-#: chat.php:3347
+#: chat.php:5388
 msgid "Time zone"
 msgstr "タイムゾーン"
 
-#: chat.php:3360
+#: chat.php:5401
 msgid "Change Password"
 msgstr "パスワードを変更"
 
-#: chat.php:3362
+#: chat.php:5403
 msgid "Old password:"
 msgstr "古いパスワード："
 
-#: chat.php:3363
+#: chat.php:5404
 msgid "New password:"
 msgstr "新しいパスワード："
 
-#: chat.php:3364
+#: chat.php:5405
 msgid "Confirm new password:"
 msgstr "新しいパスワードを確認："
 
-#: chat.php:3367
+#: chat.php:5408
 msgid "PGP two-factor authentication"
 msgstr "PGP 2要素認証"
 
-#: chat.php:3368
+#: chat.php:5409
 msgid "Paste your PGP public key here to require PGP 2FA at login."
 msgstr ""
 "ログイン時にPGP 2要素認証を必須にするには、ここにPGP公開鍵を貼り付けてくださ"
 "い。"
 
-#: chat.php:3369
+#: chat.php:5410
 msgid "Remove PGP two-factor authentication"
 msgstr "PGP二要素認証を解除"
 
-#: chat.php:3372
+#: chat.php:5413
 msgid "Email account options"
 msgstr "メールアカウントのオプション"
 
-#: chat.php:3373
+#: chat.php:5414
 msgid "Optional email address:"
 msgstr "任意のメールアドレス:"
 
-#: chat.php:3375
+#: chat.php:5416
 msgid "Email address verified."
 msgstr "メールアドレスが確認されました。"
 
-#: chat.php:3375
+#: chat.php:5416
 msgid "Email address not verified."
 msgstr "メールアドレスが確認されていません。"
 
-#: chat.php:3377
+#: chat.php:5418
 msgid "Send verification code"
 msgstr "認証コードを送信"
 
-#: chat.php:3379
+#: chat.php:5420
 msgid "Enable email two-factor authentication when no PGP key is configured"
 msgstr "PGPキーが設定されていない場合にメールによる二要素認証を有効にする"
 
-#: chat.php:3381
+#: chat.php:5422
 msgid ""
 "PGP is always used for two-factor authentication when a PGP key is "
 "configured."
 msgstr "PGPキーが設定されている場合、2要素認証には常にPGPが使用されます。"
 
-#: chat.php:3383
+#: chat.php:5424
 msgid ""
 "A verified email can also be used for passwordless login and password reset."
 msgstr ""
 "確認済みのメールアドレスは、パスワードなしでのログインやパスワードのリセット"
 "にも使用できます。"
 
-#: chat.php:3386
+#: chat.php:5427
 msgid ""
 "Verify an email address before using email login, password reset, or email "
 "two-factor authentication."
@@ -1594,191 +1892,823 @@ msgstr ""
 "メールでのログイン、パスワードのリセット、またはメールによる二要素認証を利用"
 "する前に、メールアドレスを確認してください。"
 
-#: chat.php:3390
+#: chat.php:5431
 msgid "Change Nickname"
 msgstr "ニックネームを変更"
 
-#: chat.php:3391
+#: chat.php:5432
 msgid "New nickname:"
 msgstr "新しいニックネーム："
 
-#: chat.php:3395
+#: chat.php:5436 chat.php:8955
 msgid "Save changes"
 msgstr "変更を保存"
 
-#: chat.php:3398 chat.php:4087
+#: chat.php:5439 chat.php:6217
 msgid "Email verification code:"
 msgstr "メール確認コード："
 
-#: chat.php:3398
+#: chat.php:5439
 msgid "Verify email address"
 msgstr "メールアドレスを確認"
 
-#: chat.php:3401
+#: chat.php:5442
 msgid "Delete account"
 msgstr "アカウントを削除"
 
-#: chat.php:3427
+#: chat.php:5468
 msgid "Reload Post Box"
 msgstr "投稿ボックスを再読み込み"
 
-#: chat.php:3430
+#: chat.php:5471
 msgid "Reload Messages"
 msgstr "メッセージを再読み込み"
 
-#: chat.php:3433
+#: chat.php:5474
 msgid "Profile"
 msgstr "プロフィール"
 
-#: chat.php:3444
+#: chat.php:5485
 msgid "View public notes"
 msgstr "公開ノートを表示"
 
-#: chat.php:3451
+#: chat.php:5492
 msgid "Clone"
 msgstr "クローン"
 
-#: chat.php:3456
+#: chat.php:5496
 msgid "Private messages window"
 msgstr "プライベートメッセージウィンドウ"
 
-#: chat.php:3464
+#: chat.php:5504
 msgid "Rearrange"
 msgstr "並べ替え"
 
-#: chat.php:3467
+#: chat.php:5507
 msgid "Rules & Help"
 msgstr "ルールとヘルプ"
 
-#: chat.php:3488 chat.php:3492
+#: chat.php:5547 chat.php:5551
 msgid "File not found!"
 msgstr "ファイルが見つかりません！"
 
-#: chat.php:3500
+#: chat.php:5559
 #, php-format
 msgid "Bye %s, visit again soon!"
 msgstr "%sさん、さようなら。またすぐにお越しください！"
 
-#: chat.php:3507
+#: chat.php:5566
 msgid "Colourtable"
 msgstr "カラーテーブル"
 
-#: chat.php:3518
+#: chat.php:5577
 msgid "Back to your Profile"
 msgstr "プロフィールに戻る"
 
-#: chat.php:3526
+#: chat.php:5585
 msgid "PGP authentication"
 msgstr "PGP認証"
 
-#: chat.php:3527
+#: chat.php:5586
 msgid ""
 "Decrypt this message with your PGP private key, then enter the verification "
 "code."
 msgstr "PGP秘密鍵でこのメッセージを復号し、確認コードを入力してください。"
 
-#: chat.php:3532
+#: chat.php:5591
 msgid "Verification code:"
 msgstr "認証コード："
 
-#: chat.php:3533 chat.php:3570 chat.php:3587 chat.php:4087
+#: chat.php:5592 chat.php:5632 chat.php:5649 chat.php:6217
 msgid "Enter Chat"
 msgstr "チャットに入る"
 
-#: chat.php:3559
+#: chat.php:5621
 msgid "Repeat password<br>to register"
 msgstr "パスワードを再入力<br>して登録"
 
-#: chat.php:3559
+#: chat.php:5621
 msgid "(optional)"
 msgstr "(任意)"
 
-#: chat.php:3564
+#: chat.php:5626
 msgid "Guests, choose a colour:"
 msgstr "ゲストの方、色を選んでください："
 
-#: chat.php:3564
+#: chat.php:5626
 msgid "Random Colour"
 msgstr "ランダムカラー"
 
-#: chat.php:3564 chat.php:3566
+#: chat.php:5626 chat.php:5628
 #, fuzzy
 msgid "Custom colour"
 msgstr "カスタムロール"
 
-#: chat.php:3568 chat.php:3585 chat.php:3733
+#: chat.php:5630 chat.php:5647 chat.php:5863
 msgid "Sorry, currently members only!"
 msgstr "申し訳ありませんが、現在はメンバーのみです！"
 
-#: chat.php:3571 chat.php:3572
+#: chat.php:5633 chat.php:5634
 msgid "- OR -"
 msgstr "- または -"
 
-#: chat.php:3571
+#: chat.php:5633
 msgid "Log in with PGP"
 msgstr "PGPでログイン"
 
-#: chat.php:3572
+#: chat.php:5634
 msgid "Log in with email"
 msgstr "メールアドレスでログイン"
 
-#: chat.php:3573
+#: chat.php:5635
 msgid "Forgot password? Reset with PGP or email"
 msgstr "パスワードをお忘れですか？PGPまたはメールでリセット"
 
-#: chat.php:3610
+#: chat.php:5679 chat.php:5688
 #, php-format
 msgid "Error: %s"
 msgstr "エラー: %s"
 
-#: chat.php:3623
+#: chat.php:5701
 msgid "Fatal error"
 msgstr "致命的なエラー"
 
-#: chat.php:3626
+#: chat.php:5704
 #, php-format
 msgid "Fatal error: %s"
 msgstr "致命的なエラー: %s"
 
-#: chat.php:3638 chat.php:4451
+#: chat.php:5716 chat.php:6672
 msgid "Failed login attempt(s)"
 msgstr "ログイン試行が失敗しました"
 
-#: chat.php:3645
-#, php-format
-msgid "Read %d messages in your inbox"
+#: chat.php:5723
+#, fuzzy, php-format
+msgid "%1$d of %2$d unread messages in your inbox"
 msgstr "受信トレイの%d件のメッセージを読む"
 
-#: chat.php:3654
+#: chat.php:5732
 #, php-format
 msgid "%d new guests to approve"
 msgstr "%d件の新しいゲストの承認が必要です"
 
-#: chat.php:3674
+#: chat.php:5760
 msgid "logging out"
 msgstr "ログアウト中"
 
-#: chat.php:3689
-msgid "Admin:"
-msgstr "管理者:"
+#: chat.php:5787
+#, fuzzy
+msgid "Chatters:"
+msgstr "すべての参加者"
 
-#: chat.php:3692
-msgid "Staff"
-msgstr "スタッフ"
-
-#: chat.php:3694
-msgid "Staff:"
-msgstr "スタッフ:"
-
-#: chat.php:3699
+#: chat.php:5794 chat.php:5819
 msgid "Members:"
 msgstr "メンバー:"
 
-#: chat.php:3701
+#: chat.php:5798 chat.php:5823
 msgid "Guests"
 msgstr "ゲスト"
 
-#: chat.php:3727 chat.php:4807 chat.php:5110 chat.php:6759 bots.php:54
+#: chat.php:5805
+msgid "Admin:"
+msgstr "管理者:"
+
+#: chat.php:5810
+msgid "Staff"
+msgstr "スタッフ"
+
+#: chat.php:5812
+msgid "Staff:"
+msgstr "スタッフ:"
+
+#: chat.php:5827 chat.php:6991
+#, php-format
+msgid "...and %d more"
+msgstr ""
+
+#: chat.php:5868 chat.php:6034 chat.php:6229 chat.php:6746
+msgid "Wrong global Password!"
+msgstr "グローバルパスワードが間違っています！"
+
+#: chat.php:5932
+msgid ""
+"The PHP exec function or the gnupg extension is required for PGP two-factor "
+"authentication."
+msgstr "PGP二要素認証には、PHPのexec関数またはgnupg拡張機能が必要です。"
+
+#: chat.php:5937
+msgid ""
+"Could not create a temporary directory for PGP two-factor authentication."
+msgstr "PGPによる2要素認証用の一時ディレクトリを作成できませんでした。"
+
+#: chat.php:5947 chat.php:5958
+msgid "Invalid PGP public key."
+msgstr "無効なPGP公開鍵です。"
+
+#: chat.php:5962
+msgid "Could not encrypt the PGP two-factor authentication challenge."
+msgstr "PGP二要素認証チャレンジを暗号化できませんでした。"
+
+#: chat.php:5981
+msgid ""
+"The gpg command or the gnupg extension is required for PGP two-factor "
+"authentication."
+msgstr "PGP二要素認証には、gpgコマンドまたはgnupg拡張機能が必要です。"
+
+#: chat.php:6020
+#, php-format
+msgid "Your verification code for %s is: %s"
+msgstr "%s の認証コード：%s"
+
+#: chat.php:6042
+msgid "Enter a nickname to log in with PGP."
+msgstr "PGPでログインするためのニックネームを入力してください。"
+
+#: chat.php:6048
+msgid "This account does not have PGP authentication configured."
+msgstr "このアカウントにはPGP認証が設定されていません。"
+
+#: chat.php:6055
+#, php-format
+msgid "Your PGP login code for %s is: %s"
+msgstr "%s のPGPログインコード：%s"
+
+#: chat.php:6215
+msgid "Email authentication"
+msgstr "メール認証"
+
+#: chat.php:6247
+msgid ""
+"If an account with a verified email address exists, a login code has been "
+"sent."
+msgstr ""
+"確認済みのメールアドレスを持つアカウントが存在する場合、ログインコードを送信"
+"しました。"
+
+#: chat.php:6254
+msgid "Email two-factor authentication requires a verified email address."
+msgstr "メールによる二要素認証を利用するには、メールアドレスの確認が必要です。"
+
+#: chat.php:6261
+msgid "Unable to send the email authentication code. Please try again later."
+msgstr "メール認証コードを送信できませんでした。後でもう一度お試しください。"
+
+#: chat.php:6263
+msgid ""
+"A two-factor authentication code has been sent to your verified email "
+"address."
+msgstr "2要素認証コードを確認済みのメールアドレスに送信しました。"
+
+#: chat.php:6288
+msgid "Invalid or expired email authentication code."
+msgstr "無効または期限切れのメール認証コードです。"
+
+#: chat.php:6316
+msgid "Invalid PGP two-factor authentication challenge."
+msgstr "無効なPGP二要素認証チャレンジです。"
+
+#: chat.php:6325
+msgid "Invalid or expired PGP two-factor authentication code."
+msgstr "無効または期限切れのPGP二要素認証コードです。"
+
+#: chat.php:6356
+msgid ""
+"If this account has PGP authentication configured, a reset challenge can be "
+"requested."
+msgstr ""
+"このアカウントでPGP認証が設定されている場合、リセット用チャレンジをリクエスト"
+"できます。"
+
+#: chat.php:6364
+#, php-format
+msgid "Your password reset code for %s is: %s"
+msgstr "%s のパスワードリセットコード：%s"
+
+#: chat.php:6367
+msgid ""
+"Decrypt the challenge with your PGP key, then enter the code and your new "
+"password below."
+msgstr ""
+"PGPキーでチャレンジを復号し、コードと新しいパスワードを以下に入力してくださ"
+"い。"
+
+#: chat.php:6382
+msgid ""
+"If an account with a verified email address exists, a password reset code "
+"has been sent."
+msgstr ""
+"確認済みのメールアドレスを持つアカウントが存在する場合、パスワードリセット"
+"コードを送信しました。"
+
+#: chat.php:6398
+msgid "Invalid or expired PGP password reset challenge."
+msgstr "無効または期限切れのPGPパスワードリセット用チャレンジです。"
+
+#: chat.php:6408 chat.php:6434
+msgid ""
+"Password reset successfully. You can now sign in with your new password."
+msgstr "パスワードがリセットされました。新しいパスワードでサインインできます。"
+
+#: chat.php:6424
+msgid "Invalid or expired email password reset code."
+msgstr "無効または期限切れのメールパスワードリセットコードです。"
+
+#: chat.php:6446
+msgid "Request PGP challenge"
+msgstr "PGPチャレンジをリクエスト"
+
+#: chat.php:6447
+msgid "Send email reset code"
+msgstr "パスワードリセットコードをメールで送信"
+
+#: chat.php:6449
+msgid "Encrypted PGP challenge"
+msgstr "暗号化されたPGPチャレンジ"
+
+#: chat.php:6451
+msgid "PGP verification code"
+msgstr "PGP確認コード"
+
+#: chat.php:6452 chat.php:6459
+msgid "New password"
+msgstr "新しいパスワード"
+
+#: chat.php:6453 chat.php:6460
+msgid "Confirm new password"
+msgstr "新しいパスワードを確認"
+
+#: chat.php:6456
+msgid "Reset password with email"
+msgstr "メールでパスワードをリセット"
+
+#: chat.php:6458
+msgid "Email verification code"
+msgstr "メール確認コード"
+
+#: chat.php:6462
+msgid "Back to login"
+msgstr "ログインに戻る"
+
+#: chat.php:6472 chat.php:6494
+msgid "Wrong Captcha"
+msgstr "キャプチャが間違っています"
+
+#: chat.php:6478 chat.php:6486
+msgid "Captcha already used or timed out."
+msgstr "キャプチャは既に使用されているか、期限切れです。"
+
+#: chat.php:6624 chat.php:6628
+msgid "A user with this nickname is already logged in."
+msgstr "このニックネームのユーザーはすでにログインしています。"
+
+#: chat.php:6624 chat.php:7040 chat.php:7337
+msgid "Wrong Password!"
+msgstr "パスワードが間違っています！"
+
+#: chat.php:6631 chat.php:7040
+msgid "This nickname is a registered member."
+msgstr "このニックネームは既に登録されたメンバーです。"
+
+#: chat.php:6675
+msgid "Dismiss"
+msgstr "閉じる"
+
+#: chat.php:6804
+msgid "no kick message"
+msgstr "キックメッセージ："
+
+#: chat.php:6940
+msgid "kicked by guest vote"
+msgstr ""
+
+#: chat.php:6941 chat.php:6947
+msgid "guest vote"
+msgstr ""
+
+#: chat.php:6954
+#, php-format
+msgid "%1$s voted to kick %2$s (%3$d/%4$d votes)"
+msgstr ""
+
+#: chat.php:6965 chat.php:8034
+msgid "You have been kicked!"
+msgstr "あなたは追い出されました！"
+
+#: chat.php:6976
+#, php-format
+msgid "Currently %d chatter(s) in room:"
+msgstr "現在、部屋には%d人がチャットしています："
+
+#: chat.php:7069 chat.php:7072 chat.php:7115
+#, php-format
+msgid "%s is already registered."
+msgstr "%sは既に登録されています。"
+
+#: chat.php:7081 chat.php:7104
+#, php-format
+msgid "Can't register %s"
+msgstr "%sは登録できません"
+
+#: chat.php:7092 chat.php:7141
+#, php-format
+msgid "%s successfully registered."
+msgstr "%sは正常に登録されました。"
+
+#: chat.php:7149 chat.php:7154
+#, php-format
+msgid "Can't change status of %s"
+msgstr "%sのステータスを変更できません"
+
+#: chat.php:7168
+#, php-format
+msgid "%s successfully deleted from database."
+msgstr "%sはデータベースから正常に削除されました。"
+
+#: chat.php:7182
+#, php-format
+msgid "Status of %s successfully changed."
+msgstr "%sのステータスは正常に変更されました。"
+
+#: chat.php:7200
+#, php-format
+msgid "Successfully reset password for %s"
+msgstr "%sのパスワードが正常にリセットされました。"
+
+#: chat.php:7202
+#, php-format
+msgid "Can't reset password for %s"
+msgstr "%sのパスワードをリセットできません"
+
+#: chat.php:7274 chat.php:9757
+#, fuzzy
+msgid "Invalid notification sound selection."
+msgstr "無効なボット操作です。"
+
+#: chat.php:7280 chat.php:7284
+msgid "Invalid email address."
+msgstr "メールアドレスが無効です。"
+
+#: chat.php:7288 chat.php:7472
+msgid ""
+"The selected font colour is not readable on the default background colour."
+msgstr ""
+
+#: chat.php:7356
+msgid "Could not load your account email settings."
+msgstr "アカウントのメール設定を読み込めませんでした。"
+
+#: chat.php:7386
+msgid ""
+"The email address was saved, but the verification code could not be sent. "
+"Check the SMTP configuration and try again."
+msgstr ""
+"メールアドレスを保存しましたが、認証コードを送信できませんでした。SMTPの設定"
+"を確認して、もう一度お試しください。"
+
+#: chat.php:7388
+msgid "The email address was saved. A verification code has been sent."
+msgstr "メールアドレスを保存しました。認証コードを送信しました。"
+
+#: chat.php:7391
+msgid "The email address was removed."
+msgstr "メールアドレスを削除しました。"
+
+#: chat.php:7394
+msgid "This email address is already verified."
+msgstr "このメールアドレスはすでに認証済みです。"
+
+#: chat.php:7397
+msgid ""
+"The email address was saved. Verify it before using email account options."
+msgstr ""
+"メールアドレスを保存しました。メールアカウントのオプションを使用する前に、"
+"メールアドレスを認証してください。"
+
+#: chat.php:7400
+msgid "Your profile has successfully been saved."
+msgstr "あなたのプロフィールは正常に保存されました。"
+
+#: chat.php:7407
+msgid "Only registered members can verify an email address."
+msgstr "メールアドレスを確認できるのは登録済みメンバーのみです。"
+
+#: chat.php:7415
+msgid "Invalid or expired email verification code."
+msgstr "無効または期限切れのメール確認コードです。"
+
+#: chat.php:7419
+msgid ""
+"Email address verified. You can now enable email two-factor authentication "
+"in your profile."
+msgstr ""
+"メールアドレスが確認されました。プロフィールでメールによる二要素認証を有効に"
+"できるようになりました。"
+
+#: chat.php:7431
+msgid "Nickname is already taken"
+msgstr "そのニックネームは既に使われています"
+
+#: chat.php:7518 chat.php:8724
+msgid ""
+"Encrypted private message. Decryption is unavailable in this browser session."
+msgstr ""
+
+#: chat.php:7519
+msgid "This encrypted message could not be authenticated or decrypted."
+msgstr ""
+
+#: chat.php:8029
+msgid "Message rejected by filter."
+msgstr ""
+
+#: chat.php:8529
+msgid "system message"
+msgstr "システムメッセージ"
+
+#: chat.php:8533
+#, fuzzy
+msgid "Pinned message"
+msgstr "プライベートメッセージ"
+
+#: chat.php:8537
+msgid "edited"
+msgstr ""
+
+#: chat.php:8650
+#, fuzzy
+msgid "Remove bookmark"
+msgstr "メッセージを削除"
+
+#: chat.php:8650
+msgid "Bookmark"
+msgstr ""
+
+#: chat.php:8655
+msgid "Unpin"
+msgstr ""
+
+#: chat.php:8655
+msgid "Pin"
+msgstr ""
+
+#: chat.php:8659
+msgid "Edit"
+msgstr ""
+
+#: chat.php:8672
+msgid "Report message"
+msgstr "メッセージを報告"
+
+#: chat.php:8682
+msgid "Reply"
+msgstr "返信"
+
+#: chat.php:8701
+#, fuzzy
+msgid "Delete"
+msgstr "アカウントを削除"
+
+#: chat.php:8723
+#, fuzzy
+msgid "End-to-end encrypted private message"
+msgstr "プライベートメッセージを送信"
+
+#: chat.php:8952
+#, fuzzy
+msgid "Edit message"
+msgstr "プライベートメッセージ"
+
+#: chat.php:8963
+#, fuzzy
+msgid "Invalid message edit request."
+msgstr "応募者を有効にする"
+
+#: chat.php:8982
+msgid ""
+"The edited message must be non-empty and within the configured maximum "
+"length."
+msgstr ""
+
+#: chat.php:9013
+msgid "The message changed before your edit could be saved."
+msgstr ""
+
+#: chat.php:9025
+msgid "Search terms"
+msgstr ""
+
+#: chat.php:9049
+#, fuzzy
+msgid "No matching messages found."
+msgstr "プライベートメッセージはまだありません。"
+
+#: chat.php:9060
+#, fuzzy
+msgid "Bookmarked messages"
+msgstr "メッセージを再読み込み"
+
+#: chat.php:9063
+msgid "You have no bookmarked messages."
+msgstr ""
+
+#: chat.php:9097
+msgid "Unknown bot"
+msgstr "不明なボット"
+
+#: chat.php:9374 chat.php:9381 chat.php:9408
+msgid "This message is no longer available."
+msgstr ""
+
+#: chat.php:9402
+#, fuzzy, php-format
+msgid "Kicked for message #%d"
+msgstr "メッセージ #%d に返信"
+
+#: chat.php:9425
+#, php-format
+msgid "Are you sure you want to kick %1$s for message #%2$d?"
+msgstr ""
+
+#: chat.php:9427
+#, php-format
+msgid "Are you sure you want to delete message #%d?"
+msgstr ""
+
+#: chat.php:9453
+msgid ""
+"Bot tokens cannot be kicked. Revoke the bot token from the bot management "
+"page."
+msgstr ""
+"ボットトークンは強制退出できません。ボット管理ページからボットトークンを失効"
+"させてください。"
+
+#: chat.php:9454
+#, php-format
+msgid "Kicked from staff inbox after report #%d by %s"
+msgstr ""
+"スタッフ受信箱から、報告番号%dの報告（報告者: %s）を受けて除外されました"
+
+#: chat.php:9455
+#, php-format
+msgid "Kicked %s for %d minutes."
+msgstr "%sを%d分間キックしました。"
+
+#: chat.php:9457
+msgid ""
+"This user could not be kicked. They may be offline or have equal or higher "
+"status."
+msgstr ""
+"このユーザーをキックできませんでした。オフラインか、同等以上のステータスであ"
+"る可能性があります。"
+
+#: chat.php:9503
+msgid ""
+"Reported messages are visible only to staff with report-review access. "
+"Kicking a user applies the configured kick penalty."
+msgstr ""
+"報告されたメッセージを閲覧できるのは、報告内容の確認権限を持つスタッフのみで"
+"す。ユーザーをキックすると、設定されたキックペナルティが適用されます。"
+
+#: chat.php:9511
+msgid "Report"
+msgstr "報告"
+
+#: chat.php:9512
+#, php-format
+msgid "Reported by %1$s · Posted by %2$s · %3$s"
+msgstr "報告者: %1$s · 投稿者: %2$s · %3$s"
+
+#: chat.php:9514
+msgid "Dismiss report"
+msgstr "報告を却下"
+
+#: chat.php:9515
+msgid "Remove message"
+msgstr "メッセージを削除"
+
+#: chat.php:9517
+#, php-format
+msgid "Kick/ban %s for %d minutes"
+msgstr "%sを%d分間キック／BANする"
+
+#: chat.php:9520
+msgid "Manage bot tokens"
+msgstr "ボットトークンを管理"
+
+#: chat.php:9542
+#, php-format
+msgid "Enter a message no longer than %d characters."
+msgstr ""
+
+#: chat.php:9544
+#, fuzzy
+msgid "Choose at least one recipient group."
+msgstr "受信者を選択"
+
+#: chat.php:9546
+#, fuzzy
+msgid "The offline inbox is disabled."
+msgstr "オフライン受信箱を有効にする"
+
+#: chat.php:9578
+msgid "No recipients matched the selected groups."
+msgstr ""
+
+#: chat.php:9590
+msgid "inboxes"
+msgstr ""
+
+#: chat.php:9593
+#, fuzzy
+msgid "logged-in users"
+msgstr "ログアウト中"
+
+#: chat.php:9633
+msgid "Unable to send the broadcast message."
+msgstr ""
+
+#: chat.php:9635
+#, php-format
+msgid "Broadcast sent to %d user(s)."
+msgstr ""
+
+#: chat.php:9644
+msgid ""
+"Send a private broadcast to members who have enabled their offline inbox, to "
+"everyone currently logged in, or both."
+msgstr ""
+
+#: chat.php:9650
+msgid "Deliver to enabled inboxes"
+msgstr ""
+
+#: chat.php:9652
+msgid "Send to everyone currently logged in"
+msgstr ""
+
+#: chat.php:9654
+msgid "Send broadcast"
+msgstr ""
+
+#: chat.php:9662
+msgid "System"
+msgstr "システム"
+
+#: chat.php:9695
+msgid "Time"
+msgstr "時刻"
+
+#: chat.php:9695
+msgid "Staff member"
+msgstr "スタッフメンバー"
+
+#: chat.php:9695
+msgid "Action"
+msgstr "操作"
+
+#: chat.php:9695
+msgid "Target"
+msgstr "対象"
+
+#: chat.php:9695
+msgid "Details"
+msgstr "詳細"
+
+#: chat.php:9764 chat.php:9767
+msgid "Custom frame URL must be a valid HTTP(S) URL."
+msgstr ""
+
+#: chat.php:9772
+msgid "Theme entries must be submitted as a list."
+msgstr ""
+
+#: chat.php:9778
+msgid "Each theme entry must be a set of theme settings."
+msgstr ""
+
+#: chat.php:9787
+msgid "A theme name is required when theme CSS is provided."
+msgstr ""
+
+#: chat.php:9792
+msgid "Theme names must be between 1 and 40 characters."
+msgstr ""
+
+#: chat.php:9796
+msgid "Theme names must be unique."
+msgstr ""
+
+#: chat.php:9799
+msgid ""
+"Theme colours must be six-digit hexadecimal colours, and theme CSS must be "
+"text."
+msgstr ""
+
+#: chat.php:9824
+msgid "The theme settings could not be saved."
+msgstr ""
+
+#: chat.php:9986 chat.php:10361 bots.php:53
 #, php-format
 msgid ""
 "Invalid nickname (%1$d characters maximum and has to match the regular "
@@ -1787,8 +2717,7 @@ msgstr ""
 "無効なニックネーム（最大%1$d文字で、正規表現\"%2$s\"に一致する必要がありま"
 "す）"
 
-#: chat.php:3730 chat.php:4272 chat.php:4298 chat.php:4810 chat.php:5007
-#: chat.php:6761
+#: chat.php:9994 chat.php:10363
 #, php-format
 msgid ""
 "Invalid password (At least %1$d characters and has to match the regular "
@@ -1797,555 +2726,159 @@ msgstr ""
 "無効なパスワード（少なくとも%1$d文字で、正規表現\"%2$s\"に一致する必要があり"
 "ます）"
 
-#: chat.php:3738 chat.php:3904 chat.php:4099 chat.php:4522
-msgid "Wrong global Password!"
-msgstr "グローバルパスワードが間違っています！"
-
-#: chat.php:3802
-msgid ""
-"The PHP exec function or the gnupg extension is required for PGP two-factor "
-"authentication."
-msgstr "PGP二要素認証には、PHPのexec関数またはgnupg拡張機能が必要です。"
-
-#: chat.php:3807
-msgid ""
-"Could not create a temporary directory for PGP two-factor authentication."
-msgstr "PGPによる2要素認証用の一時ディレクトリを作成できませんでした。"
-
-#: chat.php:3817 chat.php:3828
-msgid "Invalid PGP public key."
-msgstr "無効なPGP公開鍵です。"
-
-#: chat.php:3832
-msgid "Could not encrypt the PGP two-factor authentication challenge."
-msgstr "PGP二要素認証チャレンジを暗号化できませんでした。"
-
-#: chat.php:3851
-msgid ""
-"The gpg command or the gnupg extension is required for PGP two-factor "
-"authentication."
-msgstr "PGP二要素認証には、gpgコマンドまたはgnupg拡張機能が必要です。"
-
-#: chat.php:3890
-#, php-format
-msgid "Your verification code for %s is: %s"
-msgstr "%s の認証コード：%s"
-
-#: chat.php:3912
-msgid "Enter a nickname to log in with PGP."
-msgstr "PGPでログインするためのニックネームを入力してください。"
-
-#: chat.php:3918
-msgid "This account does not have PGP authentication configured."
-msgstr "このアカウントにはPGP認証が設定されていません。"
-
-#: chat.php:3925
-#, php-format
-msgid "Your PGP login code for %s is: %s"
-msgstr "%s のPGPログインコード：%s"
-
-#: chat.php:4085
-msgid "Email authentication"
-msgstr "メール認証"
-
-#: chat.php:4117
-msgid ""
-"If an account with a verified email address exists, a login code has been "
-"sent."
+#: chat.php:10092
+msgid "Away from keyboard"
 msgstr ""
-"確認済みのメールアドレスを持つアカウントが存在する場合、ログインコードを送信"
-"しました。"
 
-#: chat.php:4124
-msgid "Email two-factor authentication requires a verified email address."
-msgstr "メールによる二要素認証を利用するには、メールアドレスの確認が必要です。"
-
-#: chat.php:4131
-msgid "Unable to send the email authentication code. Please try again later."
-msgstr "メール認証コードを送信できませんでした。後でもう一度お試しください。"
-
-#: chat.php:4133
-msgid ""
-"A two-factor authentication code has been sent to your verified email "
-"address."
-msgstr "2要素認証コードを確認済みのメールアドレスに送信しました。"
-
-#: chat.php:4158
-msgid "Invalid or expired email authentication code."
-msgstr "無効または期限切れのメール認証コードです。"
-
-#: chat.php:4186
-msgid "Invalid PGP two-factor authentication challenge."
-msgstr "無効なPGP二要素認証チャレンジです。"
-
-#: chat.php:4195
-msgid "Invalid or expired PGP two-factor authentication code."
-msgstr "無効または期限切れのPGP二要素認証コードです。"
-
-#: chat.php:4226
-msgid ""
-"If this account has PGP authentication configured, a reset challenge can be "
-"requested."
+#: chat.php:10092
+msgid "AFK"
 msgstr ""
-"このアカウントでPGP認証が設定されている場合、リセット用チャレンジをリクエスト"
-"できます。"
 
-#: chat.php:4234
-#, php-format
-msgid "Your password reset code for %s is: %s"
-msgstr "%s のパスワードリセットコード：%s"
-
-#: chat.php:4237
-msgid ""
-"Decrypt the challenge with your PGP key, then enter the code and your new "
-"password below."
-msgstr ""
-"PGPキーでチャレンジを復号し、コードと新しいパスワードを以下に入力してくださ"
-"い。"
-
-#: chat.php:4252
-msgid ""
-"If an account with a verified email address exists, a password reset code "
-"has been sent."
-msgstr ""
-"確認済みのメールアドレスを持つアカウントが存在する場合、パスワードリセット"
-"コードを送信しました。"
-
-#: chat.php:4268
-msgid "Invalid or expired PGP password reset challenge."
-msgstr "無効または期限切れのPGPパスワードリセット用チャレンジです。"
-
-#: chat.php:4278 chat.php:4304
-msgid ""
-"Password reset successfully. You can now sign in with your new password."
-msgstr "パスワードがリセットされました。新しいパスワードでサインインできます。"
-
-#: chat.php:4294
-msgid "Invalid or expired email password reset code."
-msgstr "無効または期限切れのメールパスワードリセットコードです。"
-
-#: chat.php:4316
-msgid "Request PGP challenge"
-msgstr "PGPチャレンジをリクエスト"
-
-#: chat.php:4317
-msgid "Send email reset code"
-msgstr "パスワードリセットコードをメールで送信"
-
-#: chat.php:4319
-msgid "Encrypted PGP challenge"
-msgstr "暗号化されたPGPチャレンジ"
-
-#: chat.php:4321
-msgid "PGP verification code"
-msgstr "PGP確認コード"
-
-#: chat.php:4322 chat.php:4329
-msgid "New password"
-msgstr "新しいパスワード"
-
-#: chat.php:4323 chat.php:4330
-msgid "Confirm new password"
-msgstr "新しいパスワードを確認"
-
-#: chat.php:4326
-msgid "Reset password with email"
-msgstr "メールでパスワードをリセット"
-
-#: chat.php:4328
-msgid "Email verification code"
-msgstr "メール確認コード"
-
-#: chat.php:4332
-msgid "Back to login"
-msgstr "ログインに戻る"
-
-#: chat.php:4342 chat.php:4364
-msgid "Wrong Captcha"
-msgstr "キャプチャが間違っています"
-
-#: chat.php:4348 chat.php:4356
-msgid "Captcha already used or timed out."
-msgstr "キャプチャは既に使用されているか、期限切れです。"
-
-#: chat.php:4410
-msgid "A user with this nickname is already logged in."
-msgstr "このニックネームのユーザーはすでにログインしています。"
-
-#: chat.php:4410 chat.php:4744 chat.php:5021
-msgid "Wrong Password!"
-msgstr "パスワードが間違っています！"
-
-#: chat.php:4454
-msgid "Dismiss"
-msgstr "閉じる"
-
-#: chat.php:4580
-msgid "no kick message"
-msgstr "キックメッセージ："
-
-#: chat.php:4665
-msgid "Invalid/expired session"
-msgstr "無効または期限切れのセッション"
-
-#: chat.php:4681 chat.php:5477
-msgid "You have been kicked!"
-msgstr "あなたは追い出されました！"
-
-#: chat.php:4691
-#, php-format
-msgid "Currently %d chatter(s) in room:"
-msgstr "現在、部屋には%d人がチャットしています："
-
-#: chat.php:4744
-msgid "This nickname is a registered member."
-msgstr "このニックネームは既に登録されたメンバーです。"
-
-#: chat.php:4773 chat.php:4815
-#, php-format
-msgid "%s is already registered."
-msgstr "%sは既に登録されています。"
-
-#: chat.php:4782 chat.php:4804
-#, php-format
-msgid "Can't register %s"
-msgstr "%sは登録できません"
-
-#: chat.php:4792 chat.php:4838
-#, php-format
-msgid "%s successfully registered."
-msgstr "%sは正常に登録されました。"
-
-#: chat.php:4846 chat.php:4851
-#, php-format
-msgid "Can't change status of %s"
-msgstr "%sのステータスを変更できません"
-
-#: chat.php:4865
-#, php-format
-msgid "%s successfully deleted from database."
-msgstr "%sはデータベースから正常に削除されました。"
-
-#: chat.php:4879
-#, php-format
-msgid "Status of %s successfully changed."
-msgstr "%sのステータスは正常に変更されました。"
-
-#: chat.php:4897
-#, php-format
-msgid "Successfully reset password for %s"
-msgstr "%sのパスワードが正常にリセットされました。"
-
-#: chat.php:4899
-#, php-format
-msgid "Can't reset password for %s"
-msgstr "%sのパスワードをリセットできません"
-
-#: chat.php:4969 chat.php:4973
-msgid "Invalid email address."
-msgstr "メールアドレスが無効です。"
-
-#: chat.php:5040
-msgid "Could not load your account email settings."
-msgstr "アカウントのメール設定を読み込めませんでした。"
-
-#: chat.php:5070
-msgid ""
-"The email address was saved, but the verification code could not be sent. "
-"Check the SMTP configuration and try again."
-msgstr ""
-"メールアドレスを保存しましたが、認証コードを送信できませんでした。SMTPの設定"
-"を確認して、もう一度お試しください。"
-
-#: chat.php:5072
-msgid "The email address was saved. A verification code has been sent."
-msgstr "メールアドレスを保存しました。認証コードを送信しました。"
-
-#: chat.php:5075
-msgid "The email address was removed."
-msgstr "メールアドレスを削除しました。"
-
-#: chat.php:5078
-msgid "This email address is already verified."
-msgstr "このメールアドレスはすでに認証済みです。"
-
-#: chat.php:5081
-msgid ""
-"The email address was saved. Verify it before using email account options."
-msgstr ""
-"メールアドレスを保存しました。メールアカウントのオプションを使用する前に、"
-"メールアドレスを認証してください。"
-
-#: chat.php:5084
-msgid "Your profile has successfully been saved."
-msgstr "あなたのプロフィールは正常に保存されました。"
-
-#: chat.php:5091
-msgid "Only registered members can verify an email address."
-msgstr "メールアドレスを確認できるのは登録済みメンバーのみです。"
-
-#: chat.php:5099
-msgid "Invalid or expired email verification code."
-msgstr "無効または期限切れのメール確認コードです。"
-
-#: chat.php:5103
-msgid ""
-"Email address verified. You can now enable email two-factor authentication "
-"in your profile."
-msgstr ""
-"メールアドレスが確認されました。プロフィールでメールによる二要素認証を有効に"
-"できるようになりました。"
-
-#: chat.php:5115
-msgid "Nickname is already taken"
-msgstr "そのニックネームは既に使われています"
-
-#: chat.php:5912
-msgid "system message"
-msgstr "システムメッセージ"
-
-#: chat.php:5953
-msgid "Report message"
-msgstr "メッセージを報告"
-
-#: chat.php:5963
-msgid "Reply"
-msgstr "返信"
-
-#: chat.php:6008
-msgid "Unknown bot"
-msgstr "不明なボット"
-
-#: chat.php:6243
-msgid ""
-"Bot tokens cannot be kicked. Revoke the bot token from the bot management "
-"page."
-msgstr ""
-"ボットトークンは強制退出できません。ボット管理ページからボットトークンを失効"
-"させてください。"
-
-#: chat.php:6244
-#, php-format
-msgid "Kicked from staff inbox after report #%d by %s"
-msgstr ""
-"スタッフ受信箱から、報告番号%dの報告（報告者: %s）を受けて除外されました"
-
-#: chat.php:6245
-#, php-format
-msgid "Kicked %s for %d minutes."
-msgstr "%sを%d分間キックしました。"
-
-#: chat.php:6247
-msgid ""
-"This user could not be kicked. They may be offline or have equal or higher "
-"status."
-msgstr ""
-"このユーザーをキックできませんでした。オフラインか、同等以上のステータスであ"
-"る可能性があります。"
-
-#: chat.php:6293
-msgid ""
-"Reported messages are visible only to staff with report-review access. "
-"Kicking a user applies the configured kick penalty."
-msgstr ""
-"報告されたメッセージを閲覧できるのは、報告内容の確認権限を持つスタッフのみで"
-"す。ユーザーをキックすると、設定されたキックペナルティが適用されます。"
-
-#: chat.php:6301
-msgid "Report"
-msgstr "報告"
-
-#: chat.php:6302
-#, php-format
-msgid "Reported by %1$s · Posted by %2$s · %3$s"
-msgstr "報告者: %1$s · 投稿者: %2$s · %3$s"
-
-#: chat.php:6304
-msgid "Dismiss report"
-msgstr "報告を却下"
-
-#: chat.php:6305
-msgid "Remove message"
-msgstr "メッセージを削除"
-
-#: chat.php:6307
-#, php-format
-msgid "Kick/ban %s for %d minutes"
-msgstr "%sを%d分間キック／BANする"
-
-#: chat.php:6310
-msgid "Manage bot tokens"
-msgstr "ボットトークンを管理"
-
-#: chat.php:6321
-msgid "System"
-msgstr "システム"
-
-#: chat.php:6354
-msgid "Time"
-msgstr "時刻"
-
-#: chat.php:6354
-msgid "Staff member"
-msgstr "スタッフメンバー"
-
-#: chat.php:6354
-msgid "Action"
-msgstr "操作"
-
-#: chat.php:6354
-msgid "Target"
-msgstr "対象"
-
-#: chat.php:6354
-msgid "Details"
-msgstr "詳細"
-
-#: chat.php:6574
+#: chat.php:10099
 msgid "Beige"
 msgstr "ベージュ"
 
-#: chat.php:6575
+#: chat.php:10100
 msgid "Black"
 msgstr "ブラック"
 
-#: chat.php:6576
+#: chat.php:10101
 msgid "Blue"
 msgstr "ブルー"
 
-#: chat.php:6577
+#: chat.php:10102
 msgid "Blue violet"
 msgstr "ブルーバイオレット"
 
-#: chat.php:6578
+#: chat.php:10103
 msgid "Brown"
 msgstr "ブラウン"
 
-#: chat.php:6579
+#: chat.php:10104
 msgid "Cyan"
 msgstr "シアン"
 
-#: chat.php:6580
+#: chat.php:10105
 msgid "Dark blue"
 msgstr "ダークブルー"
 
-#: chat.php:6581
+#: chat.php:10106
 msgid "Dark green"
 msgstr "ダークグリーン"
 
-#: chat.php:6582
+#: chat.php:10107
 msgid "Dark red"
 msgstr "ダークレッド"
 
-#: chat.php:6583
+#: chat.php:10108
 msgid "Dark violet"
 msgstr "ダークバイオレット"
 
-#: chat.php:6584
+#: chat.php:10109
 msgid "Sky blue"
 msgstr "スカイブルー"
 
-#: chat.php:6585
+#: chat.php:10110
 msgid "Gold"
 msgstr "ゴールド"
 
-#: chat.php:6586
+#: chat.php:10111
 msgid "Grey"
 msgstr "グレー"
 
-#: chat.php:6587
+#: chat.php:10112
 msgid "Green"
 msgstr "グリーン"
 
-#: chat.php:6588
+#: chat.php:10113
 msgid "Hot pink"
 msgstr "ホットピンク"
 
-#: chat.php:6589
+#: chat.php:10114
 msgid "Indigo"
 msgstr "インディゴ"
 
-#: chat.php:6590
+#: chat.php:10115
 msgid "Light blue"
 msgstr "ライトブルー"
 
-#: chat.php:6591
+#: chat.php:10116
 msgid "Light green"
 msgstr "ライトグリーン"
 
-#: chat.php:6592
+#: chat.php:10117
 msgid "Lime green"
 msgstr "ライムグリーン"
 
-#: chat.php:6593
+#: chat.php:10118
 msgid "Magenta"
 msgstr "マゼンタ"
 
-#: chat.php:6594
+#: chat.php:10119
 msgid "Olive"
 msgstr "オリーブ"
 
-#: chat.php:6595
+#: chat.php:10120
 msgid "Orange"
 msgstr "オレンジ"
 
-#: chat.php:6596
+#: chat.php:10121
 msgid "Orange red"
 msgstr "オレンジレッド"
 
-#: chat.php:6597
+#: chat.php:10122
 msgid "Purple"
 msgstr "パープル"
 
-#: chat.php:6598
+#: chat.php:10123
 msgid "Red"
 msgstr "レッド"
 
-#: chat.php:6599
+#: chat.php:10124
 msgid "Royal blue"
 msgstr "ロイヤルブルー"
 
-#: chat.php:6600
+#: chat.php:10125
 msgid "Sea green"
 msgstr "シーグリーン"
 
-#: chat.php:6601
+#: chat.php:10126
 msgid "Sienna"
 msgstr "シエナ"
 
-#: chat.php:6602
+#: chat.php:10127
 msgid "Silver"
 msgstr "シルバー"
 
-#: chat.php:6603
+#: chat.php:10128
 msgid "Tan"
 msgstr "タン"
 
-#: chat.php:6604
+#: chat.php:10129
 msgid "Teal"
 msgstr "ティール"
 
-#: chat.php:6605
+#: chat.php:10130
 msgid "Violet"
 msgstr "バイオレット"
 
-#: chat.php:6606
+#: chat.php:10131
 msgid "White"
 msgstr "ホワイト"
 
-#: chat.php:6607
+#: chat.php:10132
 msgid "Yellow"
 msgstr "イエロー"
 
-#: chat.php:6608
+#: chat.php:10133
 msgid "Yellow green"
 msgstr "イエローグリーン"
 
-#: chat.php:6744
+#: chat.php:10346
 msgid "Successfully destroyed chat"
 msgstr "チャットは正常に破棄されました"
 
-#: chat.php:6753
+#: chat.php:10355
 msgid ""
 "Database tables already exist! To continue, you have to delete these tables "
 "manually first."
@@ -2353,99 +2886,99 @@ msgstr ""
 "データベーステーブルは既に存在します！続行するには、これらのテーブルを先に手"
 "動で削除する必要があります。"
 
-#: chat.php:6756
+#: chat.php:10358
 msgid "A Superadmin already exists!"
 msgstr "スーパー管理者は既に存在します！"
 
-#: chat.php:6877 chat.php:7068
+#: chat.php:10504 chat.php:10701
 #, php-format
 msgid "%s - "
 msgstr "%s - "
 
-#: chat.php:6878 chat.php:7068
+#: chat.php:10505 chat.php:10701
 #, php-format
 msgid "[M] %s - "
 msgstr "[M] %s - "
 
-#: chat.php:6879 chat.php:7068
+#: chat.php:10506 chat.php:10701
 #, php-format
 msgid "[Staff] %s - "
 msgstr "[スタッフ] %s - "
 
-#: chat.php:6880 chat.php:7068
+#: chat.php:10507 chat.php:10701
 #, php-format
 msgid "[Admin] %s - "
 msgstr "[管理者] %s - "
 
-#: chat.php:6881 chat.php:7068
+#: chat.php:10508 chat.php:10701
 #, php-format
 msgid "[%1$s to %2$s] - "
 msgstr "[%1$s から %2$s へ] - "
 
-#: chat.php:6882
+#: chat.php:10509
 #, php-format
 msgid "%s entered the chat."
 msgstr "%s がチャットに参加しました。"
 
-#: chat.php:6883
+#: chat.php:10510
 #, php-format
 msgid "%s left the chat."
 msgstr "%s がチャットから退出しました。"
 
-#: chat.php:6884
+#: chat.php:10511
 #, php-format
 msgid "%s is now a registered member."
 msgstr "%s は現在、登録されたメンバーです。"
 
-#: chat.php:6885
+#: chat.php:10512
 #, php-format
 msgid "%s is now a registered applicant."
 msgstr "%s は現在、登録申請者です。"
 
-#: chat.php:6886
+#: chat.php:10513
 #, php-format
 msgid "%1$s has been kicked: %2$s"
 msgstr "%s はキックされました。"
 
-#: chat.php:6887
+#: chat.php:10514
 #, php-format
 msgid "%1$s have been kicked: %2$s"
 msgstr "%s はキックされました。"
 
-#: chat.php:6888
+#: chat.php:10515
 #, php-format
 msgid "All guests have been kicked: %1$s"
 msgstr "すべてのゲストがキックされました。"
 
-#: chat.php:6889
+#: chat.php:10516
 #, php-format
 msgid "%s has been cleaned."
 msgstr "%s はクリーンアップされました。"
 
-#: chat.php:6897 chat.php:7093
+#: chat.php:10525 chat.php:10726
 msgid "Temporarily disabled"
 msgstr "一時的に無効化されました"
 
-#: chat.php:6913 chat.php:7289
+#: chat.php:10543 chat.php:10922
 msgid "A chat community"
 msgstr "チャットコミュニティ"
 
-#: chat.php:6954
+#: chat.php:10587
 msgid "Successfully registered!"
 msgstr "登録に成功しました！"
 
-#: chat.php:7217 chat.php:7480 chat.php:7487
+#: chat.php:10850 chat.php:11251 chat.php:11258
 msgid "No connection to database!"
 msgstr "データベースに接続できません！"
 
-#: chat.php:7226
+#: chat.php:10859
 msgid ""
 "Note: Default CSS is now hardcoded and can be removed from the CSS setting"
 msgstr ""
 "注意: デフォルトのCSSは現在ハードコーディングされており、CSS設定から削除でき"
 "ます。"
 
-#: chat.php:7443 chat.php:7448 chat.php:7453
+#: chat.php:11214 chat.php:11219 chat.php:11224
 #, php-format
 msgid ""
 "The %s extension of PHP is required for the selected database driver. Please "
@@ -2454,7 +2987,7 @@ msgstr ""
 "選択したデータベースドライバにはPHPの%s拡張が必要です。まずインストールしてく"
 "ださい。"
 
-#: chat.php:7466 chat.php:7474 chat.php:7478 chat.php:7485
+#: chat.php:11237 chat.php:11245 chat.php:11249 chat.php:11256
 msgid ""
 "No connection to database, please create a database and edit the script to "
 "use the correct database with given username and password!"
@@ -2462,75 +2995,448 @@ msgstr ""
 "データベースへの接続がありません。データベースを作成し、スクリプトを編集し"
 "て、指定されたユーザー名とパスワードで正しいデータベースを使用してください！"
 
-#: chat.php:7511
+#: chat.php:11282
 msgid "Visit the Setup page to upgrade the database before continuing."
 msgstr ""
 "続行する前に、セットアップページでデータベースをアップグレードしてください。"
 
-#: bots.php:7
+#: chat.php:11314
+msgid "Enable applicants"
+msgstr "応募者を有効にする"
+
+#: chat.php:11317
+msgid "Show session-IP"
+msgstr "セッションIPを表示する"
+
+#: chat.php:11318
+msgid "Members can kick, if no moderator is present"
+msgstr "モデレーターがいない場合、メンバーはキックできます"
+
+#: chat.php:11319
+msgid "Members can always kick"
+msgstr "メンバーは常にキックできます"
+
+#: chat.php:11320
+msgid "Guests can vote to kick other guests, if no staff is present"
+msgstr ""
+
+#: chat.php:11321
+msgid "Disable nickname case sensitivity"
+msgstr ""
+
+#: chat.php:11322
+msgid "Force redirection"
+msgstr "リダイレクトを強制する"
+
+#: chat.php:11324
+msgid "Send mail on new public message"
+msgstr "新しい公開メッセージがあるときにメールを送信する"
+
+#: chat.php:11325
+msgid "Fallback to waiting room, if no moderator is present to approve guests"
+msgstr "モデレーターがいない場合、ゲストを承認するために待機室に戻る"
+
+#: chat.php:11326
+msgid "Allow guest registration when chat is members only"
+msgstr ""
+
+#: chat.php:11327
+msgid "Disable Guests private messages"
+msgstr "ゲストのプライベートメッセージを無効にする"
+
+#: chat.php:11328
+msgid "Disable private messages"
+msgstr "プライベートメッセージを無効にする"
+
+#: chat.php:11330
+msgid "Show a greeting message before showing the messages"
+msgstr "メッセージを表示する前に挨拶メッセージを表示する"
+
+#: chat.php:11335
+msgid "Apply kick filter on moderators"
+msgstr "モデレーターにキックフィルターを適用する"
+
+#: chat.php:11336
+msgid "Show who kicks people or purges all messages."
+msgstr "誰が人をキックしたか、またはすべてのメッセージを削除したかを表示する"
+
+#: chat.php:11337
+msgid "Hide reload post box button"
+msgstr "投稿ボックスの再読み込みボタンを隠す"
+
+#: chat.php:11338
+msgid "Hide reload messages button"
+msgstr "メッセージの再読み込みボタンを隠す"
+
+#: chat.php:11339
+#, fuzzy
+msgid "Hide manual refresh button"
+msgstr "ノートボタンを隠す"
+
+#: chat.php:11340
+msgid "Hide profile button"
+msgstr "プロフィールボタンを隠す"
+
+#: chat.php:11341
+msgid "Hide admin button"
+msgstr "管理者ボタンを隠す"
+
+#: chat.php:11342
+msgid "Hide notes button"
+msgstr "ノートボタンを隠す"
+
+#: chat.php:11343
+msgid "Prevent ignoring staff members"
+msgstr ""
+
+#: chat.php:11344
+msgid "Disable the ignore option"
+msgstr ""
+
+#: chat.php:11345
+msgid "Show moderation actions on every message"
+msgstr ""
+
+#: chat.php:11346
+#, fuzzy
+msgid "Enable message reporting"
+msgstr "最大メッセージ長"
+
+#: chat.php:11347
+#, fuzzy
+msgid "Enable message replies"
+msgstr "応募者を有効にする"
+
+#: chat.php:11348
+#, fuzzy
+msgid "Enable message reactions"
+msgstr "デフォルトのメッセージ再読み込み時間（秒）"
+
+#: chat.php:11349
+msgid "Hide clone button"
+msgstr "クローンボタンを隠す"
+
+#: chat.php:11350
+msgid "Hide rearrange button"
+msgstr "並べ替えボタンを隠す"
+
+#: chat.php:11351
+msgid "Hide help button"
+msgstr "ヘルプボタンを隠す"
+
+#: chat.php:11352
+msgid "Apply postbox delete button globally"
+msgstr "投稿ボックスの削除ボタンを全体に適用する"
+
+#: chat.php:11353
+#, fuzzy
+msgid "Enable JavaScript message refresh"
+msgstr "応募者を有効にする"
+
+#: chat.php:11354
+msgid "Collect usage statistics"
+msgstr ""
+
+#: chat.php:11361
+msgid "Entrance"
+msgstr "入場"
+
+#: chat.php:11362
+msgid "Leaving"
+msgstr "退出"
+
+#: chat.php:11363
+msgid "Member registered"
+msgstr "メンバーが登録されました"
+
+#: chat.php:11364
+msgid "Applicant registered"
+msgstr "応募者が登録されました"
+
+#: chat.php:11365
+msgid "Kicked"
+msgstr "キックされました"
+
+#: chat.php:11366
+msgid "Multiple kicked"
+msgstr "複数がキックされました"
+
+#: chat.php:11367
+msgid "All kicked"
+msgstr "全員がキックされました"
+
+#: chat.php:11368
+msgid "Room cleaned"
+msgstr "部屋が清掃されました"
+
+#: chat.php:11369
+msgid "Message to all"
+msgstr "全員へのメッセージ"
+
+#: chat.php:11370
+msgid "Message to members only"
+msgstr "メンバーのみへのメッセージ"
+
+#: chat.php:11371
+msgid "Message to staff only"
+msgstr "スタッフのみへのメッセージ"
+
+#: chat.php:11372
+msgid "Message to admins only"
+msgstr "管理者のみへのメッセージ"
+
+#: chat.php:11373
+msgid "Private message"
+msgstr "プライベートメッセージ"
+
+#: chat.php:11374
+msgid "Attachement"
+msgstr "添付ファイル"
+
+#: chat.php:11377
+msgid "Member timeout (minutes)"
+msgstr "メンバータイムアウト（分）"
+
+#: chat.php:11378
+msgid "Guest timeout (minutes)"
+msgstr "ゲストタイムアウト（分）"
+
+#: chat.php:11379
+msgid "Mark sessions AFK after inactivity (minutes; 0 disables)"
+msgstr ""
+
+#: chat.php:11380
+msgid "Prune accounts after inactivity (days; 0 disables)"
+msgstr ""
+
+#: chat.php:11381
+msgid "Usage statistics retention (days; 0 keeps forever)"
+msgstr ""
+
+#: chat.php:11382
+msgid "Kick penalty (minutes)"
+msgstr "キックペナルティ（分）"
+
+#: chat.php:11383
+msgid "Votes required for guests to kick another guest"
+msgstr ""
+
+#: chat.php:11384
+msgid "Max sessions shown in chatters list (0 shows all)"
+msgstr ""
+
+#: chat.php:11385
+msgid "Waiting room time (seconds)"
+msgstr "待機室の時間（秒）"
+
+#: chat.php:11386
+msgid "Logout delay (seconds)"
+msgstr "ログアウト遅延（秒）"
+
+#: chat.php:11387
+msgid "Captcha timeout (seconds)"
+msgstr "キャプチャタイムアウト（秒）"
+
+#: chat.php:11388
+msgid "Message timeout (minutes)"
+msgstr "メッセージタイムアウト（分）"
+
+#: chat.php:11389
+msgid "Message limit (public)"
+msgstr "メッセージ制限（公開）"
+
+#: chat.php:11390
+msgid "Maximal message length"
+msgstr "最大メッセージ長"
+
+#: chat.php:11391
+msgid "Maximal nickname length"
+msgstr "最大ニックネーム長"
+
+#: chat.php:11392
+msgid "Minimal password length"
+msgstr "最小パスワード長"
+
+#: chat.php:11393
+msgid "Default message reload time (seconds)"
+msgstr "デフォルトのメッセージ再読み込み時間（秒）"
+
+#: chat.php:11394
+msgid "Number of notes revisions to keep"
+msgstr "保持するノートのバージョン数"
+
+#: chat.php:11395
+msgid "Maximum upload size in KB"
+msgstr "最大アップロードサイズ（KB）"
+
+#: chat.php:11396
+msgid "Lowest refresh rate"
+msgstr "最低更新レート"
+
+#: chat.php:11397
+msgid "Highest refresh rate"
+msgstr "最高更新レート"
+
+#: chat.php:11400
+msgid "Rules (html)"
+msgstr "ルール（html）"
+
+#: chat.php:11401
+msgid "CSS Style"
+msgstr "CSSスタイル"
+
+#: chat.php:11402
+msgid "Chat disabled message (html)"
+msgstr "チャット無効メッセージ（html）"
+
+#: chat.php:11405
+#, fuzzy, php-format
+msgid ""
+"<a target=\"_blank\" href=\"%s\" rel=\"noopener noreferrer\">Date formating</"
+"a>"
+msgstr ""
+"<a target=\"_blank\" href=\"https://php.net/manual/ja/"
+"function.date.php#refsect1-function.date-parameters\" rel=\"noopener "
+"noreferrer\">日付フォーマット</a>"
+
+#: chat.php:11406
+msgid "Characters used in Captcha"
+msgstr "キャプチャに使用される文字"
+
+#: chat.php:11407
+msgid "File name or path and file name for optional GD font for captcha"
+msgstr "CAPTCHA用のオプションのGDフォントのファイル名、またはパスとファイル名"
+
+#: chat.php:11408
+msgid "Font name or path and filename for TrueType font used in some captchas"
+msgstr "一部のCAPTCHAで使用するTrueTypeフォントの名前、またはパスとファイル名"
+
+#: chat.php:11409
+msgid "Custom redirection script"
+msgstr "カスタムリダイレクトスクリプト"
+
+#: chat.php:11410
+msgid "Custom frame URL (placeholders: {session}, {language})"
+msgstr ""
+
+#: chat.php:11411
+msgid "Chat name"
+msgstr "チャット名"
+
+#: chat.php:11412
+msgid "Send mail using this address"
+msgstr "このアドレスを使用してメールを送信"
+
+#: chat.php:11413
+msgid "Send mail to this address"
+msgstr "このアドレスにメールを送信"
+
+#: chat.php:11414
+msgid "Nickname regex"
+msgstr "ニックネーム正規表現"
+
+#: chat.php:11415
+msgid "Password regex"
+msgstr "パスワードの正規表現"
+
+#: chat.php:11416
+#, php-format
+msgid ""
+"Custom nickname error message (empty = default; %1$d = max length, %2$s = "
+"regex)"
+msgstr ""
+
+#: chat.php:11417
+#, php-format
+msgid ""
+"Custom password error message (empty = default; %1$d = min length, %2$s = "
+"regex)"
+msgstr ""
+
+#: chat.php:11418
+msgid "Link to external CSS file (on your own server)"
+msgstr "外部CSSファイルへのリンク（自サーバー上）"
+
+#: chat.php:11419
+msgid "Meta description (best 50 - 160 characters for SEO)"
+msgstr "メタディスクリプション（SEOに最適な50〜160文字）"
+
+#: chat.php:11420
+msgid "Show this text when a user's logout is delayed"
+msgstr "ユーザーのログアウトが遅延しているときに、このテキストを表示します"
+
+#: chat.php:11421
+msgid "Prepend this text to system messages"
+msgstr "このテキストをシステムメッセージの前に追加"
+
+#: chat.php:11425
+msgid "Enable global Password"
+msgstr "グローバルパスワードを有効にする"
+
+#: bots.php:6
 msgid "Chat database is not initialized. Visit the Setup page first."
 msgstr ""
 "チャットデータベースが初期化されていません。先に設定ページにアクセスしてくだ"
 "さい。"
 
-#: bots.php:10
+#: bots.php:9
 msgid "Visit the Setup page to apply database updates before managing bots."
 msgstr ""
 "ボットを管理する前に、セットアップページでデータベースを更新してください。"
 
-#: bots.php:43 admin/dms/checkin.php:53
+#: bots.php:42 admin/dms/checkin.php:52
 msgid "Invalid form security token. Please reload the page and try again."
 msgstr ""
 "フォームのセキュリティトークンが無効です。ページを再読み込みして、もう一度お"
 "試しください。"
 
-#: bots.php:47 bots.php:129
+#: bots.php:46 bots.php:128
 msgid "Invalid bot operation."
 msgstr "無効なボット操作です。"
 
-#: bots.php:61
+#: bots.php:60
 msgid "A user or bot already has that name."
 msgstr "その名前はすでにユーザーまたはボットに使用されています。"
 
-#: bots.php:67
+#: bots.php:66
 msgid "A bot with that name already exists."
 msgstr "その名前のボットはすでに存在します。"
 
-#: bots.php:80
+#: bots.php:79
 msgid "Bot created. Copy the token now; it will not be shown again."
 msgstr ""
 "ボットを作成しました。今すぐトークンをコピーしてください。このトークンは再表"
 "示されません。"
 
-#: bots.php:87 bots.php:111
+#: bots.php:86 bots.php:110
 msgid "Invalid bot identifier."
 msgstr "無効なボット識別子です。"
 
-#: bots.php:93
+#: bots.php:92
 msgid "The selected bot does not exist or has been revoked."
 msgstr "選択したボットは存在しないか、無効化されています。"
 
-#: bots.php:101
+#: bots.php:100
 msgid "The bot token changed concurrently. Reload the page and try again."
 msgstr ""
 "ボットトークンが同時に変更されました。ページを再読み込みして、もう一度お試し"
 "ください。"
 
-#: bots.php:104
+#: bots.php:103
 msgid "Token rotated. Copy the new token now; the old token no longer works."
 msgstr ""
 "トークンを再生成しました。新しいトークンを今すぐコピーしてください。古いトー"
 "クンは使用できなくなりました。"
 
-#: bots.php:117
+#: bots.php:116
 msgid "The selected bot does not exist or has already been revoked."
 msgstr "選択したボットは存在しないか、すでに無効化されています。"
 
-#: bots.php:124
+#: bots.php:123
 msgid "Bot token revoked."
 msgstr "ボットのトークンを無効化しました。"
 
-#: bots.php:163
+#: bots.php:164
 msgid ""
 "Create bots for the API, or revoke and rotate their tokens. A token is only "
 "displayed once after creation or rotation."
@@ -2538,73 +3444,82 @@ msgstr ""
 "API用のボットを作成したり、トークンを無効化してローテーションしたりできます。"
 "トークンは作成またはローテーション後に一度だけ表示されます。"
 
-#: bots.php:164
+#: bots.php:165
 msgid "Bot API guide"
 msgstr "ボットAPIガイド"
 
-#: bots.php:169
+#: bots.php:170
 msgid "New bot token"
 msgstr "新しいボットトークン"
 
-#: bots.php:169
+#: bots.php:170
 msgid "Copy this token now. It cannot be recovered; rotate it if you lose it."
 msgstr ""
 "今すぐこのトークンをコピーしてください。復元できません。紛失した場合はロー"
 "テーションしてください。"
 
-#: bots.php:173
+#: bots.php:174
 msgid "Create a bot"
 msgstr "ボットを作成"
 
-#: bots.php:175
+#: bots.php:176
 msgid "Bot name"
 msgstr "ボット名"
 
-#: bots.php:176
+#: bots.php:177
 msgid "Create bot"
 msgstr "ボットを作成"
 
-#: bots.php:178
+#: bots.php:179
 msgid "Registered bots"
 msgstr "登録済みのボット"
 
-#: bots.php:180
+#: bots.php:181
 msgid "No bots have been created."
 msgstr "ボットはまだ作成されていません。"
 
-#: bots.php:182
-msgid "Name"
-msgstr "名前"
-
-#: bots.php:182
+#: bots.php:183
 msgid "Created by"
 msgstr "作成者"
 
-#: bots.php:182
+#: bots.php:183
 msgid "Created"
 msgstr "作成日時"
 
-#: bots.php:182
+#: bots.php:183
 msgid "Status"
 msgstr "ステータス"
 
-#: bots.php:188
+#: bots.php:183
+msgid "Last activity"
+msgstr ""
+
+#: bots.php:183
+msgid "Last read"
+msgstr ""
+
+#: bots.php:183
+#, fuzzy
+msgid "Last sent"
+msgstr "大文字と小文字を区別"
+
+#: bots.php:193
 msgid "Active"
 msgstr "有効"
 
-#: bots.php:188
+#: bots.php:193
 msgid "Revoked"
 msgstr "無効化済み"
 
-#: bots.php:190
+#: bots.php:198
 msgid "Rotate token"
 msgstr "トークンを再生成"
 
-#: bots.php:191
+#: bots.php:199
 msgid "Revoke"
 msgstr "無効化"
 
-#: admin/dms/checkin.php:42
+#: admin/dms/checkin.php:41
 msgid ""
 "DMS settings could not be authenticated. Check ENCRYPTKEY_PASS and database "
 "integrity."
@@ -2612,15 +3527,15 @@ msgstr ""
 "DMS設定を認証できませんでした。ENCRYPTKEY_PASSとデータベースの整合性を確認し"
 "てください。"
 
-#: admin/dms/checkin.php:57
+#: admin/dms/checkin.php:56
 msgid "Invalid DMS operation."
 msgstr "無効なDMS操作です。"
 
-#: admin/dms/checkin.php:73
+#: admin/dms/checkin.php:72
 msgid "Please provide valid DMS setup values."
 msgstr "有効なDMS設定値を入力してください。"
 
-#: admin/dms/checkin.php:76
+#: admin/dms/checkin.php:75
 msgid ""
 "The check-in password must be at least 12 characters and both password "
 "fields must match."
@@ -2628,7 +3543,7 @@ msgstr ""
 "チェックインパスワードは12文字以上で、2つのパスワード欄の値が一致している必要"
 "があります。"
 
-#: admin/dms/checkin.php:79
+#: admin/dms/checkin.php:78
 msgid ""
 "The separate DMS encryption password must be at least 16 characters and both "
 "password fields must match."
@@ -2636,28 +3551,28 @@ msgstr ""
 "別途設定するDMS暗号化パスワードは16文字以上で、2つのパスワード欄の値が一致し"
 "ている必要があります。"
 
-#: admin/dms/checkin.php:82 admin/dms/checkin.php:179 admin/dms/checkin.php:182
+#: admin/dms/checkin.php:81 admin/dms/checkin.php:178 admin/dms/checkin.php:181
 msgid "The check-in password and DMS encryption password must be different."
 msgstr ""
 "チェックインパスワードとDMS暗号化パスワードは異なるものにしてください。"
 
-#: admin/dms/checkin.php:85
+#: admin/dms/checkin.php:84
 msgid "PHP must support Argon2id password hashing to set up the DMS."
 msgstr ""
 "DMSをセットアップするには、PHPがArgon2idによるパスワードハッシュ化をサポート"
 "している必要があります。"
 
-#: admin/dms/checkin.php:91
+#: admin/dms/checkin.php:90
 msgid "The one-time DMS bootstrap password is incorrect."
 msgstr "DMSのワンタイムブートストラップパスワードが正しくありません。"
 
-#: admin/dms/checkin.php:94
+#: admin/dms/checkin.php:93
 msgid "The bootstrap password must be different from both new DMS passwords."
 msgstr ""
 "ブートストラップパスワードは、2つの新しいDMSパスワードのどちらとも異なる必要"
 "があります。"
 
-#: admin/dms/checkin.php:113
+#: admin/dms/checkin.php:112
 msgid ""
 "Dead man's switch configured. The first check-in is due after the selected "
 "interval."
@@ -2665,40 +3580,40 @@ msgstr ""
 "デッドマンスイッチを設定しました。最初のチェックイン期限は、選択した間隔の経"
 "過後です。"
 
-#: admin/dms/checkin.php:118
+#: admin/dms/checkin.php:117
 msgid "DMS setup failed: "
 msgstr "DMSのセットアップに失敗しました: "
 
-#: admin/dms/checkin.php:122
+#: admin/dms/checkin.php:121
 msgid "The dead man's switch is not enabled."
 msgstr "デッドマンスイッチは有効になっていません。"
 
-#: admin/dms/checkin.php:126
+#: admin/dms/checkin.php:125
 #, php-format
 msgid "Too many incorrect attempts. Try again after %s."
 msgstr "誤った試行が多すぎます。%s以降にもう一度お試しください。"
 
-#: admin/dms/checkin.php:130
+#: admin/dms/checkin.php:129
 msgid "Invalid check-in password."
 msgstr "無効なチェックインパスワードです。"
 
-#: admin/dms/checkin.php:136
+#: admin/dms/checkin.php:135
 msgid "Incorrect check-in password."
 msgstr "チェックインパスワードが正しくありません。"
 
-#: admin/dms/checkin.php:148
+#: admin/dms/checkin.php:147
 msgid "Check-in successful. The next deadline has been reset."
 msgstr "チェックインに成功しました。次の期限をリセットしました。"
 
-#: admin/dms/checkin.php:153
+#: admin/dms/checkin.php:152
 msgid "Check-in failed: "
 msgstr "チェックインに失敗しました: "
 
-#: admin/dms/checkin.php:164
+#: admin/dms/checkin.php:163
 msgid "Please provide valid DMS settings."
 msgstr "有効なDMS設定を入力してください。"
 
-#: admin/dms/checkin.php:167
+#: admin/dms/checkin.php:166
 msgid ""
 "A new check-in password must be at least 12 characters and both password "
 "fields must match."
@@ -2706,7 +3621,7 @@ msgstr ""
 "新しいチェックインパスワードは12文字以上で、両方のパスワード欄に同じパスワー"
 "ドを入力してください。"
 
-#: admin/dms/checkin.php:170
+#: admin/dms/checkin.php:169
 msgid ""
 "A new DMS encryption password must be at least 16 characters and both "
 "password fields must match."
@@ -2714,13 +3629,13 @@ msgstr ""
 "新しいDMS暗号化パスワードは16文字以上で、両方のパスワード欄に同じパスワードを"
 "入力してください。"
 
-#: admin/dms/checkin.php:173
+#: admin/dms/checkin.php:172
 msgid "Set a new check-in password when rotating the DMS encryption password."
 msgstr ""
 "DMS暗号化パスワードを変更する際は、新しいチェックインパスワードを設定してくだ"
 "さい。"
 
-#: admin/dms/checkin.php:176
+#: admin/dms/checkin.php:175
 msgid ""
 "PHP must support Argon2id password hashing to change the DMS check-in "
 "password."
@@ -2728,15 +3643,15 @@ msgstr ""
 "DMSチェックインパスワードを変更するには、PHPがArgon2idパスワードハッシュに対"
 "応している必要があります。"
 
-#: admin/dms/checkin.php:210
+#: admin/dms/checkin.php:209
 msgid "DMS settings saved."
 msgstr "DMSの設定を保存しました。"
 
-#: admin/dms/checkin.php:215
+#: admin/dms/checkin.php:214
 msgid "Saving DMS settings failed: "
 msgstr "DMSの設定の保存に失敗しました： "
 
-#: admin/dms/checkin.php:240
+#: admin/dms/checkin.php:239
 msgid ""
 "Initial setup requires the one-time Argon2id bootstrap password from admin/"
 "auth.php. Choose separate passwords for check-in and DMS encryption."
@@ -2745,49 +3660,49 @@ msgstr ""
 "ドが必要です。チェックイン用とDMS暗号化用に、それぞれ異なるパスワードを選んで"
 "ください。"
 
-#: admin/dms/checkin.php:242
+#: admin/dms/checkin.php:241
 msgid "Bootstrap password"
 msgstr "ブートストラップパスワード"
 
-#: admin/dms/checkin.php:243
+#: admin/dms/checkin.php:242
 msgid "New check-in password (12+ characters)"
 msgstr "新しいチェックインパスワード（12文字以上）"
 
-#: admin/dms/checkin.php:244
+#: admin/dms/checkin.php:243
 msgid "Confirm check-in password"
 msgstr "チェックインパスワードの確認"
 
-#: admin/dms/checkin.php:245
+#: admin/dms/checkin.php:244
 msgid "Separate DMS encryption password (16+ characters)"
 msgstr "別のDMS暗号化パスワード（16文字以上）"
 
-#: admin/dms/checkin.php:246
+#: admin/dms/checkin.php:245
 msgid "Confirm DMS encryption password"
 msgstr "DMS暗号化パスワードの確認"
 
-#: admin/dms/checkin.php:247 admin/dms/checkin.php:275
+#: admin/dms/checkin.php:246 admin/dms/checkin.php:274
 msgid "Check-in interval in hours"
 msgstr "チェックイン間隔（時間）"
 
-#: admin/dms/checkin.php:248 admin/dms/checkin.php:276
+#: admin/dms/checkin.php:247 admin/dms/checkin.php:275
 msgid "Enable the dead man's switch"
 msgstr "デッドマンスイッチを有効にする"
 
-#: admin/dms/checkin.php:249 admin/dms/checkin.php:277
+#: admin/dms/checkin.php:248 admin/dms/checkin.php:276
 msgid "Destroy chat database tables after a missed check-in (irreversible)"
 msgstr ""
 "チェックインを逃した場合にチャットのデータベーステーブルを削除する（取り消し"
 "不可）"
 
-#: admin/dms/checkin.php:250
+#: admin/dms/checkin.php:249
 msgid "Complete PHP source to replace chat.php after a missed check-in"
 msgstr "チェックインを逃した場合にchat.phpと置き換える完全なPHPソースコード"
 
-#: admin/dms/checkin.php:251
+#: admin/dms/checkin.php:250
 msgid "Set up DMS"
 msgstr "DMSを設定"
 
-#: admin/dms/checkin.php:253
+#: admin/dms/checkin.php:252
 msgid ""
 "The dead man's switch has not been configured. Only a Super-Admin can set it "
 "up."
@@ -2795,62 +3710,62 @@ msgstr ""
 "デッドマンスイッチは設定されていません。設定できるのはスーパー管理者のみで"
 "す。"
 
-#: admin/dms/checkin.php:258
+#: admin/dms/checkin.php:257
 msgid "DMS is enabled."
 msgstr "DMSは有効です。"
 
-#: admin/dms/checkin.php:260
+#: admin/dms/checkin.php:259
 #, php-format
 msgid "Next check-in deadline: %s"
 msgstr "次回チェックインの期限：%s"
 
-#: admin/dms/checkin.php:263
+#: admin/dms/checkin.php:262
 #, php-format
 msgid "Last missed deadline: %s"
 msgstr "最後に期限を過ぎた日時：%s"
 
-#: admin/dms/checkin.php:266
+#: admin/dms/checkin.php:265
 msgid "DMS check-in password"
 msgstr "DMSチェックインパスワード"
 
-#: admin/dms/checkin.php:267
+#: admin/dms/checkin.php:266
 msgid "Check in"
 msgstr "チェックインする"
 
-#: admin/dms/checkin.php:269
+#: admin/dms/checkin.php:268
 msgid "DMS is disabled."
 msgstr "DMSは無効になっています。"
 
-#: admin/dms/checkin.php:272
+#: admin/dms/checkin.php:271
 msgid "DMS settings"
 msgstr "DMS設定"
 
-#: admin/dms/checkin.php:273
+#: admin/dms/checkin.php:272
 #, php-format
 msgid "Last successful check-in: %s"
 msgstr "最後にチェックインに成功した日時：%s"
 
-#: admin/dms/checkin.php:278
+#: admin/dms/checkin.php:277
 msgid "Replacement PHP source"
 msgstr "置換用PHPソース"
 
-#: admin/dms/checkin.php:279
+#: admin/dms/checkin.php:278
 msgid "New check-in password (leave blank to keep current)"
 msgstr "新しいチェックインパスワード（現在のパスワードを保持する場合は空欄）"
 
-#: admin/dms/checkin.php:280
+#: admin/dms/checkin.php:279
 msgid "Confirm new check-in password"
 msgstr "新しいチェックインパスワードの確認"
 
-#: admin/dms/checkin.php:281
+#: admin/dms/checkin.php:280
 msgid "New DMS encryption password (leave blank to keep current)"
 msgstr "新しいDMS暗号化パスワード（現在のパスワードを保持する場合は空欄）"
 
-#: admin/dms/checkin.php:282
+#: admin/dms/checkin.php:281
 msgid "Confirm new DMS encryption password"
 msgstr "新しいDMS暗号化パスワードの確認"
 
-#: admin/dms/checkin.php:283
+#: admin/dms/checkin.php:282
 msgid "Save DMS settings"
 msgstr "DMS設定を保存"
 

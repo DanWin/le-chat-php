@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 23:30+0100\n"
+"POT-Creation-Date: 2026-12-22 17:30+0100\n"
 "PO-Revision-Date: 2026-11-30 16:38+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Polish <https://weblate.danwin1210.de/projects/DanWin/le-chat-"
@@ -25,557 +25,339 @@ msgstr ""
 msgid "The %s extension of PHP is required, please install it first."
 msgstr "Wymagana jest wtyczka %s PHP. Zainstaluj ją najpierw."
 
-#: chat.php:366
-msgid "Invalid room name or access level."
-msgstr "Nieprawidłowa nazwa pokoju lub poziom dostępu."
+#: chat.php:438
+#, fuzzy
+msgid "Invalid encrypted room data."
+msgstr "Nieprawidłowa zawartość zaszyfrowanej bazy danych."
 
-#: chat.php:371
+#: chat.php:551
+#, fuzzy
+msgid "Invalid room name or expiration."
+msgstr "Nieprawidłowa nazwa roli lub uprawnienia."
+
+#: chat.php:554 chat.php:700
 msgid "A room with that name already exists."
 msgstr "Pokój o tej nazwie już istnieje."
 
-#: chat.php:377 chat.php:489
-msgid "The selected role does not exist."
-msgstr "Wybrana rola nie istnieje."
+#: chat.php:558
+#, fuzzy
+msgid "Invalid group chat members."
+msgstr "Nieprawidłowa nazwa roli lub uprawnienia."
 
-#: chat.php:390
-msgid "Room created."
+#: chat.php:572
+msgid "Choose at least one other member for the group chat."
+msgstr ""
+
+#: chat.php:578
+#, fuzzy
+msgid "Group chat created."
 msgstr "Pokój został utworzony."
 
-#: chat.php:400
-msgid "Manage chatrooms"
-msgstr "Zarządzaj pokojami czatu"
+#: chat.php:595 chat.php:9322
+msgid "Private group chat"
+msgstr ""
 
-#: chat.php:404
-msgid "Create a room"
-msgstr "Utwórz pokój"
+#: chat.php:643 chat.php:4031
+#, fuzzy
+msgid "Group chats"
+msgstr "Usuń czat"
 
-#: chat.php:405
-msgid "Room name"
-msgstr "Nazwa pokoju"
+#: chat.php:647
+msgid "Create a private group chat"
+msgstr ""
 
-#: chat.php:406 chat.php:419
-msgid "Minimum built-in role"
-msgstr "Minimalna wbudowana rola"
+#: chat.php:648
+#, fuzzy
+msgid "Group chat name"
+msgstr "Nazwa czatu"
 
-#: chat.php:406
-msgid "Guest"
-msgstr "Gość"
+#: chat.php:649
+msgid "Expires after"
+msgstr ""
 
-#: chat.php:406 chat.php:543 chat.php:554 chat.php:565
-msgid "Member"
-msgstr "Członek"
+#: chat.php:650 chat.php:758
+msgid "1 hour"
+msgstr ""
 
-#: chat.php:406
-msgid "Moderator"
-msgstr "Moderator"
+#: chat.php:650 chat.php:758
+msgid "6 hours"
+msgstr ""
 
-#: chat.php:406 chat.php:3437 chat.php:3687
-msgid "Admin"
-msgstr "Admin"
+#: chat.php:650 chat.php:758
+msgid "24 hours"
+msgstr ""
 
-#: chat.php:407
-msgid "Restrict to custom role"
-msgstr "Ogranicz do niestandardowej roli"
+#: chat.php:650 chat.php:758
+msgid "7 days"
+msgstr ""
 
-#: chat.php:407
-msgid "No additional restriction"
-msgstr "Brak dodatkowych ograniczeń"
+#: chat.php:650 chat.php:758
+msgid "30 days"
+msgstr ""
 
-#: chat.php:412
-msgid "Create room"
-msgstr "Utwórz pokój"
+#: chat.php:653 chat.php:2825 chat.php:2836 chat.php:3190 chat.php:4020
+#: chat.php:5792 chat.php:5817
+msgid "Members"
+msgstr "Członkowie"
 
-#: chat.php:413
-msgid "Existing rooms"
-msgstr "Istniejące pokoje"
+#: chat.php:661
+#, fuzzy
+msgid "Create group chat"
+msgstr "Utwórz bota"
 
-#: chat.php:421
-msgid "Custom roles"
-msgstr "Role niestandardowe"
+#: chat.php:664 chat.php:4037
+#, fuzzy
+msgid "Joinable group chats"
+msgstr "Wyłącz czat"
 
-#: chat.php:425 chat.php:571 chat.php:6314 chat.php:6363 bots.php:199
-#: admin/dms/checkin.php:287
+#: chat.php:666 chat.php:4039
+msgid "Join"
+msgstr ""
+
+#: chat.php:670 chat.php:779 chat.php:925 chat.php:9052 chat.php:9077
+#: chat.php:9524 chat.php:9655 chat.php:9704 bots.php:207
+#: admin/dms/checkin.php:286
 msgid "Return to chat"
 msgstr "Wróć do czatu"
 
-#: chat.php:442 chat.php:462
+#: chat.php:691
+msgid "Invalid room name or access level."
+msgstr "Nieprawidłowa nazwa pokoju lub poziom dostępu."
+
+#: chat.php:694
+msgid "Group chats must be restricted to members or staff."
+msgstr ""
+
+#: chat.php:697
+#, fuzzy
+msgid "Invalid room expiration."
+msgstr "Nieprawidłowa operacja dotycząca bota."
+
+#: chat.php:706 chat.php:843
+msgid "The selected role does not exist."
+msgstr "Wybrana rola nie istnieje."
+
+#: chat.php:733
+msgid "Room created."
+msgstr "Pokój został utworzony."
+
+#: chat.php:743
+msgid "Manage chatrooms"
+msgstr "Zarządzaj pokojami czatu"
+
+#: chat.php:747
+msgid "Create a room"
+msgstr "Utwórz pokój"
+
+#: chat.php:748
+msgid "Room name"
+msgstr "Nazwa pokoju"
+
+#: chat.php:749 chat.php:765
+msgid "Minimum built-in role"
+msgstr "Minimalna wbudowana rola"
+
+#: chat.php:749
+msgid "Guest"
+msgstr "Gość"
+
+#: chat.php:749 chat.php:897 chat.php:908 chat.php:919
+msgid "Member"
+msgstr "Członek"
+
+#: chat.php:749
+msgid "Moderator"
+msgstr "Moderator"
+
+#: chat.php:749 chat.php:5478 chat.php:5803
+msgid "Admin"
+msgstr "Admin"
+
+#: chat.php:750
+msgid "Restrict to custom role"
+msgstr "Ogranicz do niestandardowej roli"
+
+#: chat.php:750
+msgid "No additional restriction"
+msgstr "Brak dodatkowych ograniczeń"
+
+#: chat.php:756
+msgid "Create as a private group chat"
+msgstr ""
+
+#: chat.php:757
+msgid "Allow members to join this group chat"
+msgstr ""
+
+#: chat.php:758
+msgid "Expiration"
+msgstr ""
+
+#: chat.php:758
+msgid "Never"
+msgstr ""
+
+#: chat.php:758
+msgid "Create room"
+msgstr "Utwórz pokój"
+
+#: chat.php:759
+msgid "Existing rooms"
+msgstr "Istniejące pokoje"
+
+#: chat.php:767
+msgid "Custom roles"
+msgstr "Role niestandardowe"
+
+#: chat.php:775
+msgid "Expires"
+msgstr ""
+
+#: chat.php:796 chat.php:816
 msgid "Invalid role name or permissions."
 msgstr "Nieprawidłowa nazwa roli lub uprawnienia."
 
-#: chat.php:449 chat.php:469
+#: chat.php:803 chat.php:823
 msgid "A role with that name already exists."
 msgstr "Rola o tej nazwie już istnieje."
 
-#: chat.php:454
+#: chat.php:808
 msgid "Role created."
 msgstr "Utworzono rolę."
 
-#: chat.php:474
+#: chat.php:828
 msgid "Role updated."
 msgstr "Rola została zaktualizowana."
 
-#: chat.php:483
+#: chat.php:837
 msgid "Choose an existing member and role."
 msgstr "Wybierz istniejącego członka i rolę."
 
-#: chat.php:503
+#: chat.php:857
 msgid "Role assigned."
 msgstr "Przypisano rolę."
 
-#: chat.php:503
+#: chat.php:857
 msgid "Role removed."
 msgstr "Rola została usunięta."
 
-#: chat.php:515
+#: chat.php:869
 msgid "Review reported messages"
 msgstr "Przejrzyj zgłoszone wiadomości"
 
-#: chat.php:516
+#: chat.php:870
 msgid "View the staff log"
 msgstr "Wyświetl dziennik personelu"
 
-#: chat.php:517
+#: chat.php:871
 msgid "Create restricted chatrooms"
 msgstr "Twórz pokoje czatu z ograniczonym dostępem"
 
-#: chat.php:518 chat.php:2426 bots.php:162
+#: chat.php:872 chat.php:4058 bots.php:163
 msgid "Manage bots"
 msgstr "Zarządzaj botami"
 
-#: chat.php:521
+#: chat.php:875
 msgid "Manage custom roles"
 msgstr "Zarządzaj niestandardowymi rolami"
 
-#: chat.php:525
+#: chat.php:879
 msgid "Create a role"
 msgstr "Utwórz rolę"
 
-#: chat.php:526 chat.php:535
+#: chat.php:880 chat.php:889
 msgid "Role name"
 msgstr "Nazwa roli"
 
-#: chat.php:526 chat.php:535
+#: chat.php:880 chat.php:889
 msgid "Permissions"
 msgstr "Uprawnienia"
 
-#: chat.php:530
+#: chat.php:884
 msgid "Create role"
 msgstr "Utwórz rolę"
 
-#: chat.php:531
+#: chat.php:885
 msgid "Existing roles"
 msgstr "Istniejące role"
 
-#: chat.php:540
+#: chat.php:894
 msgid "Save role"
 msgstr "Zapisz rolę"
 
-#: chat.php:542
+#: chat.php:896
 msgid "Assign a role"
 msgstr "Przypisz rolę"
 
-#: chat.php:548 chat.php:559 chat.php:565
+#: chat.php:902 chat.php:913 chat.php:919
 msgid "Role"
 msgstr "Rola"
 
-#: chat.php:553
+#: chat.php:907
 msgid "Assign"
 msgstr "Przypisz"
 
-#: chat.php:564
+#: chat.php:918
 msgid "Remove role"
 msgstr "Usuń rolę"
 
-#: chat.php:565
+#: chat.php:919
 msgid "Current role assignments"
 msgstr "Obecne przypisania ról"
 
-#: chat.php:582
-msgid "Enable applicants"
-msgstr "Włącz kandydatów"
-
-#: chat.php:583 chat.php:3307
-msgid "Embed images"
-msgstr "Osadzaj obrazy"
-
-#: chat.php:584 chat.php:3301
-msgid "Show Timestamps"
-msgstr "Pokaż znaczniki czasu"
-
-#: chat.php:585
-msgid "Show session-IP"
-msgstr "Pokaż adres IP sesji"
-
-#: chat.php:586
-msgid "Members can kick, if no moderator is present"
-msgstr "Użytkownicy mogą wyrzucać innych, jeśli nie ma moderatora"
-
-#: chat.php:587
-msgid "Members can always kick"
-msgstr "Użytkownicy zawsze mogą wyrzucać innych"
-
-#: chat.php:588
-msgid "Force redirection"
-msgstr "Wymuś przekierowanie"
-
-#: chat.php:589 chat.php:3310
-msgid "Incognito mode"
-msgstr "Tryb incognito"
-
-#: chat.php:590
-msgid "Send mail on new public message"
-msgstr "Wysyłaj e-mail o nowej wiadomości publicznej"
-
-#: chat.php:591
-msgid "Fallback to waiting room, if no moderator is present to approve guests"
-msgstr "Przejdź do poczekalni, jeśli nie ma moderatora, który zatwierdzi gości"
-
-#: chat.php:592
-msgid "Disable Guests private messages"
-msgstr "Wyłącz prywatne wiadomości dla gości"
-
-#: chat.php:593
-msgid "Disable private messages"
-msgstr "Wyłącz wiadomości prywatne"
-
-#: chat.php:594 chat.php:3322
-msgid "Enable offline inbox"
-msgstr "Włącz skrzynkę odbiorczą offline"
-
-#: chat.php:595
-msgid "Show a greeting message before showing the messages"
-msgstr "Pokaż wiadomość powitalną przed wyświetleniem wiadomości"
-
-#: chat.php:596 chat.php:3303
-msgid "Sort messages from top to bottom"
-msgstr "Sortuj wiadomości od góry do dołu"
-
-#: chat.php:597 chat.php:3304
-msgid "Hide list of chatters"
-msgstr "Ukryj listę uczestników czatu"
-
-#: chat.php:598 chat.php:2505 chat.php:2519
-msgid "Personal notes"
-msgstr "Notatki osobiste"
-
-#: chat.php:599 chat.php:2508 chat.php:2522 chat.php:3190
-msgid "Public notes"
-msgstr "Notatki publiczne"
-
-#: chat.php:600
-msgid "Apply kick filter on moderators"
-msgstr "Zastosuj filtr wyrzucania wobec moderatorów"
-
-#: chat.php:601
-msgid "Show who kicks people or purges all messages."
-msgstr "Pokaż, kto wyrzuca użytkowników lub usuwa wszystkie wiadomości."
-
-#: chat.php:602
-msgid "Hide reload post box button"
-msgstr "Ukryj przycisk ponownego wczytywania pola wpisu"
-
-#: chat.php:603
-msgid "Hide reload messages button"
-msgstr "Ukryj przycisk ponownego wczytywania wiadomości"
-
-#: chat.php:604
-msgid "Hide profile button"
-msgstr "Ukryj przycisk profilu"
-
-#: chat.php:605
-msgid "Hide admin button"
-msgstr "Ukryj przycisk administratora"
-
-#: chat.php:606
-msgid "Hide notes button"
-msgstr "Ukryj przycisk notatek"
-
-#: chat.php:607
-msgid "Prevent ignoring staff members"
+#: chat.php:990
+msgid "Christmas"
 msgstr ""
 
-#: chat.php:608
-#, fuzzy
-msgid "Enable message reporting"
-msgstr "Maksymalna długość wiadomości"
-
-#: chat.php:609
-#, fuzzy
-msgid "Enable message replies"
-msgstr "Włącz kandydatów"
-
-#: chat.php:610
-#, fuzzy
-msgid "Enable message reactions"
-msgstr "Domyślny czas ponownego wczytywania wiadomości (w sekundach)"
-
-#: chat.php:611
-msgid "Hide clone button"
-msgstr "Ukryj przycisk klonowania"
-
-#: chat.php:612
-msgid "Hide rearrange button"
-msgstr "Ukryj przycisk zmiany kolejności"
-
-#: chat.php:613
-msgid "Hide help button"
-msgstr "Ukryj przycisk pomocy"
-
-#: chat.php:614
-msgid "Apply postbox delete button globally"
-msgstr "Zastosuj globalnie przycisk usuwania pola wpisu"
-
-#: chat.php:617 chat.php:3269
-msgid "Background colour"
-msgstr "Kolor tła"
-
-#: chat.php:618 chat.php:3266
-msgid "Font colour"
-msgstr "Kolor czcionki"
-
-#: chat.php:621
-msgid "Entrance"
-msgstr "Wejście"
-
-#: chat.php:622
-msgid "Leaving"
-msgstr "Wyjście"
-
-#: chat.php:623
-msgid "Member registered"
-msgstr "Rejestracja członka"
-
-#: chat.php:624
-msgid "Applicant registered"
-msgstr "Rejestracja kandydata"
-
-#: chat.php:625
-msgid "Kicked"
-msgstr "Wyrzucono"
-
-#: chat.php:626
-msgid "Multiple kicked"
-msgstr "Wielu wyrzuconych"
-
-#: chat.php:627
-msgid "All kicked"
-msgstr "Wszyscy wyrzuceni"
-
-#: chat.php:628
-msgid "Room cleaned"
-msgstr "Pokój wyczyszczony"
-
-#: chat.php:629
-msgid "Message to all"
-msgstr "Wiadomość do wszystkich"
-
-#: chat.php:630
-msgid "Message to members only"
-msgstr "Wiadomość tylko do członków"
-
-#: chat.php:631
-msgid "Message to staff only"
-msgstr "Wiadomość tylko do obsługi"
-
-#: chat.php:632
-msgid "Message to admins only"
-msgstr "Wiadomość tylko do administratorów"
-
-#: chat.php:633
-msgid "Private message"
-msgstr "Wiadomość prywatna"
-
-#: chat.php:634
-msgid "Attachement"
-msgstr "Załącznik"
-
-#: chat.php:637
-msgid "Member timeout (minutes)"
-msgstr "Czas blokady członka (minuty)"
-
-#: chat.php:638
-msgid "Guest timeout (minutes)"
-msgstr "Czas blokady gościa (minuty)"
-
-#: chat.php:639
-msgid "Kick penalty (minutes)"
-msgstr "Kara za wyrzucenie (minuty)"
-
-#: chat.php:640
-msgid "Waiting room time (seconds)"
-msgstr "Czas w poczekalni (sekundy)"
-
-#: chat.php:641
-msgid "Logout delay (seconds)"
-msgstr "Opóźnienie wylogowania (sekundy)"
-
-#: chat.php:642
-msgid "Captcha timeout (seconds)"
-msgstr "Limit czasu CAPTCHA (sekundy)"
-
-#: chat.php:643
-msgid "Message timeout (minutes)"
-msgstr "Limit czasu wiadomości (minuty)"
-
-#: chat.php:644
-msgid "Message limit (public)"
-msgstr "Limit wiadomości (publicznych)"
-
-#: chat.php:645
-msgid "Maximal message length"
-msgstr "Maksymalna długość wiadomości"
-
-#: chat.php:646
-msgid "Maximal nickname length"
-msgstr "Maksymalna długość pseudonimu"
-
-#: chat.php:647
-msgid "Minimal password length"
-msgstr "Minimalna długość hasła"
-
-#: chat.php:648
-msgid "Default message reload time (seconds)"
-msgstr "Domyślny czas ponownego wczytywania wiadomości (w sekundach)"
-
-#: chat.php:649
-msgid "Number of notes revisions to keep"
-msgstr "Liczba wersji notatek do zachowania"
-
-#: chat.php:650
-msgid "Maximum upload size in KB"
-msgstr "Maksymalny rozmiar przesyłanego pliku w KB"
-
-#: chat.php:651
-msgid "Enable file uploads"
-msgstr "Włącz przesyłanie plików"
-
-#: chat.php:652
-msgid "Lowest refresh rate"
-msgstr "Najniższa częstotliwość odświeżania"
-
-#: chat.php:653
-msgid "Highest refresh rate"
-msgstr "Najwyższa częstotliwość odświeżania"
-
-#: chat.php:656
-msgid "Rules (html)"
-msgstr "Reguły (HTML)"
-
-#: chat.php:657
-msgid "CSS Style"
-msgstr "Styl CSS"
-
-#: chat.php:658
-msgid "Chat disabled message (html)"
-msgstr "Komunikat o wyłączonym czacie (HTML)"
-
-#: chat.php:661
-#, fuzzy, php-format
-msgid ""
-"<a target=\"_blank\" href=\"%s\" rel=\"noopener noreferrer\">Date formating</"
-"a>"
+#: chat.php:1054
+msgid "Easter"
 msgstr ""
-"<a target=\"_blank\" href=\"https://php.net/manual/en/"
-"function.date.php#refsect1-function.date-parameters\" rel=\"noopener "
-"noreferrer\">Formatowanie daty</a>"
 
-#: chat.php:662
-msgid "Characters used in Captcha"
-msgstr "Znaki używane w CAPTCHA"
-
-#: chat.php:663
-msgid "File name or path and file name for optional GD font for captcha"
+#: chat.php:1140
+msgid "Ocean"
 msgstr ""
-"Nazwa pliku lub ścieżka i nazwa pliku opcjonalnej czcionki GD dla CAPTCHA"
 
-#: chat.php:664
-msgid "Font name or path and filename for TrueType font used in some captchas"
+#: chat.php:1203
+msgid "Cyberpunk"
 msgstr ""
-"Nazwa lub ścieżka i nazwa pliku czcionki TrueType używanej w niektórych "
-"CAPTCHA"
 
-#: chat.php:665
-msgid "Custom redirection script"
-msgstr "Niestandardowy skrypt przekierowania"
+#: chat.php:1267
+msgid "Sunset"
+msgstr ""
 
-#: chat.php:666
-msgid "Chat name"
-msgstr "Nazwa czatu"
+#: chat.php:1329
+msgid "Sakura"
+msgstr ""
 
-#: chat.php:667
-msgid "Send mail using this address"
-msgstr "Wysyłaj wiadomości e-mail z tego adresu"
+#: chat.php:1404
+msgid "Vintage Paper"
+msgstr ""
 
-#: chat.php:668
-msgid "Send mail to this address"
-msgstr "Wysyłaj wiadomości e-mail na ten adres"
+#: chat.php:1738 chat.php:2177 chat.php:2199 chat.php:2216 chat.php:2366
+#: chat.php:2487 chat.php:5369
+msgid "Disabled"
+msgstr "Wyłączone"
 
-#: chat.php:669
-msgid "Nickname regex"
-msgstr "Wyrażenie regularne dla pseudonimu"
+#: chat.php:1740
+#, php-format
+msgid "Sound %d"
+msgstr ""
 
-#: chat.php:670
-msgid "Password regex"
-msgstr "Wyrażenie regularne dla hasła"
+#: chat.php:1744
+#, php-format
+msgid "Preview sound %d"
+msgstr ""
 
-#: chat.php:671
-msgid "Link to external CSS file (on your own server)"
-msgstr "Link do zewnętrznego pliku CSS (na własnym serwerze)"
-
-#: chat.php:672
-msgid "Meta description (best 50 - 160 characters for SEO)"
-msgstr "Opis meta (najlepiej 50–160 znaków dla SEO)"
-
-#: chat.php:673
-msgid "Show this text when a user's logout is delayed"
-msgstr "Pokaż ten tekst, gdy wylogowanie użytkownika jest opóźnione"
-
-#: chat.php:674
-msgid "Prepend this text to system messages"
-msgstr "Dodaj ten tekst na początku komunikatów systemowych"
-
-#: chat.php:677 chat.php:1259 chat.php:1875
-msgid "Change Guestaccess"
-msgstr "Zmień dostęp dla gości"
-
-#: chat.php:678
-msgid "Enable global Password"
-msgstr "Włącz hasło globalne"
-
-#: chat.php:679 chat.php:1289 chat.php:3562 chat.php:3583
-msgid "Global Password:"
-msgstr "Hasło globalne:"
-
-#: chat.php:680 chat.php:1350
-msgid "Captcha"
-msgstr "CAPTCHA"
-
-#: chat.php:681 chat.php:1306 chat.php:1366
-msgid "Only for guests"
-msgstr "Tylko dla gości"
-
-#: chat.php:682 chat.php:1870
-msgid "Topic"
-msgstr "Temat"
-
-#: chat.php:683 chat.php:1312
-msgid "Let guests register themselves"
-msgstr "Pozwól gościom samodzielnie się rejestrować"
-
-#: chat.php:684 chat.php:1433
-msgid "Default time zone"
-msgstr "Domyślna strefa czasowa"
-
-#: chat.php:887 chat.php:1750 chat.php:6745 chat.php:6957
+#: chat.php:1765 chat.php:3012 chat.php:10347 chat.php:10590
 msgid "Initial Setup"
 msgstr "Konfiguracja początkowa"
 
-#: chat.php:907
+#: chat.php:1785
 #, php-format
 msgid "Redirecting to: %s"
 msgstr "Przekierowanie do: %s"
 
-#: chat.php:914
+#: chat.php:1792
 #, php-format
 msgid ""
 "Dangerous non-http link requested, copy paste this link if you are really "
@@ -584,90 +366,208 @@ msgstr ""
 "Zażądano niebezpiecznego linku innego niż HTTP. Skopiuj i wklej ten link, "
 "jeśli masz pewność: %s"
 
-#: chat.php:916
+#: chat.php:1794
 #, php-format
 msgid "Non-http link requested: %s"
 msgstr "Zażądano linku innego niż HTTP: %s"
 
-#: chat.php:918
+#: chat.php:1796
 #, php-format
 msgid "If it's not working, try this one: %s"
 msgstr "Jeśli nie działa, spróbuj tego linku: %s"
 
-#: chat.php:928
+#: chat.php:1806
 msgid "Access denied"
 msgstr "Odmowa dostępu"
 
-#: chat.php:928
+#: chat.php:1806
 #, php-format
 msgid "You are logged in as %s and don't have access to this section."
 msgstr "Zalogowano jako %s i nie masz dostępu do tej sekcji."
 
-#: chat.php:930 chat.php:1486 chat.php:1861 chat.php:2043
+#: chat.php:1808 chat.php:2508 chat.php:3123 chat.php:3317
 msgid "Logout"
 msgstr "Wyloguj się"
 
-#: chat.php:962
+#: chat.php:1840
 msgid "Type the characters connected by dotted lines:"
 msgstr "Wpisz znaki połączone kropkowanymi liniami:"
 
-#: chat.php:964
+#: chat.php:1842
 msgid "Type the five largest characters:"
 msgstr "Wpisz pięć największych znaków:"
 
-#: chat.php:966
+#: chat.php:1844
 msgid "Type "
 msgstr "Wpisz "
 
-#: chat.php:967
+#: chat.php:1845
 msgid "Type the characters in the image:"
 msgstr "Wpisz znaki z obrazka:"
 
-#: chat.php:1255
+#: chat.php:2133
 msgid "Chat Setup"
 msgstr "Konfiguracja czatu"
 
-#: chat.php:1265 chat.php:1883
+#: chat.php:2140 chat.php:3148 chat.php:11424
+msgid "Change Guestaccess"
+msgstr "Zmień dostęp dla gości"
+
+#: chat.php:2146 chat.php:3156
 msgid "Allow"
 msgstr "Zezwól"
 
-#: chat.php:1270 chat.php:1888
+#: chat.php:2151 chat.php:3161
 msgid "Allow with waitingroom"
 msgstr "Zezwól z poczekalnią"
 
-#: chat.php:1275 chat.php:1893
+#: chat.php:2156 chat.php:3166
 msgid "Require moderator approval"
 msgstr "Wymagaj zatwierdzenia przez moderatora"
 
-#: chat.php:1280 chat.php:1898
+#: chat.php:2161 chat.php:3171
 msgid "Only members"
 msgstr "Tylko członkowie"
 
-#: chat.php:1285 chat.php:1901
+#: chat.php:2166 chat.php:3174
 msgid "Disable chat"
 msgstr "Wyłącz czat"
 
-#: chat.php:1296 chat.php:1318 chat.php:1373 chat.php:1467 chat.php:3328
-msgid "Disabled"
-msgstr "Wyłączone"
+#: chat.php:2170 chat.php:5624 chat.php:5645 chat.php:11426
+msgid "Global Password:"
+msgstr "Hasło globalne:"
 
-#: chat.php:1301 chat.php:1361 chat.php:1472 chat.php:3318
+#: chat.php:2182 chat.php:2354 chat.php:2492 chat.php:5359
 msgid "Enabled"
 msgstr "Włączone"
 
-#: chat.php:1323
+#: chat.php:2187 chat.php:2359 chat.php:11428
+msgid "Only for guests"
+msgstr "Tylko dla gości"
+
+#: chat.php:2193 chat.php:11430
+msgid "Let guests register themselves"
+msgstr "Pozwól gościom samodzielnie się rejestrować"
+
+#: chat.php:2204
 msgid "As applicant"
 msgstr "Jako kandydat"
 
-#: chat.php:1328
+#: chat.php:2209
 msgid "As member"
 msgstr "Jako członek"
 
-#: chat.php:1331
+#: chat.php:2212 chat.php:11434
+msgid "Enable file uploads"
+msgstr "Włącz przesyłanie plików"
+
+#: chat.php:2217 chat.php:5374
+msgid "For everyone"
+msgstr "Dla wszystkich"
+
+#: chat.php:2218 chat.php:5058
+msgid "Members only"
+msgstr "Tylko członkowie"
+
+#: chat.php:2219
+#, fuzzy
+msgid "Moderators only"
+msgstr "Moderator"
+
+#: chat.php:2220 chat.php:5072
+msgid "Admin only"
+msgstr "Tylko administrator"
+
+#: chat.php:2231 chat.php:11435
+msgid "Chatters list verbosity"
+msgstr ""
+
+#: chat.php:2235
+msgid "Distinguish admins, mods, members, and guests"
+msgstr ""
+
+#: chat.php:2236
+msgid "Distinguish members and guests only"
+msgstr ""
+
+#: chat.php:2237
+msgid "No distinguishing"
+msgstr ""
+
+#: chat.php:2248
 msgid "System messages"
 msgstr "Wiadomości systemowe"
 
-#: chat.php:1353 chat.php:1703
+#: chat.php:2260 chat.php:2454 chat.php:3135
+msgid "Enter text for each language (leave blank to use default):"
+msgstr ""
+
+#: chat.php:2265 chat.php:2459 chat.php:3140
+msgid "Leave blank to use default value"
+msgstr ""
+
+#: chat.php:2270 chat.php:2464 chat.php:3144
+msgid "Default (fallback):"
+msgstr ""
+
+#: chat.php:2288 chat.php:11436
+msgid "Theme selector"
+msgstr ""
+
+#: chat.php:2289
+msgid "Default (existing colours and CSS)"
+msgstr ""
+
+#: chat.php:2290
+msgid "Built-in themes"
+msgstr ""
+
+#: chat.php:2300
+#, fuzzy
+msgid "Custom themes"
+msgstr "Role niestandardowe"
+
+#: chat.php:2315 chat.php:11437
+msgid "Additional themes"
+msgstr ""
+
+#: chat.php:2316
+msgid ""
+"Themes apply globally. The default option continues to use the background "
+"colour, font colour, and CSS settings above. Built-in themes are ready to "
+"use; save custom themes before selecting them."
+msgstr ""
+
+#: chat.php:2317 bots.php:183
+msgid "Name"
+msgstr "Nazwa"
+
+#: chat.php:2317 chat.php:5310 chat.php:11357
+msgid "Background colour"
+msgstr "Kolor tła"
+
+#: chat.php:2317 chat.php:5307 chat.php:11358
+msgid "Font colour"
+msgstr "Kolor czcionki"
+
+#: chat.php:2317
+msgid "CSS"
+msgstr ""
+
+#: chat.php:2317 chat.php:3611
+#, fuzzy
+msgid "Remove"
+msgstr "Usuń rolę"
+
+#: chat.php:2340
+msgid "Save themes and add another"
+msgstr ""
+
+#: chat.php:2343 chat.php:11427
+msgid "Captcha"
+msgstr "CAPTCHA"
+
+#: chat.php:2346 chat.php:2818
 #, php-format
 msgid ""
 "The %s extension of PHP is required for this feature. Please install it "
@@ -675,156 +575,201 @@ msgid ""
 msgstr ""
 "Do tej funkcji wymagane jest rozszerzenie PHP %s. Zainstaluj je najpierw."
 
-#: chat.php:1378
+#: chat.php:2371
 msgid "Accessible"
 msgstr "Dostępny"
 
-#: chat.php:1383
+#: chat.php:2376
 msgid "Simple"
 msgstr "Łatwy"
 
-#: chat.php:1388
+#: chat.php:2381
 msgid "Moderate"
 msgstr "Umiarkowany"
 
-#: chat.php:1393
+#: chat.php:2386
 msgid "Hard"
 msgstr "Trudny"
 
-#: chat.php:1398
+#: chat.php:2391
 msgid "Extreme"
 msgstr "Ekstremalny"
 
-#: chat.php:1403
+#: chat.php:2396
 msgid "TrueType with solid shapes"
 msgstr "TrueType z wypełnionymi kształtami"
 
-#: chat.php:1408
+#: chat.php:2401
 msgid "TrueType with hollow shapes"
 msgstr "TrueType z pustymi kształtami"
 
-#: chat.php:1413
+#: chat.php:2406
 msgid "TrueType with spurious characters"
 msgstr "TrueType z zakłócającymi znakami"
 
-#: chat.php:1418
+#: chat.php:2411
 msgid "TrueType with spurious characters, monochrome"
 msgstr "TrueType z dodatkowymi znakami, monochromatyczny"
 
-#: chat.php:1423
+#: chat.php:2416
 msgid "TrueType on plaid background"
 msgstr "TrueType na kraciastym tle"
 
-#: chat.php:1428
+#: chat.php:2421
 msgid "TrueType on plaid background with spurious characters"
 msgstr "TrueType na kraciastym tle z zakłócającymi znakami"
 
-#: chat.php:1477 chat.php:2184 chat.php:2246
+#: chat.php:2426 chat.php:11431
+msgid "Default time zone"
+msgstr "Domyślna strefa czasowa"
+
+#: chat.php:2441 chat.php:11432
+msgid "Default sound for new room messages"
+msgstr ""
+
+#: chat.php:2442 chat.php:11433
+#, fuzzy
+msgid "Default sound for private messages"
+msgstr "Wyślij prywatną wiadomość"
+
+#: chat.php:2497 chat.php:3602 chat.php:3637 chat.php:3699 chat.php:3741
 msgid "Apply"
 msgstr "Zastosuj"
 
-#: chat.php:1481 chat.php:1700
+#: chat.php:2501 chat.php:2815
 msgid "Backup and restore"
 msgstr "Tworzenie kopii zapasowej i przywracanie"
 
-#: chat.php:1483
+#: chat.php:2503
 msgid "Destroy chat"
 msgstr "Usuń czat"
 
-#: chat.php:1506
+#: chat.php:2505
+#, fuzzy
+msgid "Renumber IDs"
+msgstr "Członkowie"
+
+#: chat.php:2528
 msgid "The backup is invalid or could not be decrypted."
 msgstr "Kopia zapasowa jest nieprawidłowa lub nie można jej odszyfrować."
 
-#: chat.php:1707 chat.php:1716
+#: chat.php:2561 chat.php:2568
+msgid "The nickname filter backup is invalid."
+msgstr ""
+
+#: chat.php:2822 chat.php:2833
 msgid "Settings"
 msgstr "Ustawienia"
 
-#: chat.php:1708 chat.php:1717 chat.php:1862 chat.php:2174 chat.php:2211
-#: chat.php:2258
+#: chat.php:2823 chat.php:2834 chat.php:3124 chat.php:3627 chat.php:3664
+#: chat.php:3711 chat.php:3755
 msgid "Filter"
 msgstr "Filtruj"
 
-#: chat.php:1709 chat.php:1718 chat.php:1918 chat.php:3697
-msgid "Members"
-msgstr "Członkowie"
+#: chat.php:2824 chat.php:2835 chat.php:3124
+#, fuzzy
+msgid "Nickname filter"
+msgstr "Pseudonim"
 
-#: chat.php:1710 chat.php:1719 chat.php:3440 chat.php:3448
+#: chat.php:2826 chat.php:2837 chat.php:5481 chat.php:5489
 msgid "Notes"
 msgstr "Notatki"
 
-#: chat.php:1711
+#: chat.php:2827 chat.php:2838
+msgid "Bots"
+msgstr ""
+
+#: chat.php:2828
 msgid "Backup"
 msgstr "Kopia zapasowa"
 
-#: chat.php:1720
+#: chat.php:2839
 msgid "Restore"
 msgstr "Przywróć"
 
-#: chat.php:1724 chat.php:1767 chat.php:1805 chat.php:1835 chat.php:6958
+#: chat.php:2843 chat.php:3029 chat.php:3067 chat.php:3097 chat.php:10591
 msgid "Go to the Setup-Page"
 msgstr "Przejdź do strony konfiguracji"
 
-#: chat.php:1732 chat.php:1741 chat.php:2968
-msgid "Are you sure?"
-msgstr "Czy na pewno?"
+#: chat.php:2851
+msgid ""
+"Renumber all table IDs starting from 1 and reset the auto-increment "
+"counters? Message numbers, reply links, file links and room/role references "
+"will be updated accordingly."
+msgstr ""
 
-#: chat.php:1733 chat.php:1742 chat.php:2975
+#: chat.php:2852 chat.php:2995 chat.php:3004 chat.php:3763 chat.php:3775
+#: chat.php:4197 chat.php:4999 chat.php:9431
 msgid "Yes"
 msgstr "Tak"
 
-#: chat.php:1734 chat.php:1743 chat.php:2982
+#: chat.php:2853 chat.php:2996 chat.php:3005 chat.php:4198 chat.php:5006
+#: chat.php:9432
 msgid "No"
 msgstr "Nie"
 
-#: chat.php:1751 chat.php:6957
+#: chat.php:2955 chat.php:2982
+#, fuzzy, php-format
+msgid "Could not renumber IDs: %s"
+msgstr "Nie udało się zaszyfrować logów personelu: %s"
+
+#: chat.php:2988
+msgid "All IDs have been renumbered starting from 1."
+msgstr ""
+
+#: chat.php:2994 chat.php:3003 chat.php:4992 chat.php:9423
+msgid "Are you sure?"
+msgstr "Czy na pewno?"
+
+#: chat.php:3013 chat.php:10590
 msgid "Superadmin Login"
 msgstr "Logowanie superadministratora"
 
-#: chat.php:1752
+#: chat.php:3014
 msgid "Superadmin Nickname:"
 msgstr "Pseudonim superadministratora:"
 
-#: chat.php:1753
+#: chat.php:3015
 msgid "Superadmin Password:"
 msgstr "Hasło superadministratora:"
 
-#: chat.php:1754
+#: chat.php:3016
 msgid "Confirm Password:"
 msgstr "Potwierdź hasło:"
 
-#: chat.php:1755
+#: chat.php:3017
 msgid "Initialise Chat"
 msgstr "Inicjalizuj czat"
 
-#: chat.php:1756 chat.php:1780 chat.php:1806 chat.php:3403 chat.php:3589
+#: chat.php:3018 chat.php:3042 chat.php:3068 chat.php:5444 chat.php:5651
 msgid "Change language:"
 msgstr "Zmień język:"
 
-#: chat.php:1767
+#: chat.php:3029
 msgid "Database successfully updated!"
 msgstr "Baza danych została pomyślnie zaktualizowana!"
 
-#: chat.php:1775 chat.php:1976 chat.php:3554
+#: chat.php:3037 chat.php:3248 chat.php:5616
 msgid "Nickname:"
 msgstr "Pseudonim:"
 
-#: chat.php:1776 chat.php:1977 chat.php:3555
+#: chat.php:3038 chat.php:3249 chat.php:5617
 msgid "Password:"
 msgstr "Hasło:"
 
-#: chat.php:1778
+#: chat.php:3040
 msgid "Login"
 msgstr "Zaloguj się"
 
-#: chat.php:1779
+#: chat.php:3041
 msgid "Forgot login?"
 msgstr "Nie pamiętasz loginu?"
 
-#: chat.php:1792 chat.php:1956 chat.php:4312 chat.php:4323 chat.php:4330
+#: chat.php:3054 chat.php:3228 chat.php:6442 chat.php:6453 chat.php:6460
 msgid "Reset password"
 msgstr "Zresetuj hasło"
 
-#: chat.php:1800
+#: chat.php:3062
 #, php-format
 msgid ""
 "Successfully reset password for username %s. Please remove the password "
@@ -833,7 +778,7 @@ msgstr ""
 "Hasło użytkownika %s zostało pomyślnie zresetowane. Usuń ponownie ze skryptu "
 "definicję resetowania hasła."
 
-#: chat.php:1803
+#: chat.php:3065
 msgid ""
 "Please modify the script and put the following at the bottom of it (change "
 "the password). Then refresh this page: define('RESET_SUPERADMIN_PASSWORD', "
@@ -842,165 +787,253 @@ msgstr ""
 "Zmodyfikuj skrypt i umieść na jego końcu poniższy kod (zmień hasło). "
 "Następnie odśwież tę stronę: define('RESET_SUPERADMIN_PASSWORD', 'changeme');"
 
-#: chat.php:1819 chat.php:1843 chat.php:1908 chat.php:1920 chat.php:1944
-#: chat.php:1958 chat.php:1966 chat.php:3244 chat.php:3252
+#: chat.php:3081 chat.php:3105 chat.php:3181 chat.php:3192 chat.php:3216
+#: chat.php:3230 chat.php:3238 chat.php:5275 chat.php:5284
 msgid "(choose)"
 msgstr "(wybierz)"
 
-#: chat.php:1820
+#: chat.php:3082
 msgid "All guests"
 msgstr "Wszyscy goście"
 
-#: chat.php:1832
+#: chat.php:3094
 msgid "Administrative functions"
 msgstr "Funkcje administracyjne"
 
-#: chat.php:1838
+#: chat.php:3100
 msgid "Clean messages"
 msgstr "Wyczyść wiadomości"
 
-#: chat.php:1841
+#: chat.php:3103
 msgid "Whole room"
 msgstr "Cały pokój"
 
-#: chat.php:1842
+#: chat.php:3104
 msgid "Selection"
 msgstr "Zaznaczenie"
 
-#: chat.php:1843
+#: chat.php:3105
 msgid "Following nickname:"
 msgstr "Następujący nick:"
 
-#: chat.php:1850
+#: chat.php:3112
 msgid "Clean"
 msgstr "Wyczyść"
 
-#: chat.php:1852
+#: chat.php:3114
 #, php-format
 msgid "Kick Chatter (%d minutes)"
 msgstr "Wyrzuć użytkownika na %d min."
 
-#: chat.php:1854
+#: chat.php:3116
 msgid "Kickmessage:"
 msgstr "Wiadomość przy wyrzuceniu:"
 
-#: chat.php:1855
+#: chat.php:3117
 msgid "Purge messages"
 msgstr "Usuń wiadomości"
 
-#: chat.php:1856 chat.php:2038 chat.php:2182 chat.php:2216 chat.php:2227
-#: chat.php:3082
+#: chat.php:3118 chat.php:3312 chat.php:3635 chat.php:3669 chat.php:3680
+#: chat.php:5106 chat.php:8697
 msgid "Kick"
 msgstr "Wyrzuć"
 
-#: chat.php:1858
+#: chat.php:3120
 msgid "Logout inactive Chatter"
 msgstr "Wyloguj nieaktywnego użytkownika"
 
-#: chat.php:1862
+#: chat.php:3124
 msgid "View active sessions"
 msgstr "Wyświetl aktywne sesje"
 
-#: chat.php:1862 chat.php:2239
+#: chat.php:3124 chat.php:3692
 msgid "Linkfilter"
 msgstr "Filtr linków"
 
-#: chat.php:1867
+#: chat.php:3124 chat.php:3596
+#, fuzzy
+msgid "Global ignore"
+msgstr "Hasło globalne:"
+
+#: chat.php:3124 chat.php:3343
+msgid "Usage statistics"
+msgstr ""
+
+#: chat.php:3129
 msgid "View"
 msgstr "Wyświetl"
 
-#: chat.php:1873 chat.php:1903 chat.php:1954 chat.php:1962 chat.php:2218
-#: chat.php:2262
+#: chat.php:3132 chat.php:11429
+msgid "Topic"
+msgstr "Temat"
+
+#: chat.php:3146 chat.php:3176 chat.php:3226 chat.php:3234 chat.php:3671
+#: chat.php:3715 chat.php:3764
 msgid "Change"
 msgstr "Zmień"
 
-#: chat.php:1906
+#: chat.php:3179
 msgid "Register applicant"
 msgstr "Zarejestruj kandydata"
 
-#: chat.php:1914 chat.php:1972 chat.php:1978
+#: chat.php:3187 chat.php:3244 chat.php:3250
 msgid "Register"
 msgstr "Zarejestruj się"
 
-#: chat.php:1944
+#: chat.php:3216
 msgid "Delete from database"
 msgstr "Usuń z bazy danych"
 
-#: chat.php:1944
+#: chat.php:3216
 msgid "Deny access (!)"
 msgstr "Odmów dostępu (!)"
 
-#: chat.php:1946
+#: chat.php:3218
 msgid "Set to applicant (SG)"
 msgstr "Ustaw jako kandydata (SG)"
 
-#: chat.php:1948
+#: chat.php:3220
 msgid "Set to regular member"
 msgstr "Ustaw jako zwykłego członka"
 
-#: chat.php:1949
+#: chat.php:3221
 msgid "Set to moderator (M)"
 msgstr "Ustaw jako moderatora (M)"
 
-#: chat.php:1950
+#: chat.php:3222
 msgid "Set to supermod (SM)"
 msgstr "Ustaw jako supermoderatora (SM)"
 
-#: chat.php:1952
+#: chat.php:3224
 msgid "Set to admin (A)"
 msgstr "Ustaw jako administratora (A)"
 
-#: chat.php:1964
+#: chat.php:3236
 msgid "Register Guest"
 msgstr "Zarejestruj gościa"
 
-#: chat.php:1974
+#: chat.php:3246
 msgid "Register new Member"
 msgstr "Zarejestruj nowego członka"
 
-#: chat.php:1982 chat.php:2058 chat.php:2231 chat.php:2272 chat.php:2407
-#: chat.php:2943
+#: chat.php:3253 chat.php:3332 chat.php:3346 chat.php:3388 chat.php:3619
+#: chat.php:3684 chat.php:3725 chat.php:3778 chat.php:4014 chat.php:4967
 msgid "Reload"
 msgstr "Odśwież"
 
-#: chat.php:1995
+#: chat.php:3266
 msgid "Active Sessions"
 msgstr "Aktywne sesje"
 
-#: chat.php:1996 chat.php:2892 chat.php:4316 chat.php:4317
+#: chat.php:3267 chat.php:3601 chat.php:4916 chat.php:6446 chat.php:6447
 msgid "Nickname"
 msgstr "Pseudonim"
 
-#: chat.php:1996
+#: chat.php:3267
 msgid "Timeout in"
 msgstr "Limit czasu za"
 
-#: chat.php:1996 chat.php:2892
+#: chat.php:3267 chat.php:4916
 msgid "User-Agent"
 msgstr "Agent użytkownika"
 
-#: chat.php:2000
+#: chat.php:3271
 msgid "IP-Address"
 msgstr "Adres IP"
 
-#: chat.php:2001 bots.php:182
+#: chat.php:3272 bots.php:183
 msgid "Actions"
 msgstr "Działania"
 
-#: chat.php:2043
+#: chat.php:3317
 msgid "Unban"
 msgstr "Cofnij bana"
 
-#: chat.php:2066
+#: chat.php:3345
+msgid ""
+"Usage statistics collection is disabled. Enable it on the Setup page to "
+"collect statistics."
+msgstr ""
+
+#: chat.php:3351
+msgid "Grouping"
+msgstr ""
+
+#: chat.php:3352
+msgid "Hourly"
+msgstr ""
+
+#: chat.php:3352
+msgid "Daily"
+msgstr ""
+
+#: chat.php:3352
+msgid "Weekly"
+msgstr ""
+
+#: chat.php:3359
+msgid "Show"
+msgstr ""
+
+#: chat.php:3362
+msgid "No statistics collected yet."
+msgstr ""
+
+#: chat.php:3366
+msgid "Day"
+msgstr ""
+
+#: chat.php:3368
+msgid "Week starting"
+msgstr ""
+
+#: chat.php:3370
+msgid "Hour"
+msgstr ""
+
+#: chat.php:3372
+#, fuzzy
+msgid "Logins"
+msgstr "Zaloguj się"
+
+#: chat.php:3372
+#, fuzzy
+msgid "Messages"
+msgstr "Wiadomość"
+
+#: chat.php:3372 chat.php:3895 chat.php:3896 chat.php:3928
+msgid "Private messages"
+msgstr "Prywatne wiadomości"
+
+#: chat.php:3372
+#, fuzzy
+msgid "Registrations"
+msgstr "Wersje:"
+
+#: chat.php:3372
+#, fuzzy
+msgid "Applicant registrations"
+msgstr "Rejestracja kandydata"
+
+#: chat.php:3372
+#, fuzzy
+msgid "Kicks"
+msgstr "Wyrzuć"
+
+#: chat.php:3385
+msgid "Total"
+msgstr ""
+
+#: chat.php:3396
 msgid "Incorrect regular expression!"
 msgstr "Nieprawidłowe wyrażenie regularne!"
 
-#: chat.php:2066 chat.php:2074
+#: chat.php:3396 chat.php:3404
 #, php-format
 msgid "Your match was as follows: %s"
 msgstr "Dopasowanie wyglądało następująco: %s"
 
-#: chat.php:2074
+#: chat.php:3404
 msgid ""
 "Your match was too long. You can use max. 255 characters. Try splitting it "
 "up."
@@ -1008,56 +1041,154 @@ msgstr ""
 "Twoje dopasowanie jest za długie. Możesz użyć maksymalnie 255 znaków. "
 "Spróbuj podzielić je na części."
 
-#: chat.php:2177 chat.php:2242
-msgid "Filter ID:"
-msgstr "ID filtra:"
+#: chat.php:3479
+msgid "Filter pattern cannot be empty."
+msgstr ""
 
-#: chat.php:2178 chat.php:2243
-msgid "Match"
-msgstr "Dopasowanie"
+#: chat.php:3482
+#, fuzzy
+msgid "Invalid filter type."
+msgstr "Nieprawidłowy adres e-mail."
 
-#: chat.php:2179 chat.php:2244
-msgid "Replace"
-msgstr "Zamień"
+#: chat.php:3485
+msgid "Filter pattern is too long (max 255 characters)."
+msgstr ""
 
-#: chat.php:2180 chat.php:2214 chat.php:2225
-msgid "Allow in PM"
-msgstr "Zezwalaj na wiadomości prywatne"
+#: chat.php:3488
+msgid "Invalid regular expression for filter pattern."
+msgstr ""
 
-#: chat.php:2181 chat.php:2215 chat.php:2226 chat.php:2245 chat.php:2261
-#: chat.php:2269
-msgid "Regex"
-msgstr "Wyrażenie regularne"
+#: chat.php:3574
+msgid "Nickname cannot be empty."
+msgstr ""
 
-#: chat.php:2183 chat.php:2217 chat.php:2228
-msgid "Case sensitive"
-msgstr "Rozróżnia wielkość liter"
+#: chat.php:3582
+#, fuzzy, php-format
+msgid "%s is already globally ignored."
+msgstr "Już zarejestrowano %s."
 
-#: chat.php:2222 chat.php:2266
-msgid "New filter:"
-msgstr "Nowy filtr:"
+#: chat.php:3597
+msgid ""
+"Globally ignored users can still see their own messages, but everyone else "
+"treats them as ignored: their messages are hidden and they disappear from "
+"chatter and private-message recipient lists."
+msgstr ""
 
-#: chat.php:2229 chat.php:2270
+#: chat.php:3600 chat.php:3736
+msgid "ID"
+msgstr ""
+
+#: chat.php:3609
+#, fuzzy
+msgid "Globally ignored"
+msgstr "Hasło globalne:"
+
+#: chat.php:3615
+#, fuzzy
+msgid "New globally ignored nickname:"
+msgstr "Następujący nick:"
+
+#: chat.php:3617 chat.php:3682 chat.php:3723 chat.php:3776
 msgid "Add"
 msgstr "Dodaj"
 
-#: chat.php:2343 chat.php:2344 chat.php:2363
-msgid "Private messages"
-msgstr "Prywatne wiadomości"
+#: chat.php:3630 chat.php:3695
+msgid "Filter ID:"
+msgstr "ID filtra:"
 
-#: chat.php:2345 chat.php:3110
+#: chat.php:3631 chat.php:3696
+msgid "Match"
+msgstr "Dopasowanie"
+
+#: chat.php:3632 chat.php:3697
+msgid "Replace"
+msgstr "Zamień"
+
+#: chat.php:3633 chat.php:3667 chat.php:3678
+msgid "Allow in PM"
+msgstr "Zezwalaj na wiadomości prywatne"
+
+#: chat.php:3634 chat.php:3668 chat.php:3679 chat.php:3698 chat.php:3714
+#: chat.php:3722
+msgid "Regex"
+msgstr "Wyrażenie regularne"
+
+#: chat.php:3636 chat.php:3670 chat.php:3681
+msgid "Case sensitive"
+msgstr "Rozróżnia wielkość liter"
+
+#: chat.php:3675 chat.php:3719 chat.php:3768
+msgid "New filter:"
+msgstr "Nowy filtr:"
+
+#: chat.php:3733
+#, fuzzy
+msgid "Nickname Filter"
+msgstr "Pseudonim"
+
+#: chat.php:3737
+msgid "Pattern"
+msgstr ""
+
+#: chat.php:3738
+#, fuzzy
+msgid "Type"
+msgstr "Wpisz "
+
+#: chat.php:3739
+#, fuzzy
+msgid "Match Mode"
+msgstr "Dopasowanie"
+
+#: chat.php:3740
+#, fuzzy
+msgid "Case Sensitive"
+msgstr "Rozróżnia wielkość liter"
+
+#: chat.php:3745
+msgid "Exact match"
+msgstr ""
+
+#: chat.php:3746
+msgid "Partial match"
+msgstr ""
+
+#: chat.php:3747
+msgid "Prefix match"
+msgstr ""
+
+#: chat.php:3748
+msgid "Suffix match"
+msgstr ""
+
+#: chat.php:3749
+#, fuzzy
+msgid "Regular Expression"
+msgstr "Nieprawidłowe wyrażenie regularne!"
+
+#: chat.php:3836
+#, fuzzy
+msgid "Custom frame"
+msgstr "Role niestandardowe"
+
+#: chat.php:3897 chat.php:5137
 msgid "Send a private message"
 msgstr "Wyślij prywatną wiadomość"
 
-#: chat.php:2364
+#: chat.php:3930
 msgid "Reload messages"
 msgstr "Wczytaj ponownie wiadomości"
 
-#: chat.php:2380
+#: chat.php:3968
 msgid "No private messages yet."
 msgstr "Nie masz jeszcze żadnych prywatnych wiadomości."
 
-#: chat.php:2387
+#: chat.php:3978 chat.php:4085
+#, fuzzy
+msgid "New messages loaded."
+msgstr "Wyślij wiadomość do odrzuconych:"
+
+#: chat.php:3985
 msgid ""
 "This chat uses <b>frames</b>. Please enable frames in your browser or use a "
 "suitable one!"
@@ -1065,176 +1196,312 @@ msgstr ""
 "Ten czat używa <b>ramek</b>. Włącz obsługę ramek w przeglądarce lub użyj "
 "odpowiedniej przeglądarki!"
 
-#: chat.php:2387 chat.php:3500 chat.php:3534 chat.php:3610 chat.php:4088
+#: chat.php:3985 chat.php:5559 chat.php:5593 chat.php:5679 chat.php:5688
+#: chat.php:6218
 msgid "Back to the login page."
 msgstr "Powrót do strony logowania."
 
-#: chat.php:2406
+#: chat.php:4013
 msgid "Bottom"
 msgstr "Dół"
 
-#: chat.php:2407
+#: chat.php:4014
 msgid "Manual refresh required"
 msgstr "Wymagane ręczne odświeżenie"
 
-#: chat.php:2409 chat.php:3019 chat.php:6197
+#: chat.php:4023 chat.php:5043 chat.php:9318
 msgid "Chatroom"
 msgstr "Pokój czatu"
 
-#: chat.php:2413
+#: chat.php:4027
 msgid "Open room"
 msgstr "Otwarty pokój"
 
-#: chat.php:2417 chat.php:6292
+#: chat.php:4028 chat.php:9024
+#, fuzzy
+msgid "Search messages"
+msgstr "Wyczyść wiadomości"
+
+#: chat.php:4028 chat.php:9025
+msgid "Search"
+msgstr ""
+
+#: chat.php:4029
+msgid "My bookmarks"
+msgstr ""
+
+#: chat.php:4046 chat.php:9502
 msgid "Staff inbox"
 msgstr "Skrzynka odbiorcza personelu"
 
-#: chat.php:2420 chat.php:6354
+#: chat.php:4049 chat.php:9643
+#, fuzzy
+msgid "Staff broadcast"
+msgstr "Skrzynka odbiorcza personelu"
+
+#: chat.php:4052 chat.php:9695
 msgid "Staff log"
 msgstr "Dziennik personelu"
 
-#: chat.php:2423
+#: chat.php:4055
 msgid "Manage rooms"
 msgstr "Zarządzaj pokojami"
 
-#: chat.php:2429
+#: chat.php:4061
 msgid "Manage roles"
 msgstr "Zarządzaj rolami"
 
-#: chat.php:2432 admin/dms/checkin.php:234
+#: chat.php:4064 admin/dms/checkin.php:233
 msgid "Dead man's switch"
 msgstr "Wyłącznik bezpieczeństwa"
 
-#: chat.php:2451
+#: chat.php:4083
 msgid "Top"
 msgstr "Na górę"
 
-#: chat.php:2459 chat.php:2959 chat.php:2961
+#: chat.php:4110
+msgid "You were mentioned"
+msgstr ""
+
+#: chat.php:4124
+msgid "Your session is about to expire due to inactivity."
+msgstr ""
+
+#: chat.php:4125
+#, fuzzy
+msgid "Extend session"
+msgstr "Aktywne sesje"
+
+#: chat.php:4143 chat.php:4149 chat.php:6890 chat.php:8589
+msgid "Invalid/expired session"
+msgstr "Nieprawidłowa/wygasła sesja"
+
+#: chat.php:4159 chat.php:4983 chat.php:4985
 msgid "Delete selected messages"
 msgstr "Usuń zaznaczone wiadomości"
 
-#: chat.php:2486 chat.php:2907 chat.php:3181 chat.php:3407
+#: chat.php:4159
+#, fuzzy
+msgid "Clean inbox"
+msgstr "Skrzynka odbiorcza personelu"
+
+#: chat.php:4188 chat.php:4931 chat.php:5209 chat.php:5448
 msgid "Back to the chat."
 msgstr "Powrót do czatu."
 
-#: chat.php:2499 chat.php:2516
+#: chat.php:4196
+#, fuzzy
+msgid "Are you sure you want to delete all messages in your inbox?"
+msgstr "Przeczytaj %d wiadomości w skrzynce odbiorczej"
+
+#: chat.php:4211 chat.php:4228
 msgid "Admin notes"
 msgstr "Notatki administratora"
 
-#: chat.php:2502 chat.php:2513
+#: chat.php:4214 chat.php:4225
 msgid "Staff notes"
 msgstr "Notatki personelu"
 
-#: chat.php:2532
+#: chat.php:4217 chat.php:4231 chat.php:11333
+msgid "Personal notes"
+msgstr "Notatki osobiste"
+
+#: chat.php:4220 chat.php:4234 chat.php:5218 chat.php:11334
+msgid "Public notes"
+msgstr "Notatki publiczne"
+
+#: chat.php:4244
 msgid "Please enter a note password."
 msgstr "Wprowadź hasło do notatki."
 
-#: chat.php:2535 chat.php:4270 chat.php:4296 chat.php:4530 chat.php:5016
-#: chat.php:6763
+#: chat.php:4247 chat.php:6400 chat.php:6426 chat.php:6754 chat.php:7332
+#: chat.php:10365
 msgid "Password confirmation does not match!"
 msgstr "Potwierdzenie hasła nie zgadza się!"
 
-#: chat.php:2550
+#: chat.php:4262
 msgid "Notes saved!"
 msgstr "Notatki zapisane!"
 
-#: chat.php:2576 chat.php:3200
+#: chat.php:4288 chat.php:5228
 #, php-format
 msgid "Last edited by %1$s at %2$s"
 msgstr "Ostatnio edytowane przez %1$s, dnia %2$s"
 
-#: chat.php:2592
+#: chat.php:4304
 msgid "Wrong note password."
 msgstr "Nieprawidłowe hasło do notatki."
 
-#: chat.php:2598
+#: chat.php:4310
 msgid "Enter your note password to view or edit encrypted personal notes."
 msgstr ""
 "Wprowadź hasło do notatek, aby wyświetlić lub edytować zaszyfrowane notatki "
 "osobiste."
 
-#: chat.php:2606
+#: chat.php:4318
 msgid "Note password"
 msgstr "Hasło do notatki"
 
-#: chat.php:2607
+#: chat.php:4319
 msgid "Confirm password"
 msgstr "Potwierdź hasło"
 
-#: chat.php:2608
+#: chat.php:4320
 msgid "View notes"
 msgstr "Wyświetl notatki"
 
-#: chat.php:2610
+#: chat.php:4322
 msgid "Save notes"
 msgstr "Zapisz notatki"
 
-#: chat.php:2612
+#: chat.php:4324
 msgid "Revisions:"
 msgstr "Wersje:"
 
-#: chat.php:2615
+#: chat.php:4327
 msgid "Older"
 msgstr "Starsze"
 
-#: chat.php:2619
+#: chat.php:4331
 msgid "Newer"
 msgstr "Nowsze"
 
-#: chat.php:2650
+#: chat.php:4362
+#, fuzzy
+msgid "The sodium extension is required to encrypt uploaded files."
+msgstr "Do szyfrowania zapisanych notatek wymagane jest rozszerzenie sodium."
+
+#: chat.php:4376
+msgid ""
+"OpenSSL AES-256-GCM or libsodium XChaCha20-Poly1305 is required to encrypt "
+"uploaded files."
+msgstr ""
+
+#: chat.php:4382
+#, fuzzy
+msgid ""
+"The uploaded-file encryption password must be different from the database "
+"encryption password."
+msgstr "Hasło początkowe musi być inne niż oba nowe hasła DMS."
+
+#: chat.php:4390
 msgid "The sodium extension is required to encrypt database content."
 msgstr ""
 "Do zaszyfrowania zawartości bazy danych wymagane jest rozszerzenie sodium."
 
-#: chat.php:2661
+#: chat.php:4401
 msgid "Argon2id support is required for account passwords."
 msgstr "Obsługa Argon2id jest wymagana do przechowywania haseł do kont."
 
-#: chat.php:2681
+#: chat.php:4421
 msgid "The sodium extension is required to decrypt database content."
 msgstr ""
 "Do odszyfrowania zawartości bazy danych wymagane jest rozszerzenie sodium."
 
-#: chat.php:2687 chat.php:2692 chat.php:2700
+#: chat.php:4427 chat.php:4432 chat.php:4440
 msgid "Invalid encrypted database content."
 msgstr "Nieprawidłowa zawartość zaszyfrowanej bazy danych."
 
-#: chat.php:2709
+#: chat.php:4449
 msgid "This PHP installation cannot decrypt legacy AES-GCM data."
 msgstr "Ta instalacja PHP nie może odszyfrować starszych danych AES-GCM."
 
-#: chat.php:2713
+#: chat.php:4453
 msgid "Could not authenticate encrypted database content."
 msgstr "Nie udało się uwierzytelnić zaszyfrowanej zawartości bazy danych."
 
-#: chat.php:2742
+#: chat.php:4482
 msgid "The sodium extension is required to encrypt staff logs."
 msgstr "Do szyfrowania dzienników personelu wymagane jest rozszerzenie sodium."
 
-#: chat.php:2763
+#: chat.php:4503
 #, php-format
 msgid "Could not encrypt staff logs: %s"
 msgstr "Nie udało się zaszyfrować logów personelu: %s"
 
-#: chat.php:2772
+#: chat.php:4512
 msgid "The sodium extension is required to encrypt stored notes."
 msgstr "Do szyfrowania zapisanych notatek wymagane jest rozszerzenie sodium."
 
-#: chat.php:2800
+#: chat.php:4540
 #, php-format
 msgid "Could not migrate database encryption: %s"
 msgstr "Nie udało się przeprowadzić migracji szyfrowania bazy danych: %s"
 
-#: chat.php:2809
+#: chat.php:4550
+msgid "Could not determine uploaded file size."
+msgstr ""
+
+#: chat.php:4565 chat.php:7818
+msgid "Could not read uploaded file."
+msgstr ""
+
+#: chat.php:4575
+#, fuzzy
+msgid "Could not encrypt uploaded file chunk."
+msgstr "Nie udało się zaszyfrować logów personelu: %s"
+
+#: chat.php:4597 chat.php:4672 chat.php:4720
+msgid "Stored file data is incomplete."
+msgstr ""
+
+#: chat.php:4611 chat.php:4616 chat.php:4630 chat.php:4636 chat.php:4641
+#: chat.php:4650 chat.php:4689 chat.php:4693 chat.php:4778
+msgid "Invalid stored file data."
+msgstr ""
+
+#: chat.php:4620
+msgid "OpenSSL AES-256-GCM is required to decrypt this uploaded file."
+msgstr ""
+
+#: chat.php:4623
+#, fuzzy
+msgid "The sodium extension is required to decrypt this uploaded file."
+msgstr "Do szyfrowania zapisanych notatek wymagane jest rozszerzenie sodium."
+
+#: chat.php:4657 chat.php:4700
+#, fuzzy
+msgid "Could not authenticate stored file data."
+msgstr "Nie udało się uwierzytelnić zaszyfrowanej zawartości bazy danych."
+
+#: chat.php:4661 chat.php:4705
+msgid "Could not write temporary file data."
+msgstr ""
+
+#: chat.php:4679
+#, fuzzy
+msgid "The sodium extension is required to decrypt legacy uploaded files."
+msgstr "Do szyfrowania zapisanych notatek wymagane jest rozszerzenie sodium."
+
+#: chat.php:4741 chat.php:4783
+msgid "Could not create temporary stream."
+msgstr ""
+
+#: chat.php:4755
+#, fuzzy, php-format
+msgid "Could not migrate uploaded-file encryption: %s"
+msgstr "Nie udało się przeprowadzić migracji szyfrowania wiadomości: %s"
+
+#: chat.php:4764
+#, fuzzy
+msgid "The sodium extension is required for file encryption."
+msgstr "Do szyfrowania wiadomości wymagane jest rozszerzenie sodium."
+
+#: chat.php:4797
+#, fuzzy, php-format
+msgid "Could not encrypt uploaded files: %s"
+msgstr "Nie udało się zaszyfrować logów personelu: %s"
+
+#: chat.php:4806
 msgid "The sodium extension is required for message encryption."
 msgstr "Do szyfrowania wiadomości wymagane jest rozszerzenie sodium."
 
-#: chat.php:2827
+#: chat.php:4851
 #, php-format
 msgid "Could not migrate message encryption: %s"
 msgstr "Nie udało się przeprowadzić migracji szyfrowania wiadomości: %s"
 
-#: chat.php:2835 chat.php:2859
+#: chat.php:4859 chat.php:4883
 #, php-format
 msgid ""
 "The %s extension of PHP is required for encrypted personal notes. Please "
@@ -1243,39 +1510,39 @@ msgstr ""
 "Do obsługi zaszyfrowanych notatek osobistych wymagana jest wtyczka %s PHP. "
 "Zainstaluj ją najpierw."
 
-#: chat.php:2887 chat.php:2933
+#: chat.php:4911 chat.php:4957
 msgid "Waiting room"
 msgstr "Poczekalnia"
 
-#: chat.php:2899
+#: chat.php:4923
 msgid "Allow checked"
 msgstr "Zezwól na zaznaczone"
 
-#: chat.php:2900
+#: chat.php:4924
 msgid "Allow all"
 msgstr "Zezwól wszystkim"
 
-#: chat.php:2901
+#: chat.php:4925
 msgid "Deny checked"
 msgstr "Odrzuć zaznaczone"
 
-#: chat.php:2902
+#: chat.php:4926
 msgid "Deny all"
 msgstr "Odrzuć wszystkich"
 
-#: chat.php:2902
+#: chat.php:4926
 msgid "Send message to denied:"
 msgstr "Wyślij wiadomość do odrzuconych:"
 
-#: chat.php:2903
+#: chat.php:4927
 msgid "Submit"
 msgstr "Wyślij"
 
-#: chat.php:2905
+#: chat.php:4929
 msgid "No more entry requests to approve."
 msgstr "Nie ma już próśb o wejście do zatwierdzenia."
 
-#: chat.php:2935
+#: chat.php:4959
 #, php-format
 msgid ""
 "Welcome %1$s, your login has been delayed, you can access the chat in %2$d "
@@ -1284,7 +1551,7 @@ msgstr ""
 "Witaj %1$s, logowanie zostało opóźnione. Dostęp do czatu będzie możliwy za "
 "%2$d s."
 
-#: chat.php:2937
+#: chat.php:4961
 #, php-format
 msgid ""
 "Welcome %1$s, your login has been delayed, you can access the chat as soon, "
@@ -1293,7 +1560,7 @@ msgstr ""
 "Witaj %1$s, logowanie zostało opóźnione. Uzyskasz dostęp do czatu, gdy tylko "
 "moderator cię wpuści."
 
-#: chat.php:2940
+#: chat.php:4964
 #, php-format
 msgid ""
 "If this page doesn't refresh every %d seconds, use the button below to "
@@ -1302,93 +1569,89 @@ msgstr ""
 "Jeśli ta strona nie odświeży się automatycznie co %d sekund, użyj przycisku "
 "poniżej, aby odświeżyć ją ręcznie!"
 
-#: chat.php:2945 chat.php:3469
+#: chat.php:4969 chat.php:5509
 msgid "Exit Chat"
 msgstr "Opuść czat"
 
-#: chat.php:2948 chat.php:3154 chat.php:3165 chat.php:3580
+#: chat.php:4972 chat.php:5182 chat.php:5193 chat.php:5642
 msgid "Rules"
 msgstr "Zasady"
 
-#: chat.php:3008 chat.php:3124
+#: chat.php:5032 chat.php:5151
 #, php-format
 msgid "Replying to message #%d"
 msgstr "Odpowiedź na wiadomość nr %d"
 
-#: chat.php:3019
+#: chat.php:5043
 msgid "Send to"
 msgstr "Wyślij do"
 
-#: chat.php:3028
+#: chat.php:5052
 msgid "All chatters"
 msgstr "Wszyscy na czacie"
 
-#: chat.php:3034
-msgid "Members only"
-msgstr "Tylko członkowie"
-
-#: chat.php:3041
+#: chat.php:5065
 msgid "Staff only"
 msgstr "Tylko personel"
 
-#: chat.php:3048
-msgid "Admin only"
-msgstr "Tylko administrator"
-
-#: chat.php:3057 chat.php:3135
+#: chat.php:5081 chat.php:5162
 msgid "(offline)"
 msgstr "(poza siecią)"
 
-#: chat.php:3059 chat.php:3137
+#: chat.php:5083 chat.php:5164
 msgid "(logging out)"
 msgstr "(wylogowywanie)"
 
-#: chat.php:3083
+#: chat.php:5107
 msgid "Also purge messages"
 msgstr "Usuń również wiadomości"
 
-#: chat.php:3090
+#: chat.php:5109
+msgid "Vote to kick"
+msgstr ""
+
+#: chat.php:5116
 msgid "Delete last message"
 msgstr "Usuń ostatnią wiadomość"
 
-#: chat.php:3095
+#: chat.php:5121
 msgid "Delete all messages"
 msgstr "Usuń wszystkie wiadomości"
 
-#: chat.php:3097
+#: chat.php:5123
 msgid "Switch to single-line"
 msgstr "Przełącz na jeden wiersz"
 
-#: chat.php:3099
+#: chat.php:5125
 msgid "Switch to multi-line"
 msgstr "Przełącz na wiele wierszy"
 
-#: chat.php:3112
+#: chat.php:5139
 msgid "Private messages are disabled for your account."
 msgstr "Wiadomości prywatne są wyłączone dla Twojego konta."
 
-#: chat.php:3126
+#: chat.php:5153
 msgid "To"
 msgstr "Do"
 
-#: chat.php:3126
+#: chat.php:5153
 msgid "Choose a recipient"
 msgstr "Wybierz odbiorcę"
 
-#: chat.php:3141 chat.php:6301
+#: chat.php:5168 chat.php:8954 chat.php:9511 chat.php:9653
 msgid "Message"
 msgstr "Wiadomość"
 
-#: chat.php:3142
+#: chat.php:5169
 msgid "Send private message"
 msgstr "Wyślij prywatną wiadomość"
 
-#: chat.php:3150
+#: chat.php:5178
 #, php-format
 msgid "Welcome %s!"
 msgstr "Witaj, %s!"
 
-#: chat.php:3151
+#: chat.php:5179
 #, php-format
 msgid ""
 "If this frame does not reload in %d seconds, you'll have to enable automatic "
@@ -1406,11 +1669,11 @@ msgstr ""
 "odświeżania serwera/proxy) możesz zawsze użyć przycisków na dole, aby "
 "odświeżyć stronę ręcznie."
 
-#: chat.php:3167
+#: chat.php:5195
 msgid "Help"
 msgstr "Pomoc"
 
-#: chat.php:3168
+#: chat.php:5196
 msgid ""
 "All functions should be pretty much self-explaining, just use the buttons. "
 "In your profile you can adjust the refresh rate and font colour, as well as "
@@ -1422,7 +1685,7 @@ msgstr ""
 "także ignorować użytkowników.<br><u>Uwaga:</u> To czat, więc jeśli nie "
 "będziesz rozmawiać, po pewnym czasie zostaniesz automatycznie wylogowany."
 
-#: chat.php:3170
+#: chat.php:5198
 msgid ""
 "If you want to embed an image in your post, simply put [img] in front of "
 "your image URL. Example: [img]http://example.com/images/file.jpg will embed "
@@ -1432,7 +1695,7 @@ msgstr ""
 "adresem URL obrazu. Przykład: [img]http://example.com/images/file.jpg "
 "umieści obraz w Twoim poście."
 
-#: chat.php:3173
+#: chat.php:5201
 msgid ""
 "Members: You'll have some more options in your profile. You can adjust your "
 "font face, change your password anytime and of course you can delete your "
@@ -1441,7 +1704,7 @@ msgstr ""
 "Członkowie: W swoim profilu będziesz mieć więcej opcji. Możesz ustawić krój "
 "czcionki, w dowolnym momencie zmienić hasło i oczywiście usunąć konto."
 
-#: chat.php:3175
+#: chat.php:5203
 msgid ""
 "Moderators: Notice the Admin-button at the bottom. It'll bring up a page "
 "where you can clean the room, kick chatters, view all active sessions and "
@@ -1452,7 +1715,7 @@ msgstr ""
 "wszystkie aktywne sesje i w razie potrzeby całkowicie wyłączyć dostęp dla "
 "gości."
 
-#: chat.php:3177
+#: chat.php:5205
 msgid ""
 "Admins: You'll be furthermore able to register guests, edit members and "
 "register new nicknames."
@@ -1460,130 +1723,160 @@ msgstr ""
 "Administratorzy: Będziecie ponadto mogli rejestrować gości, edytować "
 "członków i rejestrować nowe pseudonimy."
 
-#: chat.php:3213
+#: chat.php:5241
 msgid "Your Profile"
 msgstr "Twój profil"
 
-#: chat.php:3243
+#: chat.php:5274
 msgid "Don't ignore anymore"
 msgstr "Nie ignoruj już"
 
-#: chat.php:3251
+#: chat.php:5283
 msgid "Ignore"
 msgstr "Ignoruj"
 
-#: chat.php:3262
+#: chat.php:5295
 #, php-format
 msgid "Refresh rate (%1$d-%2$d seconds)"
 msgstr "Częstotliwość odświeżania (%1$d-%2$d sekund)"
 
-#: chat.php:3266 chat.php:3269
+#: chat.php:5299
+#, fuzzy
+msgid "Sound for new room messages"
+msgstr "Wysyłaj e-mail o nowej wiadomości publicznej"
+
+#: chat.php:5300
+#, fuzzy
+msgid "Sound for private messages"
+msgstr "Wyślij prywatną wiadomość"
+
+#: chat.php:5307 chat.php:5310
 msgid "View examples"
 msgstr "Zobacz przykłady"
 
-#: chat.php:3273
+#: chat.php:5314
 msgid "Fontface"
 msgstr "Krój pisma"
 
-#: chat.php:3274
+#: chat.php:5315
 msgid "Room Default"
 msgstr "Domyślne dla pokoju"
 
-#: chat.php:3287
+#: chat.php:5328
 msgid "Bold"
 msgstr "Pogrubienie"
 
-#: chat.php:3291
+#: chat.php:5332
 msgid "Italic"
 msgstr "Kursywa"
 
-#: chat.php:3295
+#: chat.php:5336
 msgid "Small"
 msgstr "Mały"
 
-#: chat.php:3298
+#: chat.php:5339
 msgid "Example for your chosen font"
 msgstr "Przykład wybranej czcionki"
 
-#: chat.php:3302
+#: chat.php:5342 chat.php:11316
+msgid "Show Timestamps"
+msgstr "Pokaż znaczniki czasu"
+
+#: chat.php:5343
 msgid "Autoscroll (for old browsers or top-to-bottom sort)."
 msgstr ""
 "Automatyczne przewijanie (w przypadku starych przeglądarek lub sortowania od "
 "góry do dołu)."
 
-#: chat.php:3333
-msgid "For everyone"
-msgstr "Dla wszystkich"
+#: chat.php:5344 chat.php:11331
+msgid "Sort messages from top to bottom"
+msgstr "Sortuj wiadomości od góry do dołu"
 
-#: chat.php:3338
+#: chat.php:5345 chat.php:11332
+msgid "Hide list of chatters"
+msgstr "Ukryj listę uczestników czatu"
+
+#: chat.php:5348 chat.php:11315
+msgid "Embed images"
+msgstr "Osadzaj obrazy"
+
+#: chat.php:5351 chat.php:11323
+msgid "Incognito mode"
+msgstr "Tryb incognito"
+
+#: chat.php:5363 chat.php:11329
+msgid "Enable offline inbox"
+msgstr "Włącz skrzynkę odbiorczą offline"
+
+#: chat.php:5379
 msgid "For members only"
 msgstr "Tylko dla członków"
 
-#: chat.php:3343
+#: chat.php:5384
 msgid "For staff only"
 msgstr "Tylko dla personelu"
 
-#: chat.php:3347
+#: chat.php:5388
 msgid "Time zone"
 msgstr "Strefa czasowa"
 
-#: chat.php:3360
+#: chat.php:5401
 msgid "Change Password"
 msgstr "Zmień hasło"
 
-#: chat.php:3362
+#: chat.php:5403
 msgid "Old password:"
 msgstr "Stare hasło:"
 
-#: chat.php:3363
+#: chat.php:5404
 msgid "New password:"
 msgstr "Nowe hasło:"
 
-#: chat.php:3364
+#: chat.php:5405
 msgid "Confirm new password:"
 msgstr "Potwierdź nowe hasło:"
 
-#: chat.php:3367
+#: chat.php:5408
 msgid "PGP two-factor authentication"
 msgstr "Uwierzytelnianie dwuskładnikowe PGP"
 
-#: chat.php:3368
+#: chat.php:5409
 msgid "Paste your PGP public key here to require PGP 2FA at login."
 msgstr ""
 "Wklej tutaj swój publiczny klucz PGP, aby wymagać uwierzytelniania "
 "dwuskładnikowego PGP podczas logowania."
 
-#: chat.php:3369
+#: chat.php:5410
 msgid "Remove PGP two-factor authentication"
 msgstr "Usuń uwierzytelnianie dwuskładnikowe PGP"
 
-#: chat.php:3372
+#: chat.php:5413
 msgid "Email account options"
 msgstr "Opcje poczty e-mail konta"
 
-#: chat.php:3373
+#: chat.php:5414
 msgid "Optional email address:"
 msgstr "Opcjonalny adres e-mail:"
 
-#: chat.php:3375
+#: chat.php:5416
 msgid "Email address verified."
 msgstr "Adres e-mail został zweryfikowany."
 
-#: chat.php:3375
+#: chat.php:5416
 msgid "Email address not verified."
 msgstr "Adres e-mail nie został zweryfikowany."
 
-#: chat.php:3377
+#: chat.php:5418
 msgid "Send verification code"
 msgstr "Wyślij kod weryfikacyjny"
 
-#: chat.php:3379
+#: chat.php:5420
 msgid "Enable email two-factor authentication when no PGP key is configured"
 msgstr ""
 "Włącz uwierzytelnianie dwuskładnikowe przez e-mail, gdy nie skonfigurowano "
 "klucza PGP"
 
-#: chat.php:3381
+#: chat.php:5422
 msgid ""
 "PGP is always used for two-factor authentication when a PGP key is "
 "configured."
@@ -1591,14 +1884,14 @@ msgstr ""
 "Jeśli skonfigurowano klucz PGP, PGP jest zawsze używane do uwierzytelniania "
 "dwuskładnikowego."
 
-#: chat.php:3383
+#: chat.php:5424
 msgid ""
 "A verified email can also be used for passwordless login and password reset."
 msgstr ""
 "Zweryfikowany adres e-mail może również służyć do logowania bez hasła i "
 "resetowania hasła."
 
-#: chat.php:3386
+#: chat.php:5427
 msgid ""
 "Verify an email address before using email login, password reset, or email "
 "two-factor authentication."
@@ -1606,84 +1899,84 @@ msgstr ""
 "Zweryfikuj adres e-mail przed skorzystaniem z logowania przez e-mail, "
 "resetowania hasła lub uwierzytelniania dwuskładnikowego przez e-mail."
 
-#: chat.php:3390
+#: chat.php:5431
 msgid "Change Nickname"
 msgstr "Zmień pseudonim"
 
-#: chat.php:3391
+#: chat.php:5432
 msgid "New nickname:"
 msgstr "Nowy pseudonim:"
 
-#: chat.php:3395
+#: chat.php:5436 chat.php:8955
 msgid "Save changes"
 msgstr "Zapisz zmiany"
 
-#: chat.php:3398 chat.php:4087
+#: chat.php:5439 chat.php:6217
 msgid "Email verification code:"
 msgstr "Kod weryfikacyjny z e-maila:"
 
-#: chat.php:3398
+#: chat.php:5439
 msgid "Verify email address"
 msgstr "Zweryfikuj adres e-mail"
 
-#: chat.php:3401
+#: chat.php:5442
 msgid "Delete account"
 msgstr "Usuń konto"
 
-#: chat.php:3427
+#: chat.php:5468
 msgid "Reload Post Box"
 msgstr "Odśwież skrzynkę pocztową"
 
-#: chat.php:3430
+#: chat.php:5471
 msgid "Reload Messages"
 msgstr "Odśwież wiadomości"
 
-#: chat.php:3433
+#: chat.php:5474
 msgid "Profile"
 msgstr "Profil"
 
-#: chat.php:3444
+#: chat.php:5485
 msgid "View public notes"
 msgstr "Zobacz publiczne notatki"
 
-#: chat.php:3451
+#: chat.php:5492
 msgid "Clone"
 msgstr "Klonuj"
 
-#: chat.php:3456
+#: chat.php:5496
 msgid "Private messages window"
 msgstr "Okno wiadomości prywatnych"
 
-#: chat.php:3464
+#: chat.php:5504
 msgid "Rearrange"
 msgstr "Zmień układ"
 
-#: chat.php:3467
+#: chat.php:5507
 msgid "Rules & Help"
 msgstr "Zasady i pomoc"
 
-#: chat.php:3488 chat.php:3492
+#: chat.php:5547 chat.php:5551
 msgid "File not found!"
 msgstr "Nie znaleziono pliku!"
 
-#: chat.php:3500
+#: chat.php:5559
 #, php-format
 msgid "Bye %s, visit again soon!"
 msgstr "Żegnaj, %s, odwiedź nas wkrótce ponownie!"
 
-#: chat.php:3507
+#: chat.php:5566
 msgid "Colourtable"
 msgstr "Tabela kolorów"
 
-#: chat.php:3518
+#: chat.php:5577
 msgid "Back to your Profile"
 msgstr "Powrót do profilu"
 
-#: chat.php:3526
+#: chat.php:5585
 msgid "PGP authentication"
 msgstr "Uwierzytelnianie PGP"
 
-#: chat.php:3527
+#: chat.php:5586
 msgid ""
 "Decrypt this message with your PGP private key, then enter the verification "
 "code."
@@ -1691,131 +1984,122 @@ msgstr ""
 "Odszyfruj tę wiadomość za pomocą swojego prywatnego klucza PGP, a następnie "
 "wpisz kod weryfikacyjny."
 
-#: chat.php:3532
+#: chat.php:5591
 msgid "Verification code:"
 msgstr "Kod weryfikacyjny:"
 
-#: chat.php:3533 chat.php:3570 chat.php:3587 chat.php:4087
+#: chat.php:5592 chat.php:5632 chat.php:5649 chat.php:6217
 msgid "Enter Chat"
 msgstr "Wejdź na czat"
 
-#: chat.php:3559
+#: chat.php:5621
 msgid "Repeat password<br>to register"
 msgstr "Powtórz hasło<br>aby się zarejestrować"
 
-#: chat.php:3559
+#: chat.php:5621
 msgid "(optional)"
 msgstr "(opcjonalnie)"
 
-#: chat.php:3564
+#: chat.php:5626
 msgid "Guests, choose a colour:"
 msgstr "Goście, wybierz kolor:"
 
-#: chat.php:3564
+#: chat.php:5626
 msgid "Random Colour"
 msgstr "Losowy kolor"
 
-#: chat.php:3564 chat.php:3566
+#: chat.php:5626 chat.php:5628
 #, fuzzy
 msgid "Custom colour"
 msgstr "Role niestandardowe"
 
-#: chat.php:3568 chat.php:3585 chat.php:3733
+#: chat.php:5630 chat.php:5647 chat.php:5863
 msgid "Sorry, currently members only!"
 msgstr "Przepraszamy, obecnie tylko dla członków!"
 
-#: chat.php:3571 chat.php:3572
+#: chat.php:5633 chat.php:5634
 msgid "- OR -"
 msgstr "- LUB -"
 
-#: chat.php:3571
+#: chat.php:5633
 msgid "Log in with PGP"
 msgstr "Zaloguj się za pomocą PGP"
 
-#: chat.php:3572
+#: chat.php:5634
 msgid "Log in with email"
 msgstr "Zaloguj się za pomocą e-maila"
 
-#: chat.php:3573
+#: chat.php:5635
 msgid "Forgot password? Reset with PGP or email"
 msgstr "Nie pamiętasz hasła? Zresetuj je za pomocą PGP lub e-maila"
 
-#: chat.php:3610
+#: chat.php:5679 chat.php:5688
 #, php-format
 msgid "Error: %s"
 msgstr "Błąd: %s"
 
-#: chat.php:3623
+#: chat.php:5701
 msgid "Fatal error"
 msgstr "Błąd krytyczny"
 
-#: chat.php:3626
+#: chat.php:5704
 #, php-format
 msgid "Fatal error: %s"
 msgstr "Błąd krytyczny: %s"
 
-#: chat.php:3638 chat.php:4451
+#: chat.php:5716 chat.php:6672
 msgid "Failed login attempt(s)"
 msgstr "Nieudane próby logowania"
 
-#: chat.php:3645
-#, php-format
-msgid "Read %d messages in your inbox"
+#: chat.php:5723
+#, fuzzy, php-format
+msgid "%1$d of %2$d unread messages in your inbox"
 msgstr "Przeczytaj %d wiadomości w skrzynce odbiorczej"
 
-#: chat.php:3654
+#: chat.php:5732
 #, php-format
 msgid "%d new guests to approve"
 msgstr "%d nowych gości do zatwierdzenia"
 
-#: chat.php:3674
+#: chat.php:5760
 msgid "logging out"
 msgstr "wylogowywanie"
 
-#: chat.php:3689
-msgid "Admin:"
-msgstr "Administrator:"
+#: chat.php:5787
+#, fuzzy
+msgid "Chatters:"
+msgstr "Wszyscy na czacie"
 
-#: chat.php:3692
-msgid "Staff"
-msgstr "Personel"
-
-#: chat.php:3694
-msgid "Staff:"
-msgstr "Personel:"
-
-#: chat.php:3699
+#: chat.php:5794 chat.php:5819
 msgid "Members:"
 msgstr "Członkowie:"
 
-#: chat.php:3701
+#: chat.php:5798 chat.php:5823
 msgid "Guests"
 msgstr "Goście"
 
-#: chat.php:3727 chat.php:4807 chat.php:5110 chat.php:6759 bots.php:54
-#, php-format
-msgid ""
-"Invalid nickname (%1$d characters maximum and has to match the regular "
-"expression \"%2$s\")"
-msgstr ""
-"Nieprawidłowy pseudonim (maksymalnie %1$d znaków i musi pasować do wyrażenia "
-"regularnego \"%2$s\")"
+#: chat.php:5805
+msgid "Admin:"
+msgstr "Administrator:"
 
-#: chat.php:3730 chat.php:4272 chat.php:4298 chat.php:4810 chat.php:5007
-#: chat.php:6761
-#, php-format
-msgid ""
-"Invalid password (At least %1$d characters and has to match the regular "
-"expression \"%2$s\")"
-msgstr ""
-"Nieprawidłowe hasło (musi mieć co najmniej %1$d znaków i pasować do "
-"wyrażenia regularnego \"%2$s\")"
+#: chat.php:5810
+msgid "Staff"
+msgstr "Personel"
 
-#: chat.php:3738 chat.php:3904 chat.php:4099 chat.php:4522
+#: chat.php:5812
+msgid "Staff:"
+msgstr "Personel:"
+
+#: chat.php:5827 chat.php:6991
+#, php-format
+msgid "...and %d more"
+msgstr ""
+
+#: chat.php:5868 chat.php:6034 chat.php:6229 chat.php:6746
 msgid "Wrong global Password!"
 msgstr "Nieprawidłowe hasło główne!"
 
-#: chat.php:3802
+#: chat.php:5932
 msgid ""
 "The PHP exec function or the gnupg extension is required for PGP two-factor "
 "authentication."
@@ -1823,23 +2107,23 @@ msgstr ""
 "Do uwierzytelniania dwuskładnikowego PGP wymagana jest funkcja exec PHP lub "
 "rozszerzenie gnupg."
 
-#: chat.php:3807
+#: chat.php:5937
 msgid ""
 "Could not create a temporary directory for PGP two-factor authentication."
 msgstr ""
 "Nie udało się utworzyć katalogu tymczasowego na potrzeby uwierzytelniania "
 "dwuskładnikowego PGP."
 
-#: chat.php:3817 chat.php:3828
+#: chat.php:5947 chat.php:5958
 msgid "Invalid PGP public key."
 msgstr "Nieprawidłowy klucz publiczny PGP."
 
-#: chat.php:3832
+#: chat.php:5962
 msgid "Could not encrypt the PGP two-factor authentication challenge."
 msgstr ""
 "Nie udało się zaszyfrować wyzwania uwierzytelniania dwuskładnikowego PGP."
 
-#: chat.php:3851
+#: chat.php:5981
 msgid ""
 "The gpg command or the gnupg extension is required for PGP two-factor "
 "authentication."
@@ -1847,48 +2131,48 @@ msgstr ""
 "Do uwierzytelniania dwuskładnikowego PGP wymagane jest polecenie gpg lub "
 "rozszerzenie gnupg."
 
-#: chat.php:3890
+#: chat.php:6020
 #, php-format
 msgid "Your verification code for %s is: %s"
 msgstr "Twój kod weryfikacyjny dla %s to: %s"
 
-#: chat.php:3912
+#: chat.php:6042
 msgid "Enter a nickname to log in with PGP."
 msgstr "Wprowadź pseudonim, aby logować się za pomocą PGP."
 
-#: chat.php:3918
+#: chat.php:6048
 msgid "This account does not have PGP authentication configured."
 msgstr "Na tym koncie nie skonfigurowano uwierzytelniania PGP."
 
-#: chat.php:3925
+#: chat.php:6055
 #, php-format
 msgid "Your PGP login code for %s is: %s"
 msgstr "Twój kod logowania PGP dla %s to: %s"
 
-#: chat.php:4085
+#: chat.php:6215
 msgid "Email authentication"
 msgstr "Uwierzytelnianie przez e-mail"
 
-#: chat.php:4117
+#: chat.php:6247
 msgid ""
 "If an account with a verified email address exists, a login code has been "
 "sent."
 msgstr ""
 "Jeśli istnieje konto ze zweryfikowanym adresem e-mail, wysłano kod logowania."
 
-#: chat.php:4124
+#: chat.php:6254
 msgid "Email two-factor authentication requires a verified email address."
 msgstr ""
 "Uwierzytelnianie dwuskładnikowe przez e-mail wymaga zweryfikowanego adresu e-"
 "mail."
 
-#: chat.php:4131
+#: chat.php:6261
 msgid "Unable to send the email authentication code. Please try again later."
 msgstr ""
 "Nie można wysłać kodu uwierzytelniającego na adres e-mail. Spróbuj ponownie "
 "później."
 
-#: chat.php:4133
+#: chat.php:6263
 msgid ""
 "A two-factor authentication code has been sent to your verified email "
 "address."
@@ -1896,19 +2180,19 @@ msgstr ""
 "Kod uwierzytelniania dwuskładnikowego został wysłany na Twój zweryfikowany "
 "adres e-mail."
 
-#: chat.php:4158
+#: chat.php:6288
 msgid "Invalid or expired email authentication code."
 msgstr "Nieprawidłowy lub wygasły kod uwierzytelniający z wiadomości e-mail."
 
-#: chat.php:4186
+#: chat.php:6316
 msgid "Invalid PGP two-factor authentication challenge."
 msgstr "Nieprawidłowe wyzwanie uwierzytelniania dwuskładnikowego PGP."
 
-#: chat.php:4195
+#: chat.php:6325
 msgid "Invalid or expired PGP two-factor authentication code."
 msgstr "Nieprawidłowy lub wygasły kod uwierzytelniania dwuskładnikowego PGP."
 
-#: chat.php:4226
+#: chat.php:6356
 msgid ""
 "If this account has PGP authentication configured, a reset challenge can be "
 "requested."
@@ -1916,12 +2200,12 @@ msgstr ""
 "Jeśli dla tego konta skonfigurowano uwierzytelnianie PGP, można zażądać "
 "wyzwania resetowania."
 
-#: chat.php:4234
+#: chat.php:6364
 #, php-format
 msgid "Your password reset code for %s is: %s"
 msgstr "Twój kod resetowania hasła dla %s to: %s"
 
-#: chat.php:4237
+#: chat.php:6367
 msgid ""
 "Decrypt the challenge with your PGP key, then enter the code and your new "
 "password below."
@@ -1929,7 +2213,7 @@ msgstr ""
 "Odszyfruj wyzwanie za pomocą swojego klucza PGP, a następnie wpisz poniżej "
 "kod i nowe hasło."
 
-#: chat.php:4252
+#: chat.php:6382
 msgid ""
 "If an account with a verified email address exists, a password reset code "
 "has been sent."
@@ -1937,147 +2221,166 @@ msgstr ""
 "Jeśli istnieje konto ze zweryfikowanym adresem e-mail, wysłano kod do "
 "resetowania hasła."
 
-#: chat.php:4268
+#: chat.php:6398
 msgid "Invalid or expired PGP password reset challenge."
 msgstr "Nieprawidłowe lub wygasłe wyzwanie resetowania hasła PGP."
 
-#: chat.php:4278 chat.php:4304
+#: chat.php:6408 chat.php:6434
 msgid ""
 "Password reset successfully. You can now sign in with your new password."
 msgstr ""
 "Hasło zostało pomyślnie zresetowane. Możesz się teraz zalogować przy użyciu "
 "nowego hasła."
 
-#: chat.php:4294
+#: chat.php:6424
 msgid "Invalid or expired email password reset code."
 msgstr "Nieprawidłowy lub wygasły kod do resetowania hasła wysłany e-mailem."
 
-#: chat.php:4316
+#: chat.php:6446
 msgid "Request PGP challenge"
 msgstr "Poproś o wyzwanie PGP"
 
-#: chat.php:4317
+#: chat.php:6447
 msgid "Send email reset code"
 msgstr "Wyślij kod resetowania na adres e-mail"
 
-#: chat.php:4319
+#: chat.php:6449
 msgid "Encrypted PGP challenge"
 msgstr "Zaszyfrowane wyzwanie PGP"
 
-#: chat.php:4321
+#: chat.php:6451
 msgid "PGP verification code"
 msgstr "Kod weryfikacyjny PGP"
 
-#: chat.php:4322 chat.php:4329
+#: chat.php:6452 chat.php:6459
 msgid "New password"
 msgstr "Nowe hasło"
 
-#: chat.php:4323 chat.php:4330
+#: chat.php:6453 chat.php:6460
 msgid "Confirm new password"
 msgstr "Potwierdź nowe hasło"
 
-#: chat.php:4326
+#: chat.php:6456
 msgid "Reset password with email"
 msgstr "Zresetuj hasło przez e-mail"
 
-#: chat.php:4328
+#: chat.php:6458
 msgid "Email verification code"
 msgstr "Kod weryfikacyjny z e-maila"
 
-#: chat.php:4332
+#: chat.php:6462
 msgid "Back to login"
 msgstr "Powrót do logowania"
 
-#: chat.php:4342 chat.php:4364
+#: chat.php:6472 chat.php:6494
 msgid "Wrong Captcha"
 msgstr "Nieprawidłowa CAPTCHA"
 
-#: chat.php:4348 chat.php:4356
+#: chat.php:6478 chat.php:6486
 msgid "Captcha already used or timed out."
 msgstr "CAPTCHA została już użyta lub upłynął jej limit czasu."
 
-#: chat.php:4410
+#: chat.php:6624 chat.php:6628
 msgid "A user with this nickname is already logged in."
 msgstr "Użytkownik o tym pseudonimie jest już zalogowany."
 
-#: chat.php:4410 chat.php:4744 chat.php:5021
+#: chat.php:6624 chat.php:7040 chat.php:7337
 msgid "Wrong Password!"
 msgstr "Nieprawidłowe hasło!"
 
-#: chat.php:4454
+#: chat.php:6631 chat.php:7040
+msgid "This nickname is a registered member."
+msgstr "Ten pseudonim należy do zarejestrowanego użytkownika."
+
+#: chat.php:6675
 msgid "Dismiss"
 msgstr "Zamknij"
 
-#: chat.php:4580
+#: chat.php:6804
 msgid "no kick message"
 msgstr "brak komunikatu o wyrzuceniu"
 
-#: chat.php:4665
-msgid "Invalid/expired session"
-msgstr "Nieprawidłowa/wygasła sesja"
+#: chat.php:6940
+msgid "kicked by guest vote"
+msgstr ""
 
-#: chat.php:4681 chat.php:5477
+#: chat.php:6941 chat.php:6947
+msgid "guest vote"
+msgstr ""
+
+#: chat.php:6954
+#, php-format
+msgid "%1$s voted to kick %2$s (%3$d/%4$d votes)"
+msgstr ""
+
+#: chat.php:6965 chat.php:8034
 msgid "You have been kicked!"
 msgstr "Zostałeś wyrzucony!"
 
-#: chat.php:4691
+#: chat.php:6976
 #, php-format
 msgid "Currently %d chatter(s) in room:"
 msgstr "Obecnie w pokoju rozmawia %d osób:"
 
-#: chat.php:4744
-msgid "This nickname is a registered member."
-msgstr "Ten pseudonim należy do zarejestrowanego użytkownika."
-
-#: chat.php:4773 chat.php:4815
+#: chat.php:7069 chat.php:7072 chat.php:7115
 #, php-format
 msgid "%s is already registered."
 msgstr "Już zarejestrowano %s."
 
-#: chat.php:4782 chat.php:4804
+#: chat.php:7081 chat.php:7104
 #, php-format
 msgid "Can't register %s"
 msgstr "Nie można zarejestrować %s"
 
-#: chat.php:4792 chat.php:4838
+#: chat.php:7092 chat.php:7141
 #, php-format
 msgid "%s successfully registered."
 msgstr "Pomyślnie zarejestrowano %s."
 
-#: chat.php:4846 chat.php:4851
+#: chat.php:7149 chat.php:7154
 #, php-format
 msgid "Can't change status of %s"
 msgstr "Nie można zmienić statusu %s"
 
-#: chat.php:4865
+#: chat.php:7168
 #, php-format
 msgid "%s successfully deleted from database."
 msgstr "Pomyślnie usunięto %s z bazy danych."
 
-#: chat.php:4879
+#: chat.php:7182
 #, php-format
 msgid "Status of %s successfully changed."
 msgstr "Pomyślnie zmieniono status %s."
 
-#: chat.php:4897
+#: chat.php:7200
 #, php-format
 msgid "Successfully reset password for %s"
 msgstr "Pomyślnie zresetowano hasło dla %s"
 
-#: chat.php:4899
+#: chat.php:7202
 #, php-format
 msgid "Can't reset password for %s"
 msgstr "Nie można zresetować hasła dla %s"
 
-#: chat.php:4969 chat.php:4973
+#: chat.php:7274 chat.php:9757
+#, fuzzy
+msgid "Invalid notification sound selection."
+msgstr "Nieprawidłowa operacja dotycząca bota."
+
+#: chat.php:7280 chat.php:7284
 msgid "Invalid email address."
 msgstr "Nieprawidłowy adres e-mail."
 
-#: chat.php:5040
+#: chat.php:7288 chat.php:7472
+msgid ""
+"The selected font colour is not readable on the default background colour."
+msgstr ""
+
+#: chat.php:7356
 msgid "Could not load your account email settings."
 msgstr "Nie udało się wczytać ustawień poczty e-mail konta."
 
-#: chat.php:5070
+#: chat.php:7386
 msgid ""
 "The email address was saved, but the verification code could not be sent. "
 "Check the SMTP configuration and try again."
@@ -2085,38 +2388,38 @@ msgstr ""
 "Adres e-mail został zapisany, ale nie udało się wysłać kodu weryfikacyjnego. "
 "Sprawdź konfigurację SMTP i spróbuj ponownie."
 
-#: chat.php:5072
+#: chat.php:7388
 msgid "The email address was saved. A verification code has been sent."
 msgstr "Adres e-mail został zapisany. Wysłano kod weryfikacyjny."
 
-#: chat.php:5075
+#: chat.php:7391
 msgid "The email address was removed."
 msgstr "Adres e-mail został usunięty."
 
-#: chat.php:5078
+#: chat.php:7394
 msgid "This email address is already verified."
 msgstr "Ten adres e-mail został już zweryfikowany."
 
-#: chat.php:5081
+#: chat.php:7397
 msgid ""
 "The email address was saved. Verify it before using email account options."
 msgstr ""
 "Adres e-mail został zapisany. Zweryfikuj go przed skorzystaniem z opcji "
 "konta e-mail."
 
-#: chat.php:5084
+#: chat.php:7400
 msgid "Your profile has successfully been saved."
 msgstr "Twój profil został pomyślnie zapisany."
 
-#: chat.php:5091
+#: chat.php:7407
 msgid "Only registered members can verify an email address."
 msgstr "Tylko zarejestrowani członkowie mogą zweryfikować adres e-mail."
 
-#: chat.php:5099
+#: chat.php:7415
 msgid "Invalid or expired email verification code."
 msgstr "Nieprawidłowy lub wygasły kod weryfikacyjny z wiadomości e-mail."
 
-#: chat.php:5103
+#: chat.php:7419
 msgid ""
 "Email address verified. You can now enable email two-factor authentication "
 "in your profile."
@@ -2124,27 +2427,137 @@ msgstr ""
 "Adres e-mail został zweryfikowany. Możesz teraz włączyć uwierzytelnianie "
 "dwuskładnikowe przez e-mail w swoim profilu."
 
-#: chat.php:5115
+#: chat.php:7431
 msgid "Nickname is already taken"
 msgstr "Ten pseudonim jest już zajęty"
 
-#: chat.php:5912
+#: chat.php:7518 chat.php:8724
+msgid ""
+"Encrypted private message. Decryption is unavailable in this browser session."
+msgstr ""
+
+#: chat.php:7519
+msgid "This encrypted message could not be authenticated or decrypted."
+msgstr ""
+
+#: chat.php:8029
+msgid "Message rejected by filter."
+msgstr ""
+
+#: chat.php:8529
 msgid "system message"
 msgstr "wiadomość systemowa"
 
-#: chat.php:5953
+#: chat.php:8533
+#, fuzzy
+msgid "Pinned message"
+msgstr "Wiadomość prywatna"
+
+#: chat.php:8537
+msgid "edited"
+msgstr ""
+
+#: chat.php:8650
+#, fuzzy
+msgid "Remove bookmark"
+msgstr "Usuń wiadomość"
+
+#: chat.php:8650
+msgid "Bookmark"
+msgstr ""
+
+#: chat.php:8655
+msgid "Unpin"
+msgstr ""
+
+#: chat.php:8655
+msgid "Pin"
+msgstr ""
+
+#: chat.php:8659
+msgid "Edit"
+msgstr ""
+
+#: chat.php:8672
 msgid "Report message"
 msgstr "Zgłoś wiadomość"
 
-#: chat.php:5963
+#: chat.php:8682
 msgid "Reply"
 msgstr "Odpowiedz"
 
-#: chat.php:6008
+#: chat.php:8701
+#, fuzzy
+msgid "Delete"
+msgstr "Usuń konto"
+
+#: chat.php:8723
+#, fuzzy
+msgid "End-to-end encrypted private message"
+msgstr "Wyślij prywatną wiadomość"
+
+#: chat.php:8952
+#, fuzzy
+msgid "Edit message"
+msgstr "Wiadomość prywatna"
+
+#: chat.php:8963
+#, fuzzy
+msgid "Invalid message edit request."
+msgstr "Włącz kandydatów"
+
+#: chat.php:8982
+msgid ""
+"The edited message must be non-empty and within the configured maximum "
+"length."
+msgstr ""
+
+#: chat.php:9013
+msgid "The message changed before your edit could be saved."
+msgstr ""
+
+#: chat.php:9025
+msgid "Search terms"
+msgstr ""
+
+#: chat.php:9049
+#, fuzzy
+msgid "No matching messages found."
+msgstr "Nie masz jeszcze żadnych prywatnych wiadomości."
+
+#: chat.php:9060
+#, fuzzy
+msgid "Bookmarked messages"
+msgstr "Wczytaj ponownie wiadomości"
+
+#: chat.php:9063
+msgid "You have no bookmarked messages."
+msgstr ""
+
+#: chat.php:9097
 msgid "Unknown bot"
 msgstr "Nieznany bot"
 
-#: chat.php:6243
+#: chat.php:9374 chat.php:9381 chat.php:9408
+msgid "This message is no longer available."
+msgstr ""
+
+#: chat.php:9402
+#, fuzzy, php-format
+msgid "Kicked for message #%d"
+msgstr "Odpowiedź na wiadomość nr %d"
+
+#: chat.php:9425
+#, php-format
+msgid "Are you sure you want to kick %1$s for message #%2$d?"
+msgstr ""
+
+#: chat.php:9427
+#, php-format
+msgid "Are you sure you want to delete message #%d?"
+msgstr ""
+
+#: chat.php:9453
 msgid ""
 "Bot tokens cannot be kicked. Revoke the bot token from the bot management "
 "page."
@@ -2152,17 +2565,17 @@ msgstr ""
 "Nie można wyrzucić tokenów botów. Unieważnij token bota na stronie "
 "zarządzania botami."
 
-#: chat.php:6244
+#: chat.php:9454
 #, php-format
 msgid "Kicked from staff inbox after report #%d by %s"
 msgstr "Wyrzucono ze skrzynki moderatorów po zgłoszeniu #%d przez %s"
 
-#: chat.php:6245
+#: chat.php:9455
 #, php-format
 msgid "Kicked %s for %d minutes."
 msgstr "Wyrzucono %s na %d minut."
 
-#: chat.php:6247
+#: chat.php:9457
 msgid ""
 "This user could not be kicked. They may be offline or have equal or higher "
 "status."
@@ -2170,7 +2583,7 @@ msgstr ""
 "Nie można wyrzucić tego użytkownika. Może być offline lub mieć taki sam albo "
 "wyższy status."
 
-#: chat.php:6293
+#: chat.php:9503
 msgid ""
 "Reported messages are visible only to staff with report-review access. "
 "Kicking a user applies the configured kick penalty."
@@ -2179,201 +2592,316 @@ msgstr ""
 "dostęp do przeglądania zgłoszeń. Wyrzucenie użytkownika powoduje "
 "zastosowanie skonfigurowanej kary za wyrzucenie."
 
-#: chat.php:6301
+#: chat.php:9511
 msgid "Report"
 msgstr "Zgłoś"
 
-#: chat.php:6302
+#: chat.php:9512
 #, php-format
 msgid "Reported by %1$s · Posted by %2$s · %3$s"
 msgstr "Zgłoszone przez %1$s · Opublikowane przez %2$s · %3$s"
 
-#: chat.php:6304
+#: chat.php:9514
 msgid "Dismiss report"
 msgstr "Zamknij zgłoszenie"
 
-#: chat.php:6305
+#: chat.php:9515
 msgid "Remove message"
 msgstr "Usuń wiadomość"
 
-#: chat.php:6307
+#: chat.php:9517
 #, php-format
 msgid "Kick/ban %s for %d minutes"
 msgstr "Wyrzuć/zbanuj %s na %d minut"
 
-#: chat.php:6310
+#: chat.php:9520
 msgid "Manage bot tokens"
 msgstr "Zarządzaj tokenami botów"
 
-#: chat.php:6321
+#: chat.php:9542
+#, php-format
+msgid "Enter a message no longer than %d characters."
+msgstr ""
+
+#: chat.php:9544
+#, fuzzy
+msgid "Choose at least one recipient group."
+msgstr "Wybierz odbiorcę"
+
+#: chat.php:9546
+#, fuzzy
+msgid "The offline inbox is disabled."
+msgstr "Włącz skrzynkę odbiorczą offline"
+
+#: chat.php:9578
+msgid "No recipients matched the selected groups."
+msgstr ""
+
+#: chat.php:9590
+msgid "inboxes"
+msgstr ""
+
+#: chat.php:9593
+#, fuzzy
+msgid "logged-in users"
+msgstr "wylogowywanie"
+
+#: chat.php:9633
+msgid "Unable to send the broadcast message."
+msgstr ""
+
+#: chat.php:9635
+#, php-format
+msgid "Broadcast sent to %d user(s)."
+msgstr ""
+
+#: chat.php:9644
+msgid ""
+"Send a private broadcast to members who have enabled their offline inbox, to "
+"everyone currently logged in, or both."
+msgstr ""
+
+#: chat.php:9650
+msgid "Deliver to enabled inboxes"
+msgstr ""
+
+#: chat.php:9652
+msgid "Send to everyone currently logged in"
+msgstr ""
+
+#: chat.php:9654
+msgid "Send broadcast"
+msgstr ""
+
+#: chat.php:9662
 msgid "System"
 msgstr "System"
 
-#: chat.php:6354
+#: chat.php:9695
 msgid "Time"
 msgstr "Czas"
 
-#: chat.php:6354
+#: chat.php:9695
 msgid "Staff member"
 msgstr "Członek personelu"
 
-#: chat.php:6354
+#: chat.php:9695
 msgid "Action"
 msgstr "Działanie"
 
-#: chat.php:6354
+#: chat.php:9695
 msgid "Target"
 msgstr "Cel"
 
-#: chat.php:6354
+#: chat.php:9695
 msgid "Details"
 msgstr "Szczegóły"
 
-#: chat.php:6574
+#: chat.php:9764 chat.php:9767
+msgid "Custom frame URL must be a valid HTTP(S) URL."
+msgstr ""
+
+#: chat.php:9772
+msgid "Theme entries must be submitted as a list."
+msgstr ""
+
+#: chat.php:9778
+msgid "Each theme entry must be a set of theme settings."
+msgstr ""
+
+#: chat.php:9787
+msgid "A theme name is required when theme CSS is provided."
+msgstr ""
+
+#: chat.php:9792
+msgid "Theme names must be between 1 and 40 characters."
+msgstr ""
+
+#: chat.php:9796
+msgid "Theme names must be unique."
+msgstr ""
+
+#: chat.php:9799
+msgid ""
+"Theme colours must be six-digit hexadecimal colours, and theme CSS must be "
+"text."
+msgstr ""
+
+#: chat.php:9824
+msgid "The theme settings could not be saved."
+msgstr ""
+
+#: chat.php:9986 chat.php:10361 bots.php:53
+#, php-format
+msgid ""
+"Invalid nickname (%1$d characters maximum and has to match the regular "
+"expression \"%2$s\")"
+msgstr ""
+"Nieprawidłowy pseudonim (maksymalnie %1$d znaków i musi pasować do wyrażenia "
+"regularnego \"%2$s\")"
+
+#: chat.php:9994 chat.php:10363
+#, php-format
+msgid ""
+"Invalid password (At least %1$d characters and has to match the regular "
+"expression \"%2$s\")"
+msgstr ""
+"Nieprawidłowe hasło (musi mieć co najmniej %1$d znaków i pasować do "
+"wyrażenia regularnego \"%2$s\")"
+
+#: chat.php:10092
+msgid "Away from keyboard"
+msgstr ""
+
+#: chat.php:10092
+msgid "AFK"
+msgstr ""
+
+#: chat.php:10099
 msgid "Beige"
 msgstr "Beżowy"
 
-#: chat.php:6575
+#: chat.php:10100
 msgid "Black"
 msgstr "Czarny"
 
-#: chat.php:6576
+#: chat.php:10101
 msgid "Blue"
 msgstr "Niebieski"
 
-#: chat.php:6577
+#: chat.php:10102
 msgid "Blue violet"
 msgstr "Niebiesko-fioletowy"
 
-#: chat.php:6578
+#: chat.php:10103
 msgid "Brown"
 msgstr "Brązowy"
 
-#: chat.php:6579
+#: chat.php:10104
 msgid "Cyan"
 msgstr "Cyjan"
 
-#: chat.php:6580
+#: chat.php:10105
 msgid "Dark blue"
 msgstr "Ciemnoniebieski"
 
-#: chat.php:6581
+#: chat.php:10106
 msgid "Dark green"
 msgstr "Ciemnozielony"
 
-#: chat.php:6582
+#: chat.php:10107
 msgid "Dark red"
 msgstr "Ciemnoczerwony"
 
-#: chat.php:6583
+#: chat.php:10108
 msgid "Dark violet"
 msgstr "Ciemnofioletowy"
 
-#: chat.php:6584
+#: chat.php:10109
 msgid "Sky blue"
 msgstr "Błękitny"
 
-#: chat.php:6585
+#: chat.php:10110
 msgid "Gold"
 msgstr "Złoty"
 
-#: chat.php:6586
+#: chat.php:10111
 msgid "Grey"
 msgstr "Szary"
 
-#: chat.php:6587
+#: chat.php:10112
 msgid "Green"
 msgstr "Zielony"
 
-#: chat.php:6588
+#: chat.php:10113
 msgid "Hot pink"
 msgstr "Jaskraworóżowy"
 
-#: chat.php:6589
+#: chat.php:10114
 msgid "Indigo"
 msgstr "Indygo"
 
-#: chat.php:6590
+#: chat.php:10115
 msgid "Light blue"
 msgstr "Jasnoniebieski"
 
-#: chat.php:6591
+#: chat.php:10116
 msgid "Light green"
 msgstr "Jasnozielony"
 
-#: chat.php:6592
+#: chat.php:10117
 msgid "Lime green"
 msgstr "Limonkowy"
 
-#: chat.php:6593
+#: chat.php:10118
 msgid "Magenta"
 msgstr "Magenta"
 
-#: chat.php:6594
+#: chat.php:10119
 msgid "Olive"
 msgstr "Oliwkowy"
 
-#: chat.php:6595
+#: chat.php:10120
 msgid "Orange"
 msgstr "Pomarańczowy"
 
-#: chat.php:6596
+#: chat.php:10121
 msgid "Orange red"
 msgstr "Pomarańczowoczerwony"
 
-#: chat.php:6597
+#: chat.php:10122
 msgid "Purple"
 msgstr "Fioletowy"
 
-#: chat.php:6598
+#: chat.php:10123
 msgid "Red"
 msgstr "Czerwony"
 
-#: chat.php:6599
+#: chat.php:10124
 msgid "Royal blue"
 msgstr "Błękit królewski"
 
-#: chat.php:6600
+#: chat.php:10125
 msgid "Sea green"
 msgstr "Morska zieleń"
 
-#: chat.php:6601
+#: chat.php:10126
 msgid "Sienna"
 msgstr "Sjena"
 
-#: chat.php:6602
+#: chat.php:10127
 msgid "Silver"
 msgstr "Srebrny"
 
-#: chat.php:6603
+#: chat.php:10128
 msgid "Tan"
 msgstr "Jasnobrązowy"
 
-#: chat.php:6604
+#: chat.php:10129
 msgid "Teal"
 msgstr "Morski"
 
-#: chat.php:6605
+#: chat.php:10130
 msgid "Violet"
 msgstr "Fioletowy"
 
-#: chat.php:6606
+#: chat.php:10131
 msgid "White"
 msgstr "Biały"
 
-#: chat.php:6607
+#: chat.php:10132
 msgid "Yellow"
 msgstr "Żółty"
 
-#: chat.php:6608
+#: chat.php:10133
 msgid "Yellow green"
 msgstr "Żółtozielony"
 
-#: chat.php:6744
+#: chat.php:10346
 msgid "Successfully destroyed chat"
 msgstr "Czat został pomyślnie usunięty"
 
-#: chat.php:6753
+#: chat.php:10355
 msgid ""
 "Database tables already exist! To continue, you have to delete these tables "
 "manually first."
@@ -2381,99 +2909,99 @@ msgstr ""
 "Tabele bazy danych już istnieją! Aby kontynuować, musisz najpierw usunąć te "
 "tabele ręcznie."
 
-#: chat.php:6756
+#: chat.php:10358
 msgid "A Superadmin already exists!"
 msgstr "Superadministrator już istnieje!"
 
-#: chat.php:6877 chat.php:7068
+#: chat.php:10504 chat.php:10701
 #, php-format
 msgid "%s - "
 msgstr "%s - "
 
-#: chat.php:6878 chat.php:7068
+#: chat.php:10505 chat.php:10701
 #, php-format
 msgid "[M] %s - "
 msgstr "[M] %s - "
 
-#: chat.php:6879 chat.php:7068
+#: chat.php:10506 chat.php:10701
 #, php-format
 msgid "[Staff] %s - "
 msgstr "[Personel] %s - "
 
-#: chat.php:6880 chat.php:7068
+#: chat.php:10507 chat.php:10701
 #, php-format
 msgid "[Admin] %s - "
 msgstr "[Administrator] %s - "
 
-#: chat.php:6881 chat.php:7068
+#: chat.php:10508 chat.php:10701
 #, php-format
 msgid "[%1$s to %2$s] - "
 msgstr "[%1$s do %2$s] - "
 
-#: chat.php:6882
+#: chat.php:10509
 #, php-format
 msgid "%s entered the chat."
 msgstr "%s dołączył do czatu."
 
-#: chat.php:6883
+#: chat.php:10510
 #, php-format
 msgid "%s left the chat."
 msgstr "%s opuścił czat."
 
-#: chat.php:6884
+#: chat.php:10511
 #, php-format
 msgid "%s is now a registered member."
 msgstr "%s jest teraz zarejestrowanym członkiem."
 
-#: chat.php:6885
+#: chat.php:10512
 #, php-format
 msgid "%s is now a registered applicant."
 msgstr "%s jest teraz zarejestrowanym kandydatem."
 
-#: chat.php:6886
+#: chat.php:10513
 #, php-format
 msgid "%1$s has been kicked: %2$s"
 msgstr "%1$s został wyrzucony: %2$s"
 
-#: chat.php:6887
+#: chat.php:10514
 #, php-format
 msgid "%1$s have been kicked: %2$s"
 msgstr "%1$s zostali wyrzuceni: %2$s"
 
-#: chat.php:6888
+#: chat.php:10515
 #, php-format
 msgid "All guests have been kicked: %1$s"
 msgstr "Wszyscy goście zostali wyrzuceni: %1$s"
 
-#: chat.php:6889
+#: chat.php:10516
 #, php-format
 msgid "%s has been cleaned."
 msgstr "Wyczyszczono %s."
 
-#: chat.php:6897 chat.php:7093
+#: chat.php:10525 chat.php:10726
 msgid "Temporarily disabled"
 msgstr "Tymczasowo wyłączone"
 
-#: chat.php:6913 chat.php:7289
+#: chat.php:10543 chat.php:10922
 msgid "A chat community"
 msgstr "Społeczność czatu"
 
-#: chat.php:6954
+#: chat.php:10587
 msgid "Successfully registered!"
 msgstr "Rejestracja zakończona pomyślnie!"
 
-#: chat.php:7217 chat.php:7480 chat.php:7487
+#: chat.php:10850 chat.php:11251 chat.php:11258
 msgid "No connection to database!"
 msgstr "Brak połączenia z bazą danych!"
 
-#: chat.php:7226
+#: chat.php:10859
 msgid ""
 "Note: Default CSS is now hardcoded and can be removed from the CSS setting"
 msgstr ""
 "Uwaga: Domyślny CSS jest teraz zapisany na stałe i można go usunąć z "
 "ustawienia CSS"
 
-#: chat.php:7443 chat.php:7448 chat.php:7453
+#: chat.php:11214 chat.php:11219 chat.php:11224
 #, php-format
 msgid ""
 "The %s extension of PHP is required for the selected database driver. Please "
@@ -2482,7 +3010,7 @@ msgstr ""
 "Wymagane jest rozszerzenie PHP %s dla wybranego sterownika bazy danych. "
 "Zainstaluj je najpierw."
 
-#: chat.php:7466 chat.php:7474 chat.php:7478 chat.php:7485
+#: chat.php:11237 chat.php:11245 chat.php:11249 chat.php:11256
 msgid ""
 "No connection to database, please create a database and edit the script to "
 "use the correct database with given username and password!"
@@ -2490,76 +3018,452 @@ msgstr ""
 "Brak połączenia z bazą danych. Utwórz bazę danych i edytuj skrypt, aby "
 "używał właściwej bazy danych z podaną nazwą użytkownika i hasłem!"
 
-#: chat.php:7511
+#: chat.php:11282
 msgid "Visit the Setup page to upgrade the database before continuing."
 msgstr ""
 "Przed kontynuowaniem odwiedź stronę konfiguracji, aby zaktualizować bazę "
 "danych."
 
-#: bots.php:7
+#: chat.php:11314
+msgid "Enable applicants"
+msgstr "Włącz kandydatów"
+
+#: chat.php:11317
+msgid "Show session-IP"
+msgstr "Pokaż adres IP sesji"
+
+#: chat.php:11318
+msgid "Members can kick, if no moderator is present"
+msgstr "Użytkownicy mogą wyrzucać innych, jeśli nie ma moderatora"
+
+#: chat.php:11319
+msgid "Members can always kick"
+msgstr "Użytkownicy zawsze mogą wyrzucać innych"
+
+#: chat.php:11320
+msgid "Guests can vote to kick other guests, if no staff is present"
+msgstr ""
+
+#: chat.php:11321
+msgid "Disable nickname case sensitivity"
+msgstr ""
+
+#: chat.php:11322
+msgid "Force redirection"
+msgstr "Wymuś przekierowanie"
+
+#: chat.php:11324
+msgid "Send mail on new public message"
+msgstr "Wysyłaj e-mail o nowej wiadomości publicznej"
+
+#: chat.php:11325
+msgid "Fallback to waiting room, if no moderator is present to approve guests"
+msgstr "Przejdź do poczekalni, jeśli nie ma moderatora, który zatwierdzi gości"
+
+#: chat.php:11326
+msgid "Allow guest registration when chat is members only"
+msgstr ""
+
+#: chat.php:11327
+msgid "Disable Guests private messages"
+msgstr "Wyłącz prywatne wiadomości dla gości"
+
+#: chat.php:11328
+msgid "Disable private messages"
+msgstr "Wyłącz wiadomości prywatne"
+
+#: chat.php:11330
+msgid "Show a greeting message before showing the messages"
+msgstr "Pokaż wiadomość powitalną przed wyświetleniem wiadomości"
+
+#: chat.php:11335
+msgid "Apply kick filter on moderators"
+msgstr "Zastosuj filtr wyrzucania wobec moderatorów"
+
+#: chat.php:11336
+msgid "Show who kicks people or purges all messages."
+msgstr "Pokaż, kto wyrzuca użytkowników lub usuwa wszystkie wiadomości."
+
+#: chat.php:11337
+msgid "Hide reload post box button"
+msgstr "Ukryj przycisk ponownego wczytywania pola wpisu"
+
+#: chat.php:11338
+msgid "Hide reload messages button"
+msgstr "Ukryj przycisk ponownego wczytywania wiadomości"
+
+#: chat.php:11339
+#, fuzzy
+msgid "Hide manual refresh button"
+msgstr "Ukryj przycisk notatek"
+
+#: chat.php:11340
+msgid "Hide profile button"
+msgstr "Ukryj przycisk profilu"
+
+#: chat.php:11341
+msgid "Hide admin button"
+msgstr "Ukryj przycisk administratora"
+
+#: chat.php:11342
+msgid "Hide notes button"
+msgstr "Ukryj przycisk notatek"
+
+#: chat.php:11343
+msgid "Prevent ignoring staff members"
+msgstr ""
+
+#: chat.php:11344
+msgid "Disable the ignore option"
+msgstr ""
+
+#: chat.php:11345
+msgid "Show moderation actions on every message"
+msgstr ""
+
+#: chat.php:11346
+#, fuzzy
+msgid "Enable message reporting"
+msgstr "Maksymalna długość wiadomości"
+
+#: chat.php:11347
+#, fuzzy
+msgid "Enable message replies"
+msgstr "Włącz kandydatów"
+
+#: chat.php:11348
+#, fuzzy
+msgid "Enable message reactions"
+msgstr "Domyślny czas ponownego wczytywania wiadomości (w sekundach)"
+
+#: chat.php:11349
+msgid "Hide clone button"
+msgstr "Ukryj przycisk klonowania"
+
+#: chat.php:11350
+msgid "Hide rearrange button"
+msgstr "Ukryj przycisk zmiany kolejności"
+
+#: chat.php:11351
+msgid "Hide help button"
+msgstr "Ukryj przycisk pomocy"
+
+#: chat.php:11352
+msgid "Apply postbox delete button globally"
+msgstr "Zastosuj globalnie przycisk usuwania pola wpisu"
+
+#: chat.php:11353
+#, fuzzy
+msgid "Enable JavaScript message refresh"
+msgstr "Włącz kandydatów"
+
+#: chat.php:11354
+msgid "Collect usage statistics"
+msgstr ""
+
+#: chat.php:11361
+msgid "Entrance"
+msgstr "Wejście"
+
+#: chat.php:11362
+msgid "Leaving"
+msgstr "Wyjście"
+
+#: chat.php:11363
+msgid "Member registered"
+msgstr "Rejestracja członka"
+
+#: chat.php:11364
+msgid "Applicant registered"
+msgstr "Rejestracja kandydata"
+
+#: chat.php:11365
+msgid "Kicked"
+msgstr "Wyrzucono"
+
+#: chat.php:11366
+msgid "Multiple kicked"
+msgstr "Wielu wyrzuconych"
+
+#: chat.php:11367
+msgid "All kicked"
+msgstr "Wszyscy wyrzuceni"
+
+#: chat.php:11368
+msgid "Room cleaned"
+msgstr "Pokój wyczyszczony"
+
+#: chat.php:11369
+msgid "Message to all"
+msgstr "Wiadomość do wszystkich"
+
+#: chat.php:11370
+msgid "Message to members only"
+msgstr "Wiadomość tylko do członków"
+
+#: chat.php:11371
+msgid "Message to staff only"
+msgstr "Wiadomość tylko do obsługi"
+
+#: chat.php:11372
+msgid "Message to admins only"
+msgstr "Wiadomość tylko do administratorów"
+
+#: chat.php:11373
+msgid "Private message"
+msgstr "Wiadomość prywatna"
+
+#: chat.php:11374
+msgid "Attachement"
+msgstr "Załącznik"
+
+#: chat.php:11377
+msgid "Member timeout (minutes)"
+msgstr "Czas blokady członka (minuty)"
+
+#: chat.php:11378
+msgid "Guest timeout (minutes)"
+msgstr "Czas blokady gościa (minuty)"
+
+#: chat.php:11379
+msgid "Mark sessions AFK after inactivity (minutes; 0 disables)"
+msgstr ""
+
+#: chat.php:11380
+msgid "Prune accounts after inactivity (days; 0 disables)"
+msgstr ""
+
+#: chat.php:11381
+msgid "Usage statistics retention (days; 0 keeps forever)"
+msgstr ""
+
+#: chat.php:11382
+msgid "Kick penalty (minutes)"
+msgstr "Kara za wyrzucenie (minuty)"
+
+#: chat.php:11383
+msgid "Votes required for guests to kick another guest"
+msgstr ""
+
+#: chat.php:11384
+msgid "Max sessions shown in chatters list (0 shows all)"
+msgstr ""
+
+#: chat.php:11385
+msgid "Waiting room time (seconds)"
+msgstr "Czas w poczekalni (sekundy)"
+
+#: chat.php:11386
+msgid "Logout delay (seconds)"
+msgstr "Opóźnienie wylogowania (sekundy)"
+
+#: chat.php:11387
+msgid "Captcha timeout (seconds)"
+msgstr "Limit czasu CAPTCHA (sekundy)"
+
+#: chat.php:11388
+msgid "Message timeout (minutes)"
+msgstr "Limit czasu wiadomości (minuty)"
+
+#: chat.php:11389
+msgid "Message limit (public)"
+msgstr "Limit wiadomości (publicznych)"
+
+#: chat.php:11390
+msgid "Maximal message length"
+msgstr "Maksymalna długość wiadomości"
+
+#: chat.php:11391
+msgid "Maximal nickname length"
+msgstr "Maksymalna długość pseudonimu"
+
+#: chat.php:11392
+msgid "Minimal password length"
+msgstr "Minimalna długość hasła"
+
+#: chat.php:11393
+msgid "Default message reload time (seconds)"
+msgstr "Domyślny czas ponownego wczytywania wiadomości (w sekundach)"
+
+#: chat.php:11394
+msgid "Number of notes revisions to keep"
+msgstr "Liczba wersji notatek do zachowania"
+
+#: chat.php:11395
+msgid "Maximum upload size in KB"
+msgstr "Maksymalny rozmiar przesyłanego pliku w KB"
+
+#: chat.php:11396
+msgid "Lowest refresh rate"
+msgstr "Najniższa częstotliwość odświeżania"
+
+#: chat.php:11397
+msgid "Highest refresh rate"
+msgstr "Najwyższa częstotliwość odświeżania"
+
+#: chat.php:11400
+msgid "Rules (html)"
+msgstr "Reguły (HTML)"
+
+#: chat.php:11401
+msgid "CSS Style"
+msgstr "Styl CSS"
+
+#: chat.php:11402
+msgid "Chat disabled message (html)"
+msgstr "Komunikat o wyłączonym czacie (HTML)"
+
+#: chat.php:11405
+#, fuzzy, php-format
+msgid ""
+"<a target=\"_blank\" href=\"%s\" rel=\"noopener noreferrer\">Date formating</"
+"a>"
+msgstr ""
+"<a target=\"_blank\" href=\"https://php.net/manual/en/"
+"function.date.php#refsect1-function.date-parameters\" rel=\"noopener "
+"noreferrer\">Formatowanie daty</a>"
+
+#: chat.php:11406
+msgid "Characters used in Captcha"
+msgstr "Znaki używane w CAPTCHA"
+
+#: chat.php:11407
+msgid "File name or path and file name for optional GD font for captcha"
+msgstr ""
+"Nazwa pliku lub ścieżka i nazwa pliku opcjonalnej czcionki GD dla CAPTCHA"
+
+#: chat.php:11408
+msgid "Font name or path and filename for TrueType font used in some captchas"
+msgstr ""
+"Nazwa lub ścieżka i nazwa pliku czcionki TrueType używanej w niektórych "
+"CAPTCHA"
+
+#: chat.php:11409
+msgid "Custom redirection script"
+msgstr "Niestandardowy skrypt przekierowania"
+
+#: chat.php:11410
+msgid "Custom frame URL (placeholders: {session}, {language})"
+msgstr ""
+
+#: chat.php:11411
+msgid "Chat name"
+msgstr "Nazwa czatu"
+
+#: chat.php:11412
+msgid "Send mail using this address"
+msgstr "Wysyłaj wiadomości e-mail z tego adresu"
+
+#: chat.php:11413
+msgid "Send mail to this address"
+msgstr "Wysyłaj wiadomości e-mail na ten adres"
+
+#: chat.php:11414
+msgid "Nickname regex"
+msgstr "Wyrażenie regularne dla pseudonimu"
+
+#: chat.php:11415
+msgid "Password regex"
+msgstr "Wyrażenie regularne dla hasła"
+
+#: chat.php:11416
+#, php-format
+msgid ""
+"Custom nickname error message (empty = default; %1$d = max length, %2$s = "
+"regex)"
+msgstr ""
+
+#: chat.php:11417
+#, php-format
+msgid ""
+"Custom password error message (empty = default; %1$d = min length, %2$s = "
+"regex)"
+msgstr ""
+
+#: chat.php:11418
+msgid "Link to external CSS file (on your own server)"
+msgstr "Link do zewnętrznego pliku CSS (na własnym serwerze)"
+
+#: chat.php:11419
+msgid "Meta description (best 50 - 160 characters for SEO)"
+msgstr "Opis meta (najlepiej 50–160 znaków dla SEO)"
+
+#: chat.php:11420
+msgid "Show this text when a user's logout is delayed"
+msgstr "Pokaż ten tekst, gdy wylogowanie użytkownika jest opóźnione"
+
+#: chat.php:11421
+msgid "Prepend this text to system messages"
+msgstr "Dodaj ten tekst na początku komunikatów systemowych"
+
+#: chat.php:11425
+msgid "Enable global Password"
+msgstr "Włącz hasło globalne"
+
+#: bots.php:6
 msgid "Chat database is not initialized. Visit the Setup page first."
 msgstr ""
 "Baza danych czatu nie została zainicjowana. Najpierw przejdź na stronę "
 "konfiguracji."
 
-#: bots.php:10
+#: bots.php:9
 msgid "Visit the Setup page to apply database updates before managing bots."
 msgstr ""
 "Przejdź na stronę konfiguracji, aby zastosować aktualizacje bazy danych "
 "przed zarządzaniem botami."
 
-#: bots.php:43 admin/dms/checkin.php:53
+#: bots.php:42 admin/dms/checkin.php:52
 msgid "Invalid form security token. Please reload the page and try again."
 msgstr ""
 "Nieprawidłowy token zabezpieczający formularz. Odśwież stronę i spróbuj "
 "ponownie."
 
-#: bots.php:47 bots.php:129
+#: bots.php:46 bots.php:128
 msgid "Invalid bot operation."
 msgstr "Nieprawidłowa operacja dotycząca bota."
 
-#: bots.php:61
+#: bots.php:60
 msgid "A user or bot already has that name."
 msgstr "Użytkownik lub bot o tej nazwie już istnieje."
 
-#: bots.php:67
+#: bots.php:66
 msgid "A bot with that name already exists."
 msgstr "Bot o tej nazwie już istnieje."
 
-#: bots.php:80
+#: bots.php:79
 msgid "Bot created. Copy the token now; it will not be shown again."
 msgstr ""
 "Bot został utworzony. Skopiuj teraz token — nie będzie już wyświetlany."
 
-#: bots.php:87 bots.php:111
+#: bots.php:86 bots.php:110
 msgid "Invalid bot identifier."
 msgstr "Nieprawidłowy identyfikator bota."
 
-#: bots.php:93
+#: bots.php:92
 msgid "The selected bot does not exist or has been revoked."
 msgstr "Wybrany bot nie istnieje lub został unieważniony."
 
-#: bots.php:101
+#: bots.php:100
 msgid "The bot token changed concurrently. Reload the page and try again."
 msgstr ""
 "Token bota został zmieniony w międzyczasie. Odśwież stronę i spróbuj "
 "ponownie."
 
-#: bots.php:104
+#: bots.php:103
 msgid "Token rotated. Copy the new token now; the old token no longer works."
 msgstr ""
 "Token został zmieniony. Skopiuj nowy token teraz — stary token już nie "
 "działa."
 
-#: bots.php:117
+#: bots.php:116
 msgid "The selected bot does not exist or has already been revoked."
 msgstr "Wybrany bot nie istnieje lub został już unieważniony."
 
-#: bots.php:124
+#: bots.php:123
 msgid "Bot token revoked."
 msgstr "Token bota został unieważniony."
 
-#: bots.php:163
+#: bots.php:164
 msgid ""
 "Create bots for the API, or revoke and rotate their tokens. A token is only "
 "displayed once after creation or rotation."
@@ -2567,73 +3471,82 @@ msgstr ""
 "Twórz boty na potrzeby API lub unieważniaj ich tokeny i generuj nowe. Token "
 "jest wyświetlany tylko raz po utworzeniu lub wygenerowaniu nowego."
 
-#: bots.php:164
+#: bots.php:165
 msgid "Bot API guide"
 msgstr "Przewodnik po API botów"
 
-#: bots.php:169
+#: bots.php:170
 msgid "New bot token"
 msgstr "Nowy token bota"
 
-#: bots.php:169
+#: bots.php:170
 msgid "Copy this token now. It cannot be recovered; rotate it if you lose it."
 msgstr ""
 "Skopiuj teraz ten token. Nie można go odzyskać; jeśli go zgubisz, wygeneruj "
 "nowy."
 
-#: bots.php:173
+#: bots.php:174
 msgid "Create a bot"
 msgstr "Utwórz bota"
 
-#: bots.php:175
+#: bots.php:176
 msgid "Bot name"
 msgstr "Nazwa bota"
 
-#: bots.php:176
+#: bots.php:177
 msgid "Create bot"
 msgstr "Utwórz bota"
 
-#: bots.php:178
+#: bots.php:179
 msgid "Registered bots"
 msgstr "Zarejestrowane boty"
 
-#: bots.php:180
+#: bots.php:181
 msgid "No bots have been created."
 msgstr "Nie utworzono żadnych botów."
 
-#: bots.php:182
-msgid "Name"
-msgstr "Nazwa"
-
-#: bots.php:182
+#: bots.php:183
 msgid "Created by"
 msgstr "Utworzono przez"
 
-#: bots.php:182
+#: bots.php:183
 msgid "Created"
 msgstr "Utworzono"
 
-#: bots.php:182
+#: bots.php:183
 msgid "Status"
 msgstr "Status"
 
-#: bots.php:188
+#: bots.php:183
+msgid "Last activity"
+msgstr ""
+
+#: bots.php:183
+msgid "Last read"
+msgstr ""
+
+#: bots.php:183
+#, fuzzy
+msgid "Last sent"
+msgstr "Rozróżnia wielkość liter"
+
+#: bots.php:193
 msgid "Active"
 msgstr "Aktywny"
 
-#: bots.php:188
+#: bots.php:193
 msgid "Revoked"
 msgstr "Unieważniono"
 
-#: bots.php:190
+#: bots.php:198
 msgid "Rotate token"
 msgstr "Zmień token"
 
-#: bots.php:191
+#: bots.php:199
 msgid "Revoke"
 msgstr "Unieważnij"
 
-#: admin/dms/checkin.php:42
+#: admin/dms/checkin.php:41
 msgid ""
 "DMS settings could not be authenticated. Check ENCRYPTKEY_PASS and database "
 "integrity."
@@ -2641,15 +3554,15 @@ msgstr ""
 "Nie udało się uwierzytelnić ustawień DMS. Sprawdź ENCRYPTKEY_PASS i "
 "integralność bazy danych."
 
-#: admin/dms/checkin.php:57
+#: admin/dms/checkin.php:56
 msgid "Invalid DMS operation."
 msgstr "Nieprawidłowa operacja DMS."
 
-#: admin/dms/checkin.php:73
+#: admin/dms/checkin.php:72
 msgid "Please provide valid DMS setup values."
 msgstr "Podaj prawidłowe wartości konfiguracji DMS."
 
-#: admin/dms/checkin.php:76
+#: admin/dms/checkin.php:75
 msgid ""
 "The check-in password must be at least 12 characters and both password "
 "fields must match."
@@ -2657,7 +3570,7 @@ msgstr ""
 "Hasło meldunkowe musi mieć co najmniej 12 znaków, a oba pola hasła muszą być "
 "zgodne."
 
-#: admin/dms/checkin.php:79
+#: admin/dms/checkin.php:78
 msgid ""
 "The separate DMS encryption password must be at least 16 characters and both "
 "password fields must match."
@@ -2665,25 +3578,25 @@ msgstr ""
 "Oddzielne hasło szyfrujące DMS musi mieć co najmniej 16 znaków, a oba pola "
 "hasła muszą być zgodne."
 
-#: admin/dms/checkin.php:82 admin/dms/checkin.php:179 admin/dms/checkin.php:182
+#: admin/dms/checkin.php:81 admin/dms/checkin.php:178 admin/dms/checkin.php:181
 msgid "The check-in password and DMS encryption password must be different."
 msgstr "Hasło meldunkowe i hasło szyfrujące DMS muszą być różne."
 
-#: admin/dms/checkin.php:85
+#: admin/dms/checkin.php:84
 msgid "PHP must support Argon2id password hashing to set up the DMS."
 msgstr ""
 "PHP musi obsługiwać haszowanie haseł za pomocą Argon2id, aby skonfigurować "
 "DMS."
 
-#: admin/dms/checkin.php:91
+#: admin/dms/checkin.php:90
 msgid "The one-time DMS bootstrap password is incorrect."
 msgstr "Jednorazowe hasło początkowe DMS jest nieprawidłowe."
 
-#: admin/dms/checkin.php:94
+#: admin/dms/checkin.php:93
 msgid "The bootstrap password must be different from both new DMS passwords."
 msgstr "Hasło początkowe musi być inne niż oba nowe hasła DMS."
 
-#: admin/dms/checkin.php:113
+#: admin/dms/checkin.php:112
 msgid ""
 "Dead man's switch configured. The first check-in is due after the selected "
 "interval."
@@ -2691,42 +3604,42 @@ msgstr ""
 "Skonfigurowano mechanizm czuwaka. Pierwsze potwierdzenie obecności jest "
 "wymagane po upływie wybranego interwału."
 
-#: admin/dms/checkin.php:118
+#: admin/dms/checkin.php:117
 msgid "DMS setup failed: "
 msgstr "Konfiguracja DMS nie powiodła się: "
 
-#: admin/dms/checkin.php:122
+#: admin/dms/checkin.php:121
 msgid "The dead man's switch is not enabled."
 msgstr "Mechanizm czuwaka nie jest włączony."
 
-#: admin/dms/checkin.php:126
+#: admin/dms/checkin.php:125
 #, php-format
 msgid "Too many incorrect attempts. Try again after %s."
 msgstr "Zbyt wiele nieudanych prób. Spróbuj ponownie po %s."
 
-#: admin/dms/checkin.php:130
+#: admin/dms/checkin.php:129
 msgid "Invalid check-in password."
 msgstr "Nieprawidłowe hasło meldunkowe."
 
-#: admin/dms/checkin.php:136
+#: admin/dms/checkin.php:135
 msgid "Incorrect check-in password."
 msgstr "Błędne hasło meldunkowe."
 
-#: admin/dms/checkin.php:148
+#: admin/dms/checkin.php:147
 msgid "Check-in successful. The next deadline has been reset."
 msgstr ""
 "Potwierdzenie obecności zakończyło się powodzeniem. Następny termin został "
 "zresetowany."
 
-#: admin/dms/checkin.php:153
+#: admin/dms/checkin.php:152
 msgid "Check-in failed: "
 msgstr "Potwierdzenie obecności nie powiodło się: "
 
-#: admin/dms/checkin.php:164
+#: admin/dms/checkin.php:163
 msgid "Please provide valid DMS settings."
 msgstr "Podaj prawidłowe ustawienia DMS."
 
-#: admin/dms/checkin.php:167
+#: admin/dms/checkin.php:166
 msgid ""
 "A new check-in password must be at least 12 characters and both password "
 "fields must match."
@@ -2734,7 +3647,7 @@ msgstr ""
 "Nowe hasło meldunkowe musi mieć co najmniej 12 znaków, a oba pola hasła "
 "muszą być zgodne."
 
-#: admin/dms/checkin.php:170
+#: admin/dms/checkin.php:169
 msgid ""
 "A new DMS encryption password must be at least 16 characters and both "
 "password fields must match."
@@ -2742,11 +3655,11 @@ msgstr ""
 "Nowe hasło szyfrujące DMS musi mieć co najmniej 16 znaków, a oba pola hasła "
 "muszą być zgodne."
 
-#: admin/dms/checkin.php:173
+#: admin/dms/checkin.php:172
 msgid "Set a new check-in password when rotating the DMS encryption password."
 msgstr "Ustaw nowe hasło meldunkowe podczas zmiany hasła szyfrującego DMS."
 
-#: admin/dms/checkin.php:176
+#: admin/dms/checkin.php:175
 msgid ""
 "PHP must support Argon2id password hashing to change the DMS check-in "
 "password."
@@ -2754,15 +3667,15 @@ msgstr ""
 "Aby zmienić hasło meldunkowe DMS, PHP musi obsługiwać haszowanie haseł "
 "Argon2id."
 
-#: admin/dms/checkin.php:210
+#: admin/dms/checkin.php:209
 msgid "DMS settings saved."
 msgstr "Zapisano ustawienia DMS."
 
-#: admin/dms/checkin.php:215
+#: admin/dms/checkin.php:214
 msgid "Saving DMS settings failed: "
 msgstr "Nie udało się zapisać ustawień DMS: "
 
-#: admin/dms/checkin.php:240
+#: admin/dms/checkin.php:239
 msgid ""
 "Initial setup requires the one-time Argon2id bootstrap password from admin/"
 "auth.php. Choose separate passwords for check-in and DMS encryption."
@@ -2770,48 +3683,48 @@ msgstr ""
 "Do wstępnej konfiguracji wymagane jest jednorazowe hasło rozruchowe Argon2id "
 "z pliku admin/auth.php. Wybierz osobne hasła do meldowania i szyfrowania DMS."
 
-#: admin/dms/checkin.php:242
+#: admin/dms/checkin.php:241
 msgid "Bootstrap password"
 msgstr "Hasło rozruchowe"
 
-#: admin/dms/checkin.php:243
+#: admin/dms/checkin.php:242
 msgid "New check-in password (12+ characters)"
 msgstr "Nowe hasło meldunkowe (co najmniej 12 znaków)"
 
-#: admin/dms/checkin.php:244
+#: admin/dms/checkin.php:243
 msgid "Confirm check-in password"
 msgstr "Potwierdź hasło meldunkowe"
 
-#: admin/dms/checkin.php:245
+#: admin/dms/checkin.php:244
 msgid "Separate DMS encryption password (16+ characters)"
 msgstr "Osobne hasło szyfrujące DMS (co najmniej 16 znaków)"
 
-#: admin/dms/checkin.php:246
+#: admin/dms/checkin.php:245
 msgid "Confirm DMS encryption password"
 msgstr "Potwierdź hasło szyfrujące DMS"
 
-#: admin/dms/checkin.php:247 admin/dms/checkin.php:275
+#: admin/dms/checkin.php:246 admin/dms/checkin.php:274
 msgid "Check-in interval in hours"
 msgstr "Odstęp między meldunkami w godzinach"
 
-#: admin/dms/checkin.php:248 admin/dms/checkin.php:276
+#: admin/dms/checkin.php:247 admin/dms/checkin.php:275
 msgid "Enable the dead man's switch"
 msgstr "Włącz wyłącznik czuwakowy"
 
-#: admin/dms/checkin.php:249 admin/dms/checkin.php:277
+#: admin/dms/checkin.php:248 admin/dms/checkin.php:276
 msgid "Destroy chat database tables after a missed check-in (irreversible)"
 msgstr "Usuń tabele bazy danych czatu po pominięciu meldunku (nieodwracalne)"
 
-#: admin/dms/checkin.php:250
+#: admin/dms/checkin.php:249
 msgid "Complete PHP source to replace chat.php after a missed check-in"
 msgstr ""
 "Pełny kod źródłowy PHP, który zastąpi plik chat.php po pominięciu meldunku"
 
-#: admin/dms/checkin.php:251
+#: admin/dms/checkin.php:250
 msgid "Set up DMS"
 msgstr "Skonfiguruj DMS"
 
-#: admin/dms/checkin.php:253
+#: admin/dms/checkin.php:252
 msgid ""
 "The dead man's switch has not been configured. Only a Super-Admin can set it "
 "up."
@@ -2819,62 +3732,62 @@ msgstr ""
 "Wyłącznik czuwakowy nie został skonfigurowany. Skonfigurować go może tylko "
 "superadministrator."
 
-#: admin/dms/checkin.php:258
+#: admin/dms/checkin.php:257
 msgid "DMS is enabled."
 msgstr "DMS jest włączony."
 
-#: admin/dms/checkin.php:260
+#: admin/dms/checkin.php:259
 #, php-format
 msgid "Next check-in deadline: %s"
 msgstr "Termin następnego meldunku: %s"
 
-#: admin/dms/checkin.php:263
+#: admin/dms/checkin.php:262
 #, php-format
 msgid "Last missed deadline: %s"
 msgstr "Ostatni pominięty termin: %s"
 
-#: admin/dms/checkin.php:266
+#: admin/dms/checkin.php:265
 msgid "DMS check-in password"
 msgstr "Hasło do rejestracji w DMS"
 
-#: admin/dms/checkin.php:267
+#: admin/dms/checkin.php:266
 msgid "Check in"
 msgstr "Zarejestruj"
 
-#: admin/dms/checkin.php:269
+#: admin/dms/checkin.php:268
 msgid "DMS is disabled."
 msgstr "DMS jest wyłączony."
 
-#: admin/dms/checkin.php:272
+#: admin/dms/checkin.php:271
 msgid "DMS settings"
 msgstr "Ustawienia DMS"
 
-#: admin/dms/checkin.php:273
+#: admin/dms/checkin.php:272
 #, php-format
 msgid "Last successful check-in: %s"
 msgstr "Ostatnia udana rejestracja: %s"
 
-#: admin/dms/checkin.php:278
+#: admin/dms/checkin.php:277
 msgid "Replacement PHP source"
 msgstr "Zastępczy kod źródłowy PHP"
 
-#: admin/dms/checkin.php:279
+#: admin/dms/checkin.php:278
 msgid "New check-in password (leave blank to keep current)"
 msgstr "Nowe hasło do rejestracji (pozostaw puste, aby zachować obecne)"
 
-#: admin/dms/checkin.php:280
+#: admin/dms/checkin.php:279
 msgid "Confirm new check-in password"
 msgstr "Potwierdź nowe hasło do rejestracji"
 
-#: admin/dms/checkin.php:281
+#: admin/dms/checkin.php:280
 msgid "New DMS encryption password (leave blank to keep current)"
 msgstr "Nowe hasło szyfrujące DMS (pozostaw puste, aby zachować obecne)"
 
-#: admin/dms/checkin.php:282
+#: admin/dms/checkin.php:281
 msgid "Confirm new DMS encryption password"
 msgstr "Potwierdź nowe hasło szyfrujące DMS"
 
-#: admin/dms/checkin.php:283
+#: admin/dms/checkin.php:282
 msgid "Save DMS settings"
 msgstr "Zapisz ustawienia DMS"
 
