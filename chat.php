@@ -105,6 +105,12 @@ function route(): void
 	}elseif($_REQUEST['action']==='pm_window'){
 		check_session();
 		send_pm_window();
+	}elseif($_REQUEST['action']==='e2ee_register'){
+		check_session();
+		register_e2ee_public_key();
+	}elseif($_REQUEST['action']==='e2ee_key'){
+		check_session();
+		send_e2ee_public_key();
 	}elseif($_REQUEST['action']==='view'){
 		if(is_message_delta_request()) check_delta_session();
 		check_session();
@@ -1604,6 +1610,9 @@ function prepare_stylesheets(string $class): void
 		$styles['messages'] .= '#chatters th,#chatters td{vertical-align:top} a img{width:15%} a:hover img{width:35%}';
 		$styles['messages'] .= '#messages{word-wrap:break-word}';
 		$styles['messages'] .= '.msgactions form{display:inline}.msgactions input{font-size:smaller}.replyref{font-size:smaller}';
+	}
+	if(in_array($class, ['messages', 'pm_messages', 'inbox', 'choose_messages', 'message_bookmarks'], true)){
+		$styles[$class].='.e2ee-lock{font-style:normal;white-space:nowrap}.e2ee-unavailable{font-style:italic}.e2ee-text{white-space:normal} ';
 	}
 	$css=get_setting('css');
 	$theme=get_active_theme();
@@ -3966,7 +3975,8 @@ function send_pm_messages(): void
 	echo '<div id="message-refresh-state" data-cursor="'.$cursor.'" data-active-ids="'.$active_json.'"></div><a id="bottom"></a>';
 	echo '<p id="refresh-announcement" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>';
 	if(get_setting('enable_js_refresh')){
-		echo '<script src="includes/chat-refresh.js" defer data-interval="'.max(5, (int) $U['refresh']).'" data-ascending="'.($U['sortupdown'] ? '1' : '0').'" data-room-sound="'.get_message_sound_id($U['room_sound'] ?? 0).'" data-private-sound="'.get_message_sound_id($U['private_sound'] ?? 0).'"></script>';
+		echo '<script src="includes/chat-refresh.js" defer data-interval="'.max(5, (int) $U['refresh']).'" data-ascending="'.($U['sortupdown'] ? '1' : '0').'" data-room-sound="'.get_message_sound_id($U['room_sound'] ?? 0).'" data-private-sound="'.get_message_sound_id($U['private_sound'] ?? 0).'" data-announcement="'.htmlspecialchars(_('New messages loaded.'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'"></script>';
+		echo e2ee_script_tag();
 	}
 	print_end();
 }
@@ -4072,7 +4082,8 @@ function send_messages(): void
 	}
 	echo '<a id="bottom"></a><a id="top_link" href="#top">'._('Top').'</a>';
 	if(get_setting('enable_js_refresh')){
-		echo '<script src="includes/chat-refresh.js" defer data-interval="'.max(5, (int) $U['refresh']).'" data-ascending="'.($U['sortupdown'] ? '1' : '0').'" data-room-sound="'.get_message_sound_id($U['room_sound'] ?? 0).'" data-private-sound="'.get_message_sound_id($U['private_sound'] ?? 0).'"></script>';
+		echo '<script src="includes/chat-refresh.js" defer data-interval="'.max(5, (int) $U['refresh']).'" data-ascending="'.($U['sortupdown'] ? '1' : '0').'" data-room-sound="'.get_message_sound_id($U['room_sound'] ?? 0).'" data-private-sound="'.get_message_sound_id($U['private_sound'] ?? 0).'" data-announcement="'.htmlspecialchars(_('New messages loaded.'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'"></script>';
+		echo e2ee_script_tag();
 	}
 	print_end();
 }
@@ -4175,6 +4186,7 @@ function send_inbox(): void
 		echo " $message[text]</label></div>";
 	}
 	echo '</form><br>'.form('view').submit(_('Back to the chat.'), 'class="backbutton"').'</form>';
+	echo e2ee_script_tag();
 	print_end();
 }
 
@@ -5008,7 +5020,7 @@ function send_post(string $rejected=''): void
 		$_REQUEST['sendto']=get_reply_sendto($reply_to);
 	}
 	echo '<table><tr><td>'.form('post');
-	echo hidden('postid', $U['postid']);
+	echo hidden('postid', $U['postid']).e2ee_public_key_fields();
 	if($reply_to>0){
 		echo hidden('reply_to', (string) $reply_to);
 		$reply_stmt=$db->prepare('SELECT room_id FROM ' . PREFIX . 'messages WHERE id=?;');
@@ -5114,6 +5126,7 @@ function send_post(string $rejected=''): void
 	}
 	echo hidden('sendto', htmlspecialchars($_REQUEST['sendto'])).'</form></td>';
 	echo '</tr></table></td></tr></table>';
+	echo e2ee_script_tag();
 	print_end();
 }
 
@@ -5132,7 +5145,7 @@ function send_pm_post(string $rejected=''): void
 	if($reply_to>0 && $sendto===''){
 		$sendto=get_reply_sendto($reply_to);
 	}
-	echo form('pm_post').hidden('postid', $U['postid']).hidden('multi', 'on').hidden('room_id', (string) selected_room_id());
+	echo form('pm_post').hidden('postid', $U['postid']).hidden('multi', 'on').hidden('room_id', (string) selected_room_id()).e2ee_public_key_fields();
 	if($reply_to>0){
 		echo hidden('reply_to', (string) $reply_to);
 		echo '<p class="replyref">'.sprintf(_('Replying to message #%d'), $reply_to).'</p>';
@@ -5154,6 +5167,7 @@ function send_pm_post(string $rejected=''): void
 	}
 	echo '</select></label><p><label>'._('Message').':<br><textarea name="message" rows="3" cols="50" maxlength="'.(int) get_setting('maxmessage').'" required autofocus>'.$rejected.'</textarea></label></p>';
 	echo submit(_('Send private message')).'</form>';
+	echo e2ee_script_tag();
 	print_end();
 }
 
@@ -7489,16 +7503,216 @@ function add_user_defaults(string $password): void
 }
 
 // message handling
+function e2ee_enabled(): bool
+{
+	return (bool) get_setting('enable_js_refresh');
+}
+
+function e2ee_script_tag(): string
+{
+	global $U;
+	if(!e2ee_enabled() || empty($U['session']) || empty($U['nickname'])){
+		return '';
+	}
+	$labels=[
+		'unavailable'=>_('Encrypted private message. Decryption is unavailable in this browser session.'),
+		'invalid'=>_('This encrypted message could not be authenticated or decrypted.')
+	];
+	$attributes=[
+		'data-script'=>$_SERVER['SCRIPT_NAME'],
+		'data-session'=>(string) $U['session'],
+		'data-nickname'=>(string) $U['nickname'],
+		'data-style'=>(string) $U['style'],
+		'data-labels'=>json_encode($labels, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE)
+	];
+	$tag='<script src="includes/chat-e2ee.js" defer';
+	foreach($attributes as $name=>$value){
+		$tag.=' '.$name.'="'.htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'"';
+	}
+	return $tag.'></script>';
+}
+
+function e2ee_key_id(string $public_key): string
+{
+	return hash('sha256', base64_decode($public_key, true));
+}
+
+function e2ee_valid_public_key(string $public_key): bool
+{
+	if(strlen($public_key)>8192 || !preg_match('/^[A-Za-z0-9+\/]+={0,2}$/', $public_key)){
+		return false;
+	}
+	$key=base64_decode($public_key, true);
+	if($key===false || strlen($key)<256 || strlen($key)>1024 || base64_encode($key)!==$public_key){
+		return false;
+	}
+	$pem="-----BEGIN PUBLIC KEY-----\n" . chunk_split($public_key, 64, "\n") . '-----END PUBLIC KEY-----';
+	$decoded=@openssl_pkey_get_public($pem);
+	if(!($decoded instanceof OpenSSLAsymmetricKey)){
+		return false;
+	}
+	$details=openssl_pkey_get_details($decoded);
+	return is_array($details) && $details['type']===OPENSSL_KEYTYPE_RSA && ($details['bits'] ?? 0)>=2048;
+}
+
+function e2ee_public_key_record(string $nickname): ?array
+{
+	global $db;
+	if(!e2ee_enabled()){
+		return null;
+	}
+	$stmt=$db->prepare('SELECT session, e2ee_public_key FROM ' . PREFIX . 'sessions WHERE nickname=? AND status>0 AND entry!=0;');
+	$stmt->execute([$nickname]);
+	$records=[];
+	while($row=$stmt->fetch(PDO::FETCH_ASSOC)){
+		if((string) $row['e2ee_public_key']!=='' && e2ee_valid_public_key((string) $row['e2ee_public_key'])){
+			$records[]=[
+				'session'=>(string) $row['session'],
+				'public_key'=>(string) $row['e2ee_public_key'],
+				'key_id'=>e2ee_key_id((string) $row['e2ee_public_key'])
+			];
+		}
+	}
+	if(count($records)!==1){
+		return null;
+	}
+	return $records[0];
+}
+
+function register_e2ee_public_key(): void
+{
+	global $U, $db;
+	header('Content-Type: application/json; charset=UTF-8');
+	header('Cache-Control: no-store');
+	if($_SERVER['REQUEST_METHOD']!=='POST' || !e2ee_enabled()){
+		http_response_code(400);
+		echo json_encode(['error'=>'Invalid encryption key registration request.']);
+		exit;
+	}
+	$public_key=$_POST['public_key'] ?? '';
+	$key_id=$_POST['key_id'] ?? '';
+	if(!is_string($public_key) || !is_string($key_id) || !e2ee_valid_public_key($public_key) || !preg_match('/^[a-f0-9]{64}$/', $key_id) || !hash_equals(e2ee_key_id($public_key), $key_id)){
+		http_response_code(422);
+		echo json_encode(['error'=>'Invalid Web Crypto public key.', 'key_id'=>$key_id, 'expected_key_id'=>e2ee_key_id($public_key), 'is_valid_key'=>e2ee_valid_public_key($public_key)]);
+		exit;
+	}
+	$stmt=$db->prepare('UPDATE ' . PREFIX . 'sessions SET e2ee_public_key=? WHERE session=?;');
+	$stmt->execute([$public_key, $U['session']]);
+	$U['e2ee_public_key']=$public_key;
+	echo json_encode(['key_id'=>$key_id]);
+	exit;
+}
+
+function send_e2ee_public_key(): void
+{
+	global $U;
+	header('Content-Type: application/json; charset=UTF-8');
+	header('Cache-Control: no-store');
+	$nickname=$_GET['nickname'] ?? '';
+	if($_SERVER['REQUEST_METHOD']!=='GET' || !is_string($nickname) || $nickname==='' || $nickname===$U['nickname']){
+		http_response_code(400);
+		echo json_encode(['error'=>'Invalid encryption key request.']);
+		exit;
+	}
+	$key=e2ee_public_key_record($nickname);
+	if($key===null){
+		http_response_code(404);
+		echo json_encode(['error'=>'No current encryption key is available for this recipient.']);
+		exit;
+	}
+	echo json_encode(['public_key'=>$key['public_key'], 'key_id'=>$key['key_id']]);
+	exit;
+}
+
+function e2ee_public_key_fields(): string
+{
+	global $U;
+	if(!e2ee_enabled()){
+		return '';
+	}
+	$fields=hidden('e2ee_envelope', '');
+	if(e2ee_valid_public_key((string) ($U['e2ee_public_key'] ?? ''))){
+		$fields.=hidden('e2ee_public_key', (string) $U['e2ee_public_key']);
+	}else{
+		$fields.='<noscript>'.hidden('e2ee_public_key', '').'</noscript>';
+	}
+	return $fields;
+}
+
+function e2ee_envelope_data(string $message): ?array
+{
+	if(strpos($message, 'LCE2EE1:')!==0){
+		return null;
+	}
+	try {
+		$data=json_decode(substr($message, 8), true, 8, JSON_THROW_ON_ERROR);
+	} catch(JsonException $e){
+		return null;
+	}
+	if(!is_array($data) || count($data)!==9 || ($data['v'] ?? null)!==1 || ($data['alg'] ?? null)!=='RSA-OAEP-256+A256GCM'){
+		return null;
+	}
+	foreach(['from', 'to', 'style'] as $field){
+		if(!isset($data[$field]) || !is_string($data[$field]) || $data[$field]===''){
+			return null;
+		}
+	}
+	if(strlen($data['from'])>50 || strlen($data['to'])>50 || strlen($data['style'])>255){
+		return null;
+	}
+	foreach(['iv', 'ciphertext'] as $field){
+		if(!isset($data[$field]) || !is_string($data[$field]) || !preg_match('/^[A-Za-z0-9+\/]+={0,2}$/', $data[$field])){
+			return null;
+		}
+		$decoded=base64_decode($data[$field], true);
+		if($decoded===false || base64_encode($decoded)!==$data[$field]){
+			return null;
+		}
+	}
+	foreach(['sender', 'recipient'] as $party){
+		if(!isset($data[$party]) || !is_array($data[$party]) || count($data[$party])!==2 || !isset($data[$party]['id'], $data[$party]['key']) || !is_string($data[$party]['id']) || !is_string($data[$party]['key']) || !preg_match('/^[a-f0-9]{64}$/', $data[$party]['id'])){
+			return null;
+		}
+		$decoded=base64_decode($data[$party]['key'], true);
+		if($decoded===false || strlen($decoded)<256 || strlen($decoded)>512 || base64_encode($decoded)!==$data[$party]['key']){
+			return null;
+		}
+	}
+	if(strlen(base64_decode($data['iv'], true))!==12 || strlen(base64_decode($data['ciphertext'], true))<17){
+		return null;
+	}
+	return $data;
+}
+
+function e2ee_valid_envelope(string $message, string $recipient): bool
+{
+	global $U;
+	$data=e2ee_envelope_data($message);
+	if($data===null || strlen($message)>65536 || !hash_equals($U['nickname'], $data['from']) || !hash_equals($recipient, $data['to']) || !hash_equals((string) $U['style'], $data['style'])){
+		return false;
+	}
+	$sender_key=e2ee_public_key_record($U['nickname']);
+	$recipient_key=e2ee_public_key_record($recipient);
+	return $sender_key!==null && $recipient_key!==null && hash_equals($sender_key['key_id'], $data['sender']['id']) && hash_equals($recipient_key['key_id'], $data['recipient']['id']);
+}
+
 function validate_input() : string {
 	global $U, $db;
 	$inbox=false;
 	$maxmessage=get_setting('maxmessage');
-	$message=mb_substr($_POST['message'], 0, $maxmessage);
-	$rejected=mb_substr($_POST['message'], $maxmessage);
+	$e2ee_request=($_POST['e2ee_envelope'] ?? '')==='1';
+	if(!isset($_POST['message']) || !is_string($_POST['message']) || ($e2ee_request && (!e2ee_enabled() || strlen($_POST['message'])>65536))){
+		return '';
+	}
+	$message=$e2ee_request ? $_POST['message'] : mb_substr($_POST['message'], 0, $maxmessage);
+	$rejected=$e2ee_request ? '' : mb_substr($_POST['message'], $maxmessage);
 	if(!isset($_POST['postid'])){ // auto-kick spammers not setting a postid
 		kick_chatter([$U['nickname']], '', false);
 	}
 	if($U['postid'] !== $_POST['postid'] || (time() - $U['lastpost']) <= 1){ // reject bogus messages
+		if($e2ee_request){
+			return '';
+		}
 		$rejected=$_POST['message'];
 		$message='';
 	}
@@ -7506,32 +7720,38 @@ function validate_input() : string {
 		$rejected=trim($rejected);
 		$rejected=htmlspecialchars($rejected);
 	}
-	$message=htmlspecialchars($message);
-	$message=preg_replace("/(\r?\n|\r\n?)/u", '<br>', $message);
-	if(isset($_POST['multi'])){
-		$message=preg_replace('/\s*<br>/u', '<br>', $message);
-		$message=preg_replace('/<br>(<br>)+/u', '<br><br>', $message);
-		$message=preg_replace('/<br><br>\s*$/u', '<br>', $message);
-		$message=preg_replace('/^<br>\s*$/u', '', $message);
-	}else{
-		$message=str_replace('<br>', ' ', $message);
+	if(!$e2ee_request){
+		$message=htmlspecialchars($message);
+		$message=preg_replace("/(\r?\n|\r\n?)/u", '<br>', $message);
+		if(isset($_POST['multi'])){
+			$message=preg_replace('/\s*<br>/u', '<br>', $message);
+			$message=preg_replace('/<br>(<br>)+/u', '<br><br>', $message);
+			$message=preg_replace('/<br><br>\s*$/u', '<br>', $message);
+			$message=preg_replace('/^<br>\s*$/u', '', $message);
+		}else{
+			$message=str_replace('<br>', ' ', $message);
+		}
+		$message=trim($message);
+		$message=preg_replace('/\s+/u', ' ', $message);
 	}
-	$message=trim($message);
-	$message=preg_replace('/\s+/u', ' ', $message);
 	$recipient='';
-	if($_POST['sendto']==='s *'){
+	$sendto=$_POST['sendto'] ?? '';
+	if(!is_string($sendto)){
+		return '';
+	}
+	if($sendto==='s *'){
 		$poststatus=1;
 		$displaysend=sprintf(get_setting('msgsendall'), style_this(htmlspecialchars($U['nickname']), $U['style']));
-	}elseif($_POST['sendto']==='s ?' && $U['status']>=3){
+	}elseif($sendto==='s ?' && $U['status']>=3){
 		$poststatus=3;
 		$displaysend=sprintf(get_setting('msgsendmem'), style_this(htmlspecialchars($U['nickname']), $U['style']));
-	}elseif($_POST['sendto']==='s %' && $U['status']>=5){
+	}elseif($sendto==='s %' && $U['status']>=5){
 		$poststatus=5;
 		$displaysend=sprintf(get_setting('msgsendmod'), style_this(htmlspecialchars($U['nickname']), $U['style']));
-	}elseif($_POST['sendto']==='s _' && $U['status']>=6){
+	}elseif($sendto==='s _' && $U['status']>=6){
 		$poststatus=6;
 		$displaysend=sprintf(get_setting('msgsendadm'), style_this(htmlspecialchars($U['nickname']), $U['style']));
-	}elseif($_POST['sendto'] === $U['nickname']){ // message to yourself?
+	}elseif($sendto === $U['nickname']){ // message to yourself?
 		return '';
 	}else{ // known nick in room?
 		if(get_setting('disablepm')){
@@ -7543,36 +7763,42 @@ function validate_input() : string {
 			return '';
 		}
 		$stmt=$db->prepare('SELECT null FROM ' . PREFIX . 'ignored WHERE (ignby=? AND ign=?) OR (ign=? AND ignby=?);');
-		$stmt->execute([$_POST['sendto'], $U['nickname'], $_POST['sendto'], $U['nickname']]);
+		$stmt->execute([$sendto, $U['nickname'], $sendto, $U['nickname']]);
 		if($stmt->fetch(PDO::FETCH_NUM)){
 			//ignored
 			return '';
 		}
 		$stmt=$db->prepare('SELECT s.style, 0 AS inbox FROM ' . PREFIX . 'sessions AS s LEFT JOIN ' . PREFIX . 'members AS m ON (m.nickname=s.nickname) WHERE s.nickname=? AND (s.incognito=0 OR (m.eninbox!=0 AND m.eninbox<=?));');
-		$stmt->execute([$_POST['sendto'], $U['status']]);
+		$stmt->execute([$sendto, $U['status']]);
 		if(!$tmp=$stmt->fetch(PDO::FETCH_ASSOC)){
 			$stmt=$db->prepare('SELECT style, 1 AS inbox FROM ' . PREFIX . 'members WHERE nickname=? AND eninbox!=0 AND eninbox<=?;');
-			$stmt->execute([$_POST['sendto'], $U['status']]);
+			$stmt->execute([$sendto, $U['status']]);
 			if(!$tmp=$stmt->fetch(PDO::FETCH_ASSOC)){
 				//nickname left or disabled offline inbox for us
 				return '';
 			}
 		}
-		$recipient=$_POST['sendto'];
+		$recipient=$sendto;
 		$poststatus=9;
 		$displaysend=sprintf(get_setting('msgsendprv'), style_this(htmlspecialchars($U['nickname']), $U['style']), style_this(htmlspecialchars($recipient), $tmp['style']));
 		$inbox=$tmp['inbox'];
 	}
-	if($poststatus!==9 && preg_match('~^/me~iu', $message)){
-		$displaysend=preg_replace('/\s*-\s*$/', ' ', $displaysend);
-		$message=preg_replace("~^/me\s?~iu", '', $message);
+	$encrypted=$poststatus===9 && e2ee_valid_envelope($message, $recipient);
+	if($e2ee_request && !$encrypted){
+		return '';
 	}
-	$message=apply_filter($message, $poststatus, $U['nickname']);
-	$message=format_message_markup($message);
-	$message=create_hotlinks($message);
-	$message=apply_linkfilter($message);
+	if(!$encrypted){
+		if($poststatus!==9 && preg_match('~^/me~iu', $message)){
+			$displaysend=preg_replace('/\s*-\s*$/', ' ', $displaysend);
+			$message=preg_replace("~^/me\s?~iu", '', $message);
+		}
+		$message=apply_filter($message, $poststatus, $U['nickname']);
+		$message=format_message_markup($message);
+		$message=create_hotlinks($message);
+		$message=apply_linkfilter($message);
+	}
 	$file_id=0;
-	if(isset($_FILES['file']) && get_setting('enfileupload')>0 && get_setting('enfileupload')<=$U['status']){
+	if(!$encrypted && isset($_FILES['file']) && get_setting('enfileupload')>0 && get_setting('enfileupload')<=$U['status']){
 		if($_FILES['file']['error']===UPLOAD_ERR_OK && $_FILES['file']['size']<=(1024*get_setting('maxuploadsize'))){
 			$hash=sha1_file($_FILES['file']['tmp_name']);
 			$name=htmlspecialchars($_FILES['file']['name']);
@@ -7602,8 +7828,8 @@ function validate_input() : string {
 	}
 	$reply_to=get_valid_reply_id($_POST['reply_to'] ?? 0);
 	$room_id=selected_room_id();
-	$source_text=is_string($_POST['message'] ?? null) ? (string) $_POST['message'] : '';
-	if(add_message($message, $recipient, $U['nickname'], (int) $U['status'], $poststatus, $displaysend, $U['style'], $reply_to, $room_id, $source_text)){
+	$source_text=$encrypted ? '' : (is_string($_POST['message'] ?? null) ? (string) $_POST['message'] : '');
+	if(add_message($message, $recipient, $U['nickname'], (int) $U['status'], $poststatus, $displaysend, $U['style'], $reply_to, $room_id, $source_text, $encrypted)){
 		unset($_REQUEST['reply_to']);
 		$U['lastpost']=time();
 		try {
@@ -7930,7 +8156,7 @@ function apply_mention(string $message) : string {
 	}, $message);
 }
 
-function add_message(string $message, string $recipient, string $poster, int $delstatus, int $poststatus, string $displaysend, string $style, int $reply_to=0, int $room_id=1, string $source_text='') : bool {
+function add_message(string $message, string $recipient, string $poster, int $delstatus, int $poststatus, string $displaysend, string $style, int $reply_to=0, int $room_id=1, string $source_text='', bool $e2ee=false) : bool {
 	global $db;
 	if($message==='' || !can_access_room($room_id)){
 		return false;
@@ -7942,7 +8168,7 @@ function add_message(string $message, string $recipient, string $poster, int $de
 			return false;
 		}
 	}
-	if($source_text===''){
+	if($source_text==='' && !$e2ee){
 		$source_text=strip_tags($message);
 	}
 	$prefix="<span class=\"usermsg\">$displaysend";
@@ -7951,8 +8177,8 @@ function add_message(string $message, string $recipient, string $poster, int $de
 		'poststatus'	=>$poststatus,
 		'poster'	=>$poster,
 		'recipient'	=>$recipient,
-		'text'		=>$prefix.style_this($message, $style).'</span>',
-		'source_text'=>json_encode(['text'=>$source_text, 'style'=>$style], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
+		'text'		=>$e2ee ? $prefix.$message.'</span>' : $prefix.style_this($message, $style).'</span>',
+		'source_text'=>$e2ee ? '' : json_encode(['text'=>$source_text, 'style'=>$style], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
 		'message_prefix'=>$prefix,
 		'delstatus'	=>$delstatus,
 		'reply_to'	=>$reply_to,
@@ -7965,7 +8191,9 @@ function add_message(string $message, string $recipient, string $poster, int $de
 		return false;
 	}
 	$message_id=write_message($newmessage);
-	store_message_mentions($message_id, $source_text, $poster, $room_id);
+	if(!$e2ee){
+		store_message_mentions($message_id, $source_text, $poster, $room_id);
+	}
 	record_stat($poststatus===9 ? 'privatemessages' : 'messages');
 	return true;
 }
@@ -8409,7 +8637,7 @@ function print_message_actions(array $message): void
 	$show_moderation=(bool) get_setting('moderationview') && $U['status']>=5;
 	$show_bookmark=(int) ($message['poststatus'] ?? 0)!==4;
 	$show_pin=$U['status']>=5 && (int) ($message['poststatus'] ?? 0)!==4;
-	$show_edit=can_edit_message($message);
+	$show_edit=can_edit_message($message) && strpos((string) $message['text'], 'class="e2ee-envelope"')===false;
 	if(!$show_reactions && !$show_report && !$show_reply && !$show_moderation && !$show_bookmark && !$show_pin && !$show_edit){
 		return;
 	}
@@ -8475,6 +8703,28 @@ function print_message_actions(array $message): void
 	echo '</div>';
 }
 
+function prepare_e2ee_message_print(string $text): string
+{
+	$prefix='<span class="usermsg">';
+	if(strpos($text, $prefix)!==0 || substr($text, -7)!=='</span>'){
+		return $text;
+	}
+	$body=substr($text, strlen($prefix), -7);
+	$marker=strpos($body, 'LCE2EE1:');
+	if($marker===false){
+		return $text;
+	}
+	$displaysend=substr($body, 0, $marker);
+	$envelope=substr($body, $marker);
+	$data=e2ee_envelope_data($envelope);
+	if($data===null){
+		return $text;
+	}
+	$label=_('End-to-end encrypted private message');
+	$notice=_('Encrypted private message. Decryption is unavailable in this browser session.');
+	return $prefix.$displaysend.'<span class="e2ee-lock" role="img" title="'.htmlspecialchars($label, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'" aria-label="'.htmlspecialchars($label, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'">🔒</span> <span class="e2ee-body" data-e2ee-state="pending"><script type="application/json" class="e2ee-envelope">'.htmlspecialchars(json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES), ENT_NOQUOTES | ENT_SUBSTITUTE, 'UTF-8').'</script><span class="e2ee-content e2ee-unavailable">'.htmlspecialchars($notice, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'</span></span></span>';
+}
+
 function prepare_message_print(array &$message, bool $removeEmbed, bool $alreadyDecrypted=false): void
 {
 	if(!$alreadyDecrypted){
@@ -8484,6 +8734,7 @@ function prepare_message_print(array &$message, bool $removeEmbed, bool $already
 			send_error($e->getMessage());
 		}
 	}
+	$message['text']=prepare_e2ee_message_print((string) $message['text']);
 	if(isset($message['poster']) && is_string($message['poster']) && is_bot_poster($message['poster'])){
 		$bot_name=resolve_bot_poster_name($message['poster']);
 		$message['poster']=$bot_name;
@@ -8692,6 +8943,10 @@ function send_message_edit_form(): void
 		return;
 	}
 	$message['text']=decrypt_message_body((string) $message['text']);
+	if(strpos((string) $message['text'], 'LCE2EE1:')!==false){
+		send_access_denied();
+		return;
+	}
 	$source=decrypt_message_source((string) ($message['source_text'] ?? ''), (string) $message['text']);
 	print_start('edit_message');
 	echo '<h2>'._('Edit message').'</h2>'.form('edit_message', 'save');
@@ -8714,6 +8969,11 @@ function edit_message_action(): bool
 	$stmt->execute([$message_id]);
 	$message=$stmt->fetch(PDO::FETCH_ASSOC);
 	if(!$message || !can_edit_message($message)){
+		send_access_denied();
+		return false;
+	}
+	$stored_text=decrypt_message_body((string) $message['text']);
+	if(strpos($stored_text, 'LCE2EE1:')!==false){
 		send_access_denied();
 		return false;
 	}
@@ -10175,7 +10435,7 @@ function init_chat(): void
 		$db->exec('CREATE TABLE ' . PREFIX . "notes (id $primary, type smallint NOT NULL, lastedited integer NOT NULL, editedby varchar(50) NOT NULL, text $longtext NOT NULL)$diskengine$charset;");
 		$db->exec('CREATE INDEX ' . PREFIX . 'notes_type ON ' . PREFIX . 'notes(type);');
 		$db->exec('CREATE INDEX ' . PREFIX . 'notes_editedby ON ' . PREFIX . 'notes(editedby);');
-		$db->exec('CREATE TABLE ' . PREFIX . "sessions (id $primary, session char(32) NOT NULL UNIQUE, nickname varchar(50) NOT NULL UNIQUE, status smallint NOT NULL, refresh smallint NOT NULL, style varchar(255) NOT NULL, lastpost integer NOT NULL, passhash varchar(255) NOT NULL, postid char(6) NOT NULL DEFAULT '000000', useragent varchar(255) NOT NULL, kickmessage varchar(255) DEFAULT '', bgcolour char(6) NOT NULL, entry integer NOT NULL, exiting smallint NOT NULL, timestamps smallint NOT NULL, embed smallint NOT NULL, incognito smallint NOT NULL, ip varchar(45) NOT NULL, nocache smallint NOT NULL, tz varchar(255) NOT NULL, eninbox smallint NOT NULL, sortupdown smallint NOT NULL, hidechatters smallint NOT NULL, nocache_old smallint NOT NULL, room_sound smallint NOT NULL DEFAULT 0, private_sound smallint NOT NULL DEFAULT 0)$memengine$charset;");
+		$db->exec('CREATE TABLE ' . PREFIX . "sessions (id $primary, session char(32) NOT NULL UNIQUE, nickname varchar(50) NOT NULL UNIQUE, status smallint NOT NULL, refresh smallint NOT NULL, style varchar(255) NOT NULL, lastpost integer NOT NULL, passhash varchar(255) NOT NULL, postid char(6) NOT NULL DEFAULT '000000', useragent varchar(255) NOT NULL, kickmessage varchar(255) DEFAULT '', bgcolour char(6) NOT NULL, entry integer NOT NULL, exiting smallint NOT NULL, timestamps smallint NOT NULL, embed smallint NOT NULL, incognito smallint NOT NULL, ip varchar(45) NOT NULL, nocache smallint NOT NULL, tz varchar(255) NOT NULL, eninbox smallint NOT NULL, sortupdown smallint NOT NULL, hidechatters smallint NOT NULL, nocache_old smallint NOT NULL, room_sound smallint NOT NULL DEFAULT 0, private_sound smallint NOT NULL DEFAULT 0, e2ee_public_key text NOT NULL DEFAULT '')$diskengine$charset;");
 		$db->exec('CREATE INDEX ' . PREFIX . 'status ON ' . PREFIX . 'sessions(status);');
 		$db->exec('CREATE INDEX ' . PREFIX . 'lastpost ON ' . PREFIX . 'sessions(lastpost);');
 		$db->exec('CREATE INDEX ' . PREFIX . 'incognito ON ' . PREFIX . 'sessions(incognito);');
@@ -10840,6 +11100,12 @@ function update_db(): void
 		$db->exec('ALTER TABLE ' . PREFIX . 'sessions ADD COLUMN room_sound smallint NOT NULL DEFAULT 0;');
 		$db->exec('ALTER TABLE ' . PREFIX . 'sessions ADD COLUMN private_sound smallint NOT NULL DEFAULT 0;');
 	}
+	if($dbversion<80){
+		if(DBDRIVER===0){
+			$db->exec('ALTER TABLE ' . PREFIX . 'sessions ENGINE=InnoDB;');
+		}
+		$db->exec('ALTER TABLE ' . PREFIX . "sessions ADD COLUMN e2ee_public_key text NOT NULL DEFAULT '';");
+	}
 	update_setting('dbversion', DBVERSION);
 	if((int) get_setting('dataencryptionversion')<2 && !migrate_encryption_format($msgencrypted)){
 		return;
@@ -11235,7 +11501,7 @@ function load_lang(): void
 function load_config(): void
 {
 	define('VERSION', '2.0.7'); // Script version
-	define('DBVERSION', 79); // Database layout version
+	define('DBVERSION', 80); // Database layout version
 	define('MSGENCRYPTED', true); // (ENABLED BY DEFAULT) Store messages encrypted in the database to prevent other database users from reading them - true/false - visit the setup page after editing!
 	define('ENCRYPTKEY_PASS', 'MY_SECRET_KEY'); // Preserve this value to keep existing encrypted data readable
 	define('FILE_ENCRYPTKEY_PASS', 'MY_FILE_SECRET_KEY'); // Use a separate high-entropy secret and preserve it to decrypt uploaded files

@@ -15,6 +15,7 @@ Features:
 
 * Optimized for Tor
 * No JavaScript required; optional JavaScript message refresh can be enabled in Setup and is disabled by default
+* Optional browser-to-browser encryption for private messages when JavaScript refresh and Web Crypto are available; plaintext fallback remains available
 * Cookies supported, but not needed
 * CAPTCHA
 * Multiple languages (20+ languages)
@@ -66,6 +67,8 @@ Account passwords use PHP's Argon2id password API with 1,000 KiB memory cost, 20
 Members can optionally add an email address in their profile. The address must be verified before it can be used for email login, password reset, or email two-factor authentication, and it is encrypted before it is stored in the database. Configure SMTP and database credentials in the configuration section at the bottom of `chat.php`. Use TLS or SSL for SMTP and protect the script because it contains credentials. When both PGP and email are configured for two-factor authentication, PGP is used for password logins; passwordless login and password reset let the member choose either configured method. New backup exports are encrypted with `ENCRYPTKEY_PASS`; older plaintext JSON backups remain importable. Protect backup exports and retain the same encryption key for restoration.
 
 Database note encryption, staff-log encryption, and optional public-message encryption require `libsodium`. Private messages, group-chat messages, and sensitive feature metadata remain encrypted even when public-message encryption is disabled. New encrypted data uses XChaCha20-Poly1305 with a fresh random nonce per value; the updater migrates legacy AES-GCM data while retaining read compatibility for old ciphertext. Set `ENCRYPTKEY_PASS` to a unique, high-entropy secret before relying on database encryption, and preserve that secret in a secure backup. Encryption protects database contents at rest, not data from a compromised application server.
+
+When JavaScript message refresh is enabled, browsers with Web Crypto support generate a session-scoped RSA-OAEP key pair and publish the public key for private-message encryption. Message text is encrypted with a fresh AES-256-GCM key, wrapped separately for sender and recipient; encrypted messages display a lock after decryption. Private keys remain in the browser tab's session storage, so closing the tab or losing that storage makes those messages undecryptable. JavaScript-disabled browsers retain the plaintext workflow. This protects message content in transit and storage, but does not protect against a compromised server serving malicious JavaScript.
 
 Uploaded files use a separate `FILE_ENCRYPTKEY_PASS` secret. Set it to a unique, high-entropy value and keep it backed up; changing it makes existing uploads unreadable. Files use authenticated AES-256-GCM when OpenSSL supports it, otherwise XChaCha20-Poly1305 through libsodium. Per-file keys are derived with PBKDF2-HMAC-SHA-256 and a random salt, and each chunk is authenticated against its sequence position and total chunk count. The Setup-page database upgrade migrates existing secretstream-encrypted uploads; back up the database and preserve both encryption passwords before upgrading.
 
