@@ -1,6 +1,5 @@
 General Information:
 --------------------
-**WARNING: WE DO NOT RECOMMEND UPGRADING FROM v1.x.x TO v2.x.x AS IT HAS NOT BEEN TESTED. TRY AT YOUR OWN RISK. WE ARE NOT RESPONSIBLE FOR ANY DAMAGE CAUSED.**
 
 This is a PHP Chat based on LE CHAT v.1.14. An up-to-date copy of this script can be downloaded at https://github.com/DanWin/le-chat-php
 The original perl LE CHAT script by Lucky Eddie can be downloaded at [this github fork](https://github.com/virtualghetto/lechat).
@@ -105,6 +104,13 @@ Then copy the script to your web-server directory and call the script in your br
 Now you can create the Superadmin account. With this account you can administer the chat and add new members and set the guest access.
 As soon as you are done with the setup, all necessary database tables will be created and the chat can be used.
 Note: If you updated the script, please visit http://(server)/(script-name).php?action=setup again, to make sure, that any database changes are applied and no errors occur.
+
+Upgrading:
+----------
+* As a precaution, backup your database before upgrading.
+* Edit the config inside `chat.php` to match your existing config
+* Upload all files to your server.
+* Open `chat.php` in the browser to apply database migrations.
 
 Translating:
 ------------
